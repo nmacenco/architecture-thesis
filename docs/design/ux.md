@@ -72,11 +72,22 @@
   media retains stable space, and unverified areas remain explicitly marked for
   editorial review. It has no input or motion dependency, so reduced motion and
   no-JavaScript reading remain complete.
+- The experience section reads user groups and journey stops in source order,
+  followed by a stable pending circulation frame. The provisional route is
+  visibly marked for editorial review. Its mobile line becomes a wider register
+  without hiding or reordering stops; no pointer or motion is required.
+- The proposal section extends those stops into seven source-matched 16:9
+  candidate previews, each with its own translated pending marker, then space
+  descriptions and three technical-drawing slots. Its desktop variation follows
+  the public-to-interior scale of the evidence; mobile retains one reading
+  column. Empty English lists do not remove required media identities. The
+  section is static in reduced motion and without JavaScript.
 - Navigation, links, and controls must work with a keyboard and have translated accessible labels.
 - On small screens, the composition becomes a single column and primary navigation is hidden until a functional mobile menu exists.
-- Scroll scenes may reveal, draw, or persist an element only when that motion explains the thesis narrative. The proposal pin is desktop-only.
+- Scroll scenes may reveal, draw, or persist an element only when that motion explains the thesis narrative. The current proposal image sequence has no pin.
 - `prefers-reduced-motion` removes smooth scrolling, pinning, scrub animation, and continuous transforms while retaining the complete visual reading.
-- The image comparison is a native range input: it works with pointer and keyboard controls and has a translated accessible instruction.
+- The retained image-comparison component is inactive until a real comparison
+  pair is defined by the editorial manifest.
 - The footer presents its bilingual rights notice as readable text between the
   attribution grid and actions. It must wrap at 320 CSS pixels and must not imply
   ownership of photographs or other images whose rights remain unconfirmed.

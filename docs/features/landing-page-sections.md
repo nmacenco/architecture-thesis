@@ -340,41 +340,64 @@ module adds focused tests in proportion to its data or interaction behavior.
 ### 7. `experience`
 
 - **Purpose and position:** Human-centered “Habitar Tomba” journey between
-  `programme` and `proposal`. It is not present in the current route; component
-  path is pending Plan 2.
-- **Contract:** `landing.experience`; all `textKeys`; required
-  `journey-circulation` diagram. `experience-narrative` remains unresolved.
-- **Media:** Journey diagram provisional `4:5` mobile and `16:9` desktop with a
-  translated alternative; credit pending.
-- **Composition:** Mobile reads user groups then the city-to-halls route as a
-  linear sequence. Desktop may enhance the same order spatially without hiding
-  any route step.
-- **Behavior and semantics:** Ordered journey and semantic user-group list. If
-  steps become interactive, every step needs keyboard/touch access and a static
-  reduced-motion presentation.
-- **States, dependencies, tests, status:** Enabled and navigation-included;
-  required asset pending. Planned, not implemented. Test empty data, stable keys,
-  anchor inclusion, all input modes, 320-pixel route labels, and reduced motion.
+  `programme` and `proposal`. Implemented in
+  `src/components/landing/experience-section.tsx` and selected by the typed
+  registry.
+- **Contract:** Reads `landing.experience` text keys, the included `experience`
+  anchor, and the required `journey-circulation` diagram. The `experience-narrative`
+  decision remains unresolved; the visible title, groups, and route are marked
+  for editorial review rather than treated as approved copy.
+- **Media:** The diagram has no source and remains a meaningful translated
+  placeholder, with a provisional `4:5` mobile and `16:9` desktop ratio and
+  pending credit. An approved project-relative source can replace the frame.
+- **Composition:** The programme's drawing sheets lead into a narrow human
+  heading and group register. Mobile reads groups, a numbered city-to-halls
+  route, then the diagram frame. Desktop spreads the same route across columns
+  without changing its semantic order. The sequence of stops prepares the
+  proposal's matching visual journey rather than repeating programme cards.
+- **Behavior and semantics:** Labelled `h2` section, semantic group list,
+  ordered route, and meaningful diagram state. No controls, hover dependency,
+  pinning, or module-local motion; touch, keyboard, no-JavaScript, and reduced
+  motion share the complete reading.
+- **States, dependencies, tests, status:** Enabled and navigation-included as
+  declared. Empty or malformed reserved collections create no empty lists;
+  the absent required diagram retains a stable unavailable frame. Uses the typed
+  manifest accessor, shared media-state resolver and placeholder. Focused data,
+  manifest, locale-parity, and build checks cover the static contract. English
+  copy and the diagram remain pending; browser review is outstanding.
 
 ### 8. `proposal`
 
 - **Purpose and position:** Present the architectural intervention between
-  `experience` and `materiality`. Currently inline with
-  `src/components/image-comparison.tsx`; extraction pending.
-- **Contract:** `landing.proposal`; all `textKeys`; nine required and one optional
-  asset slot. `experience-narrative` also affects its approved route.
-- **Media:** Renders provisional `4:5` mobile/`16:10` desktop; plans, sections,
-  and elevations `4:3` mobile/`16:9` desktop. Alternatives and credits are pending.
-- **Composition:** Mobile is a complete linear route with gallery and comparison;
-  desktop may use the single approved pinned scene and varied gallery scale.
-- **Behavior and semantics:** Native-range comparison supports pointer, touch,
-  and keyboard with translated instruction. Mobile and reduced motion disable
-  pinning/scrub while retaining both comparison labels and all content.
-- **States, dependencies, tests, status:** Enabled; seven assets have candidate
-  sources while plans, sections, and elevations remain pending. Uses media,
-  scroll narrative, and ImageComparison. Planned migration; test range bounds,
-  focus, touch/keyboard use, cleanup, optional elevation, missing images, and
-  desktop/mobile reduced motion.
+  `experience` and `materiality`. Implemented in
+  `src/components/landing/proposal-section.tsx` and selected by the typed
+  registry.
+- **Contract:** Reads `landing.proposal` text keys, the included `proposal`
+  anchor, seven route-aligned candidate scenes, two required pending drawings,
+  and one optional pending elevation. `experience-narrative` remains unresolved;
+  the provisional route has a visible editorial-review marker.
+- **Media:** All seven local candidate SVGs have `16:9` view boxes. They render
+  as meaningful editorial previews with translated alternatives and individual
+  pending markers. Their candidate status and unconfirmed credits remain intact.
+  Plans, sections, and optional elevations retain translated `16:9` placeholder
+  frames; missing or unavailable records remain non-final.
+- **Composition:** Mobile follows the route as seven numbered image stops,
+  then the space descriptions and pending technical drawings. Desktop changes
+  scale within that order: the public opening and theatre exterior span the
+  width, transitional scenes pair, and the three hall interiors form a tighter
+  concluding cluster. This expands the experience section's route into spatial
+  evidence before materiality studies its construction.
+- **Behavior and semantics:** Labelled `h2` section, ordered image journey,
+  semantic space descriptions, and meaningful figures. The old synthetic
+  comparison and long pinned scene are absent because the manifest defines no
+  comparison pair. No control or motion is needed to access the full reading.
+- **States, dependencies, tests, status:** Enabled and navigation-included as
+  declared. Empty English route/space collections keep the fixed media IDs and
+  avoid empty headings or descriptions. Uses the typed manifest accessor,
+  shared media-state resolver and placeholder, plus fixed scene/drawing IDs.
+  Focused data, candidate-path, manifest, locale-parity, and build checks cover
+  the static contract. Pending drawings, credits, English copy, and browser
+  viewport review remain open.
 
 ### 9. `materiality`
 

@@ -41,13 +41,6 @@ export function ScrollNarrative({ children }: { children: ReactNode }) {
         });
       });
 
-      const media = gsap.matchMedia();
-      media.add("(min-width: 761px)", () => {
-        const proposal = document.querySelector<HTMLElement>("[data-proposal-scene]");
-        if (proposal) ScrollTrigger.create({ trigger: proposal, start: "top top", end: "+=55%", pin: proposal, pinSpacing: true });
-      });
-
-      return () => media.revert();
     });
 
     return () => {

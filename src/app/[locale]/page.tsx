@@ -3,27 +3,22 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import { MediaPlaceholder } from "@/components/landing/media-placeholder";
 import { landingSectionRegistry } from "@/components/landing/section-registry";
 import { LanguageSwitcher } from "@/components/language-switcher";
-import { ImageComparison } from "@/components/image-comparison";
 import { ScrollNarrative } from "@/components/scroll-narrative";
 import {
   getLandingSection,
   getNextEnabledSection,
   getUnresolvedDecisionsForSection,
+  landingPageManifest,
 } from "@/content/landing-page";
 
-const navigation = [
-  ["concept", "#concept"],
-  ["site", "#site"],
-  ["process", "#process"],
-  ["proposal", "#proposal"],
-  ["credits", "#credits"],
-] as const;
+const navigation = landingPageManifest.sections.filter(
+  (section) => section.enabled && section.navigation.included,
+);
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   setRequestLocale(locale);
   const t = await getTranslations();
-  const proposalImages = t.raw("proposal.imageLabels") as string[];
   const heroSection = getLandingSection("hero");
   const heroNextSection = getNextEnabledSection("hero");
   const heroDecisions = getUnresolvedDecisionsForSection("hero");
@@ -35,6 +30,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const processSection = getLandingSection("process");
   const programmeSection = getLandingSection("programme");
   const programmeDecisions = getUnresolvedDecisionsForSection("programme");
+  const experienceSection = getLandingSection("experience");
+  const experienceDecisions = getUnresolvedDecisionsForSection("experience");
+  const proposalSection = getLandingSection("proposal");
+  const proposalDecisions = getUnresolvedDecisionsForSection("proposal");
   const creditsSection = getLandingSection("credits");
   const HeroModule = landingSectionRegistry.hero;
   const ConceptModule = landingSectionRegistry.concept;
@@ -42,13 +41,19 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const ReferencesModule = landingSectionRegistry.references;
   const ProcessModule = landingSectionRegistry.process;
   const ProgrammeModule = landingSectionRegistry.programme;
+  const ExperienceModule = landingSectionRegistry.experience;
+  const ProposalModule = landingSectionRegistry.proposal;
 
   return (
     <ScrollNarrative>
     <main>
       <header className="site-header">
         <nav aria-label={t("nav.menu")}>
-          {navigation.map(([key, href]) => <a href={href} key={key}>{t(`nav.${key}`)}</a>)}
+          {navigation.map((section) => (
+            <a href={`#${section.navigation.anchor}`} key={section.id}>
+              {t(section.navigation.labelKey)}
+            </a>
+          ))}
         </nav>
         <LanguageSwitcher />
         <Menu className="menu-icon" aria-hidden="true" size={20} />
@@ -79,11 +84,15 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         hasUnresolvedDecisions={programmeDecisions.length > 0}
       />
 
-      <section className="proposal" data-proposal-scene id="proposal">
-        <div className="proposal-heading"><p className="eyebrow light">{t("proposal.label")}</p><h2>{t("proposal.title")}</h2><p>{t("proposal.body")}</p></div>
-        <div className="proposal-gallery">{proposalImages.map((label, index) => <MediaPlaceholder className={`proposal-image proposal-${index}`} key={label} label={label} />)}</div>
-        <ImageComparison beforeLabel={t("proposal.beforeLabel")} afterLabel={t("proposal.afterLabel")} instruction={t("interactions.comparisonInstruction")} />
-      </section>
+      <ExperienceModule
+        section={experienceSection}
+        hasUnresolvedDecisions={experienceDecisions.length > 0}
+      />
+
+      <ProposalModule
+        section={proposalSection}
+        hasUnresolvedDecisions={proposalDecisions.length > 0}
+      />
 
       <section className="editorial-section material-grid" data-scroll-scene>
         <div><p className="eyebrow">{t("material.label")}</p><h2>{t("material.title")}</h2><p className="intro-copy">{t("material.body")}</p></div>

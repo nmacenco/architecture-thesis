@@ -53,6 +53,14 @@
   and the accepted masterplan and axonometry. Its mobile-first programme register
   expands into a ledger-and-facts composition followed by one full-width and one
   inset drawing sheet, while missing required assets retain stable fallbacks.
+- **Experience section** (`src/components/landing/experience-section.tsx`):
+  manifest-driven Server Component for provisional user groups and ordered
+  journey stops. It retains the required circulation diagram as a meaningful
+  placeholder until a source is provided.
+- **Proposal section** (`src/components/landing/proposal-section.tsx`):
+  manifest-driven Server Component for seven route-aligned candidate image
+  previews, space descriptions, and three pending technical-drawing slots.
+  Individual translated pending markers keep candidate status explicit.
 - **Landing media-state resolver**
   (`src/components/landing/media-state.ts`): shared pure guard used by extracted
   modules. Only approved project-relative sources are final media; candidate
@@ -60,7 +68,7 @@
   malformed approved records resolve to the unavailable state.
 - **Landing section registry** (`src/components/landing/section-registry.ts`):
   compile-time known-ID map. It currently exposes the implemented `hero`,
-  `concept`, `site`, `references`, `process`, and `programme`; later modules are added
+  `concept`, `site`, `references`, `process`, `programme`, `experience`, and `proposal`; later modules are added
   explicitly and JSON values never become import paths.
 - **Reference register entry**: non-interactive precedent article with meaningful
   media, place, title, and lesson. It deliberately exposes no link indicator or
@@ -72,7 +80,8 @@
   for the pending regional-map slot. Its translated alternative and visible
   pending caption come from the owning module; it does not use a remote mapping
   service or represent an approved final asset.
-- **Image comparison**: pointer- and keyboard-operable plan/atmosphere comparison with translated labels and instruction.
+- **Image comparison**: retained client component, currently unused by the
+  manifest-driven proposal because no comparison pair is defined.
 - **Credits footer**: closes the narrative with attribution, pending actions, a
   back-to-top control, and a bilingual rights notice sourced from the manifest.
   The notice reuses hero authors, institution, and year and limits its ownership
