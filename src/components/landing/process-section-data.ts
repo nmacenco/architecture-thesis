@@ -21,6 +21,16 @@ export type ProcessStage = {
   label?: string;
 };
 
+export function canPreviewProcessCandidate(
+  asset: LandingAsset | undefined,
+): boolean {
+  return Boolean(
+    asset?.status === "candidate" &&
+      asset.src?.startsWith("/") &&
+      !asset.src.startsWith("//"),
+  );
+}
+
 export function getProcessStages(
   section: LandingSection,
   value: unknown,

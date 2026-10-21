@@ -45,8 +45,9 @@
 - **Process section** (`src/components/landing/process-section.tsx`):
   manifest-driven Server Component for the five design stages and the arc
   principles. It associates each ordered stage with a stable required diagram
-  identity, preserves empty reserved locale collections, and presents every
-  pending diagram in a mobile-first editorial sequence.
+  identity, preserves empty reserved locale collections, and presents the five
+  configured candidate diagrams as individually marked editorial previews in a
+  mobile-first sequence.
 - **Programme section** (`src/components/landing/programme-section.tsx`):
   manifest-driven Server Component for premises, buildings, pending area claims,
   and the accepted masterplan and axonometry. Its mobile-first programme register

@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { LandingAsset, LandingSection } from "../../content/landing-page";
 import {
+  canPreviewProcessCandidate,
   getProcessArcPrinciples,
   getProcessStages,
 } from "./process-section-data";
@@ -34,6 +35,23 @@ function section(assets: LandingAsset[]): LandingSection {
 }
 
 describe("process section data", () => {
+  it("previews only project-relative candidate diagrams", () => {
+    const history = {
+      ...asset("process-history"),
+      src: "/images/process/HISTORIA 7.svg",
+      status: "candidate" as const,
+    };
+
+    expect(canPreviewProcessCandidate(history)).toBe(true);
+    expect(
+      canPreviewProcessCandidate({ ...history, src: "//example.com/image.svg" }),
+    ).toBe(false);
+    expect(
+      canPreviewProcessCandidate({ ...history, status: "approved" }),
+    ).toBe(false);
+    expect(canPreviewProcessCandidate(asset("process-history"))).toBe(false);
+  });
+
   it("associates stage labels with stable manifest diagram identities", () => {
     const stages = getProcessStages(
       section([

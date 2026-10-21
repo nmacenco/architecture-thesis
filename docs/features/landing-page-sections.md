@@ -261,30 +261,33 @@ module adds focused tests in proportion to its data or interaction behavior.
   fixed manifest order while asset IDs provide stable identities. There is no
   section-specific unresolved decision.
 - **Media:** The history, diagnosis, heritage-value, intervention, and arc
-  diagrams are meaningful. Each uses a provisional `4:3` mobile/tablet ratio
-  and `16:9` desktop ratio, its translated manifest alternative, and no loading
-  priority. Pending and candidate records remain placeholders; missing,
-  unavailable, and malformed approved records use unavailable placeholders;
-  only approved project-relative sources render through `next/image`. All five
-  sources are candidates and their credits remain pending.
+  diagrams are meaningful. All five local SVG sources are `1920 × 1080`, so
+  each frame uses `16:9` at mobile and desktop widths, its translated manifest
+  alternative, and no loading priority. Project-relative candidate sources
+  render as editorial previews with an individually associated, persistent
+  translated pending marker; their manifest status remains `candidate` and
+  credits remain pending. Pending records remain placeholders; missing,
+  unavailable, and malformed approved records use unavailable placeholders.
 - **Composition:** Semantic source order is heading, body, five ordered stages
   with their diagrams, then the ordered arc-principle list. The 320-pixel/mobile
   layout is one column. Tablet and desktop enhance the same stage order into a
   staggered two-column sequence, while principles become three columns without
-  reordering content.
+  reordering content. The numbered diagram chain converts the preceding
+  reference lessons into project-specific decisions; the arc principles close
+  the chain before the next section's building-and-area register.
 - **Behavior and semantics:** Labelled section with an `h2`, an ordered process
   list, meaningful figures, stage headings when localized labels exist, and an
   ordered principle list. There are no controls, hover dependencies, or
   module-local animation. Reduced motion leaves the complete reading unchanged,
   and JavaScript is not required.
 - **States, dependencies, tests, status:** Enabled and navigation-included as
-  declared; all five assets have candidate sources and remain placeholders.
+  declared; all five candidate sources render as labelled editorial previews.
   Empty or malformed stage collections retain every required diagram without
   empty headings; empty or malformed principles create no empty list. Missing
   required slots retain unavailable
   placeholder space. Uses the typed manifest accessor, shared media-state
   resolver and placeholder, plus stable process asset IDs. Implemented with
-  focused stage association, empty/malformed collection, manifest,
+  focused stage association, candidate-path, empty/malformed collection, manifest,
   no-unresolved-decision, and shared media-state coverage. Static tests and type
   checking pass; browser review at 320-pixel mobile and desktop widths remains
   pending because this environment has no browser runner, as does independent

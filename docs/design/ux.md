@@ -58,9 +58,9 @@
   required media identity, do not shift later precedents, and never expose a
   link affordance until a destination is approved.
 - The process section preserves heading, body, five ordered design stages, and
-  arc principles in source order. Its pending diagrams remain meaningful,
-  translated 4:3 frames on mobile and become 16:9 in a staggered two-column
-  desktop sequence. Empty or malformed reserved collections keep every required
+  arc principles in source order. Its candidate diagrams remain meaningful,
+  translated 16:9 frames at every width, each with a visible and accessible
+  pending marker. Desktop staggers the two-column sequence. Empty or malformed reserved collections keep every required
   diagram identity without creating empty text landmarks. The module has no
   input or motion dependency, so the complete reading is unchanged with reduced
   motion or without JavaScript.

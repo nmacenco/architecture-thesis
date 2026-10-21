@@ -3,6 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { MediaPlaceholder } from "@/components/landing/media-placeholder";
 import { getLandingMediaState } from "@/components/landing/media-state";
 import {
+  canPreviewProcessCandidate,
   getProcessArcPrinciples,
   getProcessStages,
 } from "@/components/landing/process-section-data";
@@ -49,6 +50,7 @@ export async function ProcessSection({ section }: ProcessSectionProps) {
       <ol className="mt-14 grid list-none grid-cols-1 gap-10 p-0 md:mt-20 md:grid-cols-2 md:gap-x-8 md:gap-y-16 lg:mt-28 lg:gap-x-[6vw]">
         {stages.map(({ id, asset, label }, index) => {
           const mediaState = getLandingMediaState(asset);
+          const isCandidatePreview = canPreviewProcessCandidate(asset);
           const description = asset
             ? t(asset.altKey)
             : t("landing.media.missingDescription");
@@ -70,12 +72,13 @@ export async function ProcessSection({ section }: ProcessSectionProps) {
                   ) : null}
                 </div>
 
-                <figure className="relative m-0 grid aspect-[4/3] overflow-hidden bg-[var(--bg-surface)] lg:aspect-video">
-                  {mediaState === "approved" && asset?.src ? (
+                <figure className="relative m-0 grid aspect-video overflow-hidden bg-[var(--bg-surface)]">
+                  {(mediaState === "approved" || isCandidatePreview) && asset?.src ? (
                     <Image
                       className="object-contain"
                       src={asset.src}
                       alt={description}
+                      aria-describedby={isCandidatePreview ? `${id}-status` : undefined}
                       fill
                       sizes="(max-width: 767px) 100vw, 50vw"
                     />
@@ -90,6 +93,14 @@ export async function ProcessSection({ section }: ProcessSectionProps) {
                       )}
                     />
                   )}
+                  {isCandidatePreview ? (
+                    <figcaption
+                      className="absolute right-3 bottom-3 z-[1] bg-[var(--bg-surface)]/95 px-2 py-1 text-[0.61rem] tracking-[0.09em] text-[var(--text-primary)] uppercase"
+                      id={`${id}-status`}
+                    >
+                      {t("landing.media.pendingLabel")}
+                    </figcaption>
+                  ) : null}
                   {mediaState === "approved" && asset?.credit ? (
                     <figcaption className="absolute right-3 bottom-3 z-[1] bg-[var(--bg-surface)]/90 px-2 py-1 text-[0.61rem] tracking-[0.09em] uppercase">
                       {asset.credit}
