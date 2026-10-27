@@ -28,6 +28,7 @@ Canonical source for the site's architecture, decisions, and visual system.
 - [2026-08-03 Local content without a database](decisions/2026-08-03-local-content-no-database.md)
 - [2026-08-04 Locale prefix routing](decisions/2026-08-04-locale-prefix-routing.md)
 - [2026-08-05 SVG-first immersive narrative](decisions/2026-08-05-svg-first-immersive-narrative.md)
+- [2026-10-26 Spatial scroll narrative for Tomba](decisions/2026-10-26-spatial-scroll-narrative.md)
 
 ## Plans
 
@@ -40,6 +41,7 @@ Canonical source for the site's architecture, decisions, and visual system.
 - [Landing page Plan 4 — Spanish content integration](plans/landing-page-plan-4-spanish-integration.md)
 - [Landing page Plan 5 — English editorial localization](plans/landing-page-plan-5-english-localization.md)
 - [Landing page Plan 6 — Final assets and publication readiness](plans/landing-page-plan-6-publication.md)
+- [Landing page spatial flow prototype](plans/landing-page-spatial-flow-prototype.md)
 - [Project skill plan — Build landing section](plans/landing-page-skill-build-section.md)
 - [Project skill plan — Audit landing flow](plans/landing-page-skill-audit-flow.md)
 
@@ -55,3 +57,5 @@ Canonical source for the site's architecture, decisions, and visual system.
 - [2026-09-10](changelog/2026/2026-09-10.md)
 - [2026-09-13](changelog/2026/2026-09-13.md)
 - [2026-10-21](changelog/2026/2026-10-21.md)
+- [2026-10-26](changelog/2026/2026-10-26.md)
+- [2026-10-27](changelog/2026/2026-10-27.md)
