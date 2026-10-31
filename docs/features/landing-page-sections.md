@@ -105,10 +105,8 @@ module adds focused tests in proportion to its data or interaction behavior.
   collage uses a tightly cropped `5:4` mobile frame and a fluid desktop evidence
   field, the diagram uses `16:10`, and the existing-fabric photograph uses
   `3:2`. These ratios are provisional display crops rather than edits to the
-  source assets. The project-relative candidate sources render through
-  `next/image` as editorial previews under one persistent translated status
-  marker, preserving every candidate status and pending credit without placing
-  a badge over each image.
+  source assets. The approved project-relative sources render through `next/image`.
+  Image credits remain to be confirmed.
   Pending slots without a usable source render the shared placeholder with their
   translated alternatives and stable space. Approved project-relative sources
   render as final media; unavailable, missing required, malformed candidate, and
@@ -136,8 +134,7 @@ module adds focused tests in proportion to its data or interaction behavior.
   and the complete source-order reading works without JavaScript; the existing
   shared scroll reveal may enhance entry only.
 - **States, dependencies, tests, status:** Enabled and navigation-included as
-  declared; all three asset records keep candidate status and render as visibly
-  pending editorial previews. Empty or malformed keyword collections render no
+  declared; all three sourced assets have approved selection status. Empty or malformed keyword collections render no
   empty list; missing required slots retain an unavailable placeholder; an
   absent optional photograph is omitted. Uses the
   typed manifest accessor, shared media placeholder, shared media-state
@@ -163,10 +160,8 @@ module adds focused tests in proportion to its data or interaction behavior.
   labelled as awaiting editorial confirmation rather than verified.
 - **Media:** Regional map and location plan use provisional `4:3` ratios;
   the aerial uses `16:9`, and historical/current views use `3:2`. All are
-  meaningful and none receives loading priority. Project-relative candidate
-  sources render through `next/image` as editorial previews. Separate translated
-  pending markers sit with the context drawings and photograph group, and each
-  candidate figure refers to its nearest marker; missing, malformed, or unavailable
+  meaningful and none receives loading priority. Approved project-relative sources
+  render through `next/image`; missing, malformed, or unavailable
   slots retain the local map abstraction or shared placeholder. Maps and plans
   use contained framing while photographs may crop to their evidence frame.
   Credits remain pending.
@@ -183,8 +178,7 @@ module adds focused tests in proportion to its data or interaction behavior.
   scroll reveal, remain fully drawn without JavaScript, and remain static when
   reduced motion bypasses the shared scroll runtime.
 - **States, dependencies, tests, status:** Enabled and navigation-included as
-  declared; all five asset records have candidate sources and render as
-  explicitly non-final previews. Missing required slots retain unavailable
+  declared; all five sourced assets have approved selection status. Missing required slots retain unavailable
   placeholder space, while an absent optional aerial is omitted without a gap.
   Empty or malformed condition/fact collections create no empty list or
   definition-list landmarks. Uses the typed manifest accessor, media-state
@@ -207,15 +201,13 @@ module adds focused tests in proportion to its data or interaction behavior.
   decision state. Catalog items are positionally associated with the fixed
   manifest order, while the manifest asset IDs provide stable card identities.
   `reference-credits` remains unresolved.
-- **Media:** The three configured photographs render as editorial previews while
-  retaining `candidate` status. Their local source ratios are approximately
+- **Media:** The three configured photographs have approved selection status. Their local source ratios are approximately
   `1582:690` (Marconetti), `3:2` (Águeda), and `4:3` (San Martín), at mobile and
-  desktop widths. Each image uses its translated manifest alternative, a visible
-  translated pending caption associated with the image, and no loading priority.
+  desktop widths. Each image uses its translated manifest alternative and no loading priority.
   Pending assets still use placeholders; missing, unavailable, and malformed
   approved sources use unavailable placeholders. Only project-relative candidate
   previews or approved assets render through `next/image`. Image rights and
-  credits remain unresolved; the previews are not publication-ready media.
+  credits remain unresolved despite the selection approval.
 - **Composition brief:** The section turns the site's photographic and urban
   evidence into three intervention lessons, then hands those lessons to the
   process section's ordered design stages. A compact top rule continues the
@@ -236,7 +228,7 @@ module adds focused tests in proportion to its data or interaction behavior.
   dependencies, or links because no destinations are approved. Reduced motion
   leaves all content available, and JavaScript is not required.
 - **States, dependencies, tests, status:** Enabled but excluded from navigation,
-  as declared; all three candidate sources render as labelled previews.
+  as declared; all three sourced assets have approved selection status.
   Empty or malformed catalog items do not shift later item-to-asset
   associations, and required media slots remain visible even when English
   editorial items are empty. Uses the typed manifest
@@ -263,9 +255,7 @@ module adds focused tests in proportion to its data or interaction behavior.
 - **Media:** The history, diagnosis, heritage-value, intervention, and arc
   diagrams are meaningful. All five local SVG sources are `1920 × 1080`, so
   each frame uses `16:9` at mobile and desktop widths, its translated manifest
-  alternative, and no loading priority. Project-relative candidate sources
-  render as editorial previews with an individually associated, persistent
-  translated pending marker; their manifest status remains `candidate` and
+  alternative, and no loading priority. Approved project-relative sources render as selected media;
   credits remain pending. Pending records remain placeholders; missing,
   unavailable, and malformed approved records use unavailable placeholders.
 - **Composition:** Semantic source order is heading, body, five ordered stages
@@ -281,7 +271,7 @@ module adds focused tests in proportion to its data or interaction behavior.
   module-local animation. Reduced motion leaves the complete reading unchanged,
   and JavaScript is not required.
 - **States, dependencies, tests, status:** Enabled and navigation-included as
-  declared; all five candidate sources render as labelled editorial previews.
+  declared; all five sourced assets have approved selection status.
   Empty or malformed stage collections retain every required diagram without
   empty headings; empty or malformed principles create no empty list. Missing
   required slots retain unavailable
@@ -373,20 +363,25 @@ module adds focused tests in proportion to its data or interaction behavior.
   `src/components/landing/proposal-section.tsx` and selected by the typed
   registry.
 - **Contract:** Reads `landing.proposal` text keys, the included `proposal`
-  anchor, seven route-aligned candidate scenes, two required pending drawings,
+  anchor, seven route-aligned approved scenes, two required pending drawings,
   and one optional pending elevation. `experience-narrative` remains unresolved;
   the provisional route has a visible editorial-review marker.
-- **Media:** All seven local candidate SVGs have `16:9` view boxes. They render
-  as meaningful editorial previews with translated alternatives and individual
-  pending markers. Their candidate status and unconfirmed credits remain intact.
+- **Media:** All seven local approved SVGs have `16:9` view boxes. They render
+  as meaningful media with translated alternatives. Credits remain unconfirmed.
   Plans, sections, and optional elevations retain translated `16:9` placeholder
   frames; missing or unavailable records remain non-final.
-- **Composition:** Mobile follows the route as seven numbered image stops,
-  then the space descriptions and pending technical drawings. Desktop changes
-  scale within that order: the public opening and theatre exterior span the
-  width, transitional scenes pair, and the three hall interiors form a tighter
-  concluding cluster. This expands the experience section's route into spatial
-  evidence before materiality studies its construction.
+- **Composition:** The static spatial-flow baseline keeps heading, body,
+  editorial-review marker, seven scenes, four descriptions, and three pending
+  drawings in semantic order. At 320 pixels these form one column with 16:9
+  media frames. The shorter introduction follows the circulation reservation;
+  on desktop its title rail faces the body, the public-space image, silos, and
+  hall sit on an inset edge, the theatre exterior spans the width, and the three
+  performance rooms form a comparative row. Scene labels have no synchronized
+  numbers with the conceptual journey. Descriptions and a compact three-column
+  technical register close the section toward materiality. The dark background
+  signals architectural evidence; whether that change feels continuous still
+  needs a reader review. This composition would require substantial change to
+  carry either the preceding conceptual stops or the following systems register.
 - **Behavior and semantics:** Labelled `h2` section, ordered image journey,
   semantic space descriptions, and meaningful figures. The old synthetic
   comparison and long pinned scene are absent because the manifest defines no
@@ -395,86 +390,114 @@ module adds focused tests in proportion to its data or interaction behavior.
   declared. Empty English route/space collections keep the fixed media IDs and
   avoid empty headings or descriptions. Uses the typed manifest accessor,
   shared media-state resolver and placeholder, plus fixed scene/drawing IDs.
-  Focused data, candidate-path, manifest, locale-parity, and build checks cover
-  the static contract. Pending drawings, credits, English copy, and browser
-  viewport review remain open.
+  Focused data, candidate-path, manifest, and locale-parity checks cover the
+  static contract. The bounded persistence experiment is deferred because the
+  current catalog and source order do not provide two independent explanatory
+  steps. Pending drawings, credits, English copy, and application browser and
+  reader-comprehension review remain open.
 
 ### 9. `materiality`
 
 - **Purpose and position:** Explain construction and environmental systems
-  between `proposal` and `physical-model`. Currently inline in
-  `src/app/[locale]/page.tsx`; extraction pending.
+  between `proposal` and the next enabled `reflection` section. Implemented in
+  `src/components/landing/materiality-section.tsx` and selected by the typed
+  registry. The disabled `physical-model` adds no intervening visual panel.
 - **Contract:** `landing.materiality`; all `textKeys`; three required and one
   optional acoustics diagram; no unresolved decision.
-- **Media:** Structure, envelope, sustainability, and acoustics diagrams use
-  provisional `4:3` ratios at all sizes with translated alternatives.
-- **Composition:** Mobile orders systems, acoustics, then diagrams; larger widths
-  may compare related details side by side without shrinking technical labels.
-- **Behavior and semantics:** Semantic system/acoustic lists and figures; any
-  reveal enhancement resolves to the complete static state for reduced motion.
+- **Media:** The approved structure and envelope SVGs have `16:9` view boxes
+  and appear as meaningful media. Sustainability remains a required pending diagram; the
+  declared optional acoustics slot remains pending. Both reserve `16:9` frames
+  provisionally. Credits are unconfirmed, and no media receives loading priority.
+- **Composition:** Mobile reads heading, body, systems, acoustics, then diagrams.
+  Desktop keeps that order while turning the systems into a technical register,
+  holding acoustics against an accent rule, and giving the structural drawing
+  full width before an inset envelope detail. This measured evidence releases
+  the proposal's image journey toward reflection's singular night view.
+- **Behavior and semantics:** Labelled `h2` section, definition lists for systems
+  and acoustics, and meaningful figures. There are no controls or motion-only
+  disclosures; reduced motion and no-JavaScript preserve the complete reading.
 - **States, dependencies, tests, status:** Enabled but excluded from navigation;
-  structure and envelope have candidate sources; sustainability and acoustics
-  remain pending. Uses editorial/list/media primitives. Planned migration; test
-  empty groups, optional acoustics asset, stable keys, and diagram readability.
+  the two sourced drawings have approved selection status. Empty or malformed locale collections
+  create no empty lists; missing required diagrams keep unavailable space, while
+  an absent optional record creates no gap. Uses the typed manifest accessor,
+  shared media state and placeholder, plus fixed diagram IDs. Focused data,
+  candidate-path, manifest, locale-parity, and build checks cover the static
+  contract. Browser viewport and diagram-legibility review remains outstanding.
 
 ### 10. `physical-model`
 
 - **Purpose and position:** Optional representation between `materiality` and
-  `reflection`. A model block is currently inline in
-  `src/app/[locale]/page.tsx`, but it does not honor the manifest's disabled
-  state; extraction pending.
+  `reflection`. Implemented in
+  `src/components/landing/physical-model-section.tsx` and selected by the
+  typed registry. The legacy inline block has been removed.
 - **Contract:** `landing.physicalModel`; all `textKeys`; required `model-general`
   and optional `model-detail`. The `physical-model` decision remains unresolved.
 - **Media:** Both photographs use provisional `4:3` frames and translated
-  alternatives; publication rights and credits are pending.
+  alternatives when enabled; publication rights and credits are pending. No
+  source exists in the manifest, so no photograph is shown as final media.
 - **Composition:** When enabled, mobile orders narrative then photographs;
   tablet/desktop may pair general and detail views. When disabled it contributes
   no visual gap or navigation target.
 - **Behavior and semantics:** Static figures; reduced motion changes nothing.
   The skill must never enable this module implicitly.
-- **States, dependencies, tests, status:** Disabled; all assets pending. Planned
-  registry migration and legacy mismatch. Test disabled output, navigation and
-  numbering continuity, optional detail absence, and future enabled behavior.
+- **States, dependencies, tests, status:** Disabled and absent from both
+  navigation and rendered page; all assets remain pending. The component returns
+  before loading translations when disabled. If enabled later, it preserves a
+  required general frame and omits a missing optional detail. A focused data
+  test covers disabled media selection; manifest and static-page checks cover
+  output, navigation, and section continuity. Future enabled visual behavior
+  remains unreviewed.
 
 ### 11. `reflection`
 
 - **Purpose and position:** Conclude the editorial narrative between the optional
-  model and `credits`. Currently inline in `src/app/[locale]/page.tsx`;
-  extraction pending.
+  model and `credits`. Implemented in
+  `src/components/landing/reflection-section.tsx` and selected by the typed
+  registry. With the model disabled, it follows `materiality` directly.
 - **Contract:** `landing.reflection`; all `textKeys`; required `reflection-final`;
   no unresolved decision.
-- **Media:** Final render provisional `4:5` mobile and `16:10` desktop with
-  translated alternative and pending credit.
-- **Composition:** Mobile orders heading, body, quote, and image; desktop may use
-  a large closing image/quote composition without altering source order.
-- **Behavior and semantics:** Editorial heading and blockquote; optional reveal
-  becomes fully visible with reduced motion.
+- **Media:** The approved night render has a `16:9` view box and appears in a
+  `16:9` frame at all widths, with its translated alternative. Credit remains unconfirmed; no loading priority.
+- **Composition:** Mobile orders heading, body, quote, then night render. Desktop
+  retains that order but gives the quote a broad typographic pause before an
+  inward-offset image. This shifts the technical register into a final human
+  statement before the compact attribution footer.
+- **Behavior and semantics:** Labelled `h2` section, semantic blockquote, and
+  meaningful figure. The static reading is complete without JavaScript or
+  motion; no control or hover state is required.
 - **States, dependencies, tests, status:** Enabled but excluded from navigation;
-  the required asset has a candidate source and remains a placeholder. Uses
-  editorial/media primitives. Planned migration;
-  verify missing media, quote semantics, wrapping, and static motion fallback.
+  the required sourced asset has approved selection status. Missing or malformed
+  media retains a stable unavailable frame. Uses the typed manifest accessor,
+  shared media state and placeholder. Candidate-path, manifest, locale-parity,
+  and build checks cover the static contract. Browser viewport review remains
+  outstanding.
 
 ### 12. `credits`
 
 - **Purpose and position:** Close the page after `reflection` with attribution
-  and approved actions. Currently rendered as the footer in
-  `src/app/[locale]/page.tsx`; extraction pending.
+  and pending actions. Implemented in
+  `src/components/landing/credits-section.tsx` and selected by the typed
+  registry.
 - **Contract:** `landing.credits`; all `textKeys`; no media slots. Official title,
   authors, institution/degree, year, tutor, contact, and PDF remain governed by
   unresolved decisions. The copyright and rights notices interpolate the current
-  hero author, institution, and year values so attribution remains synchronized.
+  credits author, institution, and year values. These currently match the hero
+  catalog values; the editorial-review marker remains visible while identities
+  and official names await confirmation.
 - **Media:** None. Do not create asset slots outside the manifest.
-- **Composition:** Mobile stacks credits and actions with touch-safe spacing;
-  tablet/desktop may use columns. A bounded legal notice sits between attribution
-  and actions. Long names, translated labels, and legal copy must wrap.
+- **Composition:** Mobile stacks title, attribution, rights notices, pending
+  action labels, and back-to-top link. Tablet and desktop spread attribution
+  into columns without reordering. The text-only closing counterbalances the
+  reflection image; long names and legal copy wrap within the page width.
 - **Behavior and semantics:** Page footer, translated labels, labelled back-to-top
   link, and readable copyright paragraphs. The notice reserves rights over texts,
   plans, diagrams, and renders while deliberately excluding a blanket claim over
-  photographs or other images. PDF/contact remain visibly unavailable until
-  destinations are approved; no placeholder destination may be presented as real.
+  photographs or other images. PDF/contact labels are plain pending text until
+  destinations are approved; no placeholder destination is presented as real.
 - **States, dependencies, tests, status:** Enabled and navigation-included.
-  Planned migration; verify missing destinations, disabled action semantics,
-  keyboard focus, anchor behavior, and unresolved-value presentation.
+  Empty asset list is expected. The back-to-top link has a translated name and
+  visible keyboard focus. Manifest, locale-parity, static-page, and build checks
+  cover the current contract; touch and keyboard browser review remains open.
 
 ## Maintenance
 

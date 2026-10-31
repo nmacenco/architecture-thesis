@@ -19,3 +19,13 @@ export function getLandingMediaState(
 
   return "pending";
 }
+
+export function canPreviewLandingCandidate(
+  asset: LandingAsset | undefined,
+): boolean {
+  return Boolean(
+    asset?.status === "candidate" &&
+      asset.src?.startsWith("/") &&
+      !asset.src.startsWith("//"),
+  );
+}

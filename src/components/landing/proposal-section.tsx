@@ -74,23 +74,23 @@ export async function ProposalSection({
 
   return (
     <section
-      className="overflow-hidden bg-[var(--color-terracotta-dark)] px-5 py-20 text-[var(--bg-main)] sm:px-8 md:px-[8vw] md:py-28 lg:py-36"
+      className="overflow-hidden bg-[var(--color-terracotta-dark)] px-5 pt-8 pb-12 text-[var(--bg-main)] sm:px-8 md:px-[8vw] md:pt-10 md:pb-16"
       id={section.navigation.anchor}
       aria-labelledby="proposal-title"
     >
-      <div className="grid gap-8 md:grid-cols-12 md:gap-x-8 lg:gap-x-[6vw]">
-        <div className="min-w-0 md:col-span-8">
+      <div className="grid gap-6 md:grid-cols-12 md:gap-x-8 lg:gap-x-[6vw]">
+        <div className="min-w-0 md:col-span-4">
           <p className="m-0 mb-4 text-[0.65rem] tracking-[0.13em] uppercase text-white/70">
             {t(section.textKeys.eyebrow)}
           </p>
           <h2
-            className="m-0 max-w-[16ch] text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.95] font-normal tracking-[-0.06em] [overflow-wrap:anywhere]"
+            className="m-0 max-w-[18ch] text-[clamp(2.1rem,6vw,3.5rem)] leading-[1.02] font-normal tracking-[-0.05em] [overflow-wrap:anywhere]"
             id="proposal-title"
           >
             {t(section.textKeys.title)}
           </h2>
         </div>
-        <div className="min-w-0 md:col-span-4 md:self-end">
+        <div className="min-w-0 md:col-span-8 md:self-end">
           <p className="m-0 text-base leading-[1.7] text-white/80 sm:text-[1.08rem]">
             {t(section.textKeys.body)}
           </p>
@@ -102,29 +102,24 @@ export async function ProposalSection({
         </div>
       </div>
 
-      <ol className="mt-16 grid list-none gap-x-6 gap-y-12 p-0 md:mt-24 lg:grid-cols-12 lg:gap-x-8 lg:gap-y-20">
+      <ol className="mt-10 grid list-none gap-x-6 gap-y-10 p-0 md:mt-12 md:grid-cols-6 md:gap-y-12">
         {scenes.map(({ id, asset, label }, index) => (
           <li
-            className={`min-w-0 ${index === 0 || index === 2 ? "lg:col-span-12" : index > 3 ? "lg:col-span-4" : "lg:col-span-6"}`}
+            className={`min-w-0 ${index === 2 ? "md:col-span-6" : index > 3 ? "md:col-span-2" : "md:col-start-2 md:col-span-5"}`}
             key={id}
           >
-            <div className="mb-3 flex items-baseline gap-4 border-t border-white/35 pt-3">
-              <span className="text-[0.65rem] tracking-[0.1em] text-white/60" aria-hidden="true">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              {label ? (
-                <h3 className="m-0 text-[clamp(1.3rem,2.5vw,2rem)] leading-tight font-normal tracking-[-0.03em] [overflow-wrap:anywhere]">
-                  {label}
-                </h3>
-              ) : null}
-            </div>
+            {label ? (
+              <h3 className="m-0 mb-3 border-t border-white/35 pt-3 text-[clamp(1.3rem,2.5vw,2rem)] leading-tight font-normal tracking-[-0.03em] [overflow-wrap:anywhere]">
+                {label}
+              </h3>
+            ) : null}
             {renderFigure(asset, id)}
           </li>
         ))}
       </ol>
 
       {spaces.length > 0 ? (
-        <dl className="mt-20 grid gap-x-8 gap-y-8 border-t border-white/35 pt-8 md:mt-28 md:grid-cols-2">
+        <dl className="mt-12 grid gap-x-8 gap-y-8 border-t border-white/35 pt-6 md:mt-16 md:grid-cols-2">
           {spaces.map((space) => (
             <div className="min-w-0" key={`${space.name}-${space.description}`}>
               <dt className="text-[clamp(1.4rem,2.5vw,2rem)] leading-tight tracking-[-0.03em] [overflow-wrap:anywhere]">
@@ -138,7 +133,7 @@ export async function ProposalSection({
         </dl>
       ) : null}
 
-      <div className="mt-20 grid gap-6 md:mt-28 md:grid-cols-2">
+      <div className="mt-12 grid gap-6 md:mt-16 md:grid-cols-3">
         {drawings.map(({ id, asset }) => (
           <div className="min-w-0" key={id}>
             {renderFigure(asset, id)}

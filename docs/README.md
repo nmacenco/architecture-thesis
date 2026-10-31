@@ -42,6 +42,8 @@ Canonical source for the site's architecture, decisions, and visual system.
 - [Landing page Plan 5 — English editorial localization](plans/landing-page-plan-5-english-localization.md)
 - [Landing page Plan 6 — Final assets and publication readiness](plans/landing-page-plan-6-publication.md)
 - [Landing page spatial flow prototype](plans/landing-page-spatial-flow-prototype.md)
+- [Spatial flow storyboard and experiment disposition](plans/landing-page-spatial-flow-storyboard.md)
+- [Static spatial flow review artifact](prototypes/spatial-flow/index.html)
 - [Project skill plan — Build landing section](plans/landing-page-skill-build-section.md)
 - [Project skill plan — Audit landing flow](plans/landing-page-skill-audit-flow.md)
 
@@ -57,5 +59,7 @@ Canonical source for the site's architecture, decisions, and visual system.
 - [2026-09-10](changelog/2026/2026-09-10.md)
 - [2026-09-13](changelog/2026/2026-09-13.md)
 - [2026-10-21](changelog/2026/2026-10-21.md)
+- [2026-10-22](changelog/2026/2026-10-22.md)
 - [2026-10-26](changelog/2026/2026-10-26.md)
 - [2026-10-27](changelog/2026/2026-10-27.md)
+- [2026-10-31](changelog/2026/2026-10-31.md)

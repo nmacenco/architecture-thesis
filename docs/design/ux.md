@@ -29,9 +29,8 @@
   widths expand the same palimpsest without reordering content. Empty reserved
   English keywords do not create an empty landmark, missing required media keeps
   stable unavailable space, and an absent optional photograph leaves no layout
-  gap. Configured candidate images share a quiet, visible translated pending
-  marker at every width and remain individually associated with that status for
-  assistive technology; they must not be mistaken for approved final media. A
+  gap. The configured images have approved selection status and descriptive
+  alternatives at every width. A
   tightly cropped collage, restrained overlaps, and the entry datum bridge the
   hero's immersive cover and the site's measured grids rather than resetting
   into another autonomous panel. Cropped image content is contained by its
@@ -41,8 +40,8 @@
   grids do not reorder content. The context drawings remain fully contained,
   the aerial establishes orientation, and historical/current photographs form
   a temporal comparison. Unverified dates, areas, and capacities carry an
-  explicit editorial-review label; candidate context drawings and photographs
-  have separate nearby pending markers, each associated with its figures.
+  explicit editorial-review label; the approved context drawings and photographs
+  have descriptive alternatives associated with their figures.
   The closing space after the photographs is shorter than the opening space,
   bringing the references rule closer to the comparison. Missing map evidence
   falls back to the provisional abstraction, and
@@ -52,15 +51,13 @@
   image, place, name, then lesson in a single mobile column; at larger widths
   its image and lesson share a row without reordering. The register carries the
   site's evidence toward the process's ordered stages without another uniform
-  card grid. Each candidate photograph keeps a visible translated pending label
-  that is associated with its alternative text; the photos remain previews while
-  rights and credits are unresolved. Empty or malformed reserved catalog entries retain their
+  card grid. Each approved photograph keeps descriptive alternative text;
+  rights and credits remain unresolved. Empty or malformed reserved catalog entries retain their
   required media identity, do not shift later precedents, and never expose a
   link affordance until a destination is approved.
 - The process section preserves heading, body, five ordered design stages, and
-  arc principles in source order. Its candidate diagrams remain meaningful,
-  translated 16:9 frames at every width, each with a visible and accessible
-  pending marker. Desktop staggers the two-column sequence. Empty or malformed reserved collections keep every required
+  arc principles in source order. Its approved diagrams remain meaningful,
+  translated 16:9 frames at every width. Desktop staggers the two-column sequence. Empty or malformed reserved collections keep every required
   diagram identity without creating empty text landmarks. The module has no
   input or motion dependency, so the complete reading is unchanged with reduced
   motion or without JavaScript.
@@ -77,17 +74,31 @@
   visibly marked for editorial review. Its mobile line becomes a wider register
   without hiding or reordering stops; no pointer or motion is required.
 - The proposal section extends those stops into seven source-matched 16:9
-  candidate previews, each with its own translated pending marker, then space
-  descriptions and three technical-drawing slots. Its desktop variation follows
-  the public-to-interior scale of the evidence; mobile retains one reading
-  column. Empty English lists do not remove required media identities. The
-  section is static in reduced motion and without JavaScript.
+  approved images with descriptive alternatives, then space
+  descriptions and three technical-drawing slots. A short entry follows the
+  pending circulation frame. On desktop, the theatre exterior spans the width,
+  the public-space, silos, and hall images sit on an inset edge, and the three
+  rooms form a comparative row. A compact technical register is the actual exit
+  toward materiality. Scene labels have no visible numbering that suggests a
+  verified route or one-to-one mapping to the preceding conceptual stops.
+  Mobile retains one reading column; empty English lists keep media identities
+  without empty headings. The section is static in reduced motion and without
+  JavaScript.
+- The materiality section replaces the proposal's image journey with a compact
+  technical register before presenting full-width structural evidence and a
+  smaller envelope detail. Its two approved drawings keep descriptive alternatives; required and optional unsourced diagrams retain stable frames.
+- The physical-model section contributes no markup, spacing, or anchor while
+  disabled. The current reading moves directly from materiality to reflection.
+- The reflection section uses a large quote followed by one offset 16:9 night
+  render. The approved image retains a descriptive alternative;
+  the full quote and image are present without motion.
 - Navigation, links, and controls must work with a keyboard and have translated accessible labels.
 - On small screens, the composition becomes a single column and primary navigation is hidden until a functional mobile menu exists.
 - Scroll scenes may reveal, draw, or persist an element only when that motion explains the thesis narrative. The current proposal image sequence has no pin.
 - `prefers-reduced-motion` removes smooth scrolling, pinning, scrub animation, and continuous transforms while retaining the complete visual reading.
 - The retained image-comparison component is inactive until a real comparison
   pair is defined by the editorial manifest.
-- The footer presents its bilingual rights notice as readable text between the
-  attribution grid and actions. It must wrap at 320 CSS pixels and must not imply
-  ownership of photographs or other images whose rights remain unconfirmed.
+- The credits footer presents attribution and bilingual rights notices before
+  pending PDF/contact labels and the translated back-to-top link. It wraps at
+  320 CSS pixels, provides visible keyboard focus, and does not offer an example
+  contact destination or imply ownership of unconfirmed photographs.

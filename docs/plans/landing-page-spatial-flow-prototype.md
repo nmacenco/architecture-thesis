@@ -1,6 +1,6 @@
 # Landing page spatial flow prototype
 
-> Status: direction accepted; audit adjustments incorporated; storyboard and implementation pending · Last updated: 2026-10-27
+> Status: direction accepted; static storyboard prepared; proposal static baseline implemented; application and reader review pending · Last updated: 2026-10-31
 
 ## Objective
 
@@ -19,6 +19,8 @@ The implementation scope is these three enabled manifest IDs, in their existing 
 ## Static storyboard gate
 
 Before implementing `proposal`, produce a static storyboard of the complete passage at 320 CSS pixels and a representative desktop width. Include headings, body copy, media, editorial-review markers, background changes, spacing, and pending frames. Show entry, explanatory states, and exit for each section. The table below is a brief for that deliverable, not a completed storyboard.
+
+The [first static storyboard and experiment disposition](landing-page-spatial-flow-storyboard.md) are prepared. Its review record distinguishes artifact checks from reader comprehension and application validation. The first module will use a static composition; persistence remains deferred until two explanatory states fit the content and source-order contract.
 
 | Beat | Existing evidence | Intended understanding | Actual boundary to resolve |
 | --- | --- | --- | --- |

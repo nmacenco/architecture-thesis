@@ -46,9 +46,9 @@
       "quote": "No restauramos únicamente un edificio; recuperamos un lugar para la cultura y la comunidad.",
       "keywords": ["Patrimonio", "Refuncionalización", "Memoria urbana", "Artes escénicas", "Contenedor y contenido"],
       "assets": {
-        "collage": { "alt": "Collage conceptual pendiente sobre memoria, patrimonio e intervención contemporánea." },
-        "diagram": { "alt": "Diagrama pendiente de la relación entre el patrimonio existente y la arquitectura contemporánea." },
-        "existing": { "alt": "Fotografía pendiente de la Ex Bodega Tomba antes de la intervención propuesta." }
+        "collage": { "alt": "Collage conceptual sobre memoria, patrimonio e intervención contemporánea." },
+        "diagram": { "alt": "Diagrama de la relación entre el patrimonio existente y la arquitectura contemporánea." },
+        "existing": { "alt": "Fotografía de la Ex Bodega Tomba antes de la intervención propuesta." }
       }
     },
     "site": {
@@ -70,11 +70,11 @@
         { "value": "2009", "label": "Declaración patrimonial", "verification": "pending" }
       ],
       "assets": {
-        "regionalMap": { "alt": "Mapa pendiente de Mendoza con Godoy Cruz, la Ex Bodega Tomba y el Camino del Vino." },
-        "locationPlan": { "alt": "Plano pendiente de ubicación de la Ex Bodega Tomba entre las calles Rivadavia y San Martín." },
-        "aerial": { "alt": "Vista aérea pendiente del conjunto industrial y su contexto urbano." },
-        "historical": { "alt": "Fotografía histórica pendiente de la Bodega Globo o Ex Bodega Tomba." },
-        "current": { "alt": "Fotografía pendiente del estado actual del conjunto de la Ex Bodega Tomba." }
+        "regionalMap": { "alt": "Mapa de Mendoza con Godoy Cruz, la Ex Bodega Tomba y el Camino del Vino." },
+        "locationPlan": { "alt": "Plano de ubicación de la Ex Bodega Tomba entre las calles Rivadavia y San Martín." },
+        "aerial": { "alt": "Vista aérea del conjunto industrial y su contexto urbano." },
+        "historical": { "alt": "Fotografía histórica de la Bodega Globo o Ex Bodega Tomba." },
+        "current": { "alt": "Fotografía del estado actual del conjunto de la Ex Bodega Tomba." }
       }
     },
     "references": {
@@ -88,9 +88,9 @@
         { "name": "Teatro Municipal General San Martín", "place": "Buenos Aires, Argentina", "lesson": "Conectar distintas tipologías teatrales mediante un hall común.", "verification": "pending" }
       ],
       "assets": {
-        "marconetti": { "alt": "Imagen de referencia pendiente de la intervención en el Ex-Molino Marconetti." },
-        "agueda": { "alt": "Imagen de referencia pendiente del Centro de Artes Águeda y su plaza pública." },
-        "sanMartin": { "alt": "Imagen de referencia pendiente del Teatro Municipal General San Martín y sus salas." }
+        "marconetti": { "alt": "Imagen de referencia de la intervención en el Ex-Molino Marconetti." },
+        "agueda": { "alt": "Imagen de referencia del Centro de Artes Águeda y su plaza pública." },
+        "sanMartin": { "alt": "Imagen de referencia del Teatro Municipal General San Martín y sus salas." }
       }
     },
     "process": {
@@ -105,11 +105,11 @@
         { "name": "Memoria", "description": "Una línea metálica recupera el perfil de los arcos desaparecidos." }
       ],
       "assets": {
-        "history": { "alt": "Línea de tiempo pendiente de la evolución histórica de la Ex Bodega Tomba." },
-        "diagnosis": { "alt": "Diagrama pendiente del relevamiento y estado de conservación del conjunto." },
-        "heritageValue": { "alt": "Semaforización pendiente del valor patrimonial de las naves existentes." },
-        "intervention": { "alt": "Diagrama pendiente que cruza valor y conservación para definir qué conservar, intervenir o demoler." },
-        "arc": { "alt": "Diagrama pendiente de la transformación del arco histórico en estructura, protección y memoria." }
+        "history": { "alt": "Línea de tiempo de la evolución histórica de la Ex Bodega Tomba." },
+        "diagnosis": { "alt": "Diagrama del relevamiento y estado de conservación del conjunto." },
+        "heritageValue": { "alt": "Semaforización del valor patrimonial de las naves existentes." },
+        "intervention": { "alt": "Diagrama que cruza valor y conservación para definir qué conservar, intervenir o demoler." },
+        "arc": { "alt": "Diagrama de la transformación del arco histórico en estructura, protección y memoria." }
       }
     },
     "programme": {
@@ -164,13 +164,13 @@
         { "name": "Silos", "description": "Mirador sonoro, experiencia inmersiva y dos microteatros vinculados al restaurante." }
       ],
       "assets": {
-        "publicSpace": { "alt": "Render pendiente del espacio público y el acceso al conjunto patrimonial." },
-        "silos": { "alt": "Render o diagrama pendiente de los silos recuperados y sus nuevos usos." },
-        "theatreExterior": { "alt": "Render pendiente del exterior de la Nave Teatro y su relación con las fachadas existentes." },
-        "hall": { "alt": "Render pendiente del hall central que atraviesa la Nave Teatro." },
-        "italianHall": { "alt": "Render pendiente de la Sala Italiana con su escenario y fosa de orquesta." },
-        "circularHall": { "alt": "Render pendiente de la Sala Circular con escenario central y público a 360 grados." },
-        "experimentalHall": { "alt": "Render pendiente de la configuración flexible de la Sala Experimental." },
+        "publicSpace": { "alt": "Render del espacio público y el acceso al conjunto patrimonial." },
+        "silos": { "alt": "Diagrama de los silos recuperados y sus nuevos usos." },
+        "theatreExterior": { "alt": "Render del exterior de la Nave Teatro y su relación con las fachadas existentes." },
+        "hall": { "alt": "Render del hall central que atraviesa la Nave Teatro." },
+        "italianHall": { "alt": "Render de la Sala Italiana con su escenario y fosa de orquesta." },
+        "circularHall": { "alt": "Render de la Sala Circular con escenario central y público a 360 grados." },
+        "experimentalHall": { "alt": "Render de la configuración flexible de la Sala Experimental." },
         "plans": { "alt": "Plantas pendientes de la planta baja y el subsuelo de la Nave Teatro." },
         "sections": { "alt": "Cortes pendientes del hall central y de las salas Circular y Experimental." },
         "elevations": { "alt": "Elevaciones pendientes de las fachadas oeste, sur y este de la Nave Teatro." }
@@ -193,8 +193,8 @@
         { "name": "Sala Italiana", "description": "Paneles de cielorraso y cortinas móviles para ajustar la reverberación." }
       ],
       "assets": {
-        "structure": { "alt": "Diagrama pendiente de la estructura metálica y su reinterpretación del arco existente." },
-        "envelope": { "alt": "Detalle pendiente del ladrillo recuperado, carpinterías, parasoles y cubierta." },
+        "structure": { "alt": "Diagrama de la estructura metálica y su reinterpretación del arco existente." },
+        "envelope": { "alt": "Detalle del ladrillo recuperado, carpinterías, parasoles y cubierta." },
         "sustainability": { "alt": "Diagrama pendiente de las estrategias solares, térmicas y de climatización VRV." },
         "acoustics": { "alt": "Comparación pendiente de las soluciones acústicas de las tres salas teatrales." }
       }
@@ -216,7 +216,7 @@
       "body": "La Ex Bodega Tomba representa mucho más que un edificio industrial: es parte de la identidad de Mendoza. El proyecto propone devolverle un rol activo mediante un programa que promueve cultura, memoria colectiva y encuentro comunitario. Conservar no significa detener el tiempo, sino permitir que la historia continúe evolucionando.",
       "quote": "Cuando el patrimonio vuelve a ser habitado, la memoria deja de pertenecer al pasado y comienza a formar parte del futuro.",
       "assets": {
-        "final": { "alt": "Render final pendiente del conjunto recuperado y habitado como centro cultural." }
+        "final": { "alt": "Render final del conjunto recuperado y habitado como centro cultural." }
       }
     },
     "credits": {
