@@ -1,12 +1,12 @@
 # Landing page spatial flow prototype
 
-> Status: direction accepted; static storyboard prepared; proposal static baseline implemented; application and reader review pending · Last updated: 2026-10-31
+> Status: direction accepted; three static module baselines implemented; technical browser review partial; reader comprehension pending · Last updated: 2026-10-31
 
 ## Objective
 
 Test whether the existing `programme → experience → proposal` passage can read as a continuous spatial account rather than three adjacent section layouts. Test two distinct outcomes: continuity across both section boundaries, and improved understanding when ordered text explains the same persistent architectural evidence. Swapping images inside a fixed frame does not by itself demonstrate either outcome.
 
-The implementation scope is these three enabled manifest IDs, in their existing order. Include `process` and `materiality` as entry and exit review context. This revision changes planning only; no prototype, visual validation, or runtime behavior is delivered by it.
+The implementation scope is these three enabled manifest IDs, in their existing order. Include `process` and `materiality` as entry and exit review context. The static storyboard and all three module baselines are implemented. Technical browser checks have begun; independent reader comprehension and assistive-technology validation remain pending.
 
 ## Evidence and approval boundaries
 
@@ -58,7 +58,12 @@ Ask a reviewer unfamiliar with the implementation to explain the selected relati
 
 ## Acceptance and review matrix
 
-All browser and comprehension checks below are pending. Record pass/fail, evidence, and any unreviewed state. DOM presence, automated checks, and asset previews alone do not demonstrate visual completion.
+The browser checks below are only partly complete; comprehension and assistive-technology checks remain pending. Record pass/fail, evidence, and any unreviewed state. DOM presence, automated checks, and asset previews alone do not demonstrate visual completion.
+
+### Application review record, 2026-10-31
+
+- The first production-browser audit covered `/es` and `/en` at 320, 768, and 1440 CSS pixels across 18 JavaScript/motion combinations. It found no horizontal overflow or page errors; the pending circulation frame retained its translated description, and empty English collections produced no empty lists. Approved images loaded when brought into view; blocked images retained 16:9 frames and alternatives. Screenshots showed a large programme-to-experience pause, and changing to reduced motion while the page remained open left Lenis active.
+- After correcting both findings, Chromium at 320 and 1440 CSS pixels showed the programme axonometry-to-experience heading gap at 72 and 80 pixels in the complete reduced-motion state. With normal motion, changing the preference to reduced motion removed Lenis and inline scroll effects; restoring normal motion reactivated them. Both widths retained zero horizontal overflow. These checks establish the specific fixes, not reader comprehension or full assistive-technology completion.
 
 | Review | Observable pass condition |
 | --- | --- |

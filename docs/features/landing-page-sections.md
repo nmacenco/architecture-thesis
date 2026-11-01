@@ -309,7 +309,8 @@ module adds focused tests in proportion to its data or interaction behavior.
   numbered ledger, areas occupy a separate terracotta datum, and drawings close
   the module. Tablet and desktop preserve the order while widening the heading,
   pairing the ledger with the quantitative column, and stepping the secondary
-  axonometry inward beneath the full-width masterplan. This measured register
+  axonometry inward beneath the full-width masterplan. Short bottom spacing
+  carries that final drawing into experience's inset reading edge. This measured register
   and sheet sequence cannot exchange assets with the preceding staggered process
   diagrams or the following journey without a substantial layout change.
 - **Behavior and semantics:** Labelled section with an `h2`, semantic premise
@@ -323,9 +324,9 @@ module adds focused tests in proportion to its data or interaction behavior.
   plus stable programme asset IDs. Implemented with focused collection,
   required-media, manifest, unresolved-decision, and catalog-parity tests.
   Spanish copy and image descriptions remain in editorial review; English
-  content is reserved pending translation. Static source-order and containment
-  rules have been reviewed, but browser verification at 320 pixels, desktop
-  width, and reduced motion remains pending.
+  content is reserved pending translation. Browser checks at 320 and 1440 pixels
+  confirmed the shortened handoff and no horizontal overflow; reader
+  comprehension and assistive-technology review remain pending.
 
 ### 7. `experience`
 
@@ -339,22 +340,30 @@ module adds focused tests in proportion to its data or interaction behavior.
   for editorial review rather than treated as approved copy.
 - **Media:** The diagram has no source and remains a meaningful translated
   placeholder, with a provisional `4:5` mobile and `16:9` desktop ratio and
-  pending credit. An approved project-relative source can replace the frame.
-- **Composition:** The programme's drawing sheets lead into a narrow human
-  heading and group register. Mobile reads groups, a numbered city-to-halls
-  route, then the diagram frame. Desktop spreads the same route across columns
-  without changing its semantic order. The sequence of stops prepares the
-  proposal's matching visual journey rather than repeating programme cards.
+  pending credit. At desktop width the frame stops at 30rem, avoiding a
+  viewport-sized pending panel. An approved project-relative source can replace
+  the frame.
+- **Composition:** The programme axonometry leads into a smaller human heading
+  on the same white field. On desktop, the introduction, user groups, conceptual
+  stops, and circulation reservation inherit its inset left edge. Mobile keeps
+  the existing heading, editorial marker, body, groups, stops, and diagram in a
+  single semantic column. The numbered stops form a compact register, not a
+  verified path or a one-to-one index for proposal scenes. The pending frame
+  closes with short spacing before the proposal's dark architectural evidence.
+  This list-and-reservation composition could not carry the programme's drawing
+  sheets or the proposal's image comparison without substantial reworking.
 - **Behavior and semantics:** Labelled `h2` section, semantic group list,
   ordered route, and meaningful diagram state. No controls, hover dependency,
   pinning, or module-local motion; touch, keyboard, no-JavaScript, and reduced
   motion share the complete reading.
 - **States, dependencies, tests, status:** Enabled and navigation-included as
   declared. Empty or malformed reserved collections create no empty lists;
-  the absent required diagram retains a stable unavailable frame. Uses the typed
+  the absent required diagram retains a stable pending frame. Uses the typed
   manifest accessor, shared media-state resolver and placeholder. Focused data,
   manifest, locale-parity, and build checks cover the static contract. English
-  copy and the diagram remain pending; browser review is outstanding.
+  copy and the diagram remain pending. Application browser, assistive-reading,
+  and reader-comprehension review are outstanding; the programme exit spacing
+  was shortened in the programme module step; reader evaluation remains pending.
 
 ### 8. `proposal`
 

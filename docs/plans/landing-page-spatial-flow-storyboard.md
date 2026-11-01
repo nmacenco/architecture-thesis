@@ -1,8 +1,8 @@
 # Spatial flow storyboard
 
-> Status: static study prepared; initial browser review complete; proposal application baseline implemented, comprehension and application browser review pending · 2026-10-31
+> Status: static study prepared; initial browser review complete; three application baselines implemented, independent comprehension pending · 2026-10-31
 
-This is the first deliverable of the [spatial flow plan](landing-page-spatial-flow-prototype.md). It studies `programme → experience → proposal` together before changing one application module at a time. The `proposal` module now follows this static baseline; the other two passage modules remain unchanged by that implementation.
+This is the first deliverable of the [spatial flow plan](landing-page-spatial-flow-prototype.md). It studies `programme → experience → proposal` together before changing one application module at a time. The three modules now follow this static baseline; the programme exit was shortened after the first application browser audit.
 
 ## Review artifact
 
@@ -58,4 +58,4 @@ The two route lists remain distinct: city and heritage access have no independen
 - Chromium review at 320×900 and 1440×900, with JavaScript disabled and reduced motion enabled: all nine approved images loaded; all thirteen asset slots retained their identities and states; all 88 marked text fragments matched the Spanish catalog; no horizontal overflow was found. Boundary screenshots were inspected. This verifies the static artifact, not a Next.js implementation or future scroll behavior.
 - Reader comprehension, keyboard/assistive-technology review, `/en`, media failure, and future persistence remain unverified.
 - Embedded drawing legends are not guaranteed legible at 320 pixels. The existing catalog alternatives and adjacent text remain available; this does not resolve missing detailed editorial explanations.
-- Next module: `$build-landing-section proposal`, using the static composition and retaining the neighboring sections as review context. Keep implementation changes limited to that ID and its necessary dependencies; do not transfer the entire storyboard into the application at once.
+- Next step: continue the integration review against the application and collect independent reader-comprehension evidence. Browser checks of motion preference changes and the programme handoff are recorded in the spatial flow plan; assistive-technology and reader review remain open.

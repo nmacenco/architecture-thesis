@@ -51,8 +51,9 @@
   inset drawing sheet, while missing required assets retain stable fallbacks.
 - **Experience section** (`src/components/landing/experience-section.tsx`):
   manifest-driven Server Component for provisional user groups and ordered
-  journey stops. It retains the required circulation diagram as a meaningful
-  placeholder until a source is provided.
+  conceptual stops. Its desktop reading edge follows the programme axonometry,
+  and its required circulation diagram remains a meaningful, bounded pending
+  frame until a source is provided.
 - **Proposal section** (`src/components/landing/proposal-section.tsx`):
   manifest-driven Server Component for seven approved images, space descriptions,
   and three pending technical-drawing slots. Its static composition gives the
@@ -87,7 +88,9 @@
   media, place, title, and lesson. It deliberately exposes no link indicator or
   hover affordance while destinations and image rights remain unresolved.
 - **Language switcher**: client control that preserves the route while switching between `/es` and `/en`.
-- **Scroll narrative**: client boundary that coordinates Lenis and GSAP ScrollTrigger, and tears both down on unmount.
+- **Scroll narrative**: client boundary that coordinates Lenis and GSAP ScrollTrigger.
+  A media-query subscription tears both down when reduced motion is enabled,
+  restores them when it is disabled, and cleans up on unmount.
 - **Plan reveal**: accessible inline SVG whose meaningful paths draw with scroll and are fully visible without motion.
 - **Site map** (`src/components/site-map.tsx`): local accessible SVG abstraction
   available as a fallback if the regional-map source is missing or unusable.

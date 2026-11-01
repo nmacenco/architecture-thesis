@@ -65,14 +65,21 @@
   area facts, masterplan, and axonometry in semantic order. Its mobile register
   expands into a building ledger beside a quantitative datum on larger screens,
   then closes with accepted `16:9` drawing sheets without cropping their content.
+  The axonometry is the final evidence anchor, with short bottom spacing leading
+  into experience's aligned introduction.
   Empty localized collections do not create empty landmarks, missing required
   media retains stable space, and unverified areas remain explicitly marked for
   editorial review. It has no input or motion dependency, so reduced motion and
   no-JavaScript reading remain complete.
 - The experience section reads user groups and journey stops in source order,
   followed by a stable pending circulation frame. The provisional route is
-  visibly marked for editorial review. Its mobile line becomes a wider register
-  without hiding or reordering stops; no pointer or motion is required.
+  visibly marked for editorial review. Its smaller heading and white field
+  continue from the programme drawings; desktop content follows the inset
+  axonometry edge. The pending frame remains 4:5 on mobile and 16:9 with a
+  30rem maximum width on desktop, so it closes toward proposal without becoming
+  a full-width empty panel. Mobile remains a single reading column. The ordered
+  stops express a conceptual editorial sequence rather than verified circulation;
+  no pointer or motion is required.
 - The proposal section extends those stops into seven source-matched 16:9
   approved images with descriptive alternatives, then space
   descriptions and three technical-drawing slots. A short entry follows the
@@ -95,7 +102,7 @@
 - Navigation, links, and controls must work with a keyboard and have translated accessible labels.
 - On small screens, the composition becomes a single column and primary navigation is hidden until a functional mobile menu exists.
 - Scroll scenes may reveal, draw, or persist an element only when that motion explains the thesis narrative. The current proposal image sequence has no pin.
-- `prefers-reduced-motion` removes smooth scrolling, pinning, scrub animation, and continuous transforms while retaining the complete visual reading.
+- `prefers-reduced-motion` removes smooth scrolling, pinning, scrub animation, and continuous transforms while retaining the complete visual reading. Changing the preference while the page is open also stops or restores Lenis and scroll reveals.
 - The retained image-comparison component is inactive until a real comparison
   pair is defined by the editorial manifest.
 - The credits footer presents attribution and bilingual rights notices before

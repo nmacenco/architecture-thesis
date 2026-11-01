@@ -40,7 +40,7 @@ export async function ProgrammeSection({
 
   return (
     <section
-      className="overflow-hidden border-t border-[var(--border-color)] bg-[var(--bg-surface)] px-5 py-20 sm:px-8 md:px-[8vw] md:py-28 lg:py-40"
+      className="overflow-hidden border-t border-[var(--border-color)] bg-[var(--bg-surface)] px-5 pt-20 pb-4 sm:px-8 md:px-[8vw] md:pt-28 md:pb-8 lg:pt-40"
       data-scroll-scene
       id={section.navigation.anchor}
       aria-labelledby="programme-title"
