@@ -22,3 +22,9 @@ performance rooms deliberately share a compact comparative geometry, while the
 closing technical reservations are smaller and individually captioned using
 existing alternatives. This is a content-specific composition, not a template
 for adjacent sections. The dark entry remains subject to reader review.
+
+The experience revision of 2026-11-28 uses typographic hierarchy rather than
+invented circulation graphics: small urban/entry labels, larger building names,
+and a smaller Hall/Salas closing pair. Its captioned pending thumbnail is a quiet
+reservation rather than a viewport panel. This naming-led composition belongs to
+experience; it does not replace programme's drawings or proposal's images.

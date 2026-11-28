@@ -338,34 +338,41 @@ module adds focused tests in proportion to its data or interaction behavior.
   anchor, and the required `journey-circulation` diagram. The `experience-narrative`
   decision remains unresolved; the visible title, groups, and route are marked
   for editorial review rather than treated as approved copy.
-- **Media:** The diagram has no source and remains a meaningful translated
-  placeholder, with a provisional `4:5` mobile and `16:9` desktop ratio and
-  pending credit. At desktop width the frame stops at 30rem, avoiding a
-  viewport-sized pending panel. An approved project-relative source can replace
-  the frame.
-- **Composition:** The programme axonometry leads into a smaller human heading
-  on the same white field. On desktop, the introduction, user groups, conceptual
-  stops, and circulation reservation inherit its inset left edge. Mobile keeps
-  the existing heading, editorial marker, body, groups, stops, and diagram in a
-  single semantic column. The numbered stops form a compact register, not a
-  verified path or a one-to-one index for proposal scenes. The pending frame
-  closes with short spacing before the proposal's dark architectural evidence.
-  This list-and-reservation composition could not carry the programme's drawing
-  sheets or the proposal's image comparison without substantial reworking.
-- **Behavior and semantics:** Labelled `h2` section, semantic group list,
-  ordered route, and meaningful diagram state. No controls, hover dependency,
-  pinning, or module-local motion; touch, keyboard, no-JavaScript, and reduced
-  motion share the complete reading.
-- **States, dependencies, tests, status:** Enabled and navigation-included as
-  declared. Empty or malformed reserved collections create no empty lists;
-  the absent required diagram retains a stable pending frame. Uses the typed
-  manifest accessor, shared media-state resolver and placeholder. Focused data,
-  manifest, locale-parity, and build checks cover the static contract. English
-  copy and the diagram remain pending. The 2026-11-02 read-only neighbor review
-  at 320 and 1440 pixels retained the clear axonometry handoff but identified the
-  uniform stop register and pending frame before proposal as remaining rhythm
-  concerns. No experience implementation changed in that review. Assistive-reading
-  and independent reader-comprehension review remain outstanding.
+- **Media:** `journey-circulation` still has no source or confirmed credit.
+  Pending/unavailable states use a 7.5rem-wide 16:9 thumbnail beside the existing
+  translated description, within a 36rem maximum-width figure. The thumbnail is
+  decorative for assistive reading; the caption exposes the translated media
+  status and alternative once. A future approved source uses a contained 16:9
+  frame up to 30rem wide, rather than the thumbnail; this state has no approved
+  current diagram to review.
+- **Composition:** The smaller heading and white field continue the programme
+  axonometry's inset desktop edge. Source order remains heading, editorial marker,
+  body, groups, conceptual stops, and diagram. Five user groups stay in a quiet
+  wrapping register. One ordered list gives City, Public space, and Heritage
+  access a compact opening, enlarges the named Silos and Nave Teatro buildings,
+  then closes with smaller Hall and Halls labels. Mobile stacks the first five
+  stops before the final pair; desktop uses three threshold columns, two building
+  columns, and two closing columns. This typographic hierarchy expresses existing
+  names, not distances, adjacency, user assignments, or a one-to-one proposal
+  index. No connecting line or map is drawn. A compact, captioned circulation
+  reservation shortens the interruption before proposal's dark evidence field.
+  Neither neighbor's drawing sheets or image comparison can replace these names
+  without redesigning this composition.
+- **Behavior and semantics:** Labelled `h2` section, semantic user-group list,
+  one ordered stop list, and captioned figure with stable media identity. The
+  section opts out of the global whole-section reveal; no controls, tab stops,
+  hover dependency, pinning, or module motion are introduced. Touch, keyboard,
+  no-JavaScript, and reduced motion share the complete source-order reading.
+- **States, dependencies, tests, status:** Enabled and navigation-included.
+  Empty or malformed collections create no empty lists; missing required media
+  retains an unavailable figure and translated fallback, while pending media
+  keeps its status. Uses the existing manifest accessor, data filters, media-state
+  resolver and placeholder without changing shared infrastructure. Existing data,
+  manifest, and locale-parity tests cover the unchanged data contracts. The
+  2026-11-28 composition revision supersedes the uniform register and 4:5 pending
+  mobile frame identified on 2026-11-02. Browser verification is recorded in the
+  spatial-flow plan. English translation, narrative approval, circulation evidence,
+  independent comprehension, and full screen-reader review remain pending.
 
 ### 8. `proposal`
 

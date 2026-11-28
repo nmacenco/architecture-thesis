@@ -1,6 +1,6 @@
 # Spatial flow storyboard
 
-> Status: static study prepared; initial browser review complete; proposal rhythm revision implemented, independent comprehension pending · 2026-11-01
+> Status: static study prepared; initial browser review complete; proposal and experience rhythm revisions implemented, independent comprehension pending · 2026-11-28
 
 This is the first deliverable of the [spatial flow plan](landing-page-spatial-flow-prototype.md). It studies `programme → experience → proposal` together before changing one application module at a time. The three modules now follow this static baseline; the programme exit was shortened after the first application browser audit.
 
@@ -21,7 +21,7 @@ The generator reads existing text and asset records; it does not write the catal
 The complete three-section content is present in this order:
 
 1. `programme`: heading and body; premises; buildings; pending area facts; masterplan; axonometry.
-2. `experience`: heading and body; editorial-review marker; groups; ordered conceptual stops; pending circulation figure.
+2. `experience`: heading; editorial-review marker; body; groups; ordered conceptual stops; pending circulation figure.
 3. `proposal`: heading and body; editorial-review marker; seven approved images; four space descriptions; three pending technical-drawing figures.
 
 The preceding process principles and following materiality introduction/systems register are explicit boundary excerpts, not redesigned full sections. No section or asset is enabled, removed, reordered, or approved by this study.
@@ -33,7 +33,7 @@ The preceding process principles and following materiality introduction/systems 
 | Programme entry and register | Single column; compact premises and building ledger before pending facts | Introduction remains a single editorial group; premises span four columns and buildings share a row with facts | Process principles lead to concrete uses without another viewport-sized cover. |
 | Programme exit | Masterplan, then axonometry, both fully contained | Full masterplan followed by an inset axonometry | The axonometry is the final evidence anchor. No masterplan is falsely described as the immediate boundary. |
 | Experience entry | Smaller heading immediately follows the drawing sequence | Heading, groups, stops, and circulation figure inherit the axonometry's left edge | Building names and recognizable silos carry orientation into the human account without a traced route. |
-| Experience exit | The pending circulation figure retains its existing provisional 4:5 frame and translated description | The pending frame remains 16:9 on the inherited edge, with a proposed 30rem maximum width | The smaller reservation reduces the blank interruption without removing the placeholder. This is a storyboard proposal, not a change to the application contract. |
+| Experience sequence and exit | Compact urban thresholds, larger building names, then Hall/Salas; a small 16:9 pending thumbnail beside its existing description | Three threshold columns, two larger building columns, then two closing columns on the inherited edge; the captioned pending reservation is at most 36rem wide | Typographic hierarchy varies the conceptual reading without tracing a route. The compact reservation retains the missing circulation evidence before the dark field. Implemented only in `experience` on 2026-11-28. |
 | Proposal entry and image sequence | Complete source order; broad public-space/theatre views, contained silos sheet, inset hall, then compact room comparisons | A compact title rail and body precede public space on the inherited edge; silos start at the left margin, the theatre expands, the hall steps inward, and three rooms share a row | The dark background remains a deliberate change of evidence. Entry spacing is shortened, but whether the boundary still feels like a reset needs reader review. |
 | Proposal exit | All descriptions remain after the images, followed by small technical reservations beside their existing alternatives | Descriptions form two columns; the captioned reservations form three columns from 1280 pixels | The technical slots lead into materiality rather than falsely treating the last interior render as the section exit. |
 
@@ -58,7 +58,7 @@ The two route lists remain distinct: city and heritage access have no independen
 - Chromium review at 320×900 and 1440×900, with JavaScript disabled and reduced motion enabled: all nine approved images loaded; all thirteen asset slots retained their identities and states; all 88 marked text fragments matched the Spanish catalog; no horizontal overflow was found. Boundary screenshots were inspected. This verifies the static artifact, not a Next.js implementation or future scroll behavior.
 - Reader comprehension, keyboard/assistive-technology review, `/en`, media failure, and future persistence remain unverified.
 - Embedded drawing legends are not guaranteed legible at 320 pixels. The existing catalog alternatives and adjacent text remain available; this does not resolve missing detailed editorial explanations.
-- The 2026-11-01 revision below supersedes the original proposal composition. The application and read-only experience re-evaluation are recorded in the spatial-flow plan. Next, address experience in its own module pass and collect independent reader-comprehension evidence; assistive-technology review remains open.
+- The 2026-11-01 revision below supersedes the original proposal composition. The application and read-only experience re-evaluation are recorded in the spatial-flow plan. Experience was subsequently revised in its own module pass below. Next, review the full passage and collect independent reader-comprehension evidence; assistive-technology review remains open.
 
 ## Composition revision, 2026-11-01
 
@@ -100,3 +100,34 @@ before application changes: all nine approved images loaded, all thirteen asset
 identities/states and 88 catalog text fragments remained, and neither width
 overflowed horizontally. Full-passage screenshots were inspected. This record
 validates the artifact composition and content preservation, not comprehension.
+
+## Experience composition revision, 2026-11-28
+
+**Brief (`update`, manifest ID `experience`):** turn the programme axonometry's
+building register into a human reading, then hand the conceptual sequence to
+proposal's actual views. The diagram has no source; typography, not a simulated
+map, must carry this section. Preserve the existing title, editorial marker,
+complete body, five user groups, seven ordered stops, and `journey-circulation`.
+
+- Keep the white field and inset desktop edge inherited from the axonometry.
+  User groups remain a quiet, wrapping register without route assignments.
+- Give the three urban/entry labels a compact opening cadence. Enlarge Silos and
+  Nave Teatro as the named buildings already introduced by programme; Hall and
+  Salas form a smaller closing pair. One ordered list retains catalog order:
+  mobile stacks thresholds and buildings before the closing pair; desktop uses
+  three threshold columns, two building columns, then two closing columns.
+  These are typographic groupings, not verified adjacency, distances, travel
+  time, or a mapping between user groups and routes. No connector is drawn.
+- Keep a compact 16:9 pending thumbnail beside its existing translated
+  description at every width, rather than the former 4:5 mobile reservation.
+  Keep the pending label and media alternative. An eventual approved diagram
+  uses a larger, contained 16:9 frame; the thumbnail is a pending-state treatment.
+- Preserve the existing semantic order (heading, editorial marker, body, groups,
+  stops, figure), no-JavaScript reading, and reduced-motion behavior. No new
+  copy, imagery, animation, approval, or neighboring application change.
+
+Unlike programme's measured ledger or proposal's comparative images, this
+composition is organized by the names in the conceptual account. It cannot
+accept either neighbor's media without reconsidering its layout. The compact
+reservation aims to reduce interruption before the dark field; reader
+comprehension of that transition remains unapproved.

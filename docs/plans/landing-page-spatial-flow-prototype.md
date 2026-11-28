@@ -1,6 +1,6 @@
 # Landing page spatial flow prototype
 
-> Status: direction accepted; three static module baselines implemented; proposal static rhythm revision implemented; technical browser review partial; reader comprehension pending · Last updated: 2026-11-02
+> Status: direction accepted; three static module baselines implemented; proposal and experience static rhythm revisions implemented; technical browser review partial; reader comprehension pending · Last updated: 2026-11-28
 
 ## Objective
 
@@ -172,3 +172,59 @@ or additional editorial explanation was introduced.
 Independent comprehension of both boundaries and a full keyboard/screen-reader
 review remain open. These technical results do not approve circulation, copy,
 asset rights, pending drawings, or persistence.
+
+
+## Experience rhythm revision and verification, 2026-11-28
+
+The authorized `experience`-only pass revised the storyboard before updating the
+application. Its [composition brief](landing-page-spatial-flow-storyboard.md#experience-composition-revision-2026-11-28)
+retains all catalog content and semantic order: compact urban thresholds,
+larger Silos/Nave Teatro building names, then Hall/Salas. A 7.5rem-wide 16:9
+pending thumbnail and the existing description replace the 4:5 mobile panel;
+the diagram identity and status remain pending. The section no longer opts into
+the shared whole-section reveal. Programme and proposal application sources,
+catalogs, manifest, navigation, approvals, and shared primitives are unchanged.
+
+### Review evidence
+
+- Final static storyboard reviewed in Chromium at 320×900 and 1440×900 with
+  JavaScript disabled and reduced motion: seven conceptual stops, all thirteen
+  passage asset identities/states, no horizontal overflow. All 88 marked text
+  fragments still match the Spanish catalog; generation is deterministic.
+- Production Chromium covered `/es` and `/en`, 320×900 and 1440×900, JavaScript
+  on/off, and normal/reduced motion: sixteen combinations passed. Spanish retains
+  five user groups and seven ordered stops; empty English collections produce
+  no empty lists. The pending thumbnail measures 120×67.5 CSS pixels throughout,
+  its translated description remains available, and the section adds no controls
+  or tab stops. No horizontal overflow or page JavaScript errors occurred.
+- Context screenshots from the last programme axonometry through experience and
+  the first proposal image were inspected at both widths with JavaScript off
+  and reduced motion. The white inset entry remains recognizable; larger building
+  names vary the stop register, and the compact reservation reduces the blank
+  pause before the dark field. That contrast still needs independent reader
+  feedback; this visual review does not approve either transition's comprehension.
+- JavaScript-enabled normal-motion entry and reduced-motion section screenshots
+  were also inspected at both widths. Live preference changes preserved opacity
+  1, no transform, and all seven stops in experience. Lenis stopped in reduced
+  motion, document scrolling became `auto`, and normal motion restored Lenis.
+- Direct anchor entry and reload retained the sequence. The existing desktop
+  navigation link reached `#experience` using Enter. Chromium's accessibility
+  snapshots expose the heading, editorial marker, body, both lists, and one
+  circulation figure announcing its status and description; this is not a full
+  screen-reader evaluation.
+- Geometry checks at 375, 639, 640, 767, 768, 1024, and 1440 pixels with a
+  600-pixel viewport height found no horizontal overflow. These supplement the
+  inspected mobile/desktop compositions rather than establishing visual review
+  at every breakpoint or on physical touch devices.
+- `pnpm lint`, `pnpm typecheck`, `pnpm test` (46 tests), `pnpm test:coverage`,
+  and `pnpm build` passed. Scripts ran on Node 24; the standalone pnpm launcher
+  emitted a Node 26 engine warning in the initial sandboxed checks, while
+  `pnpm exec node --version` confirmed Node 24.11.1 for subprocesses. Coverage
+  still measures routing only. Browser/server/build execution required local
+  sandbox exceptions. The initial development-browser attempt timed out during
+  compilation; the completed review used the successful production build.
+
+No approved circulation source exists, so the future approved-image layout is
+unreviewed. Full screen-reader review, independent comprehension, the English
+translation, editorial decisions, rights, and credits remain open. Next, audit
+the complete passage before making further module changes or adding persistence.

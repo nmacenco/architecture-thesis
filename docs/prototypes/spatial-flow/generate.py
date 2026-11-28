@@ -42,7 +42,7 @@ def figure(asset):
 out = ['''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tomba — static spatial flow storyboard</title><link rel="stylesheet" href="storyboard.css"></head><body>
-<header class="review-header"><p>Design study · 1 November 2026</p><h1>Spatial flow storyboard</h1>
+<header class="review-header"><p>Design study · 28 November 2026</p><h1>Spatial flow storyboard</h1>
 <p>Static study of programme → experience → proposal. Spanish content is copied from the working catalog; editorial approval and circulation remain pending. This is not the implemented landing.</p>
 <nav aria-label="Storyboard sections"><a href="#programme">Programme</a><a href="#experience">Experience</a><a href="#proposal">Proposal</a><a href="#experiment">Experiment brief</a></nav><p><input type="checkbox" id="show-notes"><label for="show-notes"> Show storyboard annotations</label></p></header>
 <main>''']
@@ -64,13 +64,13 @@ out += ['</dl></aside></div><div class="programme-drawings">']
 out += [figure(a) for a in sections['programme']['assets']]
 out += ['</div>',note('Handoff A · The last axonometry and the following human account share a reading edge. Buildings and silos orient the reader; no route is overlaid.'),'</section>']
 
-out += ['<section id="experience" class="experience" lang="es">',heading('experience'),review(),'<ul class="user-groups">']
+out += ['<section id="experience" class="experience" lang="es"><header class="section-heading">',copy('p','landing.experience.eyebrow','eyebrow'),copy('h2','landing.experience.title'),review(),copy('p','landing.experience.body','body-copy'),'</header><ul class="user-groups">']
 for i in range(len(value('landing.experience.userGroups'))):
     out += [copy('li',f'landing.experience.userGroups.{i}')]
 out += ['</ul><ol class="stops">']
 for i in range(len(value('landing.experience.route'))):
     out += [copy('li',f'landing.experience.route.{i}')]
-out += ['</ol>',figure(sections['experience']['assets'][0]),note('Handoff B · Keep the pending circulation frame before proposal. Continue the same edge into the first public-space image. The numbering above does not identify proposal image positions.'),'</section>']
+out += ['</ol>',figure(sections['experience']['assets'][0]),note('Handoff B · Urban thresholds introduce the larger building names, followed by hall and rooms. This is typographic pacing, not spatial adjacency. Keep the circulation identity in a compact captioned reservation before proposal; numbering does not identify proposal image positions.'),'</section>']
 
 out += ['<section id="proposal" class="proposal" lang="es">',heading('proposal'),review(),'<ol class="proposal-scenes">']
 for i,a in enumerate(sections['proposal']['assets'][:7]):

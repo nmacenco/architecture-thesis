@@ -51,9 +51,12 @@
   inset drawing sheet, while missing required assets retain stable fallbacks.
 - **Experience section** (`src/components/landing/experience-section.tsx`):
   manifest-driven Server Component for provisional user groups and ordered
-  conceptual stops. Its desktop reading edge follows the programme axonometry,
-  and its required circulation diagram remains a meaningful, bounded pending
-  frame until a source is provided.
+  conceptual stops. Its desktop reading edge follows the programme axonometry.
+  A single ordered typographic sequence distinguishes compact urban thresholds,
+  larger building names, and the closing Hall/Salas pair. The required circulation
+  identity remains a compact 16:9 pending thumbnail with a translated caption;
+  an eventual approved diagram receives a larger contained frame. It does not
+  participate in the global section reveal.
 - **Proposal section** (`src/components/landing/proposal-section.tsx`):
   manifest-driven Server Component for seven approved images, space descriptions,
   and three pending technical-drawing slots. Its static composition broadens

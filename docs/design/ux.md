@@ -71,15 +71,20 @@
   media retains stable space, and unverified areas remain explicitly marked for
   editorial review. It has no input or motion dependency, so reduced motion and
   no-JavaScript reading remain complete.
-- The experience section reads user groups and journey stops in source order,
-  followed by a stable pending circulation frame. The provisional route is
-  visibly marked for editorial review. Its smaller heading and white field
-  continue from the programme drawings; desktop content follows the inset
-  axonometry edge. The pending frame remains 4:5 on mobile and 16:9 with a
-  30rem maximum width on desktop, so it closes toward proposal without becoming
-  a full-width empty panel. Mobile remains a single reading column. The ordered
-  stops express a conceptual editorial sequence rather than verified circulation;
-  no pointer or motion is required.
+- The experience section retains heading, editorial marker, body, user groups,
+  ordered conceptual stops, and circulation figure in source order. It continues
+  programme's white field and inset axonometry edge. Urban thresholds have a
+  compact opening cadence, Silos and Nave Teatro receive larger type, and Hall
+  and Salas close as a smaller pair. Mobile stacks thresholds and buildings;
+  desktop opens them into three and two columns respectively. No visual
+  connector, user assignment, distance, or verified adjacency is implied.
+  Pending/unavailable circulation uses a 7.5rem-wide 16:9 thumbnail beside the
+  existing translated description, up to 36rem overall. Its thumbnail is hidden
+  from assistive reading and the caption announces both status and alternative.
+  An approved source would instead receive a contained 16:9 frame up to 30rem;
+  no current diagram supports reviewing that future media. The provisional
+  account remains marked for editorial review. This section opts out of global
+  reveal motion and needs no pointer, JavaScript, or animation to read completely.
 - The proposal section extends those stops into seven source-matched 16:9
   approved images with descriptive alternatives, then space descriptions and
   three technical-drawing slots. A short entry follows the pending circulation

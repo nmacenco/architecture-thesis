@@ -27,11 +27,16 @@ export async function ExperienceSection({
   const description = diagram
     ? t(diagram.altKey)
     : t("landing.media.missingDescription");
+  const hasApprovedDiagram = mediaState === "approved" && Boolean(diagram?.src);
+  const mediaLabel = t(
+    mediaState === "unavailable"
+      ? "landing.media.unavailableLabel"
+      : "landing.media.pendingLabel",
+  );
 
   return (
     <section
       className="overflow-hidden bg-[var(--bg-surface)] px-5 pt-6 pb-4 sm:px-8 md:px-[8vw] md:pt-4 md:pb-6"
-      data-scroll-scene
       id={section.navigation.anchor}
       aria-labelledby="experience-title"
     >
@@ -68,16 +73,16 @@ export async function ExperienceSection({
       ) : null}
 
       {route.length > 0 ? (
-        <ol className="mt-8 grid list-none gap-0 border-t border-[var(--border-color)] p-0 md:ml-[16.666%] md:grid-cols-2 lg:grid-cols-3">
+        <ol className="mt-8 mb-0 grid list-none grid-cols-2 gap-x-6 p-0 md:ml-[16.666%] md:grid-cols-6">
           {route.map((stop, index) => (
             <li
-              className="grid min-w-0 grid-cols-[2.5rem_minmax(0,1fr)] gap-3 border-b border-[var(--border-color)] py-3 md:pr-6"
+              className={`grid min-w-0 grid-cols-[1.5rem_minmax(0,1fr)] items-baseline gap-x-2 ${index < 3 ? "col-span-2 py-2 md:col-span-2" : index < 5 ? "col-span-2 border-t border-[var(--border-color)] py-4 md:col-span-3 md:mt-4" : "col-span-1 border-t border-[var(--border-color)] pt-4 pb-2 md:col-span-3"} ${index === 3 ? "mt-4" : ""}`}
               key={`${index}-${stop}`}
             >
               <span className="text-[0.65rem] tracking-[0.1em] text-[var(--color-primary-base)]" aria-hidden="true">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <span className="text-[clamp(1.25rem,2.2vw,1.9rem)] leading-tight tracking-[-0.03em] [overflow-wrap:anywhere]">
+              <span className={`font-[Georgia,'Times_New_Roman',serif] leading-[1.2] tracking-[-0.03em] [overflow-wrap:anywhere] ${index === 3 || index === 4 ? "text-[clamp(2.25rem,5vw,4rem)]" : "text-xl"}`}>
                 {stop}
               </span>
             </li>
@@ -85,26 +90,32 @@ export async function ExperienceSection({
         </ol>
       ) : null}
 
-      <figure className="relative mt-8 grid aspect-[4/5] min-w-0 overflow-hidden bg-[var(--bg-main)] md:ml-[16.666%] md:mt-10 md:aspect-video md:max-w-[30rem]">
-        {mediaState === "approved" && diagram?.src ? (
-          <Image
-            className="object-contain"
-            src={diagram.src}
-            alt={description}
-            fill
-            sizes="(max-width: 767px) 100vw, 30rem"
-          />
-        ) : (
-          <MediaPlaceholder
-            className="h-full w-full"
-            description={description}
-            label={t(
-              mediaState === "unavailable"
-                ? "landing.media.unavailableLabel"
-                : "landing.media.pendingLabel",
-            )}
-          />
-        )}
+      <figure
+        className={`m-0 mt-8 min-w-0 md:ml-[16.666%] ${hasApprovedDiagram ? "max-w-[30rem]" : "grid max-w-[36rem] grid-cols-[7.5rem_minmax(0,1fr)] items-center gap-4 border-t border-[var(--border-color)] pt-4"}`}
+        data-asset="journey-circulation"
+      >
+        <div
+          className="relative grid aspect-video min-w-0 overflow-hidden bg-[var(--bg-main)] [&>div]:min-h-0 [&_span]:p-2 [&_span]:text-[0.5rem]"
+          aria-hidden={hasApprovedDiagram ? undefined : true}
+        >
+          {hasApprovedDiagram && diagram?.src ? (
+            <Image
+              className="object-contain"
+              src={diagram.src}
+              alt={description}
+              fill
+              sizes="(max-width: 639px) calc(100vw - 2.5rem), (max-width: 767px) calc(100vw - 4rem), 30rem"
+            />
+          ) : (
+            <MediaPlaceholder className="h-full w-full" label={mediaLabel} />
+          )}
+        </div>
+        {!hasApprovedDiagram ? (
+          <figcaption className="text-xs leading-[1.5] text-[var(--text-secondary)] [overflow-wrap:anywhere]">
+            <span className="sr-only">{mediaLabel}. </span>
+            {description}
+          </figcaption>
+        ) : null}
       </figure>
     </section>
   );

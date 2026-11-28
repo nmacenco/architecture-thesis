@@ -65,3 +65,4 @@ Canonical source for the site's architecture, decisions, and visual system.
 - [2026-10-31](changelog/2026/2026-10-31.md)
 - [2026-11-01](changelog/2026/2026-11-01.md)
 - [2026-11-02](changelog/2026/2026-11-02.md)
+- [2026-11-28](changelog/2026/2026-11-28.md)
