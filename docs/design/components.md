@@ -56,9 +56,12 @@
   frame until a source is provided.
 - **Proposal section** (`src/components/landing/proposal-section.tsx`):
   manifest-driven Server Component for seven approved images, space descriptions,
-  and three pending technical-drawing slots. Its static composition gives the
-  theatre exterior full width, insets the public space, silos, and hall, then
-  compares the three performance rooms before a compact technical register.
+  and three pending technical-drawing slots. Its static composition broadens
+  public space and the theatre exterior, keeps the silos sheet complete, and
+  insets the hall. The three performance rooms compare in compact label/image
+  rows on mobile and columns on desktop. Small technical reservations expose
+  their existing alternatives as captions before materiality. These layouts and
+  placeholder sizing are local to proposal; shared primitives remain unchanged.
 - **Materiality section** (`src/components/landing/materiality-section.tsx`):
   Server Component for system and acoustic registers, two approved local
   drawings, and required or optional pending diagram frames.

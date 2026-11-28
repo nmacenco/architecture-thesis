@@ -1,6 +1,6 @@
 # Landing page spatial flow prototype
 
-> Status: direction accepted; three static module baselines implemented; technical browser review partial; reader comprehension pending · Last updated: 2026-10-31
+> Status: direction accepted; three static module baselines implemented; proposal static rhythm revision implemented; technical browser review partial; reader comprehension pending · Last updated: 2026-11-02
 
 ## Objective
 
@@ -95,3 +95,80 @@ The browser checks below are only partly complete; comprehension and assistive-t
 6. **Completion:** synchronize affected feature/design documentation and changelog, run the repository quality gates, and record actual browser/comprehension evidence. If a browser is unavailable, report that limitation and leave visual completion pending. Do not extend persistence elsewhere until this passage has passed review.
 
 Follow the accepted [spatial scroll narrative decision](../decisions/2026-10-26-spatial-scroll-narrative.md). Successful prototype review does not resolve editorial approval, image rights, English translation, or pending asset decisions.
+
+## Proposal rhythm revision, 2026-11-01
+
+The user reported that one reader understood the concept but found the placement
+of elements along the scroll insufficiently engaging. Her verbatim answers and
+device are unknown. Neither boundary's comprehension is approved by that report.
+The following visual audit at 320 and 1440 pixels was read-only: it found a clear
+programme axonometry handoff, a uniform experience register with a pending frame
+before the dark field, and seven repeated mobile heading/image beats plus three
+similar pending frames in proposal. No compositional remediation had been applied.
+
+After commit `92174a3`, the storyboard was revised first and only the `proposal`
+application module was updated. The composition brief and static-artifact checks
+are recorded in the [storyboard](landing-page-spatial-flow-storyboard.md).
+Broad views, a complete silos sheet, an inset hall, compact room comparisons, and
+captioned technical reservations now vary the pace without changing catalog copy,
+semantic order, seven image identities, three pending slots, or approval states.
+The programme spacing and live reduced-motion fixes in that commit remain intact.
+Persistence remains deferred for the existing content/source-order reason.
+
+The read-only experience re-evaluation is recorded below; any implementation
+remains a separate `$build-landing-section experience` task.
+Collect reader answers and device/version information before approving either
+transition. Technical drawings and `journey-circulation` remain pending.
+
+### Neighbor re-evaluation, 2026-11-02 (read-only)
+
+Continuous-scroll screenshots of `programme → experience → proposal → materiality`
+were inspected at 320×900 and 1440×900 after the proposal revision. The axonometry
+still provides a clear visual handoff into experience. Proposal now distinguishes
+broad views, the detail sheet, and performance comparisons; the three captioned
+technical reservations form a compact exit rather than three large mobile panels.
+
+Experience still has a uniform conceptual-stop register and the same 4:5 mobile
+circulation reservation before the dark proposal introduction. The boundary
+therefore remains a compositional concern, particularly on mobile, despite the
+improved proposal image sequence. This is an implementation review, not a reader
+answer or approval. No experience source, spacing, content, or status was changed.
+The next module pass should examine that register and reservation in context while
+preserving the unresolved route and existing order; no redesign is approved here.
+
+The existing catalog explanations remain available outside the images. Embedded
+silos legends are still too small for detailed mobile reading, and the compact
+room images support overview comparison rather than close study. No zoom control
+or additional editorial explanation was introduced.
+
+### Production verification, 2026-11-02
+
+- Chromium covered `/es` and `/en`, 320×900 and 1440×900, JavaScript on/off,
+  and normal/reduced motion: 16 combinations. All seven proposal images loaded,
+  all ten asset identities stayed in order, every frame kept its 16:9 ratio,
+  no empty localized lists or headings appeared, and no horizontal overflow or
+  page JavaScript errors were recorded. English content remains reserved.
+- Screenshots of Spanish entry and room comparisons were inspected with
+  JavaScript enabled in normal and reduced motion at both widths, alongside the
+  earlier complete continuous-scroll review with JavaScript disabled. English
+  mobile comparison and desktop entry screenshots were also inspected for the
+  reserved-content layout; this does not validate an English narrative.
+- Live motion changes left proposal static and complete. Lenis was absent with
+  reduced motion and present again with normal motion when JavaScript was on;
+  computed document scrolling was `auto` in reduced motion.
+- Resize checks at widths 639, 640, 767, 768, 1279, 1280, and 1440 with a
+  600-pixel viewport height retained frame ratios and zero horizontal overflow.
+  These are geometry checks, not independent reader or device evaluations.
+- Blocking proposal image requests at 320 and 1440 retained all seven `alt`
+  attributes and stable frame geometry. The browser's native broken-image
+  treatment remains; no new client error UI was introduced.
+- `pnpm lint`, `pnpm typecheck`, `pnpm test` (46 tests), `pnpm test:coverage`,
+  and `pnpm build` passed on Node 24. Build required permission to bind a local
+  Turbopack worker port outside the sandbox. Coverage remains limited to routing
+  by the existing configuration. The storyboard generator reproduced its HTML;
+  `git diff --check` passed. Catalogs, manifest, neighboring application modules,
+  and the committed motion-preference changes are untouched.
+
+Independent comprehension of both boundaries and a full keyboard/screen-reader
+review remain open. These technical results do not approve circulation, copy,
+asset rights, pending drawings, or persistence.

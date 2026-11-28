@@ -15,3 +15,10 @@ The color system uses semantic CSS custom properties. Light mode pairs `--bg-mai
 Motion is a content device, not decoration. Use a short reveal (`power2.out`) and progress-linked SVG strokes where they explain the narrative. The current proposal image sequence is static and unpinned. Typography may establish the pace between scenes. Prefer opacity and transform changes; do not use continuous decorative parallax. Reduced-motion mode renders the final visual state without scroll-driven animation.
 
 Images structure the reading experience. Until final assets exist, use identifiable placeholders that must be replaced by renders, plans, diagrams, or photographs while preserving their proportions and alt text. When a bounded editorial review explicitly needs configured candidate images in context, show them only with their manifest statuses preserved and a persistent translated pending treatment. A visually grouped sequence may use one quiet shared marker when every preview remains unambiguously associated with it, including for assistive technology.
+
+The proposal's 2026-11-01 static rhythm revision gives broad spatial renders more
+width than detail evidence without cropping the approved 16:9 sources. The
+performance rooms deliberately share a compact comparative geometry, while the
+closing technical reservations are smaller and individually captioned using
+existing alternatives. This is a content-specific composition, not a template
+for adjacent sections. The dark entry remains subject to reader review.

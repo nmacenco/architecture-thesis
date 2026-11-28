@@ -1,6 +1,6 @@
 # Spatial flow storyboard
 
-> Status: static study prepared; initial browser review complete; three application baselines implemented, independent comprehension pending · 2026-10-31
+> Status: static study prepared; initial browser review complete; proposal rhythm revision implemented, independent comprehension pending · 2026-11-01
 
 This is the first deliverable of the [spatial flow plan](landing-page-spatial-flow-prototype.md). It studies `programme → experience → proposal` together before changing one application module at a time. The three modules now follow this static baseline; the programme exit was shortened after the first application browser audit.
 
@@ -34,8 +34,8 @@ The preceding process principles and following materiality introduction/systems 
 | Programme exit | Masterplan, then axonometry, both fully contained | Full masterplan followed by an inset axonometry | The axonometry is the final evidence anchor. No masterplan is falsely described as the immediate boundary. |
 | Experience entry | Smaller heading immediately follows the drawing sequence | Heading, groups, stops, and circulation figure inherit the axonometry's left edge | Building names and recognizable silos carry orientation into the human account without a traced route. |
 | Experience exit | The pending circulation figure retains its existing provisional 4:5 frame and translated description | The pending frame remains 16:9 on the inherited edge, with a proposed 30rem maximum width | The smaller reservation reduces the blank interruption without removing the placeholder. This is a storyboard proposal, not a change to the application contract. |
-| Proposal entry and image sequence | Complete source order; image labels are not renumbered as experience stops | A compact title rail and body precede the public-space image on the inherited edge; the theatre exterior expands to full width; silos and hall are inset; three performance rooms share a concluding row | The dark background remains a deliberate change of evidence. Entry spacing is shortened, but whether the boundary still feels like a reset needs reader review. |
-| Proposal exit | All descriptions and pending drawings remain after the image sequence | Descriptions form two columns and technical reservations form a compact three-column register | The technical slots lead into materiality rather than falsely treating the last interior render as the section exit. |
+| Proposal entry and image sequence | Complete source order; broad public-space/theatre views, contained silos sheet, inset hall, then compact room comparisons | A compact title rail and body precede public space on the inherited edge; silos start at the left margin, the theatre expands, the hall steps inward, and three rooms share a row | The dark background remains a deliberate change of evidence. Entry spacing is shortened, but whether the boundary still feels like a reset needs reader review. |
+| Proposal exit | All descriptions remain after the images, followed by small technical reservations beside their existing alternatives | Descriptions form two columns; the captioned reservations form three columns from 1280 pixels | The technical slots lead into materiality rather than falsely treating the last interior render as the section exit. |
 
 The study reduces repeated introductory scale and spacing while retaining semantic headings. It does not claim that alignment alone establishes narrative continuity. In particular, the circulation placeholder and dark background remain potential interruptions to examine in continuous reading.
 
@@ -58,4 +58,45 @@ The two route lists remain distinct: city and heritage access have no independen
 - Chromium review at 320×900 and 1440×900, with JavaScript disabled and reduced motion enabled: all nine approved images loaded; all thirteen asset slots retained their identities and states; all 88 marked text fragments matched the Spanish catalog; no horizontal overflow was found. Boundary screenshots were inspected. This verifies the static artifact, not a Next.js implementation or future scroll behavior.
 - Reader comprehension, keyboard/assistive-technology review, `/en`, media failure, and future persistence remain unverified.
 - Embedded drawing legends are not guaranteed legible at 320 pixels. The existing catalog alternatives and adjacent text remain available; this does not resolve missing detailed editorial explanations.
-- Next step: continue the integration review against the application and collect independent reader-comprehension evidence. Browser checks of motion preference changes and the programme handoff are recorded in the spatial flow plan; assistive-technology and reader review remain open.
+- The 2026-11-01 revision below supersedes the original proposal composition. The application and read-only experience re-evaluation are recorded in the spatial-flow plan. Next, address experience in its own module pass and collect independent reader-comprehension evidence; assistive-technology review remains open.
+
+## Composition revision, 2026-11-01
+
+The reader feedback reported understanding of the concept but little interest in
+how elements were arranged along the scroll. Verbatim answers and viewport are
+unavailable. This is motivation for a composition revision, not approval of either
+boundary's comprehension. The subsequent read-only audit found seven repeated
+mobile heading/image beats and three similar pending frames in proposal;
+experience's uniform text register and pending frame remain a separate concern.
+
+**Proposal brief (`update`, manifest ID `proposal`):** make the approved spatial
+views tangible after experience's conceptual stops, then distinguish the three
+performance configurations before handing the missing technical evidence to
+materiality. Preserve heading/body/status, seven labelled images, four intact
+space descriptions, and three drawing identities in their existing order.
+
+- At 320 pixels, public space and the theatre exterior reach the viewport edges
+  without cropping. The complete silos drawing stays in the reading column;
+  the hall steps inward. This gives broad views more weight than detail evidence.
+- The three performance images form consecutive compact rows with labels beside
+  the images on mobile, then equal columns from 768 pixels. The shared geometry
+  supports comparison, not a verified itinerary. Headings still precede images
+  in the DOM, and no description moves beside an earlier scene.
+- Three small 16:9 technical reservations follow the descriptions. Their existing
+  manifest alternatives become visible captions, distinguishing plans, sections,
+  and elevations without inventing titles or sources. They remain stacked until
+  1280 pixels, when all three fit across the closing register.
+- Public space inherits the preceding reading edge on desktop; the theatre view
+  broadens the field and the hall returns inward. The dark field remains; the
+  pending circulation frame and contrast at entry still need reader evaluation.
+  The closing register points toward materiality's systems without modifying it.
+- This image-scale and comparison composition is specific to proposal's evidence;
+  experience's conceptual list or materiality's system descriptions could not be
+  substituted without changing its layout. No motion, persistence, new copy,
+  source approval, or circulation connection is introduced.
+
+The revised static artifact was checked in Chromium at 320×900 and 1440×900
+before application changes: all nine approved images loaded, all thirteen asset
+identities/states and 88 catalog text fragments remained, and neither width
+overflowed horizontally. Full-passage screenshots were inspected. This record
+validates the artifact composition and content preservation, not comprehension.

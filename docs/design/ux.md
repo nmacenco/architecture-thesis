@@ -81,16 +81,21 @@
   stops express a conceptual editorial sequence rather than verified circulation;
   no pointer or motion is required.
 - The proposal section extends those stops into seven source-matched 16:9
-  approved images with descriptive alternatives, then space
-  descriptions and three technical-drawing slots. A short entry follows the
-  pending circulation frame. On desktop, the theatre exterior spans the width,
-  the public-space, silos, and hall images sit on an inset edge, and the three
-  rooms form a comparative row. A compact technical register is the actual exit
-  toward materiality. Scene labels have no visible numbering that suggests a
-  verified route or one-to-one mapping to the preceding conceptual stops.
-  Mobile retains one reading column; empty English lists keep media identities
-  without empty headings. The section is static in reduced motion and without
-  JavaScript.
+  approved images with descriptive alternatives, then space descriptions and
+  three technical-drawing slots. A short entry follows the pending circulation
+  frame. Below 640 pixels the public-space and theatre views reach the viewport
+  edges; silos remain fully contained and the hall steps inward. The three
+  performance rooms read in compact label/image rows below 768 pixels and equal
+  columns above it, preserving heading-before-image DOM order. This shared
+  geometry supports comparison, not a physical itinerary. Desktop public space
+  inherits the preceding reading edge, the silos sheet starts at the left margin,
+  and the hall returns inward after the full-width theatre view. All descriptions
+  follow all seven scenes. Three small 16:9 technical reservations retain their
+  individual pending states and show their existing translated alternatives as
+  captions; they stack until 1280 pixels, then share a row toward materiality.
+  Empty English collections retain media identities without empty headings or
+  lists. No pointer interaction, JavaScript, or motion is needed to read proposal.
+  The remaining experience-to-proposal background change needs reader review.
 - The materiality section replaces the proposal's image journey with a compact
   technical register before presenting full-width structural evidence and a
   smaller envelope detail. Its two approved drawings keep descriptive alternatives; required and optional unsourced diagrams retain stable frames.

@@ -361,9 +361,11 @@ module adds focused tests in proportion to its data or interaction behavior.
   the absent required diagram retains a stable pending frame. Uses the typed
   manifest accessor, shared media-state resolver and placeholder. Focused data,
   manifest, locale-parity, and build checks cover the static contract. English
-  copy and the diagram remain pending. Application browser, assistive-reading,
-  and reader-comprehension review are outstanding; the programme exit spacing
-  was shortened in the programme module step; reader evaluation remains pending.
+  copy and the diagram remain pending. The 2026-11-02 read-only neighbor review
+  at 320 and 1440 pixels retained the clear axonometry handoff but identified the
+  uniform stop register and pending frame before proposal as remaining rhythm
+  concerns. No experience implementation changed in that review. Assistive-reading
+  and independent reader-comprehension review remain outstanding.
 
 ### 8. `proposal`
 
@@ -379,18 +381,24 @@ module adds focused tests in proportion to its data or interaction behavior.
   as meaningful media with translated alternatives. Credits remain unconfirmed.
   Plans, sections, and optional elevations retain translated `16:9` placeholder
   frames; missing or unavailable records remain non-final.
-- **Composition:** The static spatial-flow baseline keeps heading, body,
-  editorial-review marker, seven scenes, four descriptions, and three pending
-  drawings in semantic order. At 320 pixels these form one column with 16:9
-  media frames. The shorter introduction follows the circulation reservation;
-  on desktop its title rail faces the body, the public-space image, silos, and
-  hall sit on an inset edge, the theatre exterior spans the width, and the three
-  performance rooms form a comparative row. Scene labels have no synchronized
-  numbers with the conceptual journey. Descriptions and a compact three-column
-  technical register close the section toward materiality. The dark background
-  signals architectural evidence; whether that change feels continuous still
-  needs a reader review. This composition would require substantial change to
-  carry either the preceding conceptual stops or the following systems register.
+- **Composition:** The revised static storyboard preserves heading, body,
+  editorial-review marker, seven labelled images, four descriptions, and three
+  pending drawings in semantic order. At 320 pixels public space and the theatre
+  exterior reach the viewport edges without cropping; the silos sheet stays
+  complete in the reading column and the hall steps inward. The three performance
+  rooms share compact label/image rows, becoming equal comparison columns at
+  768 pixels. This repetition expresses a comparison of configurations, not a
+  physical route. On desktop public space inherits the experience reading edge,
+  the silos sheet is left-aligned, the theatre exterior spans the full column,
+  and the hall returns inward. All image frames retain 16:9 geometry.
+  Descriptions stay after every scene. Three 120-pixel-wide 16:9 technical
+  reservations sit beside their existing translated alternatives as visible
+  captions; the register stacks until 1280 pixels, then forms three columns
+  before materiality. Empty English scene labels leave full-width figures within
+  their assigned cells. The dark background remains a deliberate change of
+  evidence; reader comprehension of that boundary is still unapproved. Neither
+  the conceptual-stop list nor the systems register could replace this
+  image-scale and comparison composition without substantial reworking.
 - **Behavior and semantics:** Labelled `h2` section, ordered image journey,
   semantic space descriptions, and meaningful figures. The old synthetic
   comparison and long pinned scene are absent because the manifest defines no
@@ -402,8 +410,10 @@ module adds focused tests in proportion to its data or interaction behavior.
   Focused data, candidate-path, manifest, and locale-parity checks cover the
   static contract. The bounded persistence experiment is deferred because the
   current catalog and source order do not provide two independent explanatory
-  steps. Pending drawings, credits, English copy, and application browser and
-  reader-comprehension review remain open.
+  steps. Pending drawings, credits, English copy, independent reader comprehension,
+  and assistive-technology review remain open. The 2026-11-01 application review
+  is recorded in the spatial-flow plan, with production-state follow-up on
+  2026-11-02; it does not approve either transition.
 
 ### 9. `materiality`
 

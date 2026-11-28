@@ -7,12 +7,43 @@ import {
   getProposalDrawings,
   getProposalScenes,
   getProposalSpaces,
+  type ProposalSceneId,
 } from "@/components/landing/proposal-section-data";
 import type { LandingAsset, LandingSection } from "@/content/landing-page";
 
 type ProposalSectionProps = {
   section: LandingSection;
   hasUnresolvedDecisions?: boolean;
+};
+
+const sceneLayout: Record<ProposalSceneId, string> = {
+  "proposal-public-space": "-mx-5 sm:mx-0 md:col-span-10 md:col-start-3",
+  "proposal-silos": "mt-6 md:col-span-9 md:mt-10",
+  "proposal-theatre-exterior": "-mx-5 mt-12 sm:mx-0 md:col-span-12 md:mt-16",
+  "proposal-hall": "mt-6 mb-10 ml-4 md:col-span-9 md:col-start-4 md:mt-8 md:mb-12 md:ml-0",
+  "proposal-italian-hall": "grid grid-cols-[6rem_minmax(0,1fr)] items-center gap-3 border-t border-white/35 py-3 md:col-span-4 md:block md:pt-4 md:pb-0",
+  "proposal-circular-hall": "grid grid-cols-[6rem_minmax(0,1fr)] items-center gap-3 border-t border-white/35 py-3 md:col-span-4 md:block md:pt-4 md:pb-0",
+  "proposal-experimental-hall": "grid grid-cols-[6rem_minmax(0,1fr)] items-center gap-3 border-t border-white/35 py-3 md:col-span-4 md:block md:pt-4 md:pb-0",
+};
+
+const sceneHeading: Record<ProposalSceneId, string> = {
+  "proposal-public-space": "mb-3 px-5 font-sans text-sm sm:px-0",
+  "proposal-silos": "mb-3 font-sans text-sm",
+  "proposal-theatre-exterior": "mb-3 px-5 text-[clamp(2rem,4vw,3.5rem)] sm:px-0",
+  "proposal-hall": "mb-3 text-[clamp(1.3rem,2.5vw,2rem)]",
+  "proposal-italian-hall": "text-sm md:mb-3 md:min-h-[2.5em] md:text-2xl",
+  "proposal-circular-hall": "text-sm md:mb-3 md:min-h-[2.5em] md:text-2xl",
+  "proposal-experimental-hall": "text-sm md:mb-3 md:min-h-[2.5em] md:text-2xl",
+};
+
+const sceneSizes: Record<ProposalSceneId, string> = {
+  "proposal-public-space": "(max-width: 639px) 100vw, (max-width: 767px) calc(100vw - 4rem), 70vw",
+  "proposal-silos": "(max-width: 639px) calc(100vw - 2.5rem), (max-width: 767px) calc(100vw - 4rem), 63vw",
+  "proposal-theatre-exterior": "(max-width: 639px) 100vw, (max-width: 767px) calc(100vw - 4rem), 84vw",
+  "proposal-hall": "(max-width: 639px) calc(100vw - 3.5rem), (max-width: 767px) calc(100vw - 5rem), 63vw",
+  "proposal-italian-hall": "(max-width: 639px) calc(100vw - 9.25rem), (max-width: 767px) calc(100vw - 10.75rem), 28vw",
+  "proposal-circular-hall": "(max-width: 639px) calc(100vw - 9.25rem), (max-width: 767px) calc(100vw - 10.75rem), 28vw",
+  "proposal-experimental-hall": "(max-width: 639px) calc(100vw - 9.25rem), (max-width: 767px) calc(100vw - 10.75rem), 28vw",
 };
 
 export async function ProposalSection({
@@ -26,7 +57,12 @@ export async function ProposalSection({
   const spaces = getProposalSpaces(t.raw(section.textKeys.spaces));
   const drawings = getProposalDrawings(section);
 
-  const renderFigure = (asset: LandingAsset | undefined, id: string) => {
+  const renderFigure = (
+    asset: LandingAsset | undefined,
+    id: string,
+    sizes: string,
+    technical = false,
+  ) => {
     const mediaState = getLandingMediaState(asset);
     const isCandidatePreview = canPreviewProposalCandidate(asset);
     const description = asset
@@ -34,38 +70,48 @@ export async function ProposalSection({
       : t("landing.media.missingDescription");
 
     return (
-      <figure className="relative m-0 grid aspect-video min-w-0 overflow-hidden bg-[var(--bg-surface)]">
-        {(mediaState === "approved" || isCandidatePreview) && asset?.src ? (
-          <Image
-            className="object-contain"
-            src={asset.src}
-            alt={description}
-            aria-describedby={isCandidatePreview ? `${id}-status` : undefined}
-            fill
-            sizes="(max-width: 767px) 100vw, 84vw"
-          />
-        ) : (
-          <MediaPlaceholder
-            className="h-full w-full"
-            description={description}
-            label={t(
-              mediaState === "unavailable"
-                ? "landing.media.unavailableLabel"
-                : "landing.media.pendingLabel",
-            )}
-          />
-        )}
-        {isCandidatePreview ? (
-          <figcaption
-            className="absolute right-3 bottom-3 z-[1] bg-[var(--bg-surface)]/95 px-2 py-1 text-[0.61rem] tracking-[0.09em] text-[var(--text-primary)] uppercase"
-            id={`${id}-status`}
-          >
-            {t("landing.media.pendingLabel")}
-          </figcaption>
-        ) : null}
-        {mediaState === "approved" && asset?.credit ? (
-          <figcaption className="absolute right-3 bottom-3 z-[1] bg-[var(--bg-surface)]/90 px-2 py-1 text-[0.61rem] tracking-[0.09em] text-[var(--text-primary)] uppercase">
-            {asset.credit}
+      <figure
+        className={`relative m-0 min-w-0 ${technical ? "grid grid-cols-[7.5rem_minmax(0,1fr)] items-center gap-4" : ""}`}
+        data-asset={id}
+      >
+        <div className={`relative grid aspect-video min-w-0 overflow-hidden bg-[var(--bg-surface)] [&>div]:min-h-0 ${technical ? "[&_span]:p-2 [&_span]:text-[0.5rem]" : ""}`}>
+          {(mediaState === "approved" || isCandidatePreview) && asset?.src ? (
+            <Image
+              className="object-contain"
+              src={asset.src}
+              alt={description}
+              aria-describedby={isCandidatePreview ? `${id}-status` : undefined}
+              fill
+              sizes={sizes}
+            />
+          ) : (
+            <MediaPlaceholder
+              className="h-full w-full"
+              description={description}
+              label={t(
+                mediaState === "unavailable"
+                  ? "landing.media.unavailableLabel"
+                  : "landing.media.pendingLabel",
+              )}
+            />
+          )}
+          {isCandidatePreview ? (
+            <span
+              className="absolute right-3 bottom-3 z-[1] bg-[var(--bg-surface)]/95 px-2 py-1 text-[0.61rem] tracking-[0.09em] text-[var(--text-primary)] uppercase"
+              id={`${id}-status`}
+            >
+              {t("landing.media.pendingLabel")}
+            </span>
+          ) : null}
+          {mediaState === "approved" && asset?.credit ? (
+            <span className="absolute right-3 bottom-3 z-[1] bg-[var(--bg-surface)]/90 px-2 py-1 text-[0.61rem] tracking-[0.09em] text-[var(--text-primary)] uppercase">
+              {asset.credit}
+            </span>
+          ) : null}
+        </div>
+        {technical ? (
+          <figcaption className="text-xs leading-[1.5] text-white/80 [overflow-wrap:anywhere]">
+            {description}
           </figcaption>
         ) : null}
       </figure>
@@ -102,18 +148,18 @@ export async function ProposalSection({
         </div>
       </div>
 
-      <ol className="mt-10 grid list-none gap-x-6 gap-y-10 p-0 md:mt-12 md:grid-cols-6 md:gap-y-12">
-        {scenes.map(({ id, asset, label }, index) => (
+      <ol className="mt-10 mb-0 grid list-none gap-x-6 p-0 md:mt-12 md:grid-cols-12">
+        {scenes.map(({ id, asset, label }) => (
           <li
-            className={`min-w-0 ${index === 2 ? "md:col-span-6" : index > 3 ? "md:col-span-2" : "md:col-start-2 md:col-span-5"}`}
+            className={`min-w-0 ${sceneLayout[id]} ${!label ? "[&>figure]:col-span-full" : ""}`}
             key={id}
           >
             {label ? (
-              <h3 className="m-0 mb-3 border-t border-white/35 pt-3 text-[clamp(1.3rem,2.5vw,2rem)] leading-tight font-normal tracking-[-0.03em] [overflow-wrap:anywhere]">
+              <h3 className={`m-0 leading-tight font-normal tracking-[-0.03em] [overflow-wrap:anywhere] ${sceneHeading[id]}`}>
                 {label}
               </h3>
             ) : null}
-            {renderFigure(asset, id)}
+            {renderFigure(asset, id, sceneSizes[id])}
           </li>
         ))}
       </ol>
@@ -133,10 +179,10 @@ export async function ProposalSection({
         </dl>
       ) : null}
 
-      <div className="mt-12 grid gap-6 md:mt-16 md:grid-cols-3">
+      <div className="mt-10 grid gap-4 border-t border-white/35 pt-6 md:mt-12 xl:grid-cols-3 xl:gap-6">
         {drawings.map(({ id, asset }) => (
           <div className="min-w-0" key={id}>
-            {renderFigure(asset, id)}
+            {renderFigure(asset, id, "7.5rem", true)}
           </div>
         ))}
       </div>

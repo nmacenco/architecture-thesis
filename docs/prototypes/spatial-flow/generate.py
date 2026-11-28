@@ -42,7 +42,7 @@ def figure(asset):
 out = ['''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tomba — static spatial flow storyboard</title><link rel="stylesheet" href="storyboard.css"></head><body>
-<header class="review-header"><p>Design study · 27 October 2026</p><h1>Spatial flow storyboard</h1>
+<header class="review-header"><p>Design study · 1 November 2026</p><h1>Spatial flow storyboard</h1>
 <p>Static study of programme → experience → proposal. Spanish content is copied from the working catalog; editorial approval and circulation remain pending. This is not the implemented landing.</p>
 <nav aria-label="Storyboard sections"><a href="#programme">Programme</a><a href="#experience">Experience</a><a href="#proposal">Proposal</a><a href="#experiment">Experiment brief</a></nav><p><input type="checkbox" id="show-notes"><label for="show-notes"> Show storyboard annotations</label></p></header>
 <main>''']
@@ -75,12 +75,12 @@ out += ['</ol>',figure(sections['experience']['assets'][0]),note('Handoff B · K
 out += ['<section id="proposal" class="proposal" lang="es">',heading('proposal'),review(),'<ol class="proposal-scenes">']
 for i,a in enumerate(sections['proposal']['assets'][:7]):
     out += [f'<li class="scene scene-{i}">',copy('h3',f'landing.proposal.route.{i}'),figure(a),'</li>']
-out += ['</ol>',note('The last three images compare performance configurations. Their order does not represent walking from one hall into another.'),'<dl class="space-descriptions">']
+out += ['</ol>',note('Wide public-space and theatre views alternate with a complete silos sheet and an inset hall. The last three images share compact comparison rows on mobile and columns on desktop. Their order does not represent walking from one hall into another.'),'<dl class="space-descriptions">']
 for i in range(len(value('landing.proposal.spaces'))):
     out += ['<div>',copy('dt',f'landing.proposal.spaces.{i}.name'),copy('dd',f'landing.proposal.spaces.{i}.description'),'</div>']
 out += ['</dl><div class="technical-drawings">']
 out += [figure(a) for a in sections['proposal']['assets'][7:]]
-out += ['</div>',note('Exit context · All three pending technical slots stay after the descriptions. A shared rule and compact closing space hand the reading to the materiality register.'),'</section>']
+out += ['</div>',note('Exit context · All three pending technical slots stay after the descriptions. Small 16:9 reservations and the existing translated descriptions distinguish the missing evidence before materiality; no drawing is implied to exist.'),'</section>']
 
 out += ['<aside class="boundary-context materiality" lang="es">',note('Exit context: materiality introduction and systems register only.'),heading('materiality'),'<dl class="systems">']
 for i in range(len(value('landing.materiality.systems'))):
