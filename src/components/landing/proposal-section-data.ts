@@ -70,3 +70,14 @@ export function canPreviewProposalCandidate(asset: LandingAsset | undefined): bo
       !asset.src.startsWith("//"),
   );
 }
+
+export function getProposalSpaceGroups(value: unknown): {
+  halls: ProposalSpace[];
+  silos: ProposalSpace | undefined;
+} {
+  const items = Array.isArray(value) ? value : [];
+  return {
+    halls: getProposalSpaces(items.slice(0, 3)),
+    silos: getProposalSpaces(items.slice(3, 4))[0],
+  };
+}

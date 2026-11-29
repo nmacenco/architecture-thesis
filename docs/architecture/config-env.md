@@ -11,3 +11,13 @@ Husky is a development dependency. The `prepare` package script installs the rep
 Vercel's native Git integration owns preview and production deployments. GitHub Actions does not deploy the application or require Vercel tokens.
 
 When external services are introduced, add `.env.example`, never commit actual secrets, and document every variable here.
+
+`pnpm media:optimize` prepares the nine spatial-flow SVG derivatives using Sharp
+already installed with Next.js. `--section programme|proposal` scopes those
+exports. `--section materiality|reflection` selects the separate closing collection;
+`--collection closing` selects all three prepared closing assets with a separate
+5 MiB combined budget and provenance record. The default remains the original
+nine-asset spatial-flow collection (10 MiB combined). `--check` verifies the
+selected collection without writing; contradictory collection/section selectors
+are rejected. The script never edits manifest sources. It requires no new
+dependency or environment variable. See [media delivery](../features/landing-media-delivery.md).

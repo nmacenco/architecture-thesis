@@ -86,7 +86,7 @@
   account remains marked for editorial review. This section opts out of global
   reveal motion and needs no pointer, JavaScript, or animation to read completely.
 - The proposal section extends those stops into seven source-matched 16:9
-  approved images with descriptive alternatives, then space descriptions and
+  approved images with descriptive alternatives, adjacent silos explanation, and
   three technical-drawing slots. A short entry follows the pending circulation
   frame. Below 640 pixels the public-space and theatre views reach the viewport
   edges; silos remain fully contained and the hall steps inward. The three
@@ -94,8 +94,8 @@
   columns above it, preserving heading-before-image DOM order. This shared
   geometry supports comparison, not a physical itinerary. Desktop public space
   inherits the preceding reading edge, the silos sheet starts at the left margin,
-  and the hall returns inward after the full-width theatre view. All descriptions
-  follow all seven scenes. Three small 16:9 technical reservations retain their
+  and the hall returns inward after the full-width theatre view. The intact silos
+  pair follows its sheet; the three hall descriptions follow the scene sequence. Three small 16:9 technical reservations retain their
   individual pending states and show their existing translated alternatives as
   captions; they stack until 1280 pixels, then share a row toward materiality.
   Empty English collections retain media identities without empty headings or
@@ -119,3 +119,31 @@
   pending PDF/contact labels and the translated back-to-top link. It wraps at
   320 CSS pixels, provides visible keyboard focus, and does not offer an example
   contact destination or imply ownership of unconfirmed photographs.
+
+The spatial-flow remediation keeps programme and materiality static during
+entry in normal motion as well as reduced motion. Their whole-section reveal
+opt-ins are removed; the shared Lenis/GSAP coordinator and other opt-ins remain.
+
+Programme's four premises use compact ruled rows rather than repeating process's
+closing card grid. The complete copy, six buildings, pending facts, masterplan,
+and final axonometry retain their order and the exit into experience.
+
+Programme/proposal captions remain visible before JavaScript and while media is
+slow or blocked. Native image alternatives explicitly retain readable color;
+with JavaScript a failed image becomes the existing unavailable treatment.
+Runtime availability never changes editorial selection approval. Technical
+proposal thumbnails are decorative; their caption announces the translated
+status and description once.
+
+The 2026-11-28 proposal source-order brief places the intact silos name/description
+pair beside its sheet. Only the three hall descriptions remain after all scenes.
+The optional native enlargement has translated summary/instructions, visible
+keyboard focus, and a labelled focusable scroll region. Its 1,280-pixel duplicate
+is decorative to assistive reading; overflow stays inside a panel capped at 65vh.
+It works without JavaScript, does not trap focus, and is not the only way to read
+the explanation. No route connection, narrative step, or persistence is inferred.
+
+Scroll cleanup stops/resets Lenis before destroying it so a pending native-scroll
+timer cannot restore its document classes after reduced motion or unmount.
+Full-bleed proposal views retain the normal mobile inset for captions while
+keeping their image frames at viewport width.

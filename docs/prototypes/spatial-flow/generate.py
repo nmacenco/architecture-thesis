@@ -33,7 +33,7 @@ def figure(asset):
     if asset['status'] == 'approved':
         src = quote('../../../public' + asset['src'], safe='/')
         media = f'<img src="{src}" alt="{alt}" width="1920" height="1080">'
-        caption = ''
+        caption = copy('figcaption', asset['altKey'])
     else:
         media = '<div class="pending-frame">' + copy('p', 'landing.media.pendingLabel', 'status') + '</div>'
         caption = copy('figcaption', asset['altKey'])
@@ -53,7 +53,7 @@ out += ['</div></aside>']
 
 out += ['<section id="programme" class="programme" lang="es">', note('01 · Programme. A compact introduction leads to the building register; the axonometry closes the evidence sequence.'), heading('programme'), '<ul class="premises">']
 for i in range(len(value('landing.programme.premises'))):
-    out += ['<li>',copy('h3',f'landing.programme.premises.{i}.name'),copy('p',f'landing.programme.premises.{i}.description'),'</li>']
+    out += [f'<li><span aria-hidden="true">{i+1:02d}</span>',copy('h3',f'landing.programme.premises.{i}.name'),copy('p',f'landing.programme.premises.{i}.description'),'</li>']
 out += ['</ul><div class="programme-register"><ol class="buildings">']
 for i in range(len(value('landing.programme.buildings'))):
     out += ['<li>',copy('h3',f'landing.programme.buildings.{i}.name'),copy('p',f'landing.programme.buildings.{i}.uses'),'</li>']
@@ -74,9 +74,12 @@ out += ['</ol>',figure(sections['experience']['assets'][0]),note('Handoff B · U
 
 out += ['<section id="proposal" class="proposal" lang="es">',heading('proposal'),review(),'<ol class="proposal-scenes">']
 for i,a in enumerate(sections['proposal']['assets'][:7]):
-    out += [f'<li class="scene scene-{i}">',copy('h3',f'landing.proposal.route.{i}'),figure(a),'</li>']
-out += ['</ol>',note('Wide public-space and theatre views alternate with a complete silos sheet and an inset hall. The last three images share compact comparison rows on mobile and columns on desktop. Their order does not represent walking from one hall into another.'),'<dl class="space-descriptions">']
-for i in range(len(value('landing.proposal.spaces'))):
+    out += [f'<li class="scene scene-{i}">',copy('h3',f'landing.proposal.route.{i}'),figure(a)]
+    if a['id'] == 'proposal-silos':
+        out += ['<dl class="silos-explanation"><div>',copy('dt','landing.proposal.spaces.3.name'),copy('dd','landing.proposal.spaces.3.description'),'</div></dl><details class="diagram-enlargement">',copy('summary','landing.media.enlargeDiagramLabel'),f'<div class="enlarged-region" tabindex="0" role="region" aria-label="{e(value("landing.media.enlargedDiagramInstructions"), quote=True)}"><img src="{quote("../../../public" + a["src"], safe="/")}" width="1280" height="720" alt="" aria-hidden="true"></div></details>']
+    out += ['</li>']
+out += ['</ol>',note('Wide public-space and theatre views alternate with a complete silos sheet and an inset hall. The last three images share compact comparison rows on mobile and columns on desktop. Their order does not represent walking from one hall into another. The intact silos explanation now accompanies its sheet; the native enlargement is optional.'),'<dl class="space-descriptions">']
+for i in range(3):
     out += ['<div>',copy('dt',f'landing.proposal.spaces.{i}.name'),copy('dd',f'landing.proposal.spaces.{i}.description'),'</div>']
 out += ['</dl><div class="technical-drawings">']
 out += [figure(a) for a in sections['proposal']['assets'][7:]]
@@ -85,7 +88,7 @@ out += ['</div>',note('Exit context · All three pending technical slots stay af
 out += ['<aside class="boundary-context materiality" lang="es">',note('Exit context: materiality introduction and systems register only.'),heading('materiality'),'<dl class="systems">']
 for i in range(len(value('landing.materiality.systems'))):
     out += ['<div>',copy('dt',f'landing.materiality.systems.{i}.name'),copy('dd',f'landing.materiality.systems.{i}.description'),'</div>']
-out += ['</dl></aside></main><footer id="experiment" class="review-footer"><h2>Persistence experiment: deferred</h2><p>The silos drawing has several uses, but proposal currently provides one combined description after all seven images and the three hall descriptions. This storyboard preserves that source order. It does not split the sentence into invented steps or duplicate it beside the earlier drawing.</p><p>Proceed first with the static proposal composition and its boundary review. Revisit persistence only when two independently supported explanatory states fit the source-order contract. Human comprehension review remains pending.</p></footer></body></html>']
+out += ['</dl></aside></main><footer id="experiment" class="review-footer"><h2>Persistence experiment: deferred</h2><p>The silos drawing has several uses. The original storyboard preserved one combined explanation after all images; the dated remediation now places that intact explanation beside its sheet. It does not split the sentence into invented steps or duplicate it.</p><p>Review the static composition, native enlargement, and both boundaries. Revisit persistence only when two independently supported explanatory states fit the source-order contract. Human comprehension review remains pending.</p></footer></body></html>']
 
 dest = root / 'docs/prototypes/spatial-flow'
 dest.mkdir(parents=True, exist_ok=True)

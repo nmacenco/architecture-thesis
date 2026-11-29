@@ -66,7 +66,7 @@ body:not(:has(#show-notes:checked)) .review-note { display: none; }
 .scene { min-width: 0; }
 .proposal-scenes h3 { margin-bottom: .8rem; overflow-wrap: anywhere; }
 .scene-0, .scene-2 { margin-inline: -20px; }
-.scene-0 h3, .scene-2 h3 { padding-inline: 20px; }
+.scene-0 h3, .scene-2 h3, .scene-0 figcaption, .scene-2 figcaption { padding-inline: 20px; }
 .scene-0 h3, .scene-1 h3 { font: .8rem/1.5 Arial, sans-serif; }
 .scene-1 { margin-top: 1.5rem; }
 .scene-2 { margin-top: 3rem; }
@@ -87,7 +87,7 @@ body:not(:has(#show-notes:checked)) .review-note { display: none; }
 .review-footer h2 { font-size: 2rem; }
 @media (min-width: 640px) {
   .scene-0, .scene-2 { margin-inline: 0; }
-  .scene-0 h3, .scene-2 h3 { padding-inline: 0; }
+  .scene-0 h3, .scene-2 h3, .scene-0 figcaption, .scene-2 figcaption { padding-inline: 0; }
 }
 @media (min-width: 768px) {
   section, .boundary-context, .review-header, .review-footer { padding-left: 8vw; padding-right: 8vw; }
@@ -124,3 +124,23 @@ body:not(:has(#show-notes:checked)) .review-note { display: none; }
 @media (min-width: 1280px) {
   .technical-drawings { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
 }
+
+/* Programme uses a compact premises register, not process's closing panels. */
+.programme .premises { display: block; margin-top: 2rem; }
+.programme .premises li { display: grid; grid-template-columns: 1.5rem minmax(0, 1fr); gap: 0 .75rem; padding-block: 1rem; }
+.programme .premises li > span { font-size: .65rem; color: var(--accent); }
+.programme .premises h3 { font-size: 1.4rem; }
+.programme .premises p { grid-column: 2; margin: .5rem 0 0; }
+@media (min-width: 640px) {
+  .programme .premises li { grid-template-columns: 1.5rem minmax(8rem, .35fr) minmax(0, 1fr); }
+  .programme .premises p { grid-column: 3; margin: 0; }
+}
+
+.silos-explanation { max-width: 42rem; margin: 1rem 0 0; padding-top: 1rem; border-top: 1px solid #987e70; }
+.silos-explanation dt { font: 1.25rem/1.3 Arial, sans-serif; }
+.silos-explanation dd { margin-top: .5rem; font-size: .875rem; }
+.diagram-enlargement summary { cursor: pointer; padding-block: .75rem; min-height: 44px; text-decoration: underline; }
+.diagram-enlargement summary:focus-visible, .enlarged-region:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.enlarged-region { max-height: 65vh; overflow: auto; }
+.enlarged-region img { width: 80rem; max-width: none; }
+.enlarged-region figcaption { display: none; }

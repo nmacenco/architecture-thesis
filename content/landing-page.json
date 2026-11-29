@@ -121,8 +121,8 @@
         "facts": "landing.programme.facts"
       },
       "assets": [
-        { "id": "programme-masterplan", "src": "/images/programme/MASTER PLAN - PLANIMETRIA GENERAL.svg", "type": "plan", "altKey": "landing.programme.assets.masterplan.alt", "credit": null, "status": "approved", "required": true },
-        { "id": "programme-axonometry", "src": "/images/programme/AXONOMETRIA PROGRAMICA.svg", "type": "diagram", "altKey": "landing.programme.assets.axonometry.alt", "credit": null, "status": "approved", "required": true }
+        { "id": "programme-masterplan", "src": "/images/programme/optimized/programme-masterplan.svg", "type": "plan", "altKey": "landing.programme.assets.masterplan.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "programme-axonometry", "src": "/images/programme/optimized/programme-axonometry.svg", "type": "diagram", "altKey": "landing.programme.assets.axonometry.alt", "credit": null, "status": "approved", "required": true }
       ]
     },
     {
@@ -156,13 +156,13 @@
         "spaces": "landing.proposal.spaces"
       },
       "assets": [
-        { "id": "proposal-public-space", "src": "/images/proposal/render estacion patrimonial.svg", "type": "render", "altKey": "landing.proposal.assets.publicSpace.alt", "credit": null, "status": "approved", "required": true },
-        { "id": "proposal-silos", "src": "/images/proposal/DIAGRAMA PLANTA SILOS DETALLRE.svg", "type": "diagram", "altKey": "landing.proposal.assets.silos.alt", "credit": null, "status": "approved", "required": true },
-        { "id": "proposal-theatre-exterior", "src": "/images/proposal/RENDER ENTRADA NAVE TEATRO.svg", "type": "render", "altKey": "landing.proposal.assets.theatreExterior.alt", "credit": null, "status": "approved", "required": true },
-        { "id": "proposal-hall", "src": "/images/proposal/RENDER HALL PRINCIPAL PLANTA BAJA.svg", "type": "render", "altKey": "landing.proposal.assets.hall.alt", "credit": null, "status": "approved", "required": true },
-        { "id": "proposal-italian-hall", "src": "/images/proposal/halls/italian-hall/RENDER SALA IT INT.svg", "type": "render", "altKey": "landing.proposal.assets.italianHall.alt", "credit": null, "status": "approved", "required": true },
-        { "id": "proposal-circular-hall", "src": "/images/proposal/halls/circular-hall/RENDER SALA CIRC.svg", "type": "render", "altKey": "landing.proposal.assets.circularHall.alt", "credit": null, "status": "approved", "required": true },
-        { "id": "proposal-experimental-hall", "src": "/images/proposal/halls/experimental-hall/RENDER INT SALA EXP.svg", "type": "render", "altKey": "landing.proposal.assets.experimentalHall.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "proposal-public-space", "src": "/images/proposal/optimized/proposal-public-space.svg", "type": "render", "altKey": "landing.proposal.assets.publicSpace.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "proposal-silos", "src": "/images/proposal/optimized/proposal-silos.svg", "type": "diagram", "altKey": "landing.proposal.assets.silos.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "proposal-theatre-exterior", "src": "/images/proposal/optimized/proposal-theatre-exterior.svg", "type": "render", "altKey": "landing.proposal.assets.theatreExterior.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "proposal-hall", "src": "/images/proposal/optimized/proposal-hall.svg", "type": "render", "altKey": "landing.proposal.assets.hall.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "proposal-italian-hall", "src": "/images/proposal/optimized/proposal-italian-hall.svg", "type": "render", "altKey": "landing.proposal.assets.italianHall.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "proposal-circular-hall", "src": "/images/proposal/optimized/proposal-circular-hall.svg", "type": "render", "altKey": "landing.proposal.assets.circularHall.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "proposal-experimental-hall", "src": "/images/proposal/optimized/proposal-experimental-hall.svg", "type": "render", "altKey": "landing.proposal.assets.experimentalHall.alt", "credit": null, "status": "approved", "required": true },
         { "id": "proposal-plans", "src": null, "type": "plan", "altKey": "landing.proposal.assets.plans.alt", "credit": null, "status": "pending", "required": true },
         { "id": "proposal-sections", "src": null, "type": "section", "altKey": "landing.proposal.assets.sections.alt", "credit": null, "status": "pending", "required": true },
         { "id": "proposal-elevations", "src": null, "type": "elevation", "altKey": "landing.proposal.assets.elevations.alt", "credit": null, "status": "pending", "required": false }

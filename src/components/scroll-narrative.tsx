@@ -46,6 +46,9 @@ export function ScrollNarrative({ children }: { children: ReactNode }) {
 
         return () => {
           cancelAnimationFrame(frameId);
+          // Reset native-scroll state before destruction: a pending Lenis timer
+          // must not restore its classes after reduced motion or unmount.
+          lenis.stop();
           lenis.destroy();
           context.revert();
         };

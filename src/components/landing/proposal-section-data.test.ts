@@ -5,6 +5,7 @@ import {
   getProposalDrawings,
   getProposalScenes,
   getProposalSpaces,
+  getProposalSpaceGroups,
   proposalDrawingIds,
   proposalSceneIds,
 } from "./proposal-section-data";
@@ -43,6 +44,16 @@ describe("proposal section data", () => {
       { name: "Hall", description: "Shared entrance" },
     ]);
     expect(getProposalSpaces({})).toEqual([]);
+  });
+
+  it("keeps the silos explanation in its source slot before filtering malformed halls", () => {
+    const silos = { name: "Silos", description: "Existing complete explanation" };
+    expect(getProposalSpaceGroups([null, { name: "Circular", description: "Central stage" }, null, silos])).toEqual({
+      halls: [{ name: "Circular", description: "Central stage" }], silos,
+    });
+    expect(getProposalSpaceGroups([silos])).toEqual({ halls: [silos], silos: undefined });
+    expect(getProposalSpaceGroups([])).toEqual({ halls: [], silos: undefined });
+    expect(getProposalSpaceGroups(null)).toEqual({ halls: [], silos: undefined });
   });
 
   it("previews only project-relative candidates", () => {

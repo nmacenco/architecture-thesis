@@ -9,6 +9,7 @@
   "scripts": {
     "prepare": "husky",
     "dev": "next dev",
+    "media:optimize": "node scripts/optimize-landing-media.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "eslint .",

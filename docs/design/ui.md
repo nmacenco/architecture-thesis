@@ -28,3 +28,10 @@ invented circulation graphics: small urban/entry labels, larger building names,
 and a smaller Hall/Salas closing pair. Its captioned pending thumbnail is a quiet
 reservation rather than a viewport panel. This naming-led composition belongs to
 experience; it does not replace programme's drawings or proposal's images.
+
+The post-audit programme register uses compact category/explanation rows to avoid
+repeating process's tall closing panels. Programme/materiality entrances remain
+static. Proposal keeps its varied image scale and comparative rooms, while the
+existing silos explanation accompanies its sheet. Optional enlargement uses
+native disclosure and contained scrolling, not pinning or a modal. Persistent
+media captions support delayed/failed reading and keep geometry reserved.

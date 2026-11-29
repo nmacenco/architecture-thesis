@@ -1,6 +1,6 @@
 # Feature: landing-page section modules
 
-> Status: Plan 2 in progress; first six modules extracted · Last updated: 2026-09-13
+> Status: all twelve modules extracted; spatial-flow technical remediation verified; human review pending · Last updated: 2026-11-29
 
 ## Purpose and source of truth
 
@@ -9,11 +9,11 @@ order. `content/landing-page.json` owns identity, order, visibility, navigation,
 translation-key references, asset slots, and unresolved decisions. Visible copy
 and accessible labels remain in `messages/es.json` and `messages/en.json`.
 
-The route is being migrated from its legacy inline composition in
-`src/app/[locale]/page.tsx`. Implemented modules consume the manifest and the new
-`landing.*` namespaces through a typed accessor and a known-ID registry; the
-remaining inline sections continue to use the legacy catalog namespaces until
-their own extraction. Manifest values never select arbitrary imports.
+The route composes the known section modules through
+`src/components/landing/section-registry.ts`. Each implemented module reads its
+manifest entry and the `landing.*` namespaces through the typed accessor.
+The optional physical model returns no markup while disabled. Manifest values
+never select arbitrary imports.
 
 ## Shared module contract
 
@@ -297,15 +297,19 @@ module adds focused tests in proportion to its data or interaction behavior.
   decision state. `historical-and-area-claims` remains unresolved, so interior
   and exterior areas retain a visible editorial-review treatment.
 - **Media:** The accepted `programme-masterplan` and `programme-axonometry`
-  project-relative sources are approved and render through `next/image` as
+  project-relative web derivatives are approved and render through `next/image` as
   meaningful media. Their source view boxes are `16:9`; both retain that ratio
   at all widths with `object-contain`, translated alternatives, no loading
   priority, and pending credits. Missing required slots, unavailable records,
-  and malformed approved sources preserve stable non-final placeholders.
+  and malformed approved sources preserve stable non-final placeholders. Visible
+  translated captions accompany media from server render. Runtime failures use
+  the narrow `LandingImage` boundary; no-JavaScript failures retain readable
+  native alternatives and captions. Selection approval is unchanged.
 - **Composition:** The section turns `process` reasoning into a programme
   register before the future human journey. Semantic source order is heading,
   body, premises, buildings, facts, masterplan, then axonometry. Mobile keeps
-  that linear order: four premises form a compact matrix, buildings become a
+  that linear order: four premises form a compact ruled register with names and intact explanations,
+  buildings become a
   numbered ledger, areas occupy a separate terracotta datum, and drawings close
   the module. Tablet and desktop preserve the order while widening the heading,
   pairing the ledger with the quantitative column, and stepping the secondary
@@ -315,8 +319,10 @@ module adds focused tests in proportion to its data or interaction behavior.
   diagrams or the following journey without a substantial layout change.
 - **Behavior and semantics:** Labelled section with an `h2`, semantic premise
   list, ordered building list, definition list for facts, and meaningful figures.
-  It has no controls, hover dependency, module-local animation, or JavaScript
-  requirement. Reduced motion leaves the complete reading unchanged.
+  It has no controls or hover dependency and opts out of the global section
+  reveal. Narrow media error handling is client-enhanced; source-order reading,
+  captions, and native image alternatives remain complete without JavaScript.
+  Reduced motion leaves the complete reading unchanged.
 - **States, dependencies, tests, status:** Enabled and excluded from navigation,
   as declared. Empty or malformed locale collections create no empty landmarks;
   both required drawing identities remain stable when their records are absent.
@@ -325,7 +331,9 @@ module adds focused tests in proportion to its data or interaction behavior.
   required-media, manifest, unresolved-decision, and catalog-parity tests.
   Spanish copy and image descriptions remain in editorial review; English
   content is reserved pending translation. Browser checks at 320 and 1440 pixels
-  confirmed the shortened handoff and no horizontal overflow; reader
+  confirmed the shortened handoff and no horizontal overflow. The 2026-11-28
+  compact-register remediation preserves this exit while reducing repetition
+  after process; final execution evidence is in the spatial-flow plan. Reader
   comprehension and assistive-technology review remain pending.
 
 ### 7. `experience`
@@ -384,21 +392,29 @@ module adds focused tests in proportion to its data or interaction behavior.
   anchor, seven route-aligned approved scenes, two required pending drawings,
   and one optional pending elevation. `experience-narrative` remains unresolved;
   the provisional route has a visible editorial-review marker.
-- **Media:** All seven local approved SVGs have `16:9` view boxes. They render
+- **Media:** All seven local approved SVG derivatives have `16:9` view boxes.
+  Embedded print-resolution rasters are optimized; originals and vector geometry
+  remain intact under the [media-delivery contract](landing-media-delivery.md). They render
   as meaningful media with translated alternatives. Credits remain unconfirmed.
   Plans, sections, and optional elevations retain translated `16:9` placeholder
   frames; missing or unavailable records remain non-final.
 - **Composition:** The revised static storyboard preserves heading, body,
-  editorial-review marker, seven labelled images, four descriptions, and three
-  pending drawings in semantic order. At 320 pixels public space and the theatre
-  exterior reach the viewport edges without cropping; the silos sheet stays
+  editorial-review marker, seven labelled images, four intact descriptions, and
+  three pending drawings. The 2026-11-28 source-order brief moves only the complete
+  silos name/description pair next to its sheet; the three hall descriptions stay
+  after the scene sequence. No text is duplicated or rewritten. At 320 pixels public space and the theatre
+  exterior reach the viewport edges without cropping; their captions retain
+  the 20-pixel mobile reading inset. The silos sheet stays
   complete in the reading column and the hall steps inward. The three performance
   rooms share compact label/image rows, becoming equal comparison columns at
   768 pixels. This repetition expresses a comparison of configurations, not a
   physical route. On desktop public space inherits the experience reading edge,
   the silos sheet is left-aligned, the theatre exterior spans the full column,
   and the hall returns inward. All image frames retain 16:9 geometry.
-  Descriptions stay after every scene. Three 120-pixel-wide 16:9 technical
+  A native `details` enlargement follows the adjacent silos explanation. When
+  open it contains a labelled, keyboard-focusable scroll region, a 1,280-pixel
+  diagram, and a 65vh height cap. Its duplicated image is decorative for assistive
+  reading. It works without JavaScript and adds no modal or focus trap. Three 120-pixel-wide 16:9 technical
   reservations sit beside their existing translated alternatives as visible
   captions; the register stacks until 1280 pixels, then forms three columns
   before materiality. Empty English scene labels leave full-width figures within
@@ -409,13 +425,19 @@ module adds focused tests in proportion to its data or interaction behavior.
 - **Behavior and semantics:** Labelled `h2` section, ordered image journey,
   semantic space descriptions, and meaningful figures. The old synthetic
   comparison and long pinned scene are absent because the manifest defines no
-  comparison pair. No control or motion is needed to access the full reading.
+  comparison pair. The complete explanation is available while the optional enlargement is closed.
+  Summary opens by keyboard/touch; arrow keys and touch can pan the focused
+  region. Translated focus/instruction treatment is preserved without JavaScript
+  or animation. The original media alternative remains meaningful.
 - **States, dependencies, tests, status:** Enabled and navigation-included as
   declared. Empty English route/space collections keep the fixed media IDs and
-  avoid empty headings or descriptions. Uses the typed manifest accessor,
+  avoid empty headings or descriptions. Silos is resolved from its fourth source
+  slot before filtering malformed hall items, preventing explanation reassignment. Uses the typed manifest accessor,
   shared media-state resolver and placeholder, plus fixed scene/drawing IDs.
   Focused data, candidate-path, manifest, and locale-parity checks cover the
-  static contract. The bounded persistence experiment is deferred because the
+  static contract. Persistent captions and runtime image failures follow the
+  [media-delivery contract](landing-media-delivery.md). Technical placeholders
+  expose their status and alternative once; their thumbnail is decorative. The bounded persistence experiment is deferred because the
   current catalog and source order do not provide two independent explanatory
   steps. Pending drawings, credits, English copy, independent reader comprehension,
   and assistive-technology review remain open. The 2026-11-01 application review
@@ -440,8 +462,8 @@ module adds focused tests in proportion to its data or interaction behavior.
   full width before an inset envelope detail. This measured evidence releases
   the proposal's image journey toward reflection's singular night view.
 - **Behavior and semantics:** Labelled `h2` section, definition lists for systems
-  and acoustics, and meaningful figures. There are no controls or motion-only
-  disclosures; reduced motion and no-JavaScript preserve the complete reading.
+  and acoustics, and meaningful figures. The section opts out of the global whole-section reveal. There are no controls
+  or motion-only disclosures; reduced motion and no-JavaScript preserve the complete reading.
 - **States, dependencies, tests, status:** Enabled but excluded from navigation;
   the two sourced drawings have approved selection status. Empty or malformed locale collections
   create no empty lists; missing required diagrams keep unavailable space, while

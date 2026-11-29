@@ -10,6 +10,13 @@
   work. Its reusable presentation uses complete, statically detectable Tailwind
   variants so position and background utilities cannot conflict through cascade
   order.
+- **Landing image** (`src/components/landing/landing-image.tsx`): narrow client
+  boundary used by programme/proposal. It owns a stable 16:9 image frame and a
+  persistent translated caption. Runtime failure uses the unavailable placeholder;
+  native alternatives and captions remain visible without JavaScript. Identical
+  visual captions avoid duplicate accessible announcements. Distinct explanations,
+  confirmed credits, and candidate markers retain their semantics. It does not
+  alter manifest approval or own section composition.
 - **Hero section** (`src/components/landing/hero-section.tsx`): Server Component
   for the manifest `hero` ID. It renders the full localized opening identity,
   pending/unavailable/approved primary-media states, and the next enabled anchor.
@@ -46,7 +53,8 @@
   mobile-first sequence.
 - **Programme section** (`src/components/landing/programme-section.tsx`):
   manifest-driven Server Component for premises, buildings, pending area claims,
-  and the accepted masterplan and axonometry. Its mobile-first programme register
+  and the accepted masterplan and axonometry. Its compact ruled premises register precedes the named-building ledger.
+  Its mobile-first programme register
   expands into a ledger-and-facts composition followed by one full-width and one
   inset drawing sheet, while missing required assets retain stable fallbacks.
 - **Experience section** (`src/components/landing/experience-section.tsx`):
@@ -64,7 +72,10 @@
   insets the hall. The three performance rooms compare in compact label/image
   rows on mobile and columns on desktop. Small technical reservations expose
   their existing alternatives as captions before materiality. These layouts and
-  placeholder sizing are local to proposal; shared primitives remain unchanged.
+  placeholder sizing are local to proposal. The complete silos explanation now
+  accompanies its sheet, with an optional native diagram enlargement; the three
+  hall descriptions remain after their comparison. Shared media behavior is
+  isolated in `LandingImage`.
 - **Materiality section** (`src/components/landing/materiality-section.tsx`):
   Server Component for system and acoustic registers, two approved local
   drawings, and required or optional pending diagram frames.
@@ -96,7 +107,9 @@
 - **Language switcher**: client control that preserves the route while switching between `/es` and `/en`.
 - **Scroll narrative**: client boundary that coordinates Lenis and GSAP ScrollTrigger.
   A media-query subscription tears both down when reduced motion is enabled,
-  restores them when it is disabled, and cleans up on unmount.
+  restores them when it is disabled, and cleans up on unmount. Cleanup resets
+  Lenis through `stop()` before destruction so deferred native-scroll work cannot
+  restore its classes after teardown.
 - **Plan reveal**: accessible inline SVG whose meaningful paths draw with scroll and are fully visible without motion.
 - **Site map** (`src/components/site-map.tsx`): local accessible SVG abstraction
   available as a fallback if the regional-map source is missing or unusable.

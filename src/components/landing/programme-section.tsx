@@ -1,4 +1,4 @@
-import Image from "next/image";
+import { LandingImage } from "@/components/landing/landing-image";
 import { getTranslations } from "next-intl/server";
 import { MediaPlaceholder } from "@/components/landing/media-placeholder";
 import { getLandingMediaState } from "@/components/landing/media-state";
@@ -40,8 +40,7 @@ export async function ProgrammeSection({
 
   return (
     <section
-      className="overflow-hidden border-t border-[var(--border-color)] bg-[var(--bg-surface)] px-5 pt-20 pb-4 sm:px-8 md:px-[8vw] md:pt-28 md:pb-8 lg:pt-40"
-      data-scroll-scene
+      className="overflow-hidden border-t border-[var(--border-color)] bg-[var(--bg-surface)] px-5 pt-12 pb-4 sm:px-8 md:px-[8vw] md:pt-16 md:pb-8 lg:pt-20"
       id={section.navigation.anchor}
       aria-labelledby="programme-title"
     >
@@ -64,19 +63,19 @@ export async function ProgrammeSection({
       </div>
 
       {premises.length > 0 ? (
-        <ul className="mt-14 grid list-none gap-px bg-[var(--border-color)] p-px sm:grid-cols-2 md:mt-20 lg:mt-28 lg:grid-cols-4">
+        <ul className="mt-8 mb-0 list-none border-t border-[var(--border-color)] p-0 md:mt-12">
           {premises.map((premise, index) => (
             <li
-              className="min-w-0 bg-[var(--bg-main)] p-5 sm:p-6 lg:min-h-60 lg:p-8"
+              className="grid min-w-0 grid-cols-[1.5rem_minmax(0,1fr)] gap-x-3 border-b border-[var(--border-color)] py-4 sm:grid-cols-[1.5rem_minmax(8rem,0.35fr)_minmax(0,1fr)] sm:gap-x-5"
               key={`${premise.name}-${premise.description}`}
             >
-              <span className="text-[0.61rem] tracking-[0.1em] text-[var(--color-primary-base)] uppercase">
+              <span className="pt-1 text-[0.61rem] tracking-[0.1em] text-[var(--color-primary-base)] uppercase">
                 {String(index + 1).padStart(2, "0")}
               </span>
-              <h3 className="mt-10 mb-0 text-[clamp(1.5rem,2.4vw,2rem)] leading-none font-normal tracking-[-0.04em] [overflow-wrap:anywhere]">
+              <h3 className="m-0 text-[clamp(1.25rem,2vw,1.65rem)] leading-tight font-normal tracking-[-0.04em] [overflow-wrap:anywhere]">
                 {premise.name}
               </h3>
-              <p className="mt-4 mb-0 text-sm leading-[1.6] text-[var(--text-secondary)] [overflow-wrap:anywhere]">
+              <p className="col-start-2 mt-2 mb-0 text-sm leading-[1.6] text-[var(--text-secondary)] [overflow-wrap:anywhere] sm:col-start-3 sm:mt-0">
                 {premise.description}
               </p>
             </li>
@@ -85,7 +84,7 @@ export async function ProgrammeSection({
       ) : null}
 
       {buildings.length > 0 || facts.length > 0 ? (
-        <div className="mt-20 grid gap-14 md:mt-28 md:grid-cols-12 md:gap-x-8 lg:mt-40 lg:gap-x-[6vw]">
+        <div className="mt-10 grid gap-10 md:mt-14 md:grid-cols-12 md:gap-x-8 lg:gap-x-[6vw]">
           {buildings.length > 0 ? (
             <ol className="m-0 list-none p-0 md:col-span-8">
               {buildings.map((building, index) => (
@@ -131,7 +130,7 @@ export async function ProgrammeSection({
         </div>
       ) : null}
 
-      <div className="mt-20 grid grid-cols-1 gap-6 md:mt-28 md:grid-cols-12 lg:mt-40 lg:gap-10">
+      <div className="mt-10 grid grid-cols-1 gap-6 md:mt-16 md:grid-cols-12 lg:gap-10">
         {mediaSlots.map(({ id, asset }, index) => {
           const mediaState = getLandingMediaState(asset);
           const description = asset
@@ -140,27 +139,32 @@ export async function ProgrammeSection({
 
           return (
             <figure
-              className={`relative m-0 grid aspect-video min-w-0 overflow-hidden border border-[var(--border-color)] bg-[var(--bg-main)] ${mediaLayout[id]}`}
+              className={`relative m-0 min-w-0 ${mediaLayout[id]}`}
+              data-asset={id}
               key={id}
             >
               {mediaState === "approved" && asset?.src ? (
-                <Image
-                  className="object-contain"
+                <LandingImage
+                  key={asset.src}
                   src={asset.src}
                   alt={description}
-                  fill
                   sizes={mediaSizes[id]}
+                  credit={asset.credit}
+                  unavailableLabel={t("landing.media.unavailableLabel")}
                 />
               ) : (
-                <MediaPlaceholder
-                  className="h-full w-full"
-                  description={description}
-                  label={t(
-                    mediaState === "unavailable"
-                      ? "landing.media.unavailableLabel"
-                      : "landing.media.pendingLabel",
-                  )}
-                />
+                <>
+                  <div className="relative grid aspect-video overflow-hidden [&>div]:min-h-0" aria-hidden="true">
+                    <MediaPlaceholder
+                      className="h-full w-full"
+                      label={t(mediaState === "unavailable" ? "landing.media.unavailableLabel" : "landing.media.pendingLabel")}
+                    />
+                  </div>
+                  <figcaption className="mt-2 text-xs leading-[1.5] text-[var(--text-secondary)] [overflow-wrap:anywhere]">
+                    <span className="sr-only">{t(mediaState === "unavailable" ? "landing.media.unavailableLabel" : "landing.media.pendingLabel")}. </span>
+                    {description}
+                  </figcaption>
+                </>
               )}
               <span
                 className="absolute top-3 left-3 z-[1] bg-[var(--bg-surface)]/92 px-2 py-1 text-[0.61rem] tracking-[0.09em] text-[var(--text-secondary)] uppercase"
@@ -168,11 +172,6 @@ export async function ProgrammeSection({
               >
                 {String(index + 1).padStart(2, "0")}
               </span>
-              {mediaState === "approved" && asset?.credit ? (
-                <figcaption className="absolute right-3 bottom-3 z-[1] bg-[var(--bg-surface)]/92 px-2 py-1 text-[0.61rem] tracking-[0.09em] uppercase">
-                  {asset.credit}
-                </figcaption>
-              ) : null}
             </figure>
           );
         })}

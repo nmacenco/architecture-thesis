@@ -16,3 +16,19 @@ GitHub Actions runs the `CI` workflow for pull requests targeting `main` and pus
 CI is a quality gate only. Vercel's native Git integration remains responsible for preview and production deployments, and its deployment status remains a separate required check.
 
 Husky applies the same five quality gates locally before each commit: lint, strict type checking, tests, coverage, and the production build. The hook stops on the first failure and does not modify source files. This local feedback complements, but does not replace, the required GitHub checks.
+
+Vitest resolves the application `@/` alias to `src/` for server-rendered media
+contract tests. The environment remains Node. Media budget/provenance tests
+prevent oversized original SVGs returning to the spatial-flow manifest slots;
+server-rendered image tests retain visible alternatives before JavaScript.
+
+The scroll coordinator regression tests model Lenis's deferred native-scroll
+reset surviving destruction. Cleanup must stop/reset the instance before
+destroying it, both on reduced-motion changes and unmount.
+
+Closing-media preparation has its own three-asset budget/hash/vector-structure
+checks in `src/content/closing-media.test.ts`. Derivatives may be prepared before
+their owning section integrates them; these checks do not claim the manifest
+already serves the prepared files. The spatial-flow nine-asset regression stays
+unchanged and mandatory. `pnpm media:optimize --collection closing --check`
+verifies the separate closing provenance and deterministic outputs.

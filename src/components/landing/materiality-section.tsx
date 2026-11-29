@@ -32,7 +32,6 @@ export async function MaterialitySection({ section }: MaterialitySectionProps) {
   return (
     <section
       className="overflow-hidden px-5 py-20 sm:px-8 md:px-[8vw] md:py-28 lg:py-36"
-      data-scroll-scene
       id={section.navigation.anchor}
       aria-labelledby="materiality-title"
     >

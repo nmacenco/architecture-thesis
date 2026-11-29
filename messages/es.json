@@ -19,6 +19,8 @@
       "editorialReviewLabel": "Datos editoriales pendientes de confirmación"
     },
     "media": {
+      "enlargeDiagramLabel": "Explorar el diagrama ampliado",
+      "enlargedDiagramInstructions": "Diagrama ampliado. Desplázate horizontal y verticalmente para ver los detalles.",
       "pendingLabel": "Material visual pendiente",
       "unavailableLabel": "Material visual no disponible",
       "missingDescription": "Falta la descripción del material visual.",

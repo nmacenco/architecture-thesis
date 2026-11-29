@@ -15,6 +15,9 @@ Canonical source for the site's architecture, decisions, and visual system.
 
 - [Editorial landing page](features/architecture-thesis-landing.md)
 - [Landing-page section modules](features/landing-page-sections.md)
+- [Spatial-flow media delivery](features/landing-media-delivery.md)
+- [Spatial-flow media provenance](assets/spatial-flow-media.json)
+- [Prepared closing-media provenance](assets/closing-media.json)
 
 ## Design
 
@@ -42,10 +45,16 @@ Canonical source for the site's architecture, decisions, and visual system.
 - [Landing page Plan 5 — English editorial localization](plans/landing-page-plan-5-english-localization.md)
 - [Landing page Plan 6 — Final assets and publication readiness](plans/landing-page-plan-6-publication.md)
 - [Landing page spatial flow prototype](plans/landing-page-spatial-flow-prototype.md)
+- [Spatial flow post-audit remediation sequence](plans/landing-page-spatial-flow-prototype.md#post-audit-remediation-sequence-2026-11-28)
+- [Closing sections — materiality, reflection, and credits](plans/landing-page-closing-sections.md)
 - [Spatial flow storyboard and experiment disposition](plans/landing-page-spatial-flow-storyboard.md)
 - [Static spatial flow review artifact](prototypes/spatial-flow/index.html)
 - [Project skill plan — Build landing section](plans/landing-page-skill-build-section.md)
 - [Project skill plan — Audit landing flow](plans/landing-page-skill-audit-flow.md)
+
+## Reviews
+
+- [Spatial-flow integration review — 2026-11-29](reviews/spatial-flow-2026-11-29.md)
 
 ## Changelog
 
@@ -66,3 +75,4 @@ Canonical source for the site's architecture, decisions, and visual system.
 - [2026-11-01](changelog/2026/2026-11-01.md)
 - [2026-11-02](changelog/2026/2026-11-02.md)
 - [2026-11-28](changelog/2026/2026-11-28.md)
+- [2026-11-29](changelog/2026/2026-11-29.md)
