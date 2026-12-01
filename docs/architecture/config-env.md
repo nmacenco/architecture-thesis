@@ -12,6 +12,12 @@ Vercel's native Git integration owns preview and production deployments. GitHub 
 
 When external services are introduced, add `.env.example`, never commit actual secrets, and document every variable here.
 
+Repository-local planning, execution and staged-review skills live directly in
+`.agents/skills/` with Codex UI metadata. The staged-review capture helper and
+maintenance fixtures require Git and Python 3.9+ (standard library only). They
+are development tooling, add no pnpm dependency and require no environment
+variables. See [agent workflows](../features/agent-workflows.md).
+
 `pnpm media:optimize` prepares the nine spatial-flow SVG derivatives using Sharp
 already installed with Next.js. `--section programme|proposal` scopes those
 exports. `--section materiality|reflection` selects the separate closing collection;

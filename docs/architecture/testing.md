@@ -2,6 +2,15 @@
 
 The project is validated with ESLint, strict TypeScript, Vitest, and the Next.js production build. `vitest.config.mts` runs tests in Node and generates V8 coverage.
 
+The `review-staged` skill has a separate Python regression suite. Run
+`python3 -B -m unittest discover -s .agents/skills/review-staged/scripts -p 'test_*.py'`
+when its helper changes; Vitest, ESLint and TypeScript do not validate Python.
+Its nine landing-specific fixture cases exercise captured-candidate provenance,
+catalog/import completeness and media export limitations in disposable repos.
+Constructing/capturing fixtures is separate from running behavioral agent
+evaluations. See [agent workflows](../features/agent-workflows.md) for commands,
+scope and the distinction between automated and visual/editorial acceptance.
+
 Pure routing and content logic covers its relevant branches, including supported locales and catalog integrity. Modules that depend on the Next.js runtime are verified through build and integration when they acquire custom logic. Purely editorial components are reviewed through build, responsive behavior, and basic accessibility. When a security boundary exists (API, auth, or data access), its helpers must have a 100% coverage threshold.
 
 The landing-page manifest tests enforce section order and uniqueness, asset

@@ -13,6 +13,7 @@ Canonical source for the site's architecture, decisions, and visual system.
 
 ## Features
 
+- [Agent planning, execution and staged review](features/agent-workflows.md)
 - [Editorial landing page](features/architecture-thesis-landing.md)
 - [Landing-page section modules](features/landing-page-sections.md)
 - [Spatial-flow media delivery](features/landing-media-delivery.md)
@@ -35,6 +36,7 @@ Canonical source for the site's architecture, decisions, and visual system.
 
 ## Plans
 
+- [Plan conventions](plans/plan-conventions.md)
 - [Milestone 1 — Editorial landing page](plans/milestone-1.md)
 - [Milestone 2 — Immersive scroll narrative](plans/milestone-2-immersive-scroll-narrative.md)
 - [Landing page content matrix — master inventory](plans/landing-page-content-matrix.md)
@@ -58,6 +60,7 @@ Canonical source for the site's architecture, decisions, and visual system.
 
 ## Changelog
 
+- [2026-12-01](changelog/2026/2026-12-01.md)
 - [2026-08-04](changelog/2026/2026-08-04.md)
 - [2026-08-05](changelog/2026/2026-08-05.md)
 - [2026-08-06](changelog/2026/2026-08-06.md)

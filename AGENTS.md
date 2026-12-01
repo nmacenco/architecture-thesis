@@ -106,5 +106,17 @@ pnpm test:coverage
 
 ## Skills and Memory
 
+- Project skills are versioned directly under `.agents/skills/`; their `SKILL.md`
+  files own the workflow and `agents/openai.yaml` provides Codex metadata.
+- `create-plan` and `execute-plan` are explicit-invocation skills. Save new plans
+  under `docs/plans/` using [plan conventions](docs/plans/plan-conventions.md).
+  Planning or approving a plan alone does not authorize implementation. A request
+  to execute the full plan authorizes intermediate continuation without repeated
+  approval questions, while reserved editorial decisions remain pending.
+- `review-staged` reviews the pinned Git index and reports evidence without
+  modifying or staging files. Working-tree changes are context, not repairs to
+  the reviewed candidate. Its Python helper tests run separately from Vitest.
+- See [planning, execution and staged review](docs/features/agent-workflows.md)
+  for invocation examples, verification and media-export limitations.
 - Use at most one primary skill per step; prioritize architectural review for structural changes and UI/UX skills for visual work.
 - When persistent memory is available, retrieve decisions before non-trivial work and store only durable technical knowledge. Never store secrets, tokens, cookies, or personal data.
