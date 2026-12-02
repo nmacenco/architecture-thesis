@@ -8,8 +8,8 @@ const publicFile = (src: string) => new URL(`../../public${src}`, import.meta.ur
 const digest = (value: string | Buffer) => createHash("sha256").update(value).digest("hex");
 const structure = (svg: string) => svg.replace(/data:image\/(?:png|webp);base64,[A-Za-z0-9+/=]+/g, "RASTER");
 
-describe("prepared closing media", () => {
-  it("prepares exactly three selected assets within separate delivery budgets", () => {
+describe("integrated closing media", () => {
+  it("serves exactly three selected derivatives within separate delivery budgets", () => {
     const selected = manifest.sections
       .filter(({ id }) => id === "materiality" || id === "reflection")
       .flatMap(({ id, assets }) => assets.map((asset) => ({ ...asset, owner: id })))
@@ -21,8 +21,7 @@ describe("prepared closing media", () => {
       const record = provenance.assets.find(({ id }) => id === asset.id)!;
       expect(asset.status).toBe("approved");
       expect(record.section).toBe(asset.owner);
-      // Preparation precedes integration through each owning section pass.
-      expect([record.source, record.output]).toContain(asset.src);
+      expect(asset.src).toBe(record.output);
       expect(record.output).toBe(`/images/${asset.owner}/optimized/${asset.id}.svg`);
       const output = readFileSync(publicFile(record.output));
       expect(output.byteLength).toBeLessThanOrEqual((record.kind === "drawing" ? 2 : 1) * 1024 * 1024);

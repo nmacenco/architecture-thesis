@@ -97,7 +97,7 @@ Final runtime, no-JavaScript, delayed/blocked, keyboard, emulated-touch, and
 responsive evidence is recorded in the [integration review](../reviews/spatial-flow-2026-11-29.md).
 
 
-## Prepared closing media — 2026-11-29
+## Closing media — prepared 2026-11-29, integrated 2026-12-01
 
 The separate [closing provenance](../assets/closing-media.json) records two
 materiality drawings and the reflection night render. Export each owning section
@@ -114,13 +114,29 @@ Chromium decoded all three images and retained the drawings' annotation geometry
 and the night render's framing/lighting. This is a file-size and visual-pilot
 result; no production transfer or mobile-network speed claim is made.
 
-These derivatives are prepared, not yet integrated into the closing manifest
-slots. Current materiality/reflection still serve their original sources and
-have not acquired `LandingImage` failure treatment or new enlargement controls.
+All three closing slots now serve their prepared derivatives through
+`LandingImage`; materiality additionally offers optional native sheet enlargement.
+Closing-media tests require every served source to equal its provenance output,
+preventing oversized originals returning to the manifest. Source/vector hashes,
+selection status, framing, and credit states remain intact.
 Each integration belongs to its own section pass in the
 [closing plan](../plans/landing-page-closing-sections.md). Reflection's original
 remains under `/images/proposal/`; its derivative belongs to
 `/images/reflection/optimized/`. No identity, status, credit, source file, crop,
-or model visibility changes. Prepared-media tests check all three files,
+or model visibility changes. Closing-media tests check all three files,
 budgets, provenance, vector structure, and the cross-directory reflection source
 without relaxing the existing nine-asset spatial-flow regression.
+
+## Measured closing delivery — 2026-12-01
+
+Fresh production Chromium contexts at 320/768/1440×900, JavaScript disabled and
+reduced motion, decoded all three closing derivatives. Per-asset transfer bytes
+(including response overhead) were 377,082 for structure, 238,624 for envelope,
+and 369,800 for the night render: 985,506 combined (0.94 MiB), versus 12,950,973
+bytes (12.35 MiB) for the corresponding originals in the same local setup, about
+92.4% less. On-disk prepared bytes remain 2,180,999 (2.08 MiB); compression and
+response overhead explain why transfer differs. These are scoped local media
+measurements, not whole-page speed or mobile-network benchmarks.
+
+The [closing-flow review](../reviews/closing-flow-2026-12-01.md) records the
+reviewed runtime/static states and remaining human acceptance.

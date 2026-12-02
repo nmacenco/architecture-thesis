@@ -56,10 +56,12 @@ Canonical source for the site's architecture, decisions, and visual system.
 
 ## Reviews
 
+- [Closing-flow review — 2026-12-01](reviews/closing-flow-2026-12-01.md)
 - [Spatial-flow integration review — 2026-11-29](reviews/spatial-flow-2026-11-29.md)
 
 ## Changelog
 
+- [2026-12-02](changelog/2026/2026-12-02.md)
 - [2026-12-01](changelog/2026/2026-12-01.md)
 - [2026-08-04](changelog/2026/2026-08-04.md)
 - [2026-08-05](changelog/2026/2026-08-05.md)

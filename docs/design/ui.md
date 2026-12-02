@@ -35,3 +35,12 @@ static. Proposal keeps its varied image scale and comparative rooms, while the
 existing silos explanation accompanies its sheet. Optional enlargement uses
 native disclosure and contained scrolling, not pinning or a modal. Persistent
 media captions support delayed/failed reading and keep geometry reserved.
+
+The 2026-12-01 closing pass follows proposal with a compact technical ledger and
+complete drawing pair, then two low captioned reservations. Materiality and
+reflection share the light field: reflection's smaller introduction gives the
+complete quote typographic priority before the inward night view. Credits ends
+with a modest title and compact dark attribution register. These content-derived
+hierarchies preserve source order and avoid three successive title/body covers.
+No closing section depends on the global reveal; shared media behavior remains
+separate from composition.

@@ -35,9 +35,11 @@ The scroll coordinator regression tests model Lenis's deferred native-scroll
 reset surviving destruction. Cleanup must stop/reset the instance before
 destroying it, both on reduced-motion changes and unmount.
 
-Closing-media preparation has its own three-asset budget/hash/vector-structure
-checks in `src/content/closing-media.test.ts`. Derivatives may be prepared before
-their owning section integrates them; these checks do not claim the manifest
-already serves the prepared files. The spatial-flow nine-asset regression stays
+Closing-media delivery has its own three-asset budget/hash/vector-structure
+checks in `src/content/closing-media.test.ts`. The owning materiality/reflection
+passes now require every manifest source to equal its prepared derivative, in
+addition to preserving originals and vector hashes. Rendered section regressions
+cover visible pending captions, native enlargement, required/optional media,
+complete quote/source order, and reserved English collections before JavaScript. The spatial-flow nine-asset regression stays
 unchanged and mandatory. `pnpm media:optimize --collection closing --check`
 verifies the separate closing provenance and deterministic outputs.

@@ -101,14 +101,21 @@
   Empty English collections retain media identities without empty headings or
   lists. No pointer interaction, JavaScript, or motion is needed to read proposal.
   The remaining experience-to-proposal background change needs reader review.
-- The materiality section replaces the proposal's image journey with a compact
-  technical register before presenting full-width structural evidence and a
-  smaller envelope detail. Its two approved drawings keep descriptive alternatives; required and optional unsourced diagrams retain stable frames.
+- The materiality section follows proposal with a compact stacked introduction
+  and ruled systems ledger, then acoustics, a full-width structural drawing,
+  and an inward envelope sheet. Both approved drawings retain descriptive
+  alternatives and external captions, with native optional enlargements for
+  narrow-screen detail. Required sustainability and optional acoustics remain
+  distinct caption-led reservations with decorative 16:9 thumbnails; status and
+  description remain visible and are announced once. Missing required drawings
+  retain unavailable frames; absent optional records leave no gap.
 - The physical-model section contributes no markup, spacing, or anchor while
   disabled. The current reading moves directly from materiality to reflection.
-- The reflection section uses a large quote followed by one offset 16:9 night
-  render. The approved image retains a descriptive alternative;
-  the full quote and image are present without motion.
+- The reflection section continues materiality's light field with a smaller
+  introduction, a dominant complete quote, and one inward 16:9 night view. Its
+  optimized source and descriptive caption reuse the failure contract. The
+  section has no reveal opt-in; its source-order conclusion is complete without
+  JavaScript or motion. No approved selection, framing, or credit state changes.
 - Navigation, links, and controls must work with a keyboard and have translated accessible labels.
 - On small screens, the composition becomes a single column and primary navigation is hidden until a functional mobile menu exists.
 - Scroll scenes may reveal, draw, or persist an element only when that motion explains the thesis narrative. The current proposal image sequence has no pin.
@@ -116,8 +123,10 @@
 - The retained image-comparison component is inactive until a real comparison
   pair is defined by the editorial manifest.
 - The credits footer presents attribution and bilingual rights notices before
-  pending PDF/contact labels and the translated back-to-top link. It wraps at
-  320 CSS pixels, provides visible keyboard focus, and does not offer an example
+  pending PDF/contact labels and the translated back-to-top link. Its modest heading and shorter pauses close the narrative; attribution grows
+  from one to two/three columns without changing source order. The review marker
+  wraps and notices retain readable contrast at 320 CSS pixels. It provides
+  visible keyboard focus and does not offer an example
   contact destination or imply ownership of unconfirmed photographs.
 
 The spatial-flow remediation keeps programme and materiality static during

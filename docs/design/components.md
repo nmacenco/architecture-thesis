@@ -11,7 +11,7 @@
   variants so position and background utilities cannot conflict through cascade
   order.
 - **Landing image** (`src/components/landing/landing-image.tsx`): narrow client
-  boundary used by programme/proposal. It owns a stable 16:9 image frame and a
+  boundary used by programme/proposal and integrated closing sections. It owns a stable 16:9 image frame and a
   persistent translated caption. Runtime failure uses the unavailable placeholder;
   native alternatives and captions remain visible without JavaScript. Identical
   visual captions avoid duplicate accessible announcements. Distinct explanations,
@@ -77,18 +77,23 @@
   hall descriptions remain after their comparison. Shared media behavior is
   isolated in `LandingImage`.
 - **Materiality section** (`src/components/landing/materiality-section.tsx`):
-  Server Component for system and acoustic registers, two approved local
-  drawings, and required or optional pending diagram frames.
+  Server Component with a compact technical ledger, two optimized drawing
+  sheets through `LandingImage`, optional native enlargements, and two caption-led
+  pending reservations. Its complete explanation precedes the drawings in source
+  order; decorative thumbnails do not duplicate accessible descriptions.
 - **Physical-model section**
   (`src/components/landing/physical-model-section.tsx`): disabled by the
   manifest and therefore absent from the rendered page. If enabled after image
   review, it reserves meaningful general and optional detail photograph frames.
 - **Reflection section** (`src/components/landing/reflection-section.tsx`):
-  Server Component for the complete closing copy, semantic quote, and one
-  approved night render.
+  static Server Component whose modest introduction yields to the complete
+  quote, followed by one inward optimized night render through `LandingImage`.
+  It continues materiality's light field and opts out of whole-section reveal.
 - **Credits section** (`src/components/landing/credits-section.tsx`): Server
   Component for attribution, rights notices, pending PDF/contact labels, and a
-  translated back-to-top link. It exposes no unapproved destination.
+  translated back-to-top link. A modest heading, wrapping review marker,
+  compact attribution columns and readable notices end reflection's night view.
+  It exposes no unapproved destination.
 - **Landing media-state resolver**
   (`src/components/landing/media-state.ts`): shared pure guard used by extracted
   modules. Only approved project-relative sources are final media; candidate

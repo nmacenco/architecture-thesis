@@ -182,8 +182,8 @@
         "acoustics": "landing.materiality.acoustics"
       },
       "assets": [
-        { "id": "material-structure", "src": "/images/materiality/AXONOMETRIA ESTRUCTURAL.svg", "type": "diagram", "altKey": "landing.materiality.assets.structure.alt", "credit": null, "status": "approved", "required": true },
-        { "id": "material-envelope", "src": "/images/materiality/DETALLE ESCANTILLON.svg", "type": "diagram", "altKey": "landing.materiality.assets.envelope.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "material-structure", "src": "/images/materiality/optimized/material-structure.svg", "type": "diagram", "altKey": "landing.materiality.assets.structure.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "material-envelope", "src": "/images/materiality/optimized/material-envelope.svg", "type": "diagram", "altKey": "landing.materiality.assets.envelope.alt", "credit": null, "status": "approved", "required": true },
         { "id": "material-sustainability", "src": null, "type": "diagram", "altKey": "landing.materiality.assets.sustainability.alt", "credit": null, "status": "pending", "required": true },
         { "id": "material-acoustics", "src": null, "type": "diagram", "altKey": "landing.materiality.assets.acoustics.alt", "credit": null, "status": "pending", "required": false }
       ]
@@ -217,7 +217,7 @@
         "quote": "landing.reflection.quote"
       },
       "assets": [
-        { "id": "reflection-final", "src": "/images/proposal/RENDER ENTRADA NAVE TEATRO NOCHE.svg", "type": "render", "altKey": "landing.reflection.assets.final.alt", "credit": null, "status": "approved", "required": true }
+        { "id": "reflection-final", "src": "/images/reflection/optimized/reflection-final.svg", "type": "render", "altKey": "landing.reflection.assets.final.alt", "credit": null, "status": "approved", "required": true }
       ]
     },
     {

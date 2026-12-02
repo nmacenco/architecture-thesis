@@ -1,6 +1,6 @@
 # Feature: landing-page section modules
 
-> Status: all twelve modules extracted; spatial-flow technical remediation verified; human review pending · Last updated: 2026-11-29
+> Status: all twelve modules extracted; spatial-flow and closing technical passes verified; human review pending · Last updated: 2026-12-02
 
 ## Purpose and source of truth
 
@@ -453,24 +453,35 @@ module adds focused tests in proportion to its data or interaction behavior.
 - **Contract:** `landing.materiality`; all `textKeys`; three required and one
   optional acoustics diagram; no unresolved decision.
 - **Media:** The approved structure and envelope SVGs have `16:9` view boxes
-  and appear as meaningful media. Sustainability remains a required pending diagram; the
-  declared optional acoustics slot remains pending. Both reserve `16:9` frames
-  provisionally. Credits are unconfirmed, and no media receives loading priority.
-- **Composition:** Mobile reads heading, body, systems, acoustics, then diagrams.
-  Desktop keeps that order while turning the systems into a technical register,
-  holding acoustics against an accent rule, and giving the structural drawing
-  full width before an inset envelope detail. This measured evidence releases
-  the proposal's image journey toward reflection's singular night view.
-- **Behavior and semantics:** Labelled `h2` section, definition lists for systems
-  and acoustics, and meaningful figures. The section opts out of the global whole-section reveal. There are no controls
-  or motion-only disclosures; reduced motion and no-JavaScript preserve the complete reading.
+  and now serve the prepared derivatives through `LandingImage`, preserving
+  meaningful alternatives and external captions before JavaScript. Sustainability
+  remains required/pending and acoustics optional/pending; their provisional
+  `16:9` thumbnails are decorative beside visible status and distinct description.
+  Credits are unconfirmed, and no media receives loading priority.
+- **Composition:** Heading, body, systems, acoustics, and manifest-ordered diagrams
+  retain source order. A compact, stacked technical introduction follows proposal's
+  small drawing reservations. Four ruled system rows become label/description
+  rows above 640 pixels; the separate acoustic register gains three columns at
+  768 pixels. The structural sheet spans the evidence field; the envelope steps
+  inward across ten of twelve desktop columns. Two caption-led reservations close
+  the register before reflection. The composition brief/storyboard is recorded in
+  the [closing plan](../plans/landing-page-closing-sections.md).
+- **Behavior and semantics:** Labelled `h2`, semantic definition lists and figures,
+  static entrance, persistent media captions and runtime unavailable treatment.
+  Both approved sheets offer native `details` enlargements with translated names
+  and instructions, focusable scrolling, a 1,280-pixel decorative duplicate and
+  65vh height cap. Closed controls do not hide the complete explanation. Keyboard,
+  emulated touch, no-JavaScript and reduced-motion behavior were reviewed in context;
+  enlargement presence alone does not establish annotation legibility.
 - **States, dependencies, tests, status:** Enabled but excluded from navigation;
-  the two sourced drawings have approved selection status. Empty or malformed locale collections
-  create no empty lists; missing required diagrams keep unavailable space, while
+  the two sourced drawings have approved selection status. Empty or malformed
+  locale collections create no empty lists; missing required diagrams keep unavailable space, while
   an absent optional record creates no gap. Uses the typed manifest accessor,
   shared media state and placeholder, plus fixed diagram IDs. Focused data,
   candidate-path, manifest, locale-parity, and build checks cover the static
-  contract. Browser viewport and diagram-legibility review remains outstanding.
+  contract, plus rendered pending-caption, enlargement, missing/optional-media
+  and English-empty regression tests. Production visual verification is recorded
+  in the closing plan/review; publication and human acceptance remain separate.
 
 ### 10. `physical-model`
 
@@ -504,21 +515,31 @@ module adds focused tests in proportion to its data or interaction behavior.
   registry. With the model disabled, it follows `materiality` directly.
 - **Contract:** `landing.reflection`; all `textKeys`; required `reflection-final`;
   no unresolved decision.
-- **Media:** The approved night render has a `16:9` view box and appears in a
-  `16:9` frame at all widths, with its translated alternative. Credit remains unconfirmed; no loading priority.
-- **Composition:** Mobile orders heading, body, quote, then night render. Desktop
-  retains that order but gives the quote a broad typographic pause before an
-  inward-offset image. This shifts the technical register into a final human
-  statement before the compact attribution footer.
-- **Behavior and semantics:** Labelled `h2` section, semantic blockquote, and
-  meaningful figure. The static reading is complete without JavaScript or
-  motion; no control or hover state is required.
+- **Media:** The approved night-render derivative preserves its `16:9` view box,
+  complete framing, and translated alternative through `LandingImage`. Its
+  descriptive external caption persists during delay/failure and before JavaScript;
+  identical captions are excluded from assistive reading. Credit is unconfirmed
+  and the image has no loading priority.
+- **Composition:** Heading, body, complete quote, then image retain source order.
+  A short top rule continues materiality's light field. The smaller introduction
+  yields typographic priority to the quote; from 768 pixels the quote and image
+  share an inward reading edge. The night view hands the account to a compact
+  text-only credits footer. The closing plan records the brief/storyboard; this
+  quote/image hierarchy is distinct from the ledger/drawings before it.
+- **Behavior and semantics:** Labelled `h2`, semantic blockquote and figure.
+  Whole-section reveal participation is removed. No controls, hover, JavaScript,
+  or motion are required for the complete reading. A missing required source
+  retains a stable decorative frame with visible unavailable status/description;
+  runtime errors reuse the shared media contract without changing selection.
 - **States, dependencies, tests, status:** Enabled but excluded from navigation;
   the required sourced asset has approved selection status. Missing or malformed
   media retains a stable unavailable frame. Uses the typed manifest accessor,
   shared media state and placeholder. Candidate-path, manifest, locale-parity,
-  and build checks cover the static contract. Browser viewport review remains
-  outstanding.
+  and build checks cover the static contract, plus rendered quote/source-order,
+  persistent-caption,
+  unavailable-state and reserved-English regression checks. Production review is
+  recorded in the closing plan/report; editorial and publication acceptance remain
+  separate.
 
 ### 12. `credits`
 
@@ -533,10 +554,13 @@ module adds focused tests in proportion to its data or interaction behavior.
   catalog values; the editorial-review marker remains visible while identities
   and official names await confirmation.
 - **Media:** None. Do not create asset slots outside the manifest.
-- **Composition:** Mobile stacks title, attribution, rights notices, pending
-  action labels, and back-to-top link. Tablet and desktop spread attribution
-  into columns without reordering. The text-only closing counterbalances the
-  reflection image; long names and legal copy wrap within the page width.
+- **Composition:** Mobile stacks a modest title, wrapping review marker, attribution,
+  rights
+  notices, pending action labels, and back-to-top. Attribution uses two columns
+  at 768 pixels and three at 1024 without reordering. Shorter pauses and a
+  quieter title close reflection's quote/night image rather than restarting a
+  cover. Notices use readable 14-pixel text; supporting text has higher contrast.
+  Long names and notices wrap within the page width.
 - **Behavior and semantics:** Page footer, translated labels, labelled back-to-top
   link, and readable copyright paragraphs. The notice reserves rights over texts,
   plans, diagrams, and renders while deliberately excluding a blanket claim over
@@ -545,7 +569,9 @@ module adds focused tests in proportion to its data or interaction behavior.
 - **States, dependencies, tests, status:** Enabled and navigation-included.
   Empty asset list is expected. The back-to-top link has a translated name and
   visible keyboard focus. Manifest, locale-parity, static-page, and build checks
-  cover the current contract; touch and keyboard browser review remains open.
+  cover the current contract. Keyboard production review passed in both locale
+  shapes; Spanish emulated-touch activation passed. Physical devices, full
+  screen-reader and editorial acceptance remain open. See the [closing-flow review](../reviews/closing-flow-2026-12-01.md).
 
 ## Maintenance
 

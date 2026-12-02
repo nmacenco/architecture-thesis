@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
+import { LandingImage } from "@/components/landing/landing-image";
 import { MediaPlaceholder } from "@/components/landing/media-placeholder";
 import {
   canPreviewLandingCandidate,
@@ -22,62 +22,53 @@ export async function ReflectionSection({ section }: ReflectionSectionProps) {
 
   return (
     <section
-      className="overflow-hidden bg-[var(--color-secondary-base)] px-5 py-20 text-white sm:px-8 md:px-[8vw] md:py-28 lg:py-36"
-      data-scroll-scene
+      className="overflow-hidden px-5 pt-4 pb-10 sm:px-8 md:px-[8vw] md:pt-6 md:pb-14"
       id={section.navigation.anchor}
       aria-labelledby="reflection-title"
     >
-      <div className="grid gap-8 md:grid-cols-12 md:gap-x-8 lg:gap-x-[6vw]">
-        <div className="min-w-0 md:col-span-7">
-          <p className="m-0 mb-4 text-[0.65rem] tracking-[0.13em] text-white/75 uppercase">
-            {t(section.textKeys.eyebrow)}
-          </p>
-          <h2
-            className="m-0 max-w-[14ch] text-[clamp(2.75rem,6.5vw,6rem)] leading-[0.96] font-normal tracking-[-0.055em] [overflow-wrap:anywhere]"
-            id="reflection-title"
-          >
-            {t(section.textKeys.title)}
-          </h2>
-        </div>
-        <p className="m-0 min-w-0 max-w-[38rem] text-base leading-[1.7] text-white/85 md:col-span-5 md:self-end sm:text-[1.08rem]">
+      <div className="border-t border-[var(--border-color)] pt-8 md:pt-10">
+        <p className="m-0 mb-4 text-[0.65rem] tracking-[0.13em] text-[var(--text-secondary)] uppercase">
+          {t(section.textKeys.eyebrow)}
+        </p>
+        <h2
+          className="m-0 max-w-[30ch] text-[clamp(1.5rem,2.5vw,2.5rem)] leading-[1.15] font-normal tracking-[-0.03em] [overflow-wrap:anywhere]"
+          id="reflection-title"
+        >
+          {t(section.textKeys.title)}
+        </h2>
+        <p className="mt-5 mb-0 max-w-[44rem] text-base leading-[1.7] text-[var(--text-secondary)]">
           {t(section.textKeys.body)}
         </p>
       </div>
 
-      <blockquote className="mt-20 mb-0 max-w-[64rem] border-l-2 border-white/60 pl-5 font-[Georgia,'Times_New_Roman',serif] text-[clamp(1.9rem,4.5vw,4.5rem)] leading-[1.15] tracking-[-0.045em] [overflow-wrap:anywhere] md:mt-28 md:pl-10">
+      <blockquote className="mt-10 mb-0 max-w-[52rem] font-[Georgia,'Times_New_Roman',serif] text-[clamp(1.9rem,4vw,3.75rem)] leading-[1.2] tracking-[-0.035em] [overflow-wrap:anywhere] md:mt-16 md:ml-[16%]">
         {t(section.textKeys.quote)}
       </blockquote>
 
-      <figure className="relative mt-16 grid aspect-video min-w-0 overflow-hidden bg-[var(--color-terracotta-dark)] md:mt-24 md:ml-[12%]">
+      <figure className="mt-8 mb-0 min-w-0 md:mt-12 md:ml-[16%]" data-asset="reflection-final">
         {(state === "approved" || candidate) && asset?.src ? (
-          <Image
-            className="object-contain"
+          <LandingImage
+            key={asset.src}
             src={asset.src}
             alt={description}
-            aria-describedby={candidate ? "reflection-final-status" : undefined}
-            fill
-            sizes="(max-width: 767px) 100vw, 74vw"
+            sizes="(max-width: 767px) 100vw, 71vw"
+            credit={asset.credit}
+            unavailableLabel={t("landing.media.unavailableLabel")}
+            candidateStatus={candidate ? { id: "reflection-final-status", label: t("landing.media.pendingLabel") } : undefined}
           />
         ) : (
-          <MediaPlaceholder
-            className="h-full w-full"
-            description={description}
-            label={t(state === "unavailable" ? "landing.media.unavailableLabel" : "landing.media.pendingLabel")}
-          />
+          <>
+            <div className="relative grid aspect-video min-w-0 overflow-hidden [&>div]:min-h-0" aria-hidden="true" data-media-frame>
+              <MediaPlaceholder className="h-full w-full" label="" />
+            </div>
+            <figcaption className="mt-2 text-sm leading-[1.6] text-[var(--text-secondary)] [overflow-wrap:anywhere]">
+              <span className="mb-1 block text-[0.65rem] tracking-[0.06em] uppercase">
+                {t(state === "unavailable" ? "landing.media.unavailableLabel" : "landing.media.pendingLabel")}
+              </span>
+              {description}
+            </figcaption>
+          </>
         )}
-        {candidate ? (
-          <figcaption
-            className="absolute right-3 bottom-3 z-[1] bg-[var(--bg-surface)]/95 px-2 py-1 text-[0.61rem] tracking-[0.09em] text-[var(--text-primary)] uppercase"
-            id="reflection-final-status"
-          >
-            {t("landing.media.pendingLabel")}
-          </figcaption>
-        ) : null}
-        {state === "approved" && asset?.credit ? (
-          <figcaption className="absolute right-3 bottom-3 z-[1] bg-[var(--bg-surface)]/95 px-2 py-1 text-[0.61rem] tracking-[0.09em] text-[var(--text-primary)] uppercase">
-            {asset.credit}
-          </figcaption>
-        ) : null}
       </figure>
     </section>
   );
