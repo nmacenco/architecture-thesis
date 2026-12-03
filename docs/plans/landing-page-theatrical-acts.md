@@ -1,0 +1,385 @@
+# Theatrical acts narrative — implementation plan
+
+> Status: **in progress** · 2026-12-03 · Phase 0 delivered (documentation); D1–D9 and the storyboard await agreement; Phases 1–11 not authorized
+
+## Goal
+
+Turn the localized landing (`/es`, `/en`) into one continuous story about the Ex
+Bodega Tomba, told as a play. It follows the
+[story prototype](../prototypes/story/index.html): a curtain, then four acts —
+Memory, Silence, Transformation and Performance — joined by interludes, and an
+epilogue that ends in a playbill (a theatre programme) for the credits. The tone
+of the whole page changes per act: sepia paper, cold grey, warm afternoon, dusk
+and night.
+
+The work is done when:
+
+- Every enabled manifest section belongs to exactly one act, in the approved
+  order.
+- Each act has its composition and scroll scenes on desktop, and a complete
+  linear reading on mobile, short windows, reduced motion and without
+  JavaScript.
+- A persistent act indicator and act index, a skip-curtain control and an
+  opt-in **defense mode** (step scene by scene from the keyboard or a
+  presentation remote) work in the production build.
+- Story media is prepared derivatives within explicit budgets: under 1.5 MiB
+  transferred before the first scroll.
+- The maqueta and 3D slots exist as supported placeholders.
+- The documentation, the ADR and the ship checks are synchronized.
+
+**Out of scope:**
+
+- Approving thesis facts, new working copy, English for publication, image
+  rights or credits.
+- Producing the physical-model photographs or the 3D model.
+- Deployment.
+
+## Status and approval
+
+| Item | State | Source |
+|---|---|---|
+| Section → act mapping (below) | agreed | user, 2026-12-03 ("1 si") |
+| Defense mode | agreed | user, 2026-12-03 ("2 si") |
+| English localization as the last content phase | agreed | user, 2026-12-03 ("3 al final") |
+| Prior spatial-narrative work committed as baseline | done by user | `25bd30b` |
+| Agreed adjustments: act index, skip curtain, shorter curtain, mobile fallbacks, self-hosted fonts, act tones as tokens, single scroll controller, media pipeline, lazy 3D, maqueta sequence | agreed in principle | conversation, 2026-12-03 |
+| Decisions D1–D9 | **awaiting agreement** | this plan |
+| Phase 0 execution | authorized and delivered | user, 2026-12-03 (`/execute-plan fase 0`) |
+| Phases 1–11 | **not authorized** | — |
+
+## Context
+
+- **Contracts:**
+  - [AGENTS.md](../../AGENTS.md)
+  - [overview](../architecture/overview.md)
+  - [content and localization](../architecture/content-and-localization.md)
+  - [data model](../architecture/data-model.md)
+  - [configuration](../architecture/config-env.md)
+  - [testing](../architecture/testing.md)
+  - [visual system](../design/ui.md), [components](../design/components.md), [UX](../design/ux.md)
+- **Current composition:** `src/app/[locale]/page.tsx` renders the manifest
+  sections in this order: hero, concept, site, references, process, programme,
+  experience, proposal, materiality, physical-model (disabled), reflection,
+  credits.
+  - The narrative group `spatial-journey` (programme → experience → proposal)
+    is enhanced by `SpatialNarrative`, per the
+    [2026-12-02 ADR](../decisions/2026-12-02-persistent-spatial-narrative.md)
+    and the [feature doc](../features/spatial-narrative.md).
+- **Motion libraries today:**
+  - `ScrollNarrative` uses GSAP ScrollTrigger and Lenis (generic reveals and
+    plan-path drawing).
+  - `image-comparison.tsx` imports a motion library.
+  - Typography is Georgia/Arial; `globals.css` defines `[data-theme="dark"]`
+    tokens, but there is no theme toggle.
+- **Media today:**
+  - `pnpm media:optimize` prepares SVG derivatives: it recompresses the embedded
+    rasters and keeps the vector annotations
+    ([media delivery](../features/landing-media-delivery.md)).
+  - Originals are Canva-style 1920×1080 sheets, up to 72 MiB each.
+  - There is no runtime image transformation.
+- **The prototype:**
+  - It ships 24 WebP rasters (2.4 MiB) made from those sheets, plus six crops
+    from the history sheets.
+  - It is a review artifact, not a source of approved assets or copy.
+- **Open manifest decisions this work touches:**
+  - `historical-and-area-claims`, `experience-narrative`, `physical-model`,
+    `reference-credits`, `tutor`, `thesis-pdf`, `public-contact`
+  - title/authors/institution/year
+
+### Agreed section → act mapping
+
+| Act (tone) | Content |
+|---|---|
+| Curtain (dark) | `hero` |
+| I · Memory (sepia) | `concept` (body/keywords), `site`, history timeline, same-corner scene |
+| Interlude 1 (dark) | one sentence (working copy, D4) |
+| II · Silence (cold grey) | diagnosis, heritage valuation, conserve/intervene/demolish |
+| Interlude 2 (dark) | `concept` quote |
+| III · Transformation (afternoon) | arc entry and three readings, `references` as "rehearsals", `programme` as container/content, `materiality` |
+| IV · Performance (dusk → night) | `experience`, `proposal` (public space, silos, theatre at night, hall, room billing), `physical-model` and 3D slots |
+| Epilogue (night) | `reflection`, then `credits` as a playbill |
+
+## Decisions awaiting agreement
+
+| ID | Decision | Recommendation |
+|---|---|---|
+| D1 | `process` spans three acts (history, diagnosis, arc) and cannot stay one semantic section. | Add two manifest IDs: `history` (Act I, owns `process-history` and the timeline) and `arc` (Act III, owns `process-arc` and the readings). `process` stays in Act II with its current anchor `#process`. New anchors: `#history`, `#arc`. |
+| D2 | New order: hero, concept, site, history, process, arc, references, programme, materiality, experience, proposal, physical-model, reflection, credits. | Programme and materiality now sit between arc and experience, so the `spatial-journey` group is no longer contiguous. Retire that group and `SpatialNarrative`. Act IV gets its own scenes on the new controller. This supersedes the 2026-12-02 ADR. |
+| D3 | Asset reassignment for the curtain, the night scene and the epilogue. | `hero` borrows `site-historical` as the curtain backdrop (the owner does not change). Add a `proposal-theatre-night` record (same original as `reflection-final`). `reflection` borrows `hero-primary` (general exterior render). Ownership and credit states are preserved by reference. |
+| D4 | New working copy (Spanish only, not approved). | Covers: act titles and intros, two interludes, curtain lines ("presenta", "una obra en cuatro actos"), the night-scene lines (the "20:30 h" time is invented: drop or confirm), playbill labels (Elenco/Dirección/Producción/Escenografía/Libreto), timeline captions. Captions for **1889, demolition and 1996 need author confirmation**; 1885 and 2009 are already in the catalogs. Everything is marked pending in a copy ledger. |
+| D5 | New asset records. | Status `candidate` until the authors approve: six crops from `HISTORIA 1–6` (derivatives of approved sheets), `VISTA ACTUAL 2`, `RENDER VISTA ESQUINA…`, `AXONOMETRIA CONJUNTO NUEVO`, the arc protection/memory diagrams, `RENDER INT SALA EXP 2`. The `RENDER HALL SUBSUELO` sheets exceed the renderer's XML limit; leave them out or re-export them from the source. |
+| D6 | Media format per kind. | Photographs and renders (full-bleed scenes): prepared AVIF + WebP at 800/1600/2400 px, served with `<picture>`, with a tiny inline blur placeholder. Diagrams and drawings: keep the existing SVG-derivative approach so annotations stay crisp. No runtime transformation. Separate collection `story` with its own provenance file and budget. |
+| D7 | Fonts and theme. | Self-host Fraunces and IBM Plex Mono with `next/font/local`, committing the OFL font files, so builds do not need the network. Act tones become semantic tokens. The unused `[data-theme="dark"]` token set is removed rather than kept alongside the tones. |
+| D8 | Motion stack. | One small native controller (scene progress 0–1 as a CSS variable, act/tone observer, reduced-motion gate). Remove GSAP, Lenis and the motion library once nothing imports them (native scrolling, no smooth-scroll hijack). Plan-path drawing is re-expressed with the controller or dropped where the new composition no longer uses it. |
+| D9 | Defense mode and 3D runtime. | Defense mode is opt-in through a visible toggle. When it is on, ←/→, PageUp/PageDown (most presentation remotes) and Home/End move between the scene stops declared in the manifest, Esc exits, and fullscreen is optional. Space and ordinary scrolling are never taken over. 3D: choose the runtime once a model exists (`<model-viewer>` web component, or a dynamically imported three.js + GLTFLoader + Meshopt). The budget is set now: ≤ 8 MiB glTF, loaded only after the visitor clicks, with a poster image. |
+
+## Phases
+
+The acts are built in story order so each one can be reviewed early in a browser.
+Phases 3–7 use `build-landing-section` with one manifest ID per step, followed
+by `audit-landing-flow` over the act and its boundaries.
+
+### Phase 0 — Contracts, storyboard and copy ledger (documentation only)
+
+Purpose: fix the structure, the scene inventory and the pending copy before any
+code changes.
+
+- [x] Write an ADR: [2026-12-03 theatrical acts narrative](../decisions/2026-12-03-theatrical-acts-narrative.md), status proposed. It
+      supersedes the 2026-12-02 persistent spatial narrative ADR, extends the
+      2026-10-26 one, and records D1–D9 with their alternatives.
+- [x] Write [`docs/features/theatrical-narrative.md`](../features/theatrical-narrative.md) (status: planned): acts,
+      tones, chrome, scenes, defense mode, fallbacks, media and budgets.
+- [x] Write the [storyboard and copy ledger](landing-page-theatrical-acts-storyboard.md). Per
+      scene: owning section ID, media references `{sectionId, assetId}`, catalog
+      keys, scroll length, desktop/mobile/reduced-motion states, defense-mode
+      stop. It also holds the Spanish working-copy ledger with pending markers.
+- [x] List the new unresolved decisions in the storyboard; they are added to
+      the manifest in Phase 1: timeline captions, act/interlude copy, playbill vocabulary, new
+      candidate assets.
+- [x] Link the documents from `docs/README.md`, including the story prototype,
+      and add a changelog entry.
+
+Acceptance: links resolve (verified 2026-12-03), and the user agrees on the
+storyboard and D1–D9 (**pending**). Checks: link and structure validation only;
+the application is unchanged.
+
+### Phase 1 — Structure, tones, chrome and the controller
+
+Purpose: the new order and the act frame working across the existing modules,
+for early observable feedback. Section compositions stay as they are.
+
+- [ ] `content/landing-page.json`:
+  - [ ] add the `history` and `arc` sections (D1), reorder (D2) and remove the
+        `spatial-journey` group;
+  - [ ] add top-level `acts`: `id`, `toneId`, `labelKey`, `introKey?`,
+        ordered `sectionIds`;
+  - [ ] add `interludes`: `id`, `afterSectionId`, `textKey`;
+  - [ ] add the new unresolved decisions.
+- [ ] Update the `src/content/landing-page.ts` types and tests. Each enabled
+      section belongs to exactly one act; act order matches section order;
+      every key resolves in both catalogs; interludes point to enabled sections.
+- [ ] Move `steps`/`history` and `arcPrinciples` catalog keys under the new
+      sections. Keep `es`/`en` parity, with English reserved as pending.
+- [ ] Add `src/components/story/`:
+  - [ ] the pure progress/act helpers (tested);
+  - [ ] `StoryController` (client: one rAF, IntersectionObserver for the active
+        act and tone, `--p` for `[data-scene]`, reduced-motion and size gates,
+        full cleanup);
+  - [ ] `ActChrome` (act label, 1885→2026 progress, act index dialog,
+        skip-curtain link);
+  - [ ] `Interlude`.
+- [ ] Add tone tokens and self-hosted fonts in `src/app/globals.css` and the
+      layout (D7).
+- [ ] Remove `ScrollNarrative`, `SpatialNarrative` and their data/controller
+      along with their tests. Keep `NarrativeBeats` only if a later phase uses
+      it.
+- [ ] Remove GSAP, Lenis and the motion library if nothing imports them (D8).
+
+Affected contracts:
+
+- manifest order, visibility and navigation anchors;
+- catalog parity;
+- media identity (no status changes);
+- component boundaries (Server Components by default, a narrow client
+  controller);
+- dependencies (`config-env.md`).
+
+Risks: broken anchors (`#programme` and others still resolve, but in a new
+order) and deleting the spatial-narrative regressions. Both are intentional and
+recorded in the ADR.
+
+Acceptance:
+
+- The production build shows all sections in the new order.
+- The act label and the tone change at each act boundary.
+- The index jumps to each act.
+- Reduced motion and JavaScript-off show a complete static reading.
+
+Docs: data model, content and localization, overview, config-env, components,
+UX, feature, changelog.
+
+### Phase 2 — Story media collection
+
+Purpose: lightweight, traceable derivatives for every scene before the acts use
+them.
+
+- [ ] Extend `scripts/optimize-landing-media.mjs` with `--collection story`:
+  - [ ] raster kinds produce AVIF + WebP at 800/1600/2400 plus a blur data URI;
+  - [ ] drawing kinds reuse the SVG-derivative path;
+  - [ ] history crops use declared crop boxes;
+  - [ ] `--check` is deterministic.
+- [ ] Add a provenance record `docs/assets/story-media.json` (hashes, sizes,
+      crops, settings) and the budgets:
+  - render ≤ 350 KiB at 1600 px;
+  - drawing ≤ 2 MiB;
+  - curtain path (the HTML document, fonts, JS and the curtain image) ≤ 1.5 MiB
+    transferred.
+- [ ] Add the new asset records as `candidate` (D5). The approved ones keep
+      their status. No originals are modified.
+- [ ] Add a `StoryImage` server component (`<picture>`, intrinsic ratio,
+      persistent caption, failure state). It reuses `LandingImage` semantics
+      where they apply.
+
+Acceptance: `pnpm media:optimize --collection story --check` passes; the budget
+and provenance tests pass; the existing spatial and closing collections are
+unchanged. Docs: media delivery, config-env, testing.
+
+### Phase 3 — Curtain and Act I · Memory
+
+Purpose: the scenes with the most impact, validated first on the real
+projector or screen.
+
+- [ ] `build-landing-section hero`: the curtain. Shorter than the prototype
+      (about 1.5 viewports). Title scrims for contrast, a skip link, a
+      static fallback showing the open curtain and the title.
+- [ ] `build-landing-section concept`: the Act I intro (title, body, keywords).
+      The quote moves to Interlude 2.
+- [ ] `build-landing-section site`: map, conditions, facts (verification
+      markers preserved), current-state photographs.
+- [ ] `build-landing-section history`:
+  - [ ] a horizontal timeline pinned by sticky positioning on desktop, vertical
+        on mobile and with reduced motion;
+  - [ ] the large year follows the active step;
+  - [ ] captions stay marked as pending until D4 is resolved;
+  - [ ] the same-corner scene ends the section: `site-historical` revealed into
+        the corner render, scroll-linked with a static side-by-side fallback.
+- [ ] `audit-landing-flow` over hero → concept → site → history → Interlude 1.
+
+Acceptance: production-browser evidence at 1440×900, a projector-like
+1920×1080, 1024×700, 390×844 and with reduced motion. The keyboard reaches
+every control, and there is no horizontal overflow on mobile.
+
+### Phase 4 — Interludes and Act II · Silence
+
+- [ ] Interlude 1 (D4 copy) and Interlude 2 (concept quote): words light up
+      with scroll; the whole text is visible with reduced motion and to screen
+      readers (no per-word announcements).
+- [ ] `build-landing-section process`: a full-bleed current-state image, the
+      four pathology families, and a conserve/intervene/demolish selector
+      (native buttons with `aria-pressed`, each paired with its diagram).
+- [ ] `audit-landing-flow` over history → Interlude 1 → process → Interlude 2 →
+      arc.
+
+### Phase 5 — Act III · Transformation
+
+- [ ] `build-landing-section arc`: the arch-shaped mask grows into the theatre
+      entrance (CSS mask, with a static framed image as fallback), then the
+      three readings (structure, protection, memory) with a sticky diagram.
+- [ ] `build-landing-section references`: three "rehearsals" in theatrical
+      language. The `reference-credits` decision stays visible.
+- [ ] `build-landing-section programme`: container/content before/after (an
+      accessible native range input) comparing `site-aerial` with the new
+      axonometry, plus the premises and uses already in the catalog.
+- [ ] `build-landing-section materiality`: structure/envelope/roof/energy and
+      acoustic systems, with the pending reservations kept.
+- [ ] `audit-landing-flow` over arc → references → programme → materiality →
+      experience.
+
+### Phase 6 — Act IV · Performance
+
+- [ ] `build-landing-section experience`: users and the meeting of routes. The
+      circulation diagram stays reserved (`experience-narrative` stays open).
+- [ ] `build-landing-section proposal`:
+  - [ ] public space and silos;
+  - [ ] "lights on": the night render brightens with scroll (static lit state
+        with reduced motion);
+  - [ ] the hall;
+  - [ ] room billing with the spotlight on fine pointers only, already lit on
+        touch, with reduced motion and for assistive technology;
+  - [ ] pending technical drawings as captioned reservations.
+- [ ] `build-landing-section physical-model`: keep it disabled until photos are
+      approved, or enable it with supported placeholders. This is the user's
+      choice under `physical-model`.
+- [ ] Add a 3D slot (new disabled section, `digital-model`): poster, budget
+      text, a disabled load control until a model exists (D9).
+- [ ] `audit-landing-flow` over materiality → experience → proposal →
+      physical-model → reflection.
+
+### Phase 7 — Epilogue and playbill
+
+- [ ] `build-landing-section reflection`: the quote over the general render
+      (D3).
+- [ ] `build-landing-section credits`: the playbill. A semantic `dl` with the
+      cast, production and scenography labels; the facts with their
+      verification markers; the copyright and rights notices; the pending
+      tutor/PDF/contact items stay visible. Ends with "Fin." (D4).
+- [ ] `audit-landing-flow` over the complete landing.
+
+### Phase 8 — Defense mode
+
+- [ ] Each scene stop comes from the storyboard as a `data-stop` marker. A pure
+      helper resolves the next and previous stop from the current scroll
+      position, and is tested in both directions and at the ends.
+- [ ] A toggle in the chrome turns defense mode on. When on: key handlers (D9),
+      a stop counter, optional fullscreen, and focus moves to each stop's
+      heading for screen readers. When off: no key is taken over.
+- [ ] Live changes to reduced motion and resizing are handled, and listeners
+      are cleaned up.
+
+Acceptance: a recorded run-through with a presentation remote or emulated
+PageDown events at 1920×1080. Esc restores normal reading.
+
+### Phase 9 — Physical model and 3D (blocked on material)
+
+- [ ] When the photos arrive: approve the assets, prepare the derivatives,
+      build a scroll-scrubbed approach sequence with a linear gallery fallback,
+      and enable `physical-model`.
+- [ ] When the 3D model arrives: choose the runtime (D9), compress it with
+      `gltf-transform` (Meshopt/Draco, textures in WebP or KTX2), load it with a
+      dynamic import only after the click, provide a poster and a keyboard
+      orbit, and measure memory on a mid-range laptop.
+
+### Phase 10 — English localization
+
+- [ ] Translate every new and moved key, plus the alternatives. Parity and
+      correspondence tests pass. Localization status stays `pending` until the
+      English is approved for publication.
+
+### Phase 11 — Hardening and review
+
+- [ ] Performance:
+  - [ ] measure the curtain-path transfer against the 1.5 MiB budget;
+  - [ ] Lighthouse on `/es` and `/en`;
+  - [ ] scroll smoothness on a mid-range laptop.
+- [ ] Accessibility:
+  - [ ] landmarks, headings and keyboard reach;
+  - [ ] a screen-reader pass;
+  - [ ] contrast in every tone;
+  - [ ] reduced motion.
+- [ ] Physical devices: phone, tablet and projector.
+- [ ] Optional: screenshot smoke checks with a pinned `playwright-core` as a
+      dev dependency. This needs the user's agreement and goes in config-env
+      and testing.
+- [ ] Write the review `docs/reviews/theatrical-narrative-<date>.md`.
+
+## Required checks (every code phase)
+
+`pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm test:coverage`, `pnpm build`,
+plus `pnpm media:optimize --collection story --check` from Phase 2 onward.
+Every phase also needs production-browser evidence for the visual states it
+affects. Passing automation does not close visual or editorial acceptance.
+
+## Remaining acceptance (not implementation tasks)
+
+- **Editorial:**
+  - D4 working copy, including the 1889, demolition and 1996 captions;
+  - whether the theatrical vocabulary suits a thesis jury;
+  - the official title, authors, institution and year.
+- **Assets:**
+  - approval of the D5 candidates;
+  - the physical-model photographs;
+  - the 3D model;
+  - the circulation diagram;
+  - the pending technical drawings.
+- **Rights and credits:** precedent images (`reference-credits`), tutor,
+  contact, thesis PDF.
+- **Visual:** reader review of each act, and review on a real projector.
+- **Translation:** English approved for publication.
+
+## Next step
+
+Review the [storyboard](landing-page-theatrical-acts-storyboard.md) and the
+[ADR](../decisions/2026-12-03-theatrical-acts-narrative.md), then agree on (or
+adjust) D1–D9 and the Phase 1 open points: `site-current` placement and whether
+the model slots are visible. Once agreed, the ADR becomes accepted and Phase 1
+can be authorized.

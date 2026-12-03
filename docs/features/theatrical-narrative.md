@@ -1,0 +1,107 @@
+# Feature: theatrical acts narrative
+
+> Status: **planned**, not implemented · 2026-12-03 · decision:
+> [theatrical acts ADR](../decisions/2026-12-03-theatrical-acts-narrative.md) (proposed) ·
+> plan: [implementation plan](../plans/landing-page-theatrical-acts.md) ·
+> scenes: [storyboard and copy ledger](../plans/landing-page-theatrical-acts-storyboard.md)
+
+This document describes the target behavior. Until implementation phases are
+delivered, the current landing behavior is described by
+[landing sections](landing-page-sections.md) and the
+[persistent spatial narrative](spatial-narrative.md).
+
+## Purpose
+
+The landing tells the thesis — the reuse of the Ex Bodega Tomba as the Centro
+de Artes Escénicas Tomba — as a play. Its form matches its argument: it moves
+from memory (sepia, daylight) to performance (terracotta, night), and the
+existing container receives new content.
+
+## Structure
+
+The manifest declares `acts` and `interludes`. Each enabled section belongs to
+exactly one act, and act order follows section order.
+
+| Act | Tone token | Sections |
+|---|---|---|
+| Curtain | `dark` | `hero` |
+| I · Memory | `memory` | `concept`, `site`, `history` |
+| Interlude 1 | `dark` | — |
+| II · Silence | `silence` | `process` |
+| Interlude 2 | `dark` | — |
+| III · Transformation | `afternoon` | `arc`, `references`, `programme`, `materiality` |
+| IV · Performance | `dusk`, `night` | `experience`, `proposal`, `physical-model`, `digital-model` |
+| Epilogue | `night` | `reflection`, `credits` |
+
+`physical-model` and `digital-model` stay disabled until their material exists
+or the user decides to show the reservations.
+
+## Behavior
+
+- **Tones.** The active act sets semantic color tokens on the page, so
+  background and text change gradually at act boundaries. Contrast holds in
+  every tone.
+- **Chrome.** A persistent act label and a 1885 → 2026 progress line (decorative
+  and hidden from assistive technology). There is also an index of acts (a
+  native dialog or disclosure, operable by keyboard) and a skip-curtain link
+  that is the first focusable element.
+- **Scenes.** Elements marked `data-scene` receive a 0–1 progress value from one
+  native controller. CSS turns that value into each scene's motion (curtain
+  opening, timeline translation, the same-corner reveal, the arch mask, lights
+  on).
+- **Interludes.** A single sentence between acts. Its words light up with
+  scroll, but the whole sentence is always in the DOM and announced once.
+- **Defense mode.** Off by default and turned on by a visible toggle. While it
+  is on:
+  - ←/→ and PageUp/PageDown (presentation remotes) and Home/End move between
+    declared scene stops;
+  - focus moves to each stop's heading;
+  - a stop counter is shown and fullscreen is optional;
+  - Esc exits.
+  Space and ordinary scrolling are never taken over.
+- **Media.**
+  - Photographs and renders come from the prepared `story` collection
+    (AVIF/WebP at three widths, with a blur placeholder).
+  - Drawings stay SVG derivatives.
+  - Only the curtain image loads eagerly, and the curtain path has a budget of
+    1.5 MiB or less.
+  - The 3D model, when one exists, loads only on request.
+
+## Fallbacks
+
+The following give the complete linear reading, with the final visual state of
+every scene and no scroll-linked motion:
+
+- JavaScript disabled;
+- reduced motion;
+- viewports narrower than 1024 px or shorter than 700 px;
+- unsupported APIs;
+- failed media.
+
+On mobile the horizontal timeline becomes vertical. Hover-only effects have lit
+defaults. Live changes to preferences or viewport size clean up and restore the
+correct mode.
+
+## Content and asset ownership
+
+Sections keep ownership of their catalog keys and asset records. Cross-act use
+of an asset is a reference that leaves its status and credit unchanged. New
+working copy and candidate assets are tracked in the storyboard ledger and in
+the manifest's unresolved decisions. They are not approved by implementation.
+English follows in a final localization phase.
+
+## Checks and acceptance
+
+The planned automated checks cover:
+
+- the act/section mapping;
+- interlude references;
+- catalog parity and correspondence;
+- scene-progress and defense-stop helpers (both directions and the ends);
+- controller cleanup;
+- story media budgets and provenance (`pnpm media:optimize --collection story --check`).
+
+Visual acceptance needs production-browser evidence for each act and boundary:
+desktop, projector (1920×1080), short desktop, mobile, reduced motion, no
+JavaScript, keyboard and failed media. Editorial, rights and translation
+approval remain separate.

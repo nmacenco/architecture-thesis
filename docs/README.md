@@ -13,6 +13,7 @@ Canonical source for the site's architecture, decisions, and visual system.
 
 ## Features
 
+- [Theatrical acts narrative (planned)](features/theatrical-narrative.md)
 - [Persistent spatial narrative](features/spatial-narrative.md)
 - [Agent planning, execution and staged review](features/agent-workflows.md)
 - [Editorial landing page](features/architecture-thesis-landing.md)
@@ -30,6 +31,7 @@ Canonical source for the site's architecture, decisions, and visual system.
 
 ## Decisions
 
+- [2026-12-03 Theatrical acts narrative (proposed)](decisions/2026-12-03-theatrical-acts-narrative.md)
 - [2026-12-02 Persistent spatial narrative](decisions/2026-12-02-persistent-spatial-narrative.md)
 - [2026-08-03 Local content without a database](decisions/2026-08-03-local-content-no-database.md)
 - [2026-08-04 Locale prefix routing](decisions/2026-08-04-locale-prefix-routing.md)
@@ -51,6 +53,9 @@ Canonical source for the site's architecture, decisions, and visual system.
 - [Landing page spatial flow prototype](plans/landing-page-spatial-flow-prototype.md)
 - [Spatial narrative — persistent evidence implementation plan](plans/landing-page-spatial-narrative-persistence.md)
 - [Spatial narrative storyboard and working copy](plans/landing-page-spatial-narrative-storyboard.md)
+- [Theatrical acts narrative — implementation plan](plans/landing-page-theatrical-acts.md)
+- [Theatrical acts — storyboard and copy ledger](plans/landing-page-theatrical-acts-storyboard.md)
+- [Theatrical story review prototype](prototypes/story/index.html)
 - [Spatial flow post-audit remediation sequence](plans/landing-page-spatial-flow-prototype.md#post-audit-remediation-sequence-2026-11-28)
 - [Closing sections — materiality, reflection, and credits](plans/landing-page-closing-sections.md)
 - [Spatial flow storyboard and experiment disposition](plans/landing-page-spatial-flow-storyboard.md)
