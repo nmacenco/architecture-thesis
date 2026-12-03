@@ -140,3 +140,17 @@ measurements, not whole-page speed or mobile-network benchmarks.
 
 The [closing-flow review](../reviews/closing-flow-2026-12-01.md) records the
 reviewed runtime/static states and remaining human acceptance.
+
+## Spatial narrative projections — 2026-12-02
+
+The same nine served programme/proposal derivatives also feed the decorative
+shared stage through explicit owner/asset references. No new file or inventory
+entry is created and neither budget collection changes. Canonical figures remain
+server-rendered; the stage prepares only selected evidence and waits for decode.
+Loading/failure never pairs previous evidence with a new explanation or changes
+approval. Native alternatives and captions remain in the linear reading; media
+load failure tears down the group enhancement. Duplicate projection URLs use the
+same cacheable derivative. The
+[spatial review](../reviews/spatial-narrative-2026-12-03.md) recorded nine unique
+existing URLs and 3,804,751 transferred bytes in one fresh local traversal;
+compression/headers differ from on-disk bytes. This is not a full-page benchmark.

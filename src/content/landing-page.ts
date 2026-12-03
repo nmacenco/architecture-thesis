@@ -28,6 +28,14 @@ export type LandingAsset = {
   required: boolean;
 };
 
+export type NarrativeMediaReference = { sectionId: LandingSectionId; assetId: string };
+export type NarrativeBeatDescriptor = {
+  id: string;
+  textKey: string;
+  media: NarrativeMediaReference[];
+  focusAssetId?: string;
+};
+
 export type LandingSection = {
   id: LandingSectionId;
   name: string;
@@ -40,6 +48,7 @@ export type LandingSection = {
   };
   textKeys: Record<string, string>;
   assets: LandingAsset[];
+  narrative?: { beats: NarrativeBeatDescriptor[] };
 };
 
 export type LandingUnresolvedDecision = {

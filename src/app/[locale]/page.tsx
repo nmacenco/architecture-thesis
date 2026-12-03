@@ -1,3 +1,6 @@
+import { SpatialNarrative } from "@/components/landing/spatial-narrative";
+import { getNarrativeBeats, getNarrativeGroupSections } from "@/components/landing/spatial-narrative-data";
+import type { LandingSection } from "@/content/landing-page";
 import { Menu } from "lucide-react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { landingSectionRegistry } from "@/components/landing/section-registry";
@@ -38,6 +41,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const reflectionSection = getLandingSection("reflection");
   const creditsSection = getLandingSection("credits");
   const creditsDecisions = getUnresolvedDecisionsForSection("credits");
+  const storyGroup = landingPageManifest.narrativeGroups.find(group => group.id === "spatial-journey");
+  const storySections = getNarrativeGroupSections(storyGroup?.sectionIds ?? [], landingPageManifest.sections as unknown as LandingSection[]);
+  const storyBeats = storySections.flatMap(section => getNarrativeBeats(section, landingPageManifest.sections as unknown as LandingSection[], key => t.raw(key)));
   const HeroModule = landingSectionRegistry.hero;
   const ConceptModule = landingSectionRegistry.concept;
   const SiteModule = landingSectionRegistry.site;
@@ -86,20 +92,11 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
       <ProcessModule section={processSection} />
 
-      <ProgrammeModule
-        section={programmeSection}
-        hasUnresolvedDecisions={programmeDecisions.length > 0}
-      />
-
-      <ExperienceModule
-        section={experienceSection}
-        hasUnresolvedDecisions={experienceDecisions.length > 0}
-      />
-
-      <ProposalModule
-        section={proposalSection}
-        hasUnresolvedDecisions={proposalDecisions.length > 0}
-      />
+      <SpatialNarrative beats={storyBeats} label={t("landing.spatial.stageLabel")} loadingLabel={t("landing.spatial.loadingLabel")}>
+        <ProgrammeModule section={programmeSection} hasUnresolvedDecisions={programmeDecisions.length > 0} />
+        <ExperienceModule section={experienceSection} hasUnresolvedDecisions={experienceDecisions.length > 0} />
+        <ProposalModule section={proposalSection} hasUnresolvedDecisions={proposalDecisions.length > 0} />
+      </SpatialNarrative>
 
       <MaterialityModule section={materialitySection} />
 

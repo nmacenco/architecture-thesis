@@ -22,14 +22,16 @@ const render = async () => renderToStaticMarkup(await ProposalSection({
 }));
 
 describe("proposal reading regression", () => {
-  it("places the intact silos explanation next to its diagram exactly once", async () => {
+  it("keeps three distinct silos steps with one meaningful canonical drawing", async () => {
     locale = "es";
     const html = await render();
-    const explanation = es.landing.proposal.spaces[3].description;
-    expect(html.indexOf(explanation)).toBeGreaterThan(html.indexOf('data-asset="proposal-silos"'));
-    expect(html.indexOf(explanation)).toBeLessThan(html.indexOf('data-asset="proposal-theatre-exterior"'));
-    for (const { description } of es.landing.proposal.spaces) {
-      expect(html.split(description)).toHaveLength(2);
+    for (const key of ["silosSound", "silosImmersion", "silosMicrotheatres"] as const) {
+      expect(html).toContain(es.landing.proposal.narrative[key].body);
+    }
+    expect(html.match(/data-asset="proposal-silos"/g)).toHaveLength(1);
+    expect(html.indexOf('data-narrative-step="proposal:silos-sound"')).toBeLessThan(html.indexOf('data-narrative-step="proposal:silos-microtheatres"'));
+    for (const id of ["proposal-italian-hall", "proposal-circular-hall", "proposal-experimental-hall"]) {
+      expect(html.split(`data-asset="${id}"`)).toHaveLength(2);
     }
     expect(html).toContain("<details");
     expect(html).toContain(es.landing.media.enlargeDiagramLabel);
@@ -38,12 +40,13 @@ describe("proposal reading regression", () => {
     expect(html).toContain('alt=""');
   });
 
-  it("keeps English reserved descriptions empty without removing the diagram control", async () => {
+  it("provides bounded English working steps while legacy collections stay reserved", async () => {
     locale = "en";
     const html = await render();
-    expect(html).not.toContain("<dl");
+    expect(en.landing.proposal.spaces).toEqual([]);
+    expect(html).toContain(en.landing.proposal.narrative.silosSound.body);
     expect(html).toContain(en.landing.media.enlargeDiagramLabel);
-    expect(html).not.toContain(es.landing.proposal.spaces[3].description);
+    expect(html).not.toContain(es.landing.proposal.narrative.silosSound.body);
     expect(html).toContain('data-asset="proposal-silos"');
   });
 

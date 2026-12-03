@@ -20,8 +20,11 @@ experience circulation diagram, proposal technical drawings, and materiality
 diagrams without sources remain placeholders. The physical-model photographs
 have no source and its section remains disabled.
 
-The context scene uses a local SVG map. The current proposal is a static image
-sequence with no pin or synthetic comparison. All scenes retain a readable
+The context scene uses a local SVG map. The programme/experience/proposal passage has a scoped
+[persistent spatial narrative](spatial-narrative.md): explanatory paragraphs scroll
+beside one native sticky visual field on suitable desktop viewports. Its complete
+linear reading remains the default without JavaScript, in reduced motion or on
+small/short viewports. There is no synthetic before/after comparison. All scenes retain a readable
 static state when reduced motion is requested.
 
 ## i18n and accessibility

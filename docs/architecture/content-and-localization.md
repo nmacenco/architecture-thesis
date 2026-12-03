@@ -9,3 +9,10 @@ Current content is local: short copy, cards, context facts, credits, and labels 
 The manifest records assets as `pending`, `candidate`, `approved`, or `unavailable`. Pending and unavailable assets have no source path. Only approved project-relative paths may be rendered as final media. A bounded module may expose a project-relative candidate as an editorial preview when the composition requires review, but it must keep the candidate status and show a persistent translated pending treatment. A grouped treatment is valid only when every preview remains unambiguously associated with it visually and accessibly; candidate media is not publication-ready. The 29 currently sourced images have approved selection status; approval does not establish authorship, image usage rights, or final credits, which remain separate editorial decisions.
 
 If the project later requires remote editing, users, or persistence, first define a repository interface. Supabase and Drizzle can then be introduced behind that boundary without coupling the UI to database queries.
+
+The spatial narrative adds bounded working English title/body steps and meaningful
+English alternatives for its nine existing media, alongside restructured Spanish
+steps. Spanish remains in editorial review and English remains pending; these
+drafts do not approve publication translation. Legacy reserved collections remain
+supported. Narrative ID/media/copy correspondence is tested explicitly in addition
+to catalog key parity, because parity treats arrays as leaf values.

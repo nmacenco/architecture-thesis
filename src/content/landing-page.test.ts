@@ -1,3 +1,5 @@
+import type { LandingSection } from "./landing-page";
+import { getNarrativeGroupSections } from "../components/landing/spatial-narrative-data";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 
@@ -177,6 +179,37 @@ describe("landing-page content manifest", () => {
         }
       }
     }
+  });
+
+  it("validates narrative ownership, stable beat IDs and copy in both locales", () => {
+    const sections = manifest.sections as unknown as LandingSection[];
+    const allIds: string[] = [];
+    for (const section of sections) {
+      for (const beat of section.narrative?.beats ?? []) {
+        expect(beat.id).toMatch(/^[a-z0-9]+(?:-[a-z0-9]+)*$/);
+        allIds.push(`${section.id}:${beat.id}`);
+        expect(beat.textKey.startsWith(`${section.translationKey}.narrative.`)).toBe(true);
+        for (const catalog of [spanish, english]) {
+          const copy = getValue(catalog, beat.textKey) as Record<string, unknown>;
+          expect(typeof copy.title).toBe("string");
+          expect(typeof copy.body).toBe("string");
+          expect(String(copy.title).trim()).not.toBe("");
+          expect(String(copy.body).trim()).not.toBe("");
+        }
+        expect(beat.media.length).toBeGreaterThan(0);
+        for (const ref of beat.media) {
+          const owner = sections.find(candidate => candidate.id === ref.sectionId);
+          expect(owner?.enabled).toBe(true);
+          expect(owner?.assets.some(asset => asset.id === ref.assetId)).toBe(true);
+        }
+        if (beat.focusAssetId) expect(beat.media.some(ref => ref.assetId === beat.focusAssetId)).toBe(true);
+      }
+    }
+    expect(new Set(allIds).size).toBe(allIds.length);
+    expect(manifest.narrativeGroups).toHaveLength(1);
+    const group = manifest.narrativeGroups[0];
+    expect(group.id).toBe("spatial-journey");
+    expect(getNarrativeGroupSections(group.sectionIds, sections).map(section => section.id)).toEqual(["programme", "experience", "proposal"]);
   });
 
   it("records unresolved decisions against known sections", () => {

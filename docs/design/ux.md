@@ -61,46 +61,31 @@
   diagram identity without creating empty text landmarks. The module has no
   input or motion dependency, so the complete reading is unchanged with reduced
   motion or without JavaScript.
-- The programme section preserves heading, body, premises, buildings, pending
-  area facts, masterplan, and axonometry in semantic order. Its mobile register
-  expands into a building ledger beside a quantitative datum on larger screens,
-  then closes with accepted `16:9` drawing sheets without cropping their content.
-  The axonometry is the final evidence anchor, with short bottom spacing leading
-  into experience's aligned introduction.
-  Empty localized collections do not create empty landmarks, missing required
-  media retains stable space, and unverified areas remain explicitly marked for
-  editorial review. It has no input or motion dependency, so reduced motion and
-  no-JavaScript reading remain complete.
-- The experience section retains heading, editorial marker, body, user groups,
-  ordered conceptual stops, and circulation figure in source order. It continues
-  programme's white field and inset axonometry edge. Urban thresholds have a
-  compact opening cadence, Silos and Nave Teatro receive larger type, and Hall
-  and Salas close as a smaller pair. Mobile stacks thresholds and buildings;
-  desktop opens them into three and two columns respectively. No visual
-  connector, user assignment, distance, or verified adjacency is implied.
-  Pending/unavailable circulation uses a 7.5rem-wide 16:9 thumbnail beside the
-  existing translated description, up to 36rem overall. Its thumbnail is hidden
-  from assistive reading and the caption announces both status and alternative.
-  An approved source would instead receive a contained 16:9 frame up to 30rem;
-  no current diagram supports reviewing that future media. The provisional
-  account remains marked for editorial review. This section opts out of global
-  reveal motion and needs no pointer, JavaScript, or animation to read completely.
-- The proposal section extends those stops into seven source-matched 16:9
-  approved images with descriptive alternatives, adjacent silos explanation, and
-  three technical-drawing slots. A short entry follows the pending circulation
-  frame. Below 640 pixels the public-space and theatre views reach the viewport
-  edges; silos remain fully contained and the hall steps inward. The three
-  performance rooms read in compact label/image rows below 768 pixels and equal
-  columns above it, preserving heading-before-image DOM order. This shared
-  geometry supports comparison, not a physical itinerary. Desktop public space
-  inherits the preceding reading edge, the silos sheet starts at the left margin,
-  and the hall returns inward after the full-width theatre view. The intact silos
-  pair follows its sheet; the three hall descriptions follow the scene sequence. Three small 16:9 technical reservations retain their
-  individual pending states and show their existing translated alternatives as
-  captions; they stack until 1280 pixels, then share a row toward materiality.
-  Empty English collections retain media identities without empty headings or
-  lists. No pointer interaction, JavaScript, or motion is needed to read proposal.
-  The remaining experience-to-proposal background change needs reader review.
+- Programme, experience and proposal form one light reading field with native
+  semantic section anchors. Programme moves from four premises to the masterplan
+  and three grouped-use beats; six uses remain represented. Its two area values
+  are visibly unverified. Experience introduces five groups and seven conceptual
+  names while explicitly reserving differentiated circulation. Proposal moves
+  through public space, three supported silos uses, theatre/hall and three room
+  distinctions, then the pending technical figures.
+- The complete linear reading pairs each owning figure with its explanation,
+  retains all nine meaningful images and distinct pending captions, and does
+  not require opening the optional silos enlargement. Borrowed stage references
+  do not duplicate canonical figures. Missing copy cannot reassign images or
+  activate an incomplete projection; reserved English legacy arrays may be empty.
+- At 1024×700 and above with supported JavaScript and normal motion, a single
+  decorative right-hand stage persists while left-hand explanations advance.
+  Axonometry continues from programme into experience; public space continues
+  into proposal; the same silos drawing explains three uses. A stable comparison
+  emphasizes the discussed room. No geometric itinerary is inferred. Canonical
+  alternatives remain available to assistive reading and the stage adds no tab
+  stops. Mobile, short windows, reduced motion and failure restore linear figures.
+- Eligibility changes tear down scoped observation and active markers. Initial
+  decode leaves the complete linear reading in place; later pending evidence
+  displays its own loading caption, and failure restores the group. A visible
+  native hash target keeps its offset across layout activation/deactivation;
+  a departed hash is never used to pull the reader back. Native hash scrolling
+  otherwise retains the existing page behavior.
 - The materiality section follows proposal with a compact stacked introduction
   and ruled systems ledger, then acoustics, a full-width structural drawing,
   and an inward envelope sheet. Both approved drawings retain descriptive
@@ -118,7 +103,7 @@
   JavaScript or motion. No approved selection, framing, or credit state changes.
 - Navigation, links, and controls must work with a keyboard and have translated accessible labels.
 - On small screens, the composition becomes a single column and primary navigation is hidden until a functional mobile menu exists.
-- Scroll scenes may reveal, draw, or persist an element only when that motion explains the thesis narrative. The current proposal image sequence has no pin.
+- Scroll scenes may reveal, draw, or persist an element only when that motion explains the thesis narrative. The spatial passage uses native CSS sticky without a synthetic pin or spacer.
 - `prefers-reduced-motion` removes smooth scrolling, pinning, scrub animation, and continuous transforms while retaining the complete visual reading. Changing the preference while the page is open also stops or restores Lenis and scroll reveals.
 - The retained image-comparison component is inactive until a real comparison
   pair is defined by the editorial manifest.
@@ -129,7 +114,7 @@
   visible keyboard focus and does not offer an example
   contact destination or imply ownership of unconfirmed photographs.
 
-The spatial-flow remediation keeps programme and materiality static during
+Historical 2026-11 static remediation (superseded for programme/experience/proposal below) kept programme and materiality static during
 entry in normal motion as well as reduced motion. Their whole-section reveal
 opt-ins are removed; the shared Lenis/GSAP coordinator and other opt-ins remain.
 
@@ -156,3 +141,20 @@ Scroll cleanup stops/resets Lenis before destroying it so a pending native-scrol
 timer cannot restore its document classes after reduced motion or unmount.
 Full-bleed proposal views retain the normal mobile inset for captions while
 keeping their image frames at viewport width.
+
+The spatial narrative revision of 2026-12-02 supersedes the earlier static source
+order for programme/experience/proposal. Internal paragraphs may be split and
+relocated under the delegated editorial authority while preserving their meaning
+and all media identities. The [storyboard](../plans/landing-page-spatial-narrative-storyboard.md)
+records each source and new location. Section order/navigation remain unchanged.
+
+At 1024×700 and above with JavaScript and normal motion, one visual field holds
+architectural evidence beside advancing prose. Forward/reverse scrolling and
+direct anchor/reload use current geometry; no wheel/touch interception, scroll
+trap or GSAP pin distance is added. Every step's prose is always visible.
+Canonical figures preserve assistive meaning; the visual projection is excluded
+from assistive reading and focus. Inline image captions/native silos enlargement
+remain available in small/short/no-JavaScript/reduced-motion readings. Failed
+enhancement restores the linear group without changing editorial approval.
+Live viewport/preference changes and unmount clean scoped work; no blank timeline
+spacer or old-image/new-text pairing is an accepted state.

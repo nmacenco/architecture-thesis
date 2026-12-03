@@ -287,162 +287,77 @@ module adds focused tests in proportion to its data or interaction behavior.
 
 ### 6. `programme`
 
-- **Purpose and position:** Describe uses and quantities between `process` and
-  `experience`. Implemented in
-  `src/components/landing/programme-section.tsx` and selected by the typed
-  registry.
-- **Contract:** Receives the resolved `programme` manifest section and reads
-  every `landing.programme` text key, its navigation-excluded `programme`
-  anchor, the required masterplan and axonometry, and the section's unresolved
-  decision state. `historical-and-area-claims` remains unresolved, so interior
-  and exterior areas retain a visible editorial-review treatment.
-- **Media:** The accepted `programme-masterplan` and `programme-axonometry`
-  project-relative web derivatives are approved and render through `next/image` as
-  meaningful media. Their source view boxes are `16:9`; both retain that ratio
-  at all widths with `object-contain`, translated alternatives, no loading
-  priority, and pending credits. Missing required slots, unavailable records,
-  and malformed approved sources preserve stable non-final placeholders. Visible
-  translated captions accompany media from server render. Runtime failures use
-  the narrow `LandingImage` boundary; no-JavaScript failures retain readable
-  native alternatives and captions. Selection approval is unchanged.
-- **Composition:** The section turns `process` reasoning into a programme
-  register before the future human journey. Semantic source order is heading,
-  body, premises, buildings, facts, masterplan, then axonometry. Mobile keeps
-  that linear order: four premises form a compact ruled register with names and intact explanations,
-  buildings become a
-  numbered ledger, areas occupy a separate terracotta datum, and drawings close
-  the module. Tablet and desktop preserve the order while widening the heading,
-  pairing the ledger with the quantitative column, and stepping the secondary
-  axonometry inward beneath the full-width masterplan. Short bottom spacing
-  carries that final drawing into experience's inset reading edge. This measured register
-  and sheet sequence cannot exchange assets with the preceding staggered process
-  diagrams or the following journey without a substantial layout change.
-- **Behavior and semantics:** Labelled section with an `h2`, semantic premise
-  list, ordered building list, definition list for facts, and meaningful figures.
-  It has no controls or hover dependency and opts out of the global section
-  reveal. Narrow media error handling is client-enhanced; source-order reading,
-  captions, and native image alternatives remain complete without JavaScript.
-  Reduced motion leaves the complete reading unchanged.
-- **States, dependencies, tests, status:** Enabled and excluded from navigation,
-  as declared. Empty or malformed locale collections create no empty landmarks;
-  both required drawing identities remain stable when their records are absent.
-  Uses the typed manifest accessor, shared media-state resolver and placeholder,
-  plus stable programme asset IDs. Implemented with focused collection,
-  required-media, manifest, unresolved-decision, and catalog-parity tests.
-  Spanish copy and image descriptions remain in editorial review; English
-  content is reserved pending translation. Browser checks at 320 and 1440 pixels
-  confirmed the shortened handoff and no horizontal overflow. The 2026-11-28
-  compact-register remediation preserves this exit while reducing repetition
-  after process; final execution evidence is in the spatial-flow plan. Reader
-  comprehension and assistive-technology review remain pending.
+- **Purpose/position:** Explain the ensemble between process and experience;
+  `programme-section.tsx` remains a Server Component under the known-ID registry.
+  Enabled, navigation-excluded, existing `programme` anchor preserved.
+- **Contract/media:** `landing.programme` and section-local narrative descriptors;
+  original masterplan/axonometry IDs, derivative paths, 16:9 geometry, approved
+  selection/null credits and alternative-key identities are preserved. Bounded
+  English descriptions are working translations. The four
+  premises and both unverified area figures remain with their pending marker.
+- **Composition:** Introduction/premises → masterplan overview → three use beats
+  with the axonometry → area datum. Learning/remembering, making/rehearsing and
+  meeting/performance redistribute all six building uses without implying
+  adjacency. The shared stage continues the axonometry into experience.
+- **Behavior/semantics:** Labelled `h2`, premise list, narrative `h3` paragraphs,
+  meaningful canonical figures and `dl` facts. No module reveal. Narrow/short/
+  reduced-motion/no-JavaScript reading is linear; qualifying desktop uses the
+  [shared persistent-field contract](spatial-narrative.md), with one canonical
+  image per identity and decorative projections. Empty legacy English arrays
+  create no empty lists; bounded new English steps remain working translation.
+- **Evidence/status:** Data/descriptor/manifest/catalog checks and typecheck pass;
+  integrated production evidence passed in the
+  [spatial review](../reviews/spatial-narrative-2026-12-03.md); human acceptance remains open.
+  `historical-and-area-claims`, credits and publication remain unresolved.
 
 ### 7. `experience`
 
-- **Purpose and position:** Human-centered “Habitar Tomba” journey between
-  `programme` and `proposal`. Implemented in
-  `src/components/landing/experience-section.tsx` and selected by the typed
-  registry.
-- **Contract:** Reads `landing.experience` text keys, the included `experience`
-  anchor, and the required `journey-circulation` diagram. The `experience-narrative`
-  decision remains unresolved; the visible title, groups, and route are marked
-  for editorial review rather than treated as approved copy.
-- **Media:** `journey-circulation` still has no source or confirmed credit.
-  Pending/unavailable states use a 7.5rem-wide 16:9 thumbnail beside the existing
-  translated description, within a 36rem maximum-width figure. The thumbnail is
-  decorative for assistive reading; the caption exposes the translated media
-  status and alternative once. A future approved source uses a contained 16:9
-  frame up to 30rem wide, rather than the thumbnail; this state has no approved
-  current diagram to review.
-- **Composition:** The smaller heading and white field continue the programme
-  axonometry's inset desktop edge. Source order remains heading, editorial marker,
-  body, groups, conceptual stops, and diagram. Five user groups stay in a quiet
-  wrapping register. One ordered list gives City, Public space, and Heritage
-  access a compact opening, enlarges the named Silos and Nave Teatro buildings,
-  then closes with smaller Hall and Halls labels. Mobile stacks the first five
-  stops before the final pair; desktop uses three threshold columns, two building
-  columns, and two closing columns. This typographic hierarchy expresses existing
-  names, not distances, adjacency, user assignments, or a one-to-one proposal
-  index. No connecting line or map is drawn. A compact, captioned circulation
-  reservation shortens the interruption before proposal's dark evidence field.
-  Neither neighbor's drawing sheets or image comparison can replace these names
-  without redesigning this composition.
-- **Behavior and semantics:** Labelled `h2` section, semantic user-group list,
-  one ordered stop list, and captioned figure with stable media identity. The
-  section opts out of the global whole-section reveal; no controls, tab stops,
-  hover dependency, pinning, or module motion are introduced. Touch, keyboard,
-  no-JavaScript, and reduced motion share the complete source-order reading.
-- **States, dependencies, tests, status:** Enabled and navigation-included.
-  Empty or malformed collections create no empty lists; missing required media
-  retains an unavailable figure and translated fallback, while pending media
-  keeps its status. Uses the existing manifest accessor, data filters, media-state
-  resolver and placeholder without changing shared infrastructure. Existing data,
-  manifest, and locale-parity tests cover the unchanged data contracts. The
-  2026-11-28 composition revision supersedes the uniform register and 4:5 pending
-  mobile frame identified on 2026-11-02. Browser verification is recorded in the
-  spatial-flow plan. English translation, narrative approval, circulation evidence,
-  independent comprehension, and full screen-reader review remain pending.
+- **Purpose/position:** Human bridge between programme and proposal, implemented
+  in `experience-section.tsx`. Enabled, navigation-included, existing anchor.
+- **Contract/media:** `landing.experience`, stable narrative beats and explicit
+  programme/proposal media references. Reused projections retain their owning
+  section/asset identity. Required `journey-circulation` remains pending with no
+  source; it is never replaced by a supposed circulation map.
+- **Composition:** Heading/review marker → shared ground/five groups → seven
+  conceptual names and explicit provisional circulation statement → public-space
+  handoff → compact, visibly captioned pending circulation figure. Programme's
+  axonometry remains the common visual reference before the public-space view.
+- **Behavior/semantics:** Labelled `h2`, narrative `h3` paragraphs, no route arrows,
+  invented group assignments, hover dependency or reveal. The supported linear
+  reading preserves all prose and the pending reservation. A future approved
+  circulation source retains a meaningful 16:9 figure and shared failure handling.
+- **Evidence/status:** Focused data/story/manifest/catalog tests and typecheck
+  pass. Both production handoffs passed in the
+  [spatial review](../reviews/spatial-narrative-2026-12-03.md). Bounded English
+  narrative is working copy; `experience-narrative`, missing
+  circulation evidence, image rights and human/publication acceptance stay open.
 
 ### 8. `proposal`
 
-- **Purpose and position:** Present the architectural intervention between
-  `experience` and `materiality`. Implemented in
-  `src/components/landing/proposal-section.tsx` and selected by the typed
-  registry.
-- **Contract:** Reads `landing.proposal` text keys, the included `proposal`
-  anchor, seven route-aligned approved scenes, two required pending drawings,
-  and one optional pending elevation. `experience-narrative` remains unresolved;
-  the provisional route has a visible editorial-review marker.
-- **Media:** All seven local approved SVG derivatives have `16:9` view boxes.
-  Embedded print-resolution rasters are optimized; originals and vector geometry
-  remain intact under the [media-delivery contract](landing-media-delivery.md). They render
-  as meaningful media with translated alternatives. Credits remain unconfirmed.
-  Plans, sections, and optional elevations retain translated `16:9` placeholder
-  frames; missing or unavailable records remain non-final.
-- **Composition:** The revised static storyboard preserves heading, body,
-  editorial-review marker, seven labelled images, four intact descriptions, and
-  three pending drawings. The 2026-11-28 source-order brief moves only the complete
-  silos name/description pair next to its sheet; the three hall descriptions stay
-  after the scene sequence. No text is duplicated or rewritten. At 320 pixels public space and the theatre
-  exterior reach the viewport edges without cropping; their captions retain
-  the 20-pixel mobile reading inset. The silos sheet stays
-  complete in the reading column and the hall steps inward. The three performance
-  rooms share compact label/image rows, becoming equal comparison columns at
-  768 pixels. This repetition expresses a comparison of configurations, not a
-  physical route. On desktop public space inherits the experience reading edge,
-  the silos sheet is left-aligned, the theatre exterior spans the full column,
-  and the hall returns inward. All image frames retain 16:9 geometry.
-  A native `details` enlargement follows the adjacent silos explanation. When
-  open it contains a labelled, keyboard-focusable scroll region, a 1,280-pixel
-  diagram, and a 65vh height cap. Its duplicated image is decorative for assistive
-  reading. It works without JavaScript and adds no modal or focus trap. Three 120-pixel-wide 16:9 technical
-  reservations sit beside their existing translated alternatives as visible
-  captions; the register stacks until 1280 pixels, then forms three columns
-  before materiality. Empty English scene labels leave full-width figures within
-  their assigned cells. The dark background remains a deliberate change of
-  evidence; reader comprehension of that boundary is still unapproved. Neither
-  the conceptual-stop list nor the systems register could replace this
-  image-scale and comparison composition without substantial reworking.
-- **Behavior and semantics:** Labelled `h2` section, ordered image journey,
-  semantic space descriptions, and meaningful figures. The old synthetic
-  comparison and long pinned scene are absent because the manifest defines no
-  comparison pair. The complete explanation is available while the optional enlargement is closed.
-  Summary opens by keyboard/touch; arrow keys and touch can pan the focused
-  region. Translated focus/instruction treatment is preserved without JavaScript
-  or animation. The original media alternative remains meaningful.
-- **States, dependencies, tests, status:** Enabled and navigation-included as
-  declared. Empty English route/space collections keep the fixed media IDs and
-  avoid empty headings or descriptions. Silos is resolved from its fourth source
-  slot before filtering malformed hall items, preventing explanation reassignment. Uses the typed manifest accessor,
-  shared media-state resolver and placeholder, plus fixed scene/drawing IDs.
-  Focused data, candidate-path, manifest, and locale-parity checks cover the
-  static contract. Persistent captions and runtime image failures follow the
-  [media-delivery contract](landing-media-delivery.md). Technical placeholders
-  expose their status and alternative once; their thumbnail is decorative. The bounded persistence experiment is deferred because the
-  current catalog and source order do not provide two independent explanatory
-  steps. Pending drawings, credits, English copy, independent reader comprehension,
-  and assistive-technology review remain open. The 2026-11-01 application review
-  is recorded in the spatial-flow plan, with production-state follow-up on
-  2026-11-02; it does not approve either transition.
+- **Purpose/position:** Architectural evidence between experience and materiality,
+  implemented in `proposal-section.tsx`, enabled and navigation-included as before.
+- **Contract/media:** Seven approved 16:9 scene derivatives, alternatives and
+  credit states preserved; two required pending drawings and optional elevation
+  remain distinct. All media references use existing owning IDs and source paths.
+- **Composition:** Heading/review marker → public space → sound/immersion/two
+  microtheatre silos beats → theatre facade/new-volume relation → hall → three
+  room distinctions/comparison → compact pending technical exit. The former intact
+  silos paragraph is deliberately restructured under the new editorial authority;
+  the source ledger retains all uses/counts/restaurant relation. No walking route
+  between rooms or synthetic before/after comparison is implied.
+- **Behavior/semantics:** The same silos drawing remains fixed through three
+  explanatory beats in the shared desktop stage. Canonical images remain once in
+  the linear reading, next to the relevant explanation. A native optional silos
+  enlargement retains translated controls/instructions, a focusable contained
+  1280-pixel view and 65vh cap; its duplicate is decorative. Prose is complete
+  while closed. Pending figures expose status/description once; approved/candidate
+  technical sources retain the established media-state contract when supplied.
+- **Evidence/status:** The production pilot held the same decoded image at
+  160.61 CSS pixels over 797 pixels of forward scroll and back, with no overflow.
+  Revised semantic/source correspondence, missing-media, English draft, data,
+  manifest/catalog/media tests and typecheck pass. Shared-field integration and the browser matrix passed in the
+  [spatial review](../reviews/spatial-narrative-2026-12-03.md); human acceptance is pending.
+  Narrative approval, image rights/credits and pending drawings remain open.
 
 ### 9. `materiality`
 

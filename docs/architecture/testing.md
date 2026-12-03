@@ -43,3 +43,17 @@ cover visible pending captions, native enlargement, required/optional media,
 complete quote/source order, and reserved English collections before JavaScript. The spatial-flow nine-asset regression stays
 unchanged and mandatory. `pnpm media:optimize --collection closing --check`
 verifies the separate closing provenance and deterministic outputs.
+
+Spatial narrative tests cover explicit beat/media ownership and group order, both
+locale copy objects, current-geometry selection/reverse/exit behavior, SSR linear
+reading without duplicate projections, and observer/frame/listener/decode cleanup.
+Late callbacks after teardown cannot restore active state. Vitest stays in Node;
+real sticky position, layout, media decode, input, anchors and live preference/size
+changes need the production-browser review. Persistence completion requires actual
+same-evidence scroll measurements, not passing mocks or a static screenshot.
+
+A visible native hash target is preserved across spatial layout changes; regression
+coverage checks restoration without pulling a reader back to a departed hash.
+The [production review](../reviews/spatial-narrative-2026-12-03.md) records 80 tests
+in 25 files and actual geometry/input/media checks; configured coverage still
+covers only routing, not all of the new browser behavior.

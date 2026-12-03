@@ -118,12 +118,57 @@
         "body": "landing.programme.body",
         "premises": "landing.programme.premises",
         "buildings": "landing.programme.buildings",
-        "facts": "landing.programme.facts"
+        "facts": "landing.programme.facts",
+        "narrative": "landing.programme.narrative"
       },
       "assets": [
         { "id": "programme-masterplan", "src": "/images/programme/optimized/programme-masterplan.svg", "type": "plan", "altKey": "landing.programme.assets.masterplan.alt", "credit": null, "status": "approved", "required": true },
         { "id": "programme-axonometry", "src": "/images/programme/optimized/programme-axonometry.svg", "type": "diagram", "altKey": "landing.programme.assets.axonometry.alt", "credit": null, "status": "approved", "required": true }
-      ]
+      ],
+      "narrative": {
+        "beats": [
+          {
+            "id": "ensemble-overview",
+            "textKey": "landing.programme.narrative.ensembleOverview",
+            "media": [
+              {
+                "sectionId": "programme",
+                "assetId": "programme-masterplan"
+              }
+            ]
+          },
+          {
+            "id": "learn-and-remember",
+            "textKey": "landing.programme.narrative.learnAndRemember",
+            "media": [
+              {
+                "sectionId": "programme",
+                "assetId": "programme-axonometry"
+              }
+            ]
+          },
+          {
+            "id": "make-and-rehearse",
+            "textKey": "landing.programme.narrative.makeAndRehearse",
+            "media": [
+              {
+                "sectionId": "programme",
+                "assetId": "programme-axonometry"
+              }
+            ]
+          },
+          {
+            "id": "meet-and-perform",
+            "textKey": "landing.programme.narrative.meetAndPerform",
+            "media": [
+              {
+                "sectionId": "programme",
+                "assetId": "programme-axonometry"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "experience",
@@ -136,11 +181,46 @@
         "title": "landing.experience.title",
         "body": "landing.experience.body",
         "userGroups": "landing.experience.userGroups",
-        "route": "landing.experience.route"
+        "route": "landing.experience.route",
+        "narrative": "landing.experience.narrative"
       },
       "assets": [
         { "id": "journey-circulation", "src": null, "type": "diagram", "altKey": "landing.experience.assets.circulation.alt", "credit": null, "status": "pending", "required": true }
-      ]
+      ],
+      "narrative": {
+        "beats": [
+          {
+            "id": "shared-ground",
+            "textKey": "landing.experience.narrative.sharedGround",
+            "media": [
+              {
+                "sectionId": "programme",
+                "assetId": "programme-axonometry"
+              }
+            ]
+          },
+          {
+            "id": "many-ways-to-inhabit",
+            "textKey": "landing.experience.narrative.manyWaysToInhabit",
+            "media": [
+              {
+                "sectionId": "programme",
+                "assetId": "programme-axonometry"
+              }
+            ]
+          },
+          {
+            "id": "public-space-handoff",
+            "textKey": "landing.experience.narrative.publicSpaceHandoff",
+            "media": [
+              {
+                "sectionId": "proposal",
+                "assetId": "proposal-public-space"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "proposal",
@@ -153,7 +233,8 @@
         "title": "landing.proposal.title",
         "body": "landing.proposal.body",
         "route": "landing.proposal.route",
-        "spaces": "landing.proposal.spaces"
+        "spaces": "landing.proposal.spaces",
+        "narrative": "landing.proposal.narrative"
       },
       "assets": [
         { "id": "proposal-public-space", "src": "/images/proposal/optimized/proposal-public-space.svg", "type": "render", "altKey": "landing.proposal.assets.publicSpace.alt", "credit": null, "status": "approved", "required": true },
@@ -166,7 +247,128 @@
         { "id": "proposal-plans", "src": null, "type": "plan", "altKey": "landing.proposal.assets.plans.alt", "credit": null, "status": "pending", "required": true },
         { "id": "proposal-sections", "src": null, "type": "section", "altKey": "landing.proposal.assets.sections.alt", "credit": null, "status": "pending", "required": true },
         { "id": "proposal-elevations", "src": null, "type": "elevation", "altKey": "landing.proposal.assets.elevations.alt", "credit": null, "status": "pending", "required": false }
-      ]
+      ],
+      "narrative": {
+        "beats": [
+          {
+            "id": "public-space",
+            "textKey": "landing.proposal.narrative.publicSpace",
+            "media": [
+              {
+                "sectionId": "proposal",
+                "assetId": "proposal-public-space"
+              }
+            ]
+          },
+          {
+            "id": "silos-sound",
+            "textKey": "landing.proposal.narrative.silosSound",
+            "media": [
+              {
+                "sectionId": "proposal",
+                "assetId": "proposal-silos"
+              }
+            ]
+          },
+          {
+            "id": "silos-immersion",
+            "textKey": "landing.proposal.narrative.silosImmersion",
+            "media": [
+              {
+                "sectionId": "proposal",
+                "assetId": "proposal-silos"
+              }
+            ]
+          },
+          {
+            "id": "silos-microtheatres",
+            "textKey": "landing.proposal.narrative.silosMicrotheatres",
+            "media": [
+              {
+                "sectionId": "proposal",
+                "assetId": "proposal-silos"
+              }
+            ]
+          },
+          {
+            "id": "theatre-exterior",
+            "textKey": "landing.proposal.narrative.theatreExterior",
+            "media": [
+              {
+                "sectionId": "proposal",
+                "assetId": "proposal-theatre-exterior"
+              }
+            ]
+          },
+          {
+            "id": "central-hall",
+            "textKey": "landing.proposal.narrative.centralHall",
+            "media": [
+              {
+                "sectionId": "proposal",
+                "assetId": "proposal-hall"
+              }
+            ]
+          },
+          {
+            "id": "italian-room",
+            "textKey": "landing.proposal.narrative.italianRoom",
+            "media": [
+              {
+                "sectionId": "proposal",
+                "assetId": "proposal-italian-hall"
+              },
+              {
+                "sectionId": "proposal",
+                "assetId": "proposal-circular-hall"
+              },
+              {
+                "sectionId": "proposal",
+                "assetId": "proposal-experimental-hall"
+              }
+            ],
+            "focusAssetId": "proposal-italian-hall"
+          },
+          {
+            "id": "circular-room",
+            "textKey": "landing.proposal.narrative.circularRoom",
+            "media": [
+              {
+                "sectionId": "proposal",
+                "assetId": "proposal-italian-hall"
+              },
+              {
+                "sectionId": "proposal",
+                "assetId": "proposal-circular-hall"
+              },
+              {
+                "sectionId": "proposal",
+                "assetId": "proposal-experimental-hall"
+              }
+            ],
+            "focusAssetId": "proposal-circular-hall"
+          },
+          {
+            "id": "experimental-room",
+            "textKey": "landing.proposal.narrative.experimentalRoom",
+            "media": [
+              {
+                "sectionId": "proposal",
+                "assetId": "proposal-italian-hall"
+              },
+              {
+                "sectionId": "proposal",
+                "assetId": "proposal-circular-hall"
+              },
+              {
+                "sectionId": "proposal",
+                "assetId": "proposal-experimental-hall"
+              }
+            ],
+            "focusAssetId": "proposal-experimental-hall"
+          }
+        ]
+      }
     },
     {
       "id": "materiality",
@@ -254,5 +456,15 @@
     { "id": "historical-and-area-claims", "sections": ["site", "programme"], "status": "unresolved", "question": "Verify dates, heritage status, site and programme areas, and audience capacities against the final thesis." },
     { "id": "experience-narrative", "sections": ["experience", "proposal"], "status": "unresolved", "question": "Approve the Habitar Tomba title, user groups, and city-to-halls route." },
     { "id": "reference-credits", "sections": ["references"], "status": "unresolved", "question": "Confirm precedent metadata, image rights, sources, and required credits." }
+  ],
+  "narrativeGroups": [
+    {
+      "id": "spatial-journey",
+      "sectionIds": [
+        "programme",
+        "experience",
+        "proposal"
+      ]
+    }
   ]
 }

@@ -12,7 +12,9 @@ comparison or cadence; novelty without an editorial reason is equally invalid.
 
 The color system uses semantic CSS custom properties. Light mode pairs `--bg-main` (`#FAF7F5`) and `--bg-surface` (`#FFFFFF`) with `--text-primary` (`#2C130B`) and `--text-secondary` (`#6E4334`). Brand accents are `--color-primary-base` (`#CF6D55`), `--color-primary-hover` (`#A94F39`), `--color-secondary-base` (`#A5573C`), and `--color-terracotta-dark` (`#532316`). Dark mode is activated with `[data-theme="dark"]` and overrides the background, border, and text tokens.
 
-Motion is a content device, not decoration. Use a short reveal (`power2.out`) and progress-linked SVG strokes where they explain the narrative. The current proposal image sequence is static and unpinned. Typography may establish the pace between scenes. Prefer opacity and transform changes; do not use continuous decorative parallax. Reduced-motion mode renders the final visual state without scroll-driven animation.
+Motion is a content device, not decoration. Use a short reveal (`power2.out`) and progress-linked SVG strokes where they explain the narrative. The spatial narrative uses a bounded native sticky evidence field on suitable
+desktop viewports; its complete linear version is used for reduced motion and
+small/short windows. Typography may establish the pace between scenes. Prefer opacity and transform changes; do not use continuous decorative parallax. Reduced-motion mode renders the final visual state without scroll-driven animation.
 
 Images structure the reading experience. Until final assets exist, use identifiable placeholders that must be replaced by renders, plans, diagrams, or photographs while preserving their proportions and alt text. When a bounded editorial review explicitly needs configured candidate images in context, show them only with their manifest statuses preserved and a persistent translated pending treatment. A visually grouped sequence may use one quiet shared marker when every preview remains unambiguously associated with it, including for assistive technology.
 
@@ -44,3 +46,13 @@ with a modest title and compact dark attribution register. These content-derived
 hierarchies preserve source order and avoid three successive title/body covers.
 No closing section depends on the global reveal; shared media behavior remains
 separate from composition.
+
+The 2026-12-02 spatial narrative uses a single light field across programme,
+experience and proposal. A right-hand visual atlas holds the axonometry through
+several programme uses and into human occupation; the same silos drawing remains
+while sound, immersion and microtheatres are explained. Typography and an active
+rule guide the left-hand prose. Room images form a comparison with restrained
+emphasis, without route arrows or a synthetic before/after. The desktop field
+releases at pending technical drawings; materiality retains its own composition.
+The linear version uses the same text and canonical images, with no paragraph
+hidden behind animation. Earlier static rhythm notes describe their dated version.

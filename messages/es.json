@@ -120,26 +120,86 @@
       "title": "Un nuevo centro cultural para Mendoza",
       "body": "El programa reutiliza las distintas naves existentes e incorpora nuevos espacios para la producción artística, la formación y el encuentro ciudadano. El conjunto integra salas teatrales, museo, espacios de ensayo, talleres, restaurante, áreas administrativas y espacios públicos que articulan todo el proyecto.",
       "premises": [
-        { "name": "Ambientales", "description": "Espacios públicos multiuso y nuevas circulaciones vinculadas con la trama urbana." },
-        { "name": "Funcionales", "description": "Salas innovadoras y adaptación de espacios existentes." },
-        { "name": "Materiales", "description": "Muros patrimoniales conservados y metal como material principal de lo nuevo." },
-        { "name": "Expresivas", "description": "El arco como elemento integrador entre lo nuevo y lo existente." }
+        {
+          "name": "Ambientales",
+          "description": "Espacios públicos multiuso y nuevas circulaciones vinculadas con la trama urbana."
+        },
+        {
+          "name": "Funcionales",
+          "description": "Salas innovadoras y adaptación de espacios existentes."
+        },
+        {
+          "name": "Materiales",
+          "description": "Muros patrimoniales conservados y metal como material principal de lo nuevo."
+        },
+        {
+          "name": "Expresivas",
+          "description": "El arco como elemento integrador entre lo nuevo y lo existente."
+        }
       ],
       "buildings": [
-        { "name": "Administración", "uses": "Oficinas, reunión, educación y exposiciones temporarias." },
-        { "name": "Museo y salas", "uses": "Ensayo, grabación y museo patrimonial en la cava histórica." },
-        { "name": "Restaurante", "uses": "Gastronomía y ensayo escénico de mayor escala." },
-        { "name": "Silos", "uses": "Mirador sonoro, experiencia inmersiva y microteatros." },
-        { "name": "Taller", "uses": "Carpintería escenográfica y costura de vestuario." },
-        { "name": "Teatro", "uses": "Sala Circular, Sala Experimental y Sala Italiana." }
+        {
+          "name": "Administración",
+          "uses": "Oficinas, reunión, educación y exposiciones temporarias."
+        },
+        {
+          "name": "Museo y salas",
+          "uses": "Ensayo, grabación y museo patrimonial en la cava histórica."
+        },
+        {
+          "name": "Restaurante",
+          "uses": "Gastronomía y ensayo escénico de mayor escala."
+        },
+        {
+          "name": "Silos",
+          "uses": "Mirador sonoro, experiencia inmersiva y microteatros."
+        },
+        {
+          "name": "Taller",
+          "uses": "Carpintería escenográfica y costura de vestuario."
+        },
+        {
+          "name": "Teatro",
+          "uses": "Sala Circular, Sala Experimental y Sala Italiana."
+        }
       ],
       "facts": [
-        { "value": "6.935 m²", "label": "Programa interior", "verification": "pending" },
-        { "value": "10.853 m²", "label": "Programa exterior", "verification": "pending" }
+        {
+          "value": "6.935 m²",
+          "label": "Programa interior",
+          "verification": "pending"
+        },
+        {
+          "value": "10.853 m²",
+          "label": "Programa exterior",
+          "verification": "pending"
+        }
       ],
       "assets": {
-        "masterplan": { "alt": "Masterplan con la organización general del centro cultural." },
-        "axonometry": { "alt": "Axonometría programática con los usos distribuidos por nave." }
+        "masterplan": {
+          "alt": "Masterplan con la organización general del centro cultural."
+        },
+        "axonometry": {
+          "alt": "Axonometría programática con los usos distribuidos por nave."
+        }
+      },
+      "narrative": {
+        "ensembleOverview": {
+          "title": "Leer el conjunto",
+          "body": "El programa reutiliza las naves existentes e incorpora nuevos espacios para la producción artística, la formación y el encuentro ciudadano. Los espacios públicos articulan el conjunto."
+        },
+        "learnAndRemember": {
+          "title": "Aprender y recordar",
+          "body": "Administración reúne oficinas, reunión, educación y exposiciones temporarias. Museo y Salas incorpora ensayo, grabación y el museo patrimonial en la cava histórica."
+        },
+        "makeAndRehearse": {
+          "title": "Producir y ensayar",
+          "body": "El Taller reúne carpintería escenográfica y costura de vestuario. El Restaurante combina gastronomía con ensayo escénico de mayor escala."
+        },
+        "meetAndPerform": {
+          "title": "Encontrarse y asistir",
+          "body": "Los Silos incorporan mirador sonoro, experiencia inmersiva y microteatros. La Nave Teatro reúne la Sala Circular, la Sala Experimental y la Sala Italiana. Son usos distintos dentro de un mismo conjunto."
+        }
       }
     },
     "experience": {
@@ -147,10 +207,40 @@
       "eyebrow": "Usuarios y recorridos",
       "title": "Habitar Tomba",
       "body": "El proyecto se comprende a través de quienes lo recorren. Visitantes, artistas, estudiantes, trabajadores y vecinos ingresan desde la ciudad y encuentran distintas formas de atravesar el espacio público, los silos, la Nave Teatro, el hall y las salas. Sus recorridos se diferencian cuando la actividad lo requiere y vuelven a encontrarse en los espacios colectivos.",
-      "userGroups": ["Visitantes", "Artistas", "Estudiantes", "Trabajadores", "Vecinos"],
-      "route": ["Ciudad", "Espacio público", "Acceso patrimonial", "Silos", "Nave Teatro", "Hall", "Salas"],
+      "userGroups": [
+        "Visitantes",
+        "Artistas",
+        "Estudiantes",
+        "Trabajadores",
+        "Vecinos"
+      ],
+      "route": [
+        "Ciudad",
+        "Espacio público",
+        "Acceso patrimonial",
+        "Silos",
+        "Nave Teatro",
+        "Hall",
+        "Salas"
+      ],
       "assets": {
-        "circulation": { "alt": "Diagrama pendiente con los recorridos diferenciados del público, artistas, estudiantes y personal de servicio." }
+        "circulation": {
+          "alt": "Diagrama pendiente con los recorridos diferenciados del público, artistas, estudiantes y personal de servicio."
+        }
+      },
+      "narrative": {
+        "sharedGround": {
+          "title": "Un lugar compartido",
+          "body": "Visitantes, artistas, estudiantes, trabajadores y vecinos encuentran distintas maneras de habitar el conjunto. El espacio público reúne esa diversidad de actividades."
+        },
+        "manyWaysToInhabit": {
+          "title": "De los nombres a las experiencias",
+          "body": "Ciudad, espacio público y acceso patrimonial permiten introducir la lectura. Silos, Nave Teatro, hall y salas nombran los espacios que el relato explica después. Esta secuencia es conceptual: los recorridos diferenciados siguen pendientes de documentación."
+        },
+        "publicSpaceHandoff": {
+          "title": "El conjunto se vuelve espacio vivido",
+          "body": "La vista del espacio público acerca la lectura a los espacios de la propuesta. A partir de aquí, las láminas y los renders explican sus usos y configuraciones."
+        }
       }
     },
     "proposal": {
@@ -158,24 +248,102 @@
       "eyebrow": "Propuesta arquitectónica",
       "title": "Una arquitectura que dialoga con el patrimonio",
       "body": "La intervención conserva las fachadas históricas de la bodega y separa deliberadamente los nuevos volúmenes de los muros existentes, generando un vacío que distingue ambas etapas constructivas. El corazón del proyecto es la Nave Teatro, con una Sala Italiana, una Sala Circular y una Sala Experimental. Los espacios públicos, el paseo cultural y la recuperación de los silos amplían el uso del conjunto más allá de los espectáculos.",
-      "route": ["Espacio público", "Silos recuperados", "Nave Teatro", "Hall principal", "Sala Italiana", "Sala Circular", "Sala Experimental"],
+      "route": [
+        "Espacio público",
+        "Silos recuperados",
+        "Nave Teatro",
+        "Hall principal",
+        "Sala Italiana",
+        "Sala Circular",
+        "Sala Experimental"
+      ],
       "spaces": [
-        { "name": "Sala Italiana", "description": "Sala clásica con fosa de orquesta y separación entre escenario y público." },
-        { "name": "Sala Circular", "description": "Escenario central y público a 360 grados para una experiencia inmersiva." },
-        { "name": "Sala Experimental", "description": "Espacio flexible para teatro de pequeño formato y conferencias." },
-        { "name": "Silos", "description": "Mirador sonoro, experiencia inmersiva y dos microteatros vinculados al restaurante." }
+        {
+          "name": "Sala Italiana",
+          "description": "Sala clásica con fosa de orquesta y separación entre escenario y público."
+        },
+        {
+          "name": "Sala Circular",
+          "description": "Escenario central y público a 360 grados para una experiencia inmersiva."
+        },
+        {
+          "name": "Sala Experimental",
+          "description": "Espacio flexible para teatro de pequeño formato y conferencias."
+        },
+        {
+          "name": "Silos",
+          "description": "Mirador sonoro, experiencia inmersiva y dos microteatros vinculados al restaurante."
+        }
       ],
       "assets": {
-        "publicSpace": { "alt": "Render del espacio público y el acceso al conjunto patrimonial." },
-        "silos": { "alt": "Diagrama de los silos recuperados y sus nuevos usos." },
-        "theatreExterior": { "alt": "Render del exterior de la Nave Teatro y su relación con las fachadas existentes." },
-        "hall": { "alt": "Render del hall central que atraviesa la Nave Teatro." },
-        "italianHall": { "alt": "Render de la Sala Italiana con su escenario y fosa de orquesta." },
-        "circularHall": { "alt": "Render de la Sala Circular con escenario central y público a 360 grados." },
-        "experimentalHall": { "alt": "Render de la configuración flexible de la Sala Experimental." },
-        "plans": { "alt": "Plantas pendientes de la planta baja y el subsuelo de la Nave Teatro." },
-        "sections": { "alt": "Cortes pendientes del hall central y de las salas Circular y Experimental." },
-        "elevations": { "alt": "Elevaciones pendientes de las fachadas oeste, sur y este de la Nave Teatro." }
+        "publicSpace": {
+          "alt": "Render del espacio público y el acceso al conjunto patrimonial."
+        },
+        "silos": {
+          "alt": "Diagrama de los silos recuperados y sus nuevos usos."
+        },
+        "theatreExterior": {
+          "alt": "Render del exterior de la Nave Teatro y su relación con las fachadas existentes."
+        },
+        "hall": {
+          "alt": "Render del hall central que atraviesa la Nave Teatro."
+        },
+        "italianHall": {
+          "alt": "Render de la Sala Italiana con su escenario y fosa de orquesta."
+        },
+        "circularHall": {
+          "alt": "Render de la Sala Circular con escenario central y público a 360 grados."
+        },
+        "experimentalHall": {
+          "alt": "Render de la configuración flexible de la Sala Experimental."
+        },
+        "plans": {
+          "alt": "Plantas pendientes de la planta baja y el subsuelo de la Nave Teatro."
+        },
+        "sections": {
+          "alt": "Cortes pendientes del hall central y de las salas Circular y Experimental."
+        },
+        "elevations": {
+          "alt": "Elevaciones pendientes de las fachadas oeste, sur y este de la Nave Teatro."
+        }
+      },
+      "narrative": {
+        "publicSpace": {
+          "title": "El espacio público abre el conjunto",
+          "body": "Los espacios públicos y el paseo cultural amplían el uso del conjunto más allá de los espectáculos. El render presenta el acceso y su relación con el patrimonio."
+        },
+        "silosSound": {
+          "title": "Escuchar el silo",
+          "body": "El mirador sonoro incorpora la experimentación sonora a los silos recuperados. La lámina identifica este uso como una de las formas de habitar la preexistencia."
+        },
+        "silosImmersion": {
+          "title": "Una experiencia inmersiva",
+          "body": "El segundo uso se centra en la experiencia inmersiva. La lámina muestra una superficie adaptada para proyecciones y la posibilidad de actividades rotativas."
+        },
+        "silosMicrotheatres": {
+          "title": "Dos microteatros, junto al restaurante",
+          "body": "El esquema propone dos microteatros vinculados al restaurante. Son otra forma de incorporar las artes escénicas a los silos recuperados."
+        },
+        "theatreExterior": {
+          "title": "Distinguir lo nuevo de lo existente",
+          "body": "La intervención conserva las fachadas históricas de la bodega y separa los nuevos volúmenes de los muros existentes. Ese vacío permite distinguir ambas etapas constructivas."
+        },
+        "centralHall": {
+          "title": "El hall y las salas",
+          "body": "El hall central atraviesa la Nave Teatro. La propuesta reúne aquí la Sala Italiana, la Sala Circular y la Sala Experimental."
+        },
+        "italianRoom": {
+          "title": "Escenario y público frente a frente",
+          "body": "La Sala Italiana es una sala clásica con fosa de orquesta y separación entre escenario y público."
+        },
+        "circularRoom": {
+          "title": "Un escenario central",
+          "body": "La Sala Circular dispone el escenario en el centro y al público a 360 grados para una experiencia inmersiva."
+        },
+        "experimentalRoom": {
+          "title": "Una sala que puede cambiar",
+          "body": "La Sala Experimental es un espacio flexible para teatro de pequeño formato y conferencias. Son tres configuraciones para comparar, no etapas de un recorrido entre salas."
+        }
       }
     },
     "materiality": {
@@ -234,6 +402,10 @@
       "rightsNotice": "Los textos, planos, diagramas y renders publicados en este sitio están protegidos por derechos de autor. No se autoriza su reproducción, distribución, modificación ni uso comercial sin autorización previa y por escrito de sus titulares, salvo los usos permitidos por la ley.",
       "downloadLabel": "Memoria PDF pendiente",
       "contactLabel": "Contacto por confirmar"
+    },
+    "spatial": {
+      "stageLabel": "Lectura del proyecto",
+      "loadingLabel": "Cargando imagen"
     }
   }
 }

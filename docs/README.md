@@ -13,6 +13,7 @@ Canonical source for the site's architecture, decisions, and visual system.
 
 ## Features
 
+- [Persistent spatial narrative](features/spatial-narrative.md)
 - [Agent planning, execution and staged review](features/agent-workflows.md)
 - [Editorial landing page](features/architecture-thesis-landing.md)
 - [Landing-page section modules](features/landing-page-sections.md)
@@ -29,6 +30,7 @@ Canonical source for the site's architecture, decisions, and visual system.
 
 ## Decisions
 
+- [2026-12-02 Persistent spatial narrative](decisions/2026-12-02-persistent-spatial-narrative.md)
 - [2026-08-03 Local content without a database](decisions/2026-08-03-local-content-no-database.md)
 - [2026-08-04 Locale prefix routing](decisions/2026-08-04-locale-prefix-routing.md)
 - [2026-08-05 SVG-first immersive narrative](decisions/2026-08-05-svg-first-immersive-narrative.md)
@@ -47,6 +49,8 @@ Canonical source for the site's architecture, decisions, and visual system.
 - [Landing page Plan 5 — English editorial localization](plans/landing-page-plan-5-english-localization.md)
 - [Landing page Plan 6 — Final assets and publication readiness](plans/landing-page-plan-6-publication.md)
 - [Landing page spatial flow prototype](plans/landing-page-spatial-flow-prototype.md)
+- [Spatial narrative — persistent evidence implementation plan](plans/landing-page-spatial-narrative-persistence.md)
+- [Spatial narrative storyboard and working copy](plans/landing-page-spatial-narrative-storyboard.md)
 - [Spatial flow post-audit remediation sequence](plans/landing-page-spatial-flow-prototype.md#post-audit-remediation-sequence-2026-11-28)
 - [Closing sections — materiality, reflection, and credits](plans/landing-page-closing-sections.md)
 - [Spatial flow storyboard and experiment disposition](plans/landing-page-spatial-flow-storyboard.md)
@@ -56,11 +60,13 @@ Canonical source for the site's architecture, decisions, and visual system.
 
 ## Reviews
 
+- [Persistent spatial narrative review — 2026-12-03](reviews/spatial-narrative-2026-12-03.md)
 - [Closing-flow review — 2026-12-01](reviews/closing-flow-2026-12-01.md)
 - [Spatial-flow integration review — 2026-11-29](reviews/spatial-flow-2026-11-29.md)
 
 ## Changelog
 
+- [2026-12-03](changelog/2026/2026-12-03.md)
 - [2026-12-02](changelog/2026/2026-12-02.md)
 - [2026-12-01](changelog/2026/2026-12-01.md)
 - [2026-08-04](changelog/2026/2026-08-04.md)

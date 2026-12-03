@@ -52,30 +52,21 @@
   approved diagrams as meaningful media in a
   mobile-first sequence.
 - **Programme section** (`src/components/landing/programme-section.tsx`):
-  manifest-driven Server Component for premises, buildings, pending area claims,
-  and the accepted masterplan and axonometry. Its compact ruled premises register precedes the named-building ledger.
-  Its mobile-first programme register
-  expands into a ledger-and-facts composition followed by one full-width and one
-  inset drawing sheet, while missing required assets retain stable fallbacks.
+  Server Component with four premises, a masterplan overview, three grouped-use
+  explanations sharing the axonometry, and two visibly unverified area figures.
+  Canonical contained figures accompany their owning narrative beats.
 - **Experience section** (`src/components/landing/experience-section.tsx`):
-  manifest-driven Server Component for provisional user groups and ordered
-  conceptual stops. Its desktop reading edge follows the programme axonometry.
-  A single ordered typographic sequence distinguishes compact urban thresholds,
-  larger building names, and the closing Hall/Salas pair. The required circulation
-  identity remains a compact 16:9 pending thumbnail with a translated caption;
-  an eventual approved diagram receives a larger contained frame. It does not
-  participate in the global section reveal.
+  Server Component with three provisional human-account beats. It references
+  programme's axonometry and proposal's public-space view for the shared
+  projection without duplicating inventory. Its required circulation figure
+  remains a distinct pending caption, not an inferred route.
 - **Proposal section** (`src/components/landing/proposal-section.tsx`):
-  manifest-driven Server Component for seven approved images, space descriptions,
-  and three pending technical-drawing slots. Its static composition broadens
-  public space and the theatre exterior, keeps the silos sheet complete, and
-  insets the hall. The three performance rooms compare in compact label/image
-  rows on mobile and columns on desktop. Small technical reservations expose
-  their existing alternatives as captions before materiality. These layouts and
-  placeholder sizing are local to proposal. The complete silos explanation now
-  accompanies its sheet, with an optional native diagram enlargement; the three
-  hall descriptions remain after their comparison. Shared media behavior is
-  isolated in `LandingImage`.
+  Server Component with nine narrative beats and seven canonical approved images.
+  Three supported silos uses share one drawing; three room explanations each
+  accompany their own image in linear reading and share a comparison in the
+  projection. Native silos enlargement remains optional. Three compact technical
+  reservations release the shared stage before materiality. `LandingImage` owns
+  meaningful media failure behavior. None of these modules opts into global reveals.
 - **Materiality section** (`src/components/landing/materiality-section.tsx`):
   Server Component with a compact technical ledger, two optimized drawing
   sheets through `LandingImage`, optional native enlargements, and two caption-led
@@ -123,3 +114,16 @@
 - **Image comparison**: retained client component, currently unused by the
   manifest-driven proposal because no comparison pair is defined.
 Reuse these compositions before introducing variants. Every new component updates this inventory.
+
+- **Spatial narrative** (`src/components/landing/spatial-narrative.tsx`): narrow
+  client boundary around the three known Server Component sections. Native sticky
+  positioning, current-evidence projection and media readiness are separate from
+  semantic content. The projection is decorative and has no controls/tab stops.
+- **Narrative beats** (`src/components/landing/narrative-beats.tsx`): server helper
+  resolving manifest beat/copy references into headings, paragraphs, canonical
+  figures once per owner, and the optional native silos enlargement. Comparison
+  images accompany their own explanation in the linear reading.
+- **Spatial selector/controller**: the pure data helper resolves media ownership
+  and active geometry; the browser controller owns scoped observers, events,
+  frames and decode callbacks with explicit cancellation. See the
+  [feature contract](../features/spatial-narrative.md).

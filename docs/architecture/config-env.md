@@ -27,3 +27,9 @@ nine-asset spatial-flow collection (10 MiB combined). `--check` verifies the
 selected collection without writing; contradictory collection/section selectors
 are rejected. The script never edits manifest sources. It requires no new
 dependency or environment variable. See [media delivery](../features/landing-media-delivery.md).
+
+The development server explicitly permits `127.0.0.1` in `allowedDevOrigins` so
+both `localhost` and its IPv4 loopback alias can initialize Next's development
+client. Without the alias, Next 16 can block the HMR connection and leave only
+the server-rendered linear reading. This bounded development setting does not
+change production origin handling or the spatial enhancement's motion/size gates.
