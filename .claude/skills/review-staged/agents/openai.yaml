@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review Staged"
+  short_description: "Review the exact staged candidate and evidence"
+  default_prompt: "Use $review-staged to review the exact Git staged candidate against the applicable tesis-ro contracts and any selected approved plan phase."
