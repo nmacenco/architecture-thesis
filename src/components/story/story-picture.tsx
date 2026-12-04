@@ -61,7 +61,7 @@ export function StoryPicture({
         />
       ) : null}
       {status === "error" ? (
-        <MediaPlaceholder className="absolute inset-0 h-full w-full" label={unavailableLabel} description={alt} />
+        <MediaPlaceholder className="h-full w-full" label={unavailableLabel} description={alt} variant="fill" />
       ) : (
         <picture>
           {sources.map((source) => (

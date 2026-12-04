@@ -3,7 +3,6 @@ import type { LandingAsset, LandingSection } from "../../content/landing-page";
 import {
   arcMediaSlots,
   canPreviewProcessCandidate,
-  getProcessArcPrinciples,
   getProcessCriteria,
   getProcessPathologies,
   getProcessStages,
@@ -128,20 +127,5 @@ describe("process section data", () => {
       "decideIntervene",
       "decideDemolish",
     ]);
-  });
-
-  it("keeps only complete arc principles and tolerates non-list values", () => {
-    expect(
-      getProcessArcPrinciples([
-        { name: "Structure", description: "Curved steel geometry." },
-        { name: "Missing description" },
-        null,
-        { name: "Memory", description: "The historic profile returns." },
-      ]),
-    ).toEqual([
-      { name: "Structure", description: "Curved steel geometry." },
-      { name: "Memory", description: "The historic profile returns." },
-    ]);
-    expect(getProcessArcPrinciples({})).toEqual([]);
   });
 });

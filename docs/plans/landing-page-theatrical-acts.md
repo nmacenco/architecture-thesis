@@ -1,6 +1,6 @@
 # Theatrical acts narrative — implementation plan
 
-> Status: **in progress** · 2026-12-04 · Phases 0–4 delivered; D1–D9 accepted; Phases 5–11 not authorized
+> Status: **in progress** · 2026-12-04 · Phases 0–5 delivered; D1–D9 accepted; Phases 6–11 not authorized
 
 ## Goal
 
@@ -49,7 +49,8 @@ The work is done when:
 | Phase 2 execution | authorized and delivered | user, 2026-12-04 (`/execute-plan fase 2`) |
 | Phase 3 execution | authorized and delivered (visual acceptance pending) | user, 2026-12-04 (`/execute-plan fase 3`) |
 | Phase 4 execution | authorized and delivered (visual acceptance pending) | user, 2026-12-04 (`/execute-plan fase 4`) |
-| Phases 5–11 | **not authorized** | — |
+| Phase 5 execution | authorized and delivered (visual acceptance pending) | user, 2026-12-04 (`/execute-plan fase 5`) |
+| Phases 6–11 | **not authorized** | — |
 
 ## Context
 
@@ -512,18 +513,116 @@ desaturation and the criteria pairing.
 
 ### Phase 5 — Act III · Transformation
 
-- [ ] `build-landing-section arc`: the arch-shaped mask grows into the theatre
+- [x] `build-landing-section arc`: the arch-shaped mask grows into the theatre
       entrance (CSS mask, with a static framed image as fallback), then the
       three readings (structure, protection, memory) with a sticky diagram.
-- [ ] `build-landing-section references`: three "rehearsals" in theatrical
+- [x] `build-landing-section references`: three "rehearsals" in theatrical
       language. The `reference-credits` decision stays visible.
-- [ ] `build-landing-section programme`: container/content before/after (an
+- [x] `build-landing-section programme`: container/content before/after (an
       accessible native range input) comparing `site-aerial` with the new
       axonometry, plus the premises and uses already in the catalog.
-- [ ] `build-landing-section materiality`: structure/envelope/roof/energy and
+- [x] `build-landing-section materiality`: structure/envelope/roof/energy and
       acoustic systems, with the pending reservations kept.
-- [ ] `audit-landing-flow` over arc → references → programme → materiality →
+- [x] `audit-landing-flow` over arc → references → programme → materiality →
       experience.
+
+Delivered (2026-12-04):
+
+- `arc`: the 250 vh arch scene (brick wall, arch mask over the borrowed
+  `proposal-theatre-exterior` through `sceneMedia.throughArch`, the opening
+  grows over 75 % of the scene; title out by 42 %, threshold line from 70 %);
+  static: the render in a 3:4 arch frame. Then a stepped scene of the three
+  readings paired by ID (`arc-section-data.ts`): in the scene a pinned stack of
+  decorative `StoryPicture` copies follows the current reading through `:has()`;
+  each reading's own figure keeps the alternative. The structure diagram is the
+  approved original SVG; protection and memory are prepared candidates with one
+  shared status line. New key `readingLabel`; `principles` gained IDs.
+- `references`: the rehearsals ("Ensayos | Referencias"); three stills in one
+  strip whose widths follow the photographs' ratios, lessons in light italic.
+  Lessons, media states and `reference-credits` unchanged.
+- `programme`: `ProgrammeCompare` (the only new client component): a native
+  range input cuts `site/site-aerial` over the candidate
+  `programme-axonometry-new` (`sceneMedia.compareBefore/After`), side by side
+  without JavaScript; premises as ruled columns; beats and facts kept.
+- `materiality`: Act III typography only; reservations kept.
+- Shared: `--arch-wall`, Interlude 2 fades into the wall in the scene; the
+  `fill` media-placeholder variant fixes the failed story picture frame in
+  every act (the default variant's `relative min-h-60` beat `absolute inset-0`,
+  so the placeholder fell below the ratio spacer); regression test added.
+- Manifest: `references` and `programme` join `story-working-copy`; no asset
+  status, owner or credit changed. English reserved as pending.
+
+Evidence (2026-12-04, Node 24.11.1, pnpm 11.1.2, production build on :3123,
+Chromium headless shell 1234 driven by a scratch `playwright-core` 1.55.1, not a
+repository dependency):
+
+- `pnpm lint`, `pnpm typecheck`, `pnpm test` (140 tests, 34 files),
+  `pnpm test:coverage` (routing-only scope) and `pnpm build` exit 0.
+  `pnpm media:optimize --collection story --check` (23 records, 9.15 MiB),
+  `--check` (9 records, 5.79 MiB) and `--collection closing --check` (3
+  records, 2.08 MiB) pass unchanged.
+- Scene mode at 1440×900, 1920×1080 and 1024×700: the chrome reads "Acto III ·
+  La transformación" through the act; the arch measures `--p` 0 / 0.5 / 1 with
+  the words at opacity 1 / 0 / 0 and the line at 0 / 0 / 1; the mask height
+  grows from 288 px to 2,736 px (1440×900) and to 3,610 px (1920×1080), and the
+  entrance covers the window at the end. The readings at 0 / 50 / 100 % mark
+  exactly one current reading (1, 2, 3) with the matching diagram at opacity 1
+  and the others at 0; all three diagrams load. The range moves with the
+  keyboard (30 × ← → value 20, `--x` 20 %, `clip-path: inset(0 80% 0 0)`)
+  with a solid focus outline. No horizontal overflow and no console errors.
+- Keyboard from the arc heading: the range input, then the two materiality
+  enlargements (`arc` and `references` have no controls).
+- Static: 390×844 with reduced motion, 320×640 (`/en`) and 1440×900 with
+  reduced motion show the arch frame (no mask), three visible text and diagram
+  pairs, no dimming and no pinned stack; the comparison overlay works with
+  scripting. Without JavaScript (1440×900 and 390×844) the pinned stack, the
+  range input and the "deslizá" instruction are hidden, and the two drawings
+  stand side by side (stacked on mobile) with visible labels. No overflow.
+- Blocked images (AVIF/WebP/SVG/JPG and `/_next/image` aborted) at 1440×900 and
+  390×844: the arch, the readings (paired and pinned) and the comparison keep
+  16:9 frames with the unavailable label (676×380 for the Act II criterion,
+  1210×680 for both drawings, 624×351 for the pinned diagram); only the
+  aborted requests are logged.
+- Fixed during review: the arch opened fully by 40 % of the scene (now 75 %,
+  sized from the window width as well); the failed story picture frame (shared
+  bug, see above); the hard cut from Interlude 2's afternoon edge to the brick
+  wall.
+
+Flow audit (`audit-landing-flow`, arc → references → programme → materiality
+→ experience, with Interlude 2 as the entry context; read-only findings, fixes
+only inside this phase):
+
+- Grammar: Interlude 2 (dark, centered, fading into brick) → arch (full-bleed
+  wall, centered title, a growing opening, the full-bleed entrance and a
+  bottom-left line) → readings (afternoon; stepping words left, pinned diagram
+  right) → references (title left, body right; a strip of three stills of one
+  height) → programme (surface band; title; a full-width comparison; four ruled
+  premise columns; beats; facts) → materiality (narrow stacked intro; ruled
+  register; acoustic columns; sheets; caption-led reservations) → experience
+  (dusk).
+- Successful: the dark → brick → entrance sequence makes the act boundary a
+  threshold instead of a card; the readings answer "atravesar" with three ways
+  of reading the same arch; Marconetti's "container and content" lesson is
+  staged next as the comparison; the acoustics of the three halls hand off to
+  Act IV. Repeated text/diagram pairs are a deliberate comparison.
+- Open, medium: materiality → experience is still a hard cut from afternoon to
+  dusk, and `experience` keeps its pre-theatrical composition (Phase 6: Act IV
+  card and rebuild).
+- Open, medium: the entrance render now opens Act III and is also a
+  `proposal` beat (`theatre-exterior`); Phase 6 decides whether Act IV still
+  shows it.
+- Open, low: `references`, `programme` and `materiality` all open with a mono
+  eyebrow and a large light title (Act III cadence; each section's own gesture
+  follows: strip, comparison, register); the programme beats keep the old
+  `-0.035em` tracking and numerals; on a failed comparison image the candidate
+  badge overlaps the unavailable label (the Phase 3 `StoryImage` finding);
+  with English reserved the rehearsal entries show only their numbers.
+
+Not reviewed: real devices and the defense projector, a screen reader (the
+range label, the readings and the hidden stack were checked in markup only),
+touch input (neither a physical device nor emulated touch was run on the
+range), contrast measurement per tone, and reader acceptance of the arch
+pacing, the readings, the strip and the comparison pairing.
 
 ### Phase 6 — Act IV · Performance
 
@@ -634,9 +733,11 @@ its new pending items there.
 
 ## Next step
 
-Visual review of the interludes and Act II in a browser (ideally on the defense
-projector), then authorize Phase 5 (Act III · Transformation). The authors can
-review the new Phase 4 items in the
-[review checklist](landing-page-theatrical-acts-review-es.md): the Act II
-introduction, the current-state lines, the pathology transcription, the three
-criteria and their diagram pairing.
+Visual review of Act III in a browser (ideally on the defense projector):
+the arch pacing, the readings, the rehearsal strip and the comparison. Then
+authorize Phase 6 (Act IV · Performance), which also resolves the
+materiality → experience edge and the repeated entrance render. The authors
+can review the new Phase 5 items in the
+[review checklist](landing-page-theatrical-acts-review-es.md): the reading
+labels, "Ensayos", the comparison lines, the diagram pairing and the two
+compared drawings.

@@ -55,6 +55,17 @@ IDs (`physical`, `mechanical`, `biological`, `anthropic`; `conserve`,
 and both locales must list the same IDs. `process` now belongs to
 `historical-and-area-claims` (the covered area) and `story-working-copy`.
 
+Phase 5 (2026-12-04) adds three `sceneMedia` slots: `arc.throughArch` →
+`proposal/proposal-theatre-exterior` (the entrance seen through the arch),
+`programme.compareBefore` → `site/site-aerial` and `programme.compareAfter` →
+`programme/programme-axonometry-new` (candidate). New text keys:
+`arc.readingLabel`, `references.rehearsalsEyebrow` and
+`programme.compare{Title,Instruction,BeforeLabel,AfterLabel,RangeLabel}`. The
+arc readings pair `structure` → `process-arc`, `protection` →
+`arc-protection` and `memory` → `arc-memory` by ID (`arc-section-data.ts`);
+unknown, repeated or incomplete entries are dropped. `references` and
+`programme` join `story-working-copy`. No asset status, owner or credit changed.
+
 ### Story media candidates (2026-12-04)
 
 Thirteen asset records were added with status `candidate`, `required: false`

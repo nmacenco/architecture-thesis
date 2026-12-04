@@ -22,6 +22,12 @@ const mediaLayout: Record<MaterialMediaId, string> = {
   "material-acoustics": "md:col-span-6",
 };
 
+/**
+ * Act III closes on how the building is made: the structure, envelope, roof
+ * and energy systems as a ruled register, the acoustics of the three halls
+ * (which Act IV stages next) and the technical sheets. The sustainability and
+ * acoustics diagrams stay visible as pending reservations.
+ */
 export async function MaterialitySection({ section }: MaterialitySectionProps) {
   if (!section.enabled) return null;
 
@@ -32,16 +38,16 @@ export async function MaterialitySection({ section }: MaterialitySectionProps) {
 
   return (
     <section
-      className="overflow-hidden px-5 pt-10 pb-12 sm:px-8 md:px-[8vw] md:pt-14 md:pb-16"
+      className="overflow-x-clip px-5 pt-16 pb-16 sm:px-8 md:px-[8vw] md:pt-24 md:pb-24"
       id={section.navigation.anchor}
       aria-labelledby="materiality-title"
     >
       <div className="max-w-[52rem] border-t border-[var(--border-color)] pt-6">
-        <p className="m-0 mb-4 text-[0.65rem] tracking-[0.13em] text-[var(--text-secondary)] uppercase">
+        <p className="m-0 mb-4 font-mono text-[0.65rem] tracking-[0.13em] text-[var(--text-secondary)] uppercase">
           {t(section.textKeys.eyebrow)}
         </p>
         <h2
-          className="m-0 max-w-[24ch] text-[clamp(2rem,4vw,3.5rem)] leading-[1.05] font-normal tracking-[-0.045em] [overflow-wrap:anywhere]"
+          className="m-0 max-w-[22ch] text-[clamp(2.1rem,4.2vw,3.8rem)] leading-[1.04] font-light tracking-[-0.015em] [overflow-wrap:anywhere]"
           id="materiality-title"
         >
           {t(section.textKeys.title)}
@@ -55,7 +61,7 @@ export async function MaterialitySection({ section }: MaterialitySectionProps) {
         <dl className="mt-10 max-w-[58rem] border-t border-[var(--border-color)] md:mt-12">
           {systems.map((item) => (
             <div className="grid min-w-0 gap-2 border-b border-[var(--border-color)] py-4 sm:grid-cols-[10rem_minmax(0,1fr)] sm:gap-6 md:py-5" key={`${item.name}-${item.description}`}>
-              <dt className="text-xl leading-tight tracking-[-0.025em] [overflow-wrap:anywhere]">
+              <dt className="text-xl leading-tight tracking-[-0.01em] [overflow-wrap:anywhere]">
                 {item.name}
               </dt>
               <dd className="m-0 max-w-[38rem] text-sm leading-[1.65] text-[var(--text-secondary)] [overflow-wrap:anywhere]">
@@ -70,7 +76,7 @@ export async function MaterialitySection({ section }: MaterialitySectionProps) {
         <dl className="mt-10 grid gap-6 border-l-2 border-[var(--color-primary-base)] pl-5 md:mt-12 md:grid-cols-3 md:gap-8 md:pl-6">
           {acoustics.map((item) => (
             <div className="min-w-0" key={`${item.name}-${item.description}`}>
-              <dt className="text-xl leading-tight tracking-[-0.025em] [overflow-wrap:anywhere]">
+              <dt className="text-xl leading-tight tracking-[-0.01em] [overflow-wrap:anywhere]">
                 {item.name}
               </dt>
               <dd className="mt-2 ml-0 text-sm leading-[1.65] text-[var(--text-secondary)] [overflow-wrap:anywhere]">

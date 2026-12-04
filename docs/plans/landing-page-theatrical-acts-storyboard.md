@@ -293,6 +293,32 @@ completed image.
   heading. The pairing (especially valuation ↔ "Intervenir" and the aerial
   view ↔ "Demoler") is listed for the authors.
 
+## Phase 5 notes (2026-12-04)
+
+- III1: 250 vh as planned. The opening grows over the first 75 % of the scene
+  (its final height is the larger of 260vh and 170vw, so wide windows are
+  covered); the eyebrow and title fade out by 42 %; the threshold line
+  (`arc.caption`) fades in from 70 %. No "Nave Teatro · acceso" label was
+  added: the render's own signage names the nave. Interlude 2 fades into the
+  wall colour (`--arch-wall`) in the scene and into the afternoon paper
+  elsewhere. The entrance is `sceneMedia.throughArch` →
+  `proposal/proposal-theatre-exterior`.
+- III2: about 80 vh per reading in a stepped scene; the readings are labelled
+  "Lectura 01–03" (`arc.readingLabel`, N) and the `stage` value labels the
+  block. `principles[]` gained IDs (`structure`, `protection`, `memory`)
+  paired with `process-arc`, `arc-protection` and `arc-memory`. The structure
+  diagram is the approved original SVG (27.5 KiB, not in the story
+  collection).
+- III3: `references.rehearsalsEyebrow` ("Ensayos") sits beside the existing
+  "Referencias" eyebrow; the lessons are unchanged (no new theatrical copy
+  was written for them).
+- III4: `programme.compare.{title,instruction,beforeLabel,afterLabel}` as in
+  the ledger, plus `rangeLabel` (N: "Comparar el estado actual y la
+  propuesta"). The instruction ("… · deslizá") shows only with scripting.
+  `compareBefore` → `site/site-aerial`, `compareAfter` →
+  `programme/programme-axonometry-new` (candidate).
+- III5: unchanged content; typography only.
+
 ## Phase 2 notes (2026-12-04)
 
 - Prepared story records: every full-bleed scene image (C2, I3, I4, II1, III1,

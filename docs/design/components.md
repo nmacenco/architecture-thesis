@@ -76,8 +76,25 @@
 - **History / Arc sections** (`history-section.tsx`, `arc-section.tsx`): split out
   of `process` (D1). Since Phase 3 `history` holds the era timeline, the research
   sheet disclosure and the same-corner scene (see
-  [landing sections](../features/landing-page-sections.md)); `arc` holds the
-  arch diagram, its caption and the three principles, static until Phase 5.
+  [landing sections](../features/landing-page-sections.md)). Since Phase 5 `arc`
+  opens Act III: the arch scene (a growing arch-shaped mask over the borrowed
+  theatre entrance, a static arch frame elsewhere) and the three readings
+  (structure, protection, memory), paired with their diagrams by ID through
+  `arc-section-data.ts`; in the scene a pinned stack of decorative
+  `StoryPicture` copies follows the current reading (`:has()` on the stepped
+  scene), while each reading's own figure keeps the alternative.
+- **References section** (`references-section.tsx`, Phase 5): the rehearsals.
+  Three stills in one flex strip whose `flex-grow` equals each photograph's
+  ratio, so they share a height; the lesson is set as the line each rehearsal
+  teaches. Media states and credits are unchanged.
+- **Programme compare** (`programme-compare.tsx`, client, Phase 5): container
+  and content. Receives two server-rendered drawings; with scripting (`js:`
+  variant) the first is laid over the second and cut by a native range input
+  that writes `--x` on the frame (CSS `clip-path` and handle position in
+  `globals.css`), so moving it never re-renders. A restored form value is
+  synced on mount. Labels stay as `js:sr-only` text over the overlay and repeat
+  in a decorative legend. Without scripting both drawings stand side by side
+  with their visible labels and no slider.
 - **Curtain** (`hero-section.tsx`): the hero rebuilt as a theatre curtain over
   the borrowed 1885 photograph; static and open outside the `scene` variant.
 - **Editorial section**: narrative block with label, headline, and concise copy.
@@ -87,7 +104,10 @@
   its manifest alt-key behavior without presenting the placeholder as final
   work. Its reusable presentation uses complete, statically detectable Tailwind
   variants so position and background utilities cannot conflict through cascade
-  order.
+  order. The `fill` variant (2026-12-04) fills a positioned frame that already
+  reserves the media ratio, without a minimum height; `StoryPicture` uses it for
+  its failure state (before, the default variant's `relative min-h-60` won over
+  the passed `absolute inset-0` and the placeholder fell below the ratio spacer).
 - **Landing image** (`src/components/landing/landing-image.tsx`): narrow client
   boundary used by programme/proposal and integrated closing sections. It owns a stable 16:9 image frame and a
   persistent translated caption. Runtime failure uses the unavailable placeholder;

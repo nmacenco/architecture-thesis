@@ -36,6 +36,8 @@
   --tone-afternoon-bg: #F5E6D8;
   --tone-dusk-bg: #3A1C14;
   --tone-night-bg: #140C0A;
+  /* The Act III arch wall: brick courses at 35 % over the dark terracotta. */
+  --arch-wall: color-mix(in srgb, var(--color-secondary-base) 35%, var(--color-terracotta-dark));
 }
 
 @theme inline {
@@ -171,7 +173,38 @@ h1, h2, h3, blockquote { font-family: var(--font-serif); }
      the survey caption rises. Outside the scene the photograph keeps its colour. */
   .process-ruin img { filter: grayscale(calc(var(--p) * .85)) contrast(calc(1 + var(--p) * .06)); }
   .process-ruin-caption { --rise: clamp(0, (var(--p) - .1) * 3, 1); opacity: var(--rise); translate: 0 calc((1 - var(--rise)) * 1.5rem); }
+
+  /* Act III arch: an arch-shaped opening in the brick wall grows until the
+     theatre entrance fills the window; the title gives way to the threshold line. */
+  /* The opening grows over the first 75 % of the scene; its final height
+     (≥ 1.5 × the window width, the arch being 2:3) covers wide windows too. */
+  .arch-through { --arch-size: calc(32vh + clamp(0, var(--p) / .75, 1) * max(260vh, 170vw)); -webkit-mask: var(--arch-mask) center 85% / auto var(--arch-size) no-repeat; mask: var(--arch-mask) center 85% / auto var(--arch-size) no-repeat; }
+  .arch-through img { transform: scale(calc(1.25 - var(--p) * .25)); }
+  .arch-words { opacity: calc(1 - var(--p) * 2.4); }
+  /* Act III has no act card: it opens on the arch scene's brick wall, so the
+     interlude before it fades into the wall instead of the afternoon paper. */
+  .story-interlude[data-to="afternoon"] { --edge-to: var(--arch-wall); }
+  .arch-after { opacity: clamp(0, (var(--p) - .7) * 4, 1); }
+
+  /* Act III readings: the diagram stays pinned while the readings step past;
+     the current reading is lit and its diagram shown. Before the controller
+     runs, the first diagram shows and no reading is dimmed. */
+  .arc-reading { transition: opacity .6s ease; }
+  .arc-readings[data-scene-active] .arc-reading:not([data-current]) { opacity: .25; }
+  .arc-stack-figure { opacity: 0; transform: scale(.97); transition: opacity .8s ease, transform .8s ease; }
+  .arc-readings:not([data-scene-active]) .arc-stack-figure[data-figure="0"],
+  .arc-readings:has(.arc-reading[data-scene-step="0"][data-current]) .arc-stack-figure[data-figure="0"],
+  .arc-readings:has(.arc-reading[data-scene-step="1"][data-current]) .arc-stack-figure[data-figure="1"],
+  .arc-readings:has(.arc-reading[data-scene-step="2"][data-current]) .arc-stack-figure[data-figure="2"] { opacity: 1; transform: none; }
 }
+/* Programme comparison: the current state is cut at the range value over the
+   proposal; only with scripting, where the range input works. */
+@media (scripting: enabled) {
+  .programme-compare-before { clip-path: inset(0 calc(100% - var(--x, 50%)) 0 0); }
+  .programme-compare-handle { left: var(--x, 50%); }
+}
+.arch-through { --arch-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 150'%3E%3Cpath d='M0 150V50A50 50 0 0 1 100 50V150Z'/%3E%3C/svg%3E"); }
+.arch-bricks { opacity: .35; background: repeating-linear-gradient(0deg, transparent 0 26px, rgb(0 0 0 / 35%) 26px 28px), repeating-linear-gradient(90deg, transparent 0 58px, rgb(0 0 0 / 30%) 58px 60px), var(--color-secondary-base); }
 .curtain-scrim { background: radial-gradient(ellipse at 50% 42%, rgb(10 5 4 / 45%) 0%, rgb(10 5 4 / 30%) 45%, rgb(10 5 4 / 82%) 100%), linear-gradient(180deg, rgb(10 5 4 / 35%) 0%, transparent 30%, rgb(10 5 4 / 88%) 100%); }
 .curtain-drape { background: repeating-linear-gradient(90deg, rgb(0 0 0 / 38%) 0 2.5%, rgb(255 255 255 / 5%) 4%, rgb(0 0 0 / 25%) 6.5%, rgb(0 0 0 / 45%) 8.5%), linear-gradient(180deg, #6D1712 0%, #4B0D0A 60%, #2E0705 100%); box-shadow: inset 0 -40px 80px rgb(0 0 0 / 60%); }
 .curtain-valance { background: repeating-linear-gradient(90deg, #5A110D 0 3%, #3A0907 4.5%, #5A110D 6%), #4B0D0A; box-shadow: 0 10px 30px rgb(0 0 0 / 55%); border-bottom: 3px solid #B98A4A; }

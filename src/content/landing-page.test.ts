@@ -136,6 +136,7 @@ describe("landing-page content manifest", () => {
     ]);
     expect(getUnresolvedDecisionsForSection("references").map(({ id }) => id)).toEqual([
       "reference-credits",
+      "story-working-copy",
     ]);
     expect(getUnresolvedDecisionsForSection("process").map(({ id }) => id)).toEqual([
       "historical-and-area-claims",
@@ -145,7 +146,13 @@ describe("landing-page content manifest", () => {
     expect(getUnresolvedDecisionsForSection("programme").map(({ id }) => id)).toEqual([
       "historical-and-area-claims",
       "story-candidate-assets",
+      "story-working-copy",
     ]);
+    expect(getUnresolvedDecisionsForSection("arc").map(({ id }) => id)).toEqual([
+      "story-candidate-assets",
+      "story-working-copy",
+    ]);
+    expect(getUnresolvedDecisionsForSection("materiality")).toEqual([]);
   });
 
   it("keeps the approved section order and the visible model reservation", () => {
@@ -193,6 +200,9 @@ describe("landing-page content manifest", () => {
       ["process", "decideConserve"],
       ["process", "decideIntervene"],
       ["process", "decideDemolish"],
+      ["arc", "throughArch"],
+      ["programme", "compareBefore"],
+      ["programme", "compareAfter"],
     ]);
     for (const [sectionId, slot] of references) {
       const resolved = resolveSceneMedia(getLandingSection(sectionId), slot);

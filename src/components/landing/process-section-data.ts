@@ -1,10 +1,5 @@
 import type { LandingAsset, LandingSection } from "@/content/landing-page";
 
-export type ProcessArcPrinciple = {
-  name: string;
-  description: string;
-};
-
 /**
  * The research sequence spans three acts (D1): the timeline opens Act I in
  * `history`, diagnosis, valuation and criteria stay in `process` (Act II) and
@@ -105,23 +100,3 @@ function getKnownEntries<Id extends string>(value: unknown, ids: readonly Id[]):
 
 export const getProcessPathologies = (value: unknown) => getKnownEntries(value, processPathologyIds);
 export const getProcessCriteria = (value: unknown) => getKnownEntries(value, processCriterionIds);
-
-export function getProcessArcPrinciples(value: unknown): ProcessArcPrinciple[] {
-  if (!Array.isArray(value)) return [];
-
-  return value.flatMap((item) => {
-    if (typeof item !== "object" || item === null) return [];
-
-    const candidate = item as Record<string, unknown>;
-    if (
-      typeof candidate.name !== "string" ||
-      candidate.name.trim().length === 0 ||
-      typeof candidate.description !== "string" ||
-      candidate.description.trim().length === 0
-    ) {
-      return [];
-    }
-
-    return [{ name: candidate.name, description: candidate.description }];
-  });
-}

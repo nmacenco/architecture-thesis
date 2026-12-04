@@ -148,7 +148,11 @@
         "title": "landing.arc.title",
         "caption": "landing.arc.caption",
         "stage": "landing.arc.stage",
-        "principles": "landing.arc.principles"
+        "principles": "landing.arc.principles",
+        "readingLabel": "landing.arc.readingLabel"
+      },
+      "sceneMedia": {
+        "throughArch": { "sectionId": "proposal", "assetId": "proposal-theatre-exterior" }
       },
       "assets": [
         { "id": "process-arc", "src": "/images/proposal/arc-reinterpretation/GRAFICO REINT ARCO COMO ESTRUCTURA.svg", "type": "diagram", "altKey": "landing.arc.assets.arc.alt", "credit": null, "status": "approved", "required": true },
@@ -166,7 +170,8 @@
         "eyebrow": "landing.references.eyebrow",
         "title": "landing.references.title",
         "body": "landing.references.body",
-        "items": "landing.references.items"
+        "items": "landing.references.items",
+        "rehearsalsEyebrow": "landing.references.rehearsalsEyebrow"
       },
       "assets": [
         { "id": "reference-marconetti", "src": "/images/references/Molino Marconetti.jpg", "type": "photograph", "altKey": "landing.references.assets.marconetti.alt", "credit": null, "status": "approved", "required": true },
@@ -187,7 +192,16 @@
         "premises": "landing.programme.premises",
         "buildings": "landing.programme.buildings",
         "facts": "landing.programme.facts",
-        "narrative": "landing.programme.narrative"
+        "narrative": "landing.programme.narrative",
+        "compareTitle": "landing.programme.compare.title",
+        "compareInstruction": "landing.programme.compare.instruction",
+        "compareBeforeLabel": "landing.programme.compare.beforeLabel",
+        "compareAfterLabel": "landing.programme.compare.afterLabel",
+        "compareRangeLabel": "landing.programme.compare.rangeLabel"
+      },
+      "sceneMedia": {
+        "compareBefore": { "sectionId": "site", "assetId": "site-aerial" },
+        "compareAfter": { "sectionId": "programme", "assetId": "programme-axonometry-new" }
       },
       "assets": [
         { "id": "programme-masterplan", "src": "/images/programme/optimized/programme-masterplan.svg", "type": "plan", "altKey": "landing.programme.assets.masterplan.alt", "credit": null, "status": "approved", "required": true },
@@ -529,7 +543,7 @@
     { "id": "reference-credits", "sections": ["references"], "status": "unresolved", "question": "Confirm precedent metadata, image rights, sources, and required credits." },
     { "id": "history-captions", "sections": ["history"], "status": "unresolved", "question": "Confirm the 1889, demolition and 1996 events and the wording of every timeline caption; the HISTORIA 2 sheet labels its year 1899 (death of Antonio Tomba) while the later sheets show 1889." },
     { "id": "story-candidate-assets", "sections": ["history", "process", "arc", "programme", "proposal"], "status": "unresolved", "question": "Approve the story candidate crops, renders and diagrams as publishable media, and confirm the source and credit of the watermarked HISTORIA 3 photograph." },
-    { "id": "story-working-copy", "sections": ["hero", "history", "process", "arc", "physical-model"], "status": "unresolved", "question": "Approve the act, interlude, curtain, history, process (current-state lines, the pathology transcription and the intervention criteria), arc, physical-model and playbill working copy." },
+    { "id": "story-working-copy", "sections": ["hero", "history", "process", "arc", "references", "programme", "physical-model"], "status": "unresolved", "question": "Approve the act, interlude, curtain, history, process (current-state lines, the pathology transcription and the intervention criteria), arc (title, threshold line and reading labels), references (the rehearsals framing), programme (the container/content comparison lines), physical-model and playbill working copy." },
     { "id": "theatrical-vocabulary", "sections": ["hero", "credits"], "status": "unresolved", "question": "Confirm that the play vocabulary (presents, cast, direction, end) suits the thesis audience." }
   ],
   "acts": [

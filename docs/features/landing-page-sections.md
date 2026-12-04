@@ -248,6 +248,23 @@ their review marker are unchanged. Reviewed with its neighbors on 2026-12-04
 
 ### 4. `references`
 
+> 2026-12-04 (theatrical acts, Phase 5): `references` is Act III's
+> rehearsals; this note is the current contract, the entry below is history.
+>
+> - **Position:** after `arc`, before `programme`.
+> - **Composition brief:** after the pinned arc readings, three precedents read
+>   as rehearsal stills in one strip: from 768 px each still is as wide as its
+>   photograph's ratio (Marconetti 1582:690, Águeda 3:2, San Martín
+>   1351:1000) at one shared height; below each, number, place, `h3` name and
+>   the lesson in light italic, as the line the project learns. Marconetti's
+>   "container and content" lesson hands off to the `programme` comparison.
+>   The header puts a mono "Ensayos | Referencias" line over a large title and
+>   the body with the editorial-review marker at the right.
+> - **Keys:** new `rehearsalsEyebrow` (working copy); items, media states,
+>   credits and `reference-credits` unchanged. With English reserved the three
+>   stills stay labelled by their alternatives.
+> - **Tests:** `references-section.test.tsx` (order, ratios, reserved English).
+
 - **Purpose and position:** Present precedents between `site` and `process`.
   Implemented in `src/components/landing/references-section.tsx` and selected by
   the typed registry.
@@ -395,7 +412,71 @@ their review marker are unchanged. Reviewed with its neighbors on 2026-12-04
   principles, diagram descriptions, sources, and credits remain reserved or
   pending editorial completion.
 
+### `arc` (Act III, added 2026-12-03, rebuilt 2026-12-04)
+
+> 2026-12-04 (theatrical acts, Phase 5): current contract.
+
+- **Position:** after Interlude 2, first section of Act III (no act card: the
+  arch scene is the threshold), before `references`. Anchor `#arc`, excluded
+  from navigation. Component `src/components/landing/arc-section.tsx`, data
+  `arc-section-data.ts`.
+- **Narrative job and evidence:** the reader goes through the arch: the wall
+  that the silence act diagnosed becomes a threshold, then the arch is read
+  three ways. Evidence: the borrowed theatre entrance render
+  (`sceneMedia.throughArch` → `proposal/proposal-theatre-exterior`, approved)
+  and the three arch diagrams (`process-arc` approved original SVG,
+  `arc-protection` and `arc-memory` candidates, prepared drawings).
+- **Source order:** eyebrow, `h2` "Atravesar el arco", the entrance figure,
+  the threshold line (`caption`), the readings label (`stage`) with the shared
+  candidate marker, then an ordered list of three readings, each with
+  "Lectura 0n", its `h3`, description and diagram.
+- **Composition brief:** Interlude 2 fades into a brick wall; a small arch at
+  the bottom grows until the entrance fills the window and the line "El arco
+  deja de ser muro y se vuelve umbral." lands over it. The readings then pin
+  the diagram on the right while the three words step past on the left. It
+  differs from `process` (a photograph that loses colour, a decision between
+  verbs) and from `references` (a horizontal strip of stills). Repeating the
+  text/diagram pair three times is a deliberate comparison.
+- **Responsive and motion:** the arch scene is 250vh in the `scene` variant
+  (mask growth over 75 %, words fade out by 42 %, line from 70 %); the readings
+  are a stepped scene (≈ 80vh per reading, the current one lit, the others at
+  25 %, the pinned diagram cross-fades). Static: title, the entrance in a 3:4
+  arch frame (max 26 rem) and the line; the readings as pairs, side by side
+  from 768 px.
+- **Semantics and states:** the pinned diagram stack is `aria-hidden` with
+  empty alternatives; each reading's figure keeps the manifest alternative (and
+  is visually hidden only in the scene). Both candidates are described by one
+  visible "Material visual pendiente" line. Readings pair by ID; with the
+  English principles reserved, the three diagrams remain without text. If the
+  borrowed render is not resolvable the arch frame is omitted and the line
+  stays. Failed images show the unavailable state with the ratio kept.
+- **Tests and status:** `arc-section-data.test.ts`, `arc-section.test.tsx`.
+  Implemented; visual acceptance and copy (`story-working-copy`), candidate
+  approval (`story-candidate-assets`) pending.
+
 ### 6. `programme`
+
+> 2026-12-04 (theatrical acts, Phase 5): current contract; the entry below is
+> history (the spatial-narrative enhancement it mentions was removed in Phase 1).
+>
+> - **Position:** after `references`, before `materiality`.
+> - **Source order:** eyebrow, `h2`, the comparison (instruction with
+>   scripting only, `h3` title, the two drawings, the range input and legend),
+>   the four premises (ruled columns from 1024 px), the narrative beats and
+>   the area facts with the editorial-review marker.
+> - **Composition brief:** the rehearsals' first lesson staged as one drawing:
+>   the current ensemble (`sceneMedia.compareBefore` → `site/site-aerial`)
+>   laid over the proposal (`sceneMedia.compareAfter` →
+>   `programme/programme-axonometry-new`, candidate badge) and cut by the
+>   reader. Full content width, unlike the strip before it and the narrow
+>   technical register after it.
+> - **Interaction:** `ProgrammeCompare` (client). Native range input 0–100,
+>   labelled "Comparar el estado actual y la propuesta"; keyboard, touch and
+>   pointer; reduced motion unchanged (user-driven). Without JavaScript both
+>   drawings stand side by side with visible labels and no slider.
+> - **Keys:** `compare{Title,Instruction,BeforeLabel,AfterLabel,RangeLabel}`
+>   (working copy). `programme` joins `story-working-copy`.
+> - **Tests:** `programme-section.test.tsx`.
 
 - **Purpose/position:** Explain the ensemble between process and experience;
   `programme-section.tsx` remains a Server Component under the known-ID registry.
@@ -470,6 +551,12 @@ their review marker are unchanged. Reviewed with its neighbors on 2026-12-04
   Narrative approval, image rights/credits and pending drawings remain open.
 
 ### 9. `materiality`
+
+> 2026-12-04 (theatrical acts, Phase 5): `materiality` closes Act III, before
+> Act IV's `experience`. Composition, media, enlargements and the two pending
+> reservations are unchanged; the heading moved to light Fraunces
+> (`-0.015em`), the eyebrow to the mono face, and the vertical padding grew to
+> the Act III rhythm. The entry below remains the contract otherwise.
 
 - **Purpose and position:** Explain construction and environmental systems
   between `proposal` and the next enabled `reflection` section. Implemented in

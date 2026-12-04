@@ -31,3 +31,9 @@ pathology and criteria copy in Spanish working copy, with the same IDs and
 pending English values; the existing `process.steps` labels now title the
 diagnosis, the valuation and the criteria (English reserves three pending
 labels instead of an empty list).
+Phase 5 (2026-12-04) adds Spanish working copy for Act III with pending English:
+`landing.arc.readingLabel` ("Lectura {number}", an ICU argument),
+`landing.references.rehearsalsEyebrow` ("Ensayos") and
+`landing.programme.compare.{title,instruction,beforeLabel,afterLabel,rangeLabel}`.
+`landing.arc.principles` entries gain fixed IDs (`structure`, `protection`,
+`memory`) that pair them with their diagrams; English keeps an empty list.

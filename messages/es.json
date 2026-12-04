@@ -88,6 +88,7 @@
       "navLabel": "Referencias",
       "eyebrow": "Referencias",
       "title": "Aprender del patrimonio para proyectar el futuro",
+      "rehearsalsEyebrow": "Ensayos",
       "body": "El proyecto toma como referencia intervenciones que demuestran que es posible incorporar nuevos usos en edificios históricos sin perder su identidad. Los criterios de intervención priorizan la autenticidad del conjunto, la diferenciación entre lo nuevo y lo existente y la reversibilidad de las nuevas incorporaciones.",
       "items": [
         { "name": "Ex-Molino Marconetti", "place": "Santa Fe, Argentina", "lesson": "Diferenciar el contenedor patrimonial del nuevo contenido arquitectónico.", "verification": "pending" },
@@ -171,10 +172,11 @@
       "title": "Atravesar el arco",
       "caption": "El arco deja de ser muro y se vuelve umbral.",
       "stage": "Transformación del arco",
+      "readingLabel": "Lectura {number}",
       "principles": [
-        {"name": "Estructura", "description": "La nueva estructura metálica traduce la geometría curva de los arcos históricos."},
-        {"name": "Protección", "description": "Los parasoles semicilíndricos reinterpretan el arco para regular el asoleamiento."},
-        {"name": "Memoria", "description": "Una línea metálica recupera el perfil de los arcos desaparecidos."}
+        {"id": "structure", "name": "Estructura", "description": "La nueva estructura metálica traduce la geometría curva de los arcos históricos."},
+        {"id": "protection", "name": "Protección", "description": "Los parasoles semicilíndricos reinterpretan el arco para regular el asoleamiento."},
+        {"id": "memory", "name": "Memoria", "description": "Una línea metálica recupera el perfil de los arcos desaparecidos."}
       ],
       "assets": {
         "arc": {"alt": "Diagrama de la transformación del arco histórico en estructura, protección y memoria."},
@@ -186,6 +188,13 @@
       "navLabel": "Programa",
       "eyebrow": "Programa arquitectónico",
       "title": "Un nuevo centro cultural para Mendoza",
+      "compare": {
+        "title": "Lo que existía y lo que se suma, en un mismo dibujo.",
+        "instruction": "Contenedor y contenido · deslizá",
+        "beforeLabel": "Estado actual",
+        "afterLabel": "Propuesta 2026",
+        "rangeLabel": "Comparar el estado actual y la propuesta"
+      },
       "body": "El programa reutiliza las distintas naves existentes e incorpora nuevos espacios para la producción artística, la formación y el encuentro ciudadano. El conjunto integra salas teatrales, museo, espacios de ensayo, talleres, restaurante, áreas administrativas y espacios públicos que articulan todo el proyecto.",
       "premises": [
         {

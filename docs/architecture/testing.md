@@ -72,6 +72,13 @@ Theatrical acts (2026-12-03) tests cover:
   locale ID correspondence, the criteria scene media references, and the
   server-rendered `process` order, selector and static list
   (`process-section.test.tsx`).
+- since Phase 5: the arc reading pairing by ID and the decorative diagram
+  sources (`arc-section-data.test.ts`); the server-rendered order and pairing of
+  `arc`, `references` and `programme` in both locales, including reserved
+  English, the decorative stack, the labelled range input and the omitted
+  comparison when a drawing is not referenced; the Act III scene media
+  references; and the `fill` placeholder regression
+  (`media-placeholder-styles.test.ts`).
 
 Narrative beat data keeps its ownership and copy regressions. Browser behavior
 (the tone and label per act, the index, the skip link, no JavaScript, mobile)

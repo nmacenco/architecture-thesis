@@ -3,8 +3,8 @@
 > Status: **in progress**: Phase 1 implemented (structure, tones, chrome,
 > interludes, fonts, single controller); Phase 2 story media collection
 > prepared (2026-12-04); Phase 3 curtain and Act I implemented (2026-12-04);
-> Phase 4 interludes and Act II implemented (2026-12-04); Acts III–IV,
-> epilogue, defense mode and English pending · 2026-12-03 · decision:
+> Phase 4 interludes and Act II implemented (2026-12-04); Phase 5 Act III
+> implemented (2026-12-04); Act IV, epilogue, defense mode and English pending · 2026-12-03 · decision:
 > [theatrical acts ADR](../decisions/2026-12-03-theatrical-acts-narrative.md) (accepted) ·
 > plan: [implementation plan](../plans/landing-page-theatrical-acts.md) ·
 > scenes: [storyboard and copy ledger](../plans/landing-page-theatrical-acts-storyboard.md)
@@ -67,6 +67,25 @@ delivered. Section compositions not yet rebuilt are still described by
   `site-aerial` by reference); all three listed without JavaScript.
 - Infrastructure: `js` Tailwind variant, `reveal` scenes and `data-reached`
   steps in the controller, tone background tokens, process `sceneMedia`.
+
+### Delivered in Phase 5 (2026-12-04)
+
+- **Through the arch** (`arc`): Act III opens without a card. Interlude 2
+  fades into a brick wall; an arch-shaped opening grows over 2.5 viewports until
+  the theatre entrance (borrowed `proposal-theatre-exterior`) fills the window,
+  and "El arco deja de ser muro y se vuelve umbral." lands over it. Static: the
+  entrance framed in a fixed arch.
+- **Three readings**: structure, protection and memory, paired with their
+  diagrams by ID; in the scene the diagram stays pinned while the readings
+  step past; static: three pairs.
+- **Rehearsals** (`references`): three stills in one strip sized by their
+  photographs' ratios, each with its lesson; `reference-credits` stays visible.
+- **Container and content** (`programme`): a native range input cuts the
+  current aerial view over the new axonometry (candidate); without JavaScript
+  both stand side by side. Premises, uses and the area facts follow.
+- **Materiality**: closes the act with Act III typography; reservations kept.
+- Infrastructure: arc and programme `sceneMedia`, the `fill` placeholder
+  variant (fixes the failure frame of every story picture), `--arch-wall`.
 
 ## Purpose
 

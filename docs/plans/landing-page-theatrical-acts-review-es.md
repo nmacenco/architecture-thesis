@@ -108,7 +108,7 @@ modificaron. Mientras no se aprueben, se muestran con la marca «pendiente».
 | [ ] | Vista elevada del estado actual | VISTA ACTUAL 2 | Acto II, apertura |
 | [ ] | El arco como protección | GRAFICO COMO PROTECCION REINT | El arco (Acto III) |
 | [ ] | El arco como memoria | GRAFICO COMO MEMORIA | El arco (Acto III) |
-| [ ] | Axonometría del conjunto nuevo | AXONOMETRIA CONJUNTO NUEVO | Programa: antes y después |
+| [ ] | Axonometría del conjunto nuevo | AXONOMETRIA CONJUNTO NUEVO | Programa: comparación «Contenedor y contenido» (visible desde la fase 5) |
 | [ ] | Esquina San Martín y Rivadavia | RENDER VISTA ESQUINA SAN MARTIN Y RIVADAVIA- ENTRADA | «La misma esquina», 1885 / 2026 |
 | [ ] | Nave Teatro de noche | RENDER ENTRADA NAVE TEATRO NOCHE | «Se encienden las luces» (Acto IV) |
 
@@ -131,6 +131,10 @@ Sección «Referencias» (Acto III, presentada como «ensayos»).
 - [ ] Datos de cada referente (Molino Marconetti, Centro de Artes Águeda,
       Teatro San Martín): nombre, ubicación, autores.
 - [ ] Derechos de las fotografías y créditos que corresponde poner.
+- [ ] **Presentación como «Ensayos»** (fase 5): la sección se abre con «Ensayos
+      · Referencias» y cada referente muestra su enseñanza en itálica, como la
+      línea que el proyecto aprende. Las enseñanzas no se reescribieron.
+      ¿Funciona el encuadre de «ensayos» para los referentes?
 
 ## 6. Textos de trabajo (redactados para el sitio, sin aprobar)
 
@@ -150,6 +154,15 @@ Ya visibles en el sitio:
       deja de ser muro y se vuelve umbral.»
 - [ ] Maqueta: el texto actual dice que las fotografías «se incorporarán cuando
       estén disponibles».
+- [ ] **Lecturas del arco** (fase 5): cada lectura lleva la etiqueta «Lectura
+      01», «Lectura 02», «Lectura 03» sobre «Estructura», «Protección» y
+      «Memoria» (textos existentes, sin cambios).
+- [ ] **Referentes** (fase 5): etiqueta «Ensayos».
+- [ ] **Comparación del programa** (fase 5): «Contenedor y contenido ·
+      deslizá» · «Lo que existía y lo que se suma, en un mismo dibujo.» ·
+      «Estado actual» / «Propuesta 2026» · para lectores de pantalla:
+      «Comparar el estado actual y la propuesta». ¿«Propuesta 2026» depende del
+      año de presentación (`presentation-year`)?
 
 - [ ] Telón: «Facultad de Arquitectura · UNCuyo · presenta», «una obra en
       cuatro actos», «Deslizá para abrir el telón». ¿«UNCuyo» es la forma
@@ -250,6 +263,23 @@ Decisiones de composición tomadas en la fase 4 (se pueden cambiar):
       color de fondo pasa gradualmente de un acto al siguiente. Entre el
       Entreacto 1 y la imagen del Acto II hay dos pausas tipográficas seguidas
       (el entreacto y la presentación del acto). ¿Se siente largo?
+
+Decisiones de composición tomadas en la fase 5 (se pueden cambiar):
+
+- [ ] **Atravesar el arco**: el Acto III no tiene presentación propia; se
+      entra por un arco que se abre en un muro de ladrillo hasta mostrar el
+      acceso a la Nave Teatro (render aprobado de la propuesta). En el celular
+      y con movimiento reducido el render se ve dentro de un arco fijo. ¿Gusta
+      el efecto? ¿Es el render adecuado para este umbral?
+- [ ] **Qué lámina acompaña a cada lectura del arco**: «Estructura» → gráfico
+      del arco como estructura (aprobado), «Protección» → gráfico del arco como
+      protección, «Memoria» → gráfico del arco como memoria (ambos candidatos).
+- [ ] **Comparación antes/después del programa**: se superponen la vista aérea
+      del estado actual y la axonometría del conjunto nuevo, y se corta con un
+      deslizador. ¿Son las dos láminas correctas para comparar? ¿Coinciden
+      sus encuadres lo suficiente para leerse superpuestas?
+- [ ] **Referentes en una tira**: las tres fotos comparten altura y cada una
+      ocupa el ancho que le da su proporción.
 
 Para hacer juntas, con el sitio abierto (idealmente también en el proyector de
 la defensa):

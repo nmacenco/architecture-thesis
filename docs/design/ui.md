@@ -93,3 +93,17 @@ light Fraunces at `clamp(2rem, 5.2vw, 4.6rem)`; unpressed verbs use the
 secondary text colour at full opacity (≥ 3:1 for large text). The `process`
 title uses `-0.015em` tracking.
 
+## Act III (2026-12-04)
+
+Act III has no act card: the arch scene is its threshold. The wall is the dark
+terracotta with brick courses drawn by two repeating gradients at 35 %
+(`--arch-wall` is the resulting colour, also used for the interlude edge that
+leads into it); the opening is an arch-shaped CSS mask (a 2:3 rectangle with a
+semicircular top) over the theatre entrance render. The static arch is the same
+render in a 3:4 frame with a semicircular top and a 0.75 rem border in the
+brick colour (`--color-secondary-base`). Act III headings (arc, references,
+programme, materiality) are light Fraunces with `-0.015em` tracking; mono
+eyebrows use IBM Plex Mono. The reference lessons are set in light italic as
+the line each rehearsal teaches. The comparison legend marks the current state
+with the brick swatch and the proposal with the accent swatch; the cut is a 2 px
+accent line.

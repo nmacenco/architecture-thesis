@@ -227,3 +227,28 @@ markup is the complete static reading.
   its diagram show at a time, with and without reduced motion and at every
   width. Without JavaScript the three criteria and diagrams are listed.
 
+## Act III (2026-12-04, Phase 5)
+
+- **Through the arch:** 2.5 viewports in the scene. The opening grows over the
+  first 75 % until the theatre entrance fills the window (its final size is
+  derived from the window width, so wide windows are covered too); the title
+  fades out early and the threshold line appears over the last 30 %. Interlude 2
+  fades straight into the brick wall. Static (reduced motion, no JavaScript,
+  below 1024×700): the title, the entrance framed in a fixed arch and the line
+  below it.
+- **Three readings:** in the scene each reading takes about 0.8 viewports while
+  its diagram stays pinned at the right; the current reading is lit and the
+  others dim to 25 %. The pinned diagrams are decorative copies; each reading's
+  own figure carries the alternative. Static: three text and diagram pairs
+  (side by side from 768 px). Failed diagrams show the unavailable state in both.
+- **Rehearsals:** three stills in one strip from 768 px, each as wide as its
+  photograph's ratio at one shared height; stacked on mobile. No controls.
+- **Container and content:** a native range input (0–100, step 1, starts at 50)
+  cuts the current state over the proposal. Keyboard: Tab to the slider, then
+  arrow keys, Page Up/Down, Home/End; touch and pointer drag the native thumb.
+  The visible focus ring is the solid outline; the cut moves without
+  re-rendering the drawings. It is user-driven, so reduced motion keeps it.
+  Without JavaScript the slider and its "deslizá" instruction are not shown and
+  the two drawings stand side by side (stacked on mobile) with their labels.
+- **Materiality:** unchanged behaviour (static register, native enlargements);
+  only its typography joined Act III.
