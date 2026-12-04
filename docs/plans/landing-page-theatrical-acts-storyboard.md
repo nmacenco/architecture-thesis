@@ -252,6 +252,25 @@ completed image.
   label already shows in the chrome. The remaining ledger keys arrive with their
   scenes.
 
+## Phase 3 notes (2026-12-04)
+
+- C1/C2: implemented as one 150 vh scene. The title stays visible on the closed
+  curtain (a theatre curtain carries the show title), so a failed or late
+  controller never hides it; "presents" and the cue fade out, the act list and
+  the lower band (eyebrow, subtitle, body, metadata) fade in. The ledger's
+  `curtain.lede` was **not added**: the existing hero body already carries that
+  sentence's role, and the hero reading contract keeps the body.
+- I0: implemented from `acts.memory.{numeral,title,intro}`.
+- I2: `site-current` stays in `site` (default kept); `site-historical` is no
+  longer repeated in `site`, because the curtain and I4 already stage it.
+- I3: 600 vh rather than 630; the large year uses the era `mark`, so
+  non-numeric marks ("Principios s. XX", "Demolición", "Actualidad") wrap. The
+  approved `process-history` sheet stays reachable in a disclosure.
+- I4: 250 vh; the old photograph is not sepia-filtered (only the curtain is).
+- Era copy lives in `landing.history.eras` as `{id, mark, caption,
+  verification?}`; `verification: "pending"` marks 1889, the demolition and
+  1996. 1885 and 2009 keep the `site` facts' pending verification.
+
 ## Phase 2 notes (2026-12-04)
 
 - Prepared story records: every full-bleed scene image (C2, I3, I4, II1, III1,

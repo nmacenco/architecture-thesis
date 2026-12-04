@@ -36,6 +36,11 @@
       "institution": "Facultad de Arquitectura, Universidad Nacional de Cuyo",
       "year": "2026",
       "scrollLabel": "Descubrí el proyecto",
+      "curtain": {
+        "presents": "Facultad de Arquitectura · UNCuyo · presenta",
+        "playTitle": "una obra en cuatro actos",
+        "cue": "Deslizá para abrir el telón"
+      },
       "assets": {
         "primary": { "alt": "Vista general del Centro de Artes Escénicas Tomba y su relación con la antigua bodega." }
       }
@@ -100,6 +105,23 @@
       "eyebrow": "Línea de tiempo",
       "title": "Ciento cuarenta años en una esquina",
       "stage": "Investigación histórica",
+      "eras": [
+        {"id": "era-1", "mark": "1885", "caption": "Se funda la bodega. Muros de ladrillo y arcos de medio punto definen su carácter."},
+        {"id": "era-2", "mark": "1889", "caption": "El conjunto crece junto a quienes lo trabajan.", "verification": "pending"},
+        {"id": "era-3", "mark": "Principios s. XX", "caption": "El ferrocarril llega a sus puertas."},
+        {"id": "era-4", "mark": "Demolición", "caption": "Parte del conjunto original desaparece.", "verification": "pending"},
+        {"id": "era-5", "mark": "1996", "caption": "Un nuevo uso comercial ocupa parte del predio.", "verification": "pending"},
+        {"id": "era-6", "mark": "2009", "caption": "Declaración patrimonial."},
+        {"id": "era-7", "mark": "Actualidad", "caption": "Los muros siguen en pie. Las naves, en silencio."}
+      ],
+      "captionsStatus": "Leyendas provisorias · fechas a confirmar",
+      "confirmLabel": "A confirmar",
+      "corner": {
+        "eyebrow": "San Martín y Rivadavia",
+        "line": "La misma esquina, ciento cuarenta años después.",
+        "beforeLabel": "Contenedor · 1885",
+        "afterLabel": "Contenido · 2026"
+      },
       "assets": {
         "timeline": {"alt": "Línea de tiempo de la evolución histórica de la Ex Bodega Tomba."},
         "era1": {"alt": "Fotografía histórica de la fachada de la bodega sobre la esquina de Rivadavia y San Martín, con muros de ladrillo y arcos de medio punto."},
@@ -445,7 +467,7 @@
       },
       "acts": {
         "curtain": {"label": "Telón"},
-        "memory": {"label": "Acto I · La memoria"},
+        "memory": {"label": "Acto I · La memoria", "numeral": "I", "title": "La memoria", "intro": "Antes de ser ruina fue bodega. Antes de ser teatro fue vino, ferrocarril y barrio. Todo empieza en una esquina de Godoy Cruz."},
         "silence": {"label": "Acto II · El silencio"},
         "transformation": {"label": "Acto III · La transformación"},
         "performance": {"label": "Acto IV · La función"},

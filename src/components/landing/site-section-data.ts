@@ -6,11 +6,16 @@ export type SiteFact = {
   verification?: string;
 };
 
+/**
+ * `scene` slots stay owned by `site` but are staged elsewhere by reference: the
+ * 1885 corner photograph is the curtain backdrop and the first half of the
+ * same-corner scene in `history`, so the site module does not repeat it.
+ */
 export const siteMediaSlots = [
   { id: "site-regional-map", required: true, group: "context" },
   { id: "site-location-plan", required: true, group: "context" },
   { id: "site-aerial", required: false, group: "photographs" },
-  { id: "site-historical", required: true, group: "photographs" },
+  { id: "site-historical", required: true, group: "scene" },
   { id: "site-current", required: true, group: "photographs" },
 ] as const;
 

@@ -9,7 +9,21 @@
   also owns the single scroll loop: journey progress and a 0–1 `--p` for every
   `[data-scene]`, which is 1 with reduced motion or below 1024×700. Observers,
   frames and listeners are cleaned up. It does not render a logo until a project
-  identity is approved.
+  identity is approved. Since Phase 3 it also marks the nearest
+  `[data-scene-step]` of a stepped scene with `data-current`
+  (`getActiveStep`), used by the timeline's large year.
+- **Scene variant** (`globals.css`): `@custom-variant scene` matches the
+  controller's gate as a media query (`scripting: enabled`, no reduced motion,
+  ≥ 1024×700). Scene layout (tall sections, sticky stages, drapes) uses
+  `scene:` utilities, so it never shifts on hydration and never applies
+  without JavaScript. `[data-scene]` defaults `--p` to 1 (final state) and to 0
+  only inside that query. The progress formulas of the curtain, timeline and
+  corner live in `globals.css` (shared motion rules); module layout stays in
+  Tailwind.
+- **Act card** (`src/components/story/act-card.tsx`, server): the opening of an
+  act, rendered by the page when the act declares title and intro keys: a
+  decorative numeral, the act `h2` and the introduction, centered in a tall
+  static field. No motion.
 - **Interlude** (`src/components/story/interlude.tsx`): server-rendered aside
   holding one complete sentence between acts, in the dark tone.
 - **Story image** (`src/components/story/story-image.tsx`, server, with the
@@ -26,15 +40,21 @@
   load failure (including one before hydration) shows the unavailable
   placeholder with the alternative; without JavaScript the native picture and
   caption remain. When no derivative resolves (unknown or moved asset, changed
-  source, pending status) it renders the placeholder. Not yet used by a
-  section: the acts adopt it from Phase 3.
+  source, pending status) it renders the placeholder. `caption={null}` lets a
+  scene render its own label (the alternative stays on the image), and
+  `describedBy` points the image at a status marker the owner renders once for
+  a group. Used since Phase 3 by the curtain, the history eras and corner, and
+  the site aerial.
 - **Stage figure** (`src/components/landing/stage-figure.tsx`): research diagram
   with approved, candidate-preview, pending or unavailable state, shared by
   `history`, `process` and `arc`.
 - **History / Arc sections** (`history-section.tsx`, `arc-section.tsx`): split out
-  of `process` (D1). `history` holds the timeline sheet and its stage label;
-  `arc` holds the arch diagram, its caption and the three principles. In Phase 1
-  their compositions are static; their scenes arrive in Phases 3 and 5.
+  of `process` (D1). Since Phase 3 `history` holds the era timeline, the research
+  sheet disclosure and the same-corner scene (see
+  [landing sections](../features/landing-page-sections.md)); `arc` holds the
+  arch diagram, its caption and the three principles, static until Phase 5.
+- **Curtain** (`hero-section.tsx`): the hero rebuilt as a theatre curtain over
+  the borrowed 1885 photograph; static and open outside the `scene` variant.
 - **Editorial section**: narrative block with label, headline, and concise copy.
 - **Media placeholder** (`src/components/landing/media-placeholder.tsx`):
   identifiable visual reservation shared by extracted and legacy sections. It

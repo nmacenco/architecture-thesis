@@ -51,6 +51,8 @@ export type LandingSection = {
   textKeys: Record<string, string>;
   assets: LandingAsset[];
   narrative?: { beats: NarrativeBeatDescriptor[] };
+  /** Media a scene borrows by reference; owner, status and credit stay with the owner. */
+  sceneMedia?: Record<string, NarrativeMediaReference>;
 };
 
 export type LandingUnresolvedDecision = {
@@ -67,6 +69,9 @@ export type LandingAct = {
   id: string;
   tone: LandingActTone;
   labelKey: string;
+  /** Act card keys; the card renders only when title and intro are declared. */
+  numeralKey?: string;
+  titleKey?: string;
   introKey?: string;
   sectionIds: LandingSectionId[];
 };
@@ -95,6 +100,24 @@ export function getLandingSection(id: LandingSectionId): LandingSection {
   }
 
   return section as unknown as LandingSection;
+}
+
+/**
+ * Resolves a scene media reference to its owning section and asset. Returns
+ * undefined when the reference is absent, its owner is disabled or the owner
+ * no longer lists the asset, so a scene never shows media the manifest dropped.
+ */
+export function resolveSceneMedia(
+  section: Pick<LandingSection, "sceneMedia">,
+  slot: string,
+): { section: LandingSection; asset: LandingAsset } | undefined {
+  const reference = section.sceneMedia?.[slot];
+  if (!reference) return undefined;
+  const owner = manifest.sections.find((candidate) => candidate.id === reference.sectionId) as unknown as
+    | LandingSection
+    | undefined;
+  const asset = owner?.enabled ? owner.assets.find((candidate) => candidate.id === reference.assetId) : undefined;
+  return owner && asset ? { section: owner, asset } : undefined;
 }
 
 export function getNextEnabledSection(id: LandingSectionId): LandingSection | undefined {

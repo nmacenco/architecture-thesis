@@ -10,7 +10,7 @@ export type StoryAct = {
   id: string;
   tone: LandingActTone;
   labelKey: string;
-  introKey?: string;
+  card?: { numeralKey?: string; titleKey: string; introKey: string };
   anchor: string;
   sections: LandingSection[];
 };
@@ -36,7 +36,9 @@ export function resolveStoryActs(
       id: act.id,
       tone: act.tone,
       labelKey: act.labelKey,
-      introKey: act.introKey,
+      card: act.titleKey && act.introKey
+        ? { numeralKey: act.numeralKey, titleKey: act.titleKey, introKey: act.introKey }
+        : undefined,
       anchor: getActAnchor(act.id),
       sections: resolved,
     }];
@@ -74,6 +76,14 @@ export function getActCoverageIssues(
   return issues;
 }
 
+/**
+ * The acts of the play proper, as the curtain announces them: every resolved
+ * act except the opening frame (the curtain) and the closing one (the epilogue).
+ */
+export function getPlayActs(acts: readonly StoryAct[]): StoryAct[] {
+  return acts.length > 2 ? acts.slice(1, -1) : [];
+}
+
 export function getInterludesAfter(
   sectionId: LandingSectionId,
   interludes: readonly LandingInterlude[],
@@ -103,6 +113,15 @@ export function getJourneyProgress(scrollY: number, scrollHeight: number, viewpo
 
 /** Scroll-linked scenes need room: small or short viewports keep the final state. */
 export const sceneViewportGate = { minWidth: 1024, minHeight: 700 } as const;
+
+/**
+ * Index of the active step in a stepped scene (for example, the timeline era
+ * whose large year is shown): the nearest of `count` evenly spaced stops.
+ */
+export function getActiveStep(progress: number, count: number): number {
+  if (count <= 1) return 0;
+  return Math.round(clamp(progress) * (count - 1));
+}
 
 export function canAnimateScenes(width: number, height: number, reducedMotion: boolean): boolean {
   return !reducedMotion && width >= sceneViewportGate.minWidth && height >= sceneViewportGate.minHeight;

@@ -36,6 +36,11 @@
       "institution": "Facultad de Arquitectura, Universidad Nacional de Cuyo",
       "year": "2026",
       "scrollLabel": "Pending English translation",
+      "curtain": {
+        "presents": "Pending English translation",
+        "playTitle": "Pending English translation",
+        "cue": "Pending English translation"
+      },
       "assets": { "primary": { "alt": "General view of the Tomba Performing Arts Center and its relationship to the former winery." } }
     },
     "concept": {
@@ -83,6 +88,23 @@
       "eyebrow": "Pending English translation",
       "title": "Pending English translation",
       "stage": "Pending English translation",
+      "eras": [
+        {"id": "era-1", "mark": "1885", "caption": "Pending English translation"},
+        {"id": "era-2", "mark": "1889", "caption": "Pending English translation", "verification": "pending"},
+        {"id": "era-3", "mark": "Pending English translation", "caption": "Pending English translation"},
+        {"id": "era-4", "mark": "Pending English translation", "caption": "Pending English translation", "verification": "pending"},
+        {"id": "era-5", "mark": "1996", "caption": "Pending English translation", "verification": "pending"},
+        {"id": "era-6", "mark": "2009", "caption": "Pending English translation"},
+        {"id": "era-7", "mark": "Pending English translation", "caption": "Pending English translation"}
+      ],
+      "captionsStatus": "Pending English translation",
+      "confirmLabel": "Pending English translation",
+      "corner": {
+        "eyebrow": "Pending English translation",
+        "line": "Pending English translation",
+        "beforeLabel": "Pending English translation",
+        "afterLabel": "Pending English translation"
+      },
       "assets": {
         "timeline": {"alt": "Pending English image description"},
         "era1": {"alt": "Pending English image description"},
@@ -321,7 +343,7 @@
       },
       "acts": {
         "curtain": {"label": "Curtain"},
-        "memory": {"label": "Act I · Memory"},
+        "memory": {"label": "Act I · Memory", "numeral": "I", "title": "Pending English translation", "intro": "Pending English translation"},
         "silence": {"label": "Act II · Silence"},
         "transformation": {"label": "Act III · Transformation"},
         "performance": {"label": "Act IV · The performance"},

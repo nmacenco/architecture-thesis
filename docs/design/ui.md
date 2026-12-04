@@ -67,3 +67,16 @@ six act tones declared on `[data-tone]`: `dark`, `memory` (sepia paper),
 these tokens adapt without per-section changes. Accent colors are adjusted per
 tone so small accent text keeps AA contrast on the background. Until their
 rebuilds, the hero and credits keep the light token set (see UX).
+
+## Curtain and Act I (2026-12-04)
+
+The curtain uses deep red drapes and a brass valance line over a sepia-toned
+1885 photograph with radial and vertical scrims; the title is light Fraunces
+with the play title in italic accent. Act cards use a large italic numeral in
+the act accent. Act I headings use a light weight and `-0.035em` to `-0.04em`
+tracking: the Georgia-era `-0.065em`/`-0.075em` values make Fraunces words run
+together (sections still using them are revised in their own phases). The
+timeline's large year is light, tabular and right-aligned; the corner labels
+are large white serif over scrims. Media treatments (sepia, scale) apply only to
+the curtain backdrop; historical photographs elsewhere are shown unfiltered.
+

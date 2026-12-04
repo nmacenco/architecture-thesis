@@ -2,7 +2,8 @@
 
 > Status: **in progress**: Phase 1 implemented (structure, tones, chrome,
 > interludes, fonts, single controller); Phase 2 story media collection
-> prepared (2026-12-04); scenes, defense mode and English pending · 2026-12-03 · decision:
+> prepared (2026-12-04); Phase 3 curtain and Act I implemented (2026-12-04);
+> Acts II–IV, epilogue, defense mode and English pending · 2026-12-03 · decision:
 > [theatrical acts ADR](../decisions/2026-12-03-theatrical-acts-narrative.md) (accepted) ·
 > plan: [implementation plan](../plans/landing-page-theatrical-acts.md) ·
 > scenes: [storyboard and copy ledger](../plans/landing-page-theatrical-acts-storyboard.md)
@@ -28,8 +29,27 @@ delivered. Section compositions not yet rebuilt are still described by
 - Story media collection (Phase 2, 2026-12-04): 23 prepared records (17
   rasters, 6 drawings) and the `StoryImage` component; no section uses them
   yet. See [media delivery](landing-media-delivery.md#story-collection--prepared-2026-12-04).
-- Not yet: curtain and act cards, per-act scenes, defense mode, 3D slot,
-  English copy.
+- Not yet: Acts II–IV and epilogue scenes, interlude word lighting, defense
+  mode, 3D slot, English copy.
+
+### Delivered in Phase 3 (2026-12-04)
+
+- **Curtain** (`hero`): drapes part over the borrowed 1885 corner (1.5
+  viewports); static open curtain elsewhere. The backdrop is the only eager
+  image.
+- **Act I card**: numeral, title and introduction from the act's card keys.
+- **History timeline**: seven eras on a horizontal sticky track with a large
+  year that follows the active era; a vertical (two-column from 768 px) list
+  elsewhere. The approved research sheet is in a native disclosure.
+- **The same corner**: the 1885 photograph is wiped into the 2026 corner
+  render; a labelled pair elsewhere.
+- `site` shows the current-state pair (prepared aerial derivative and
+  `site-current`); `concept` and `site` titles use Fraunces-safe tracking.
+- Infrastructure: the `scene` Tailwind variant (layout decided by a media query
+  that matches the controller gate, so nothing shifts on hydration),
+  `sceneMedia` references in the manifest, act card keys, stepped scenes in the
+  controller, `StoryImage` `caption={null}` and `describedBy`.
+- Not measured yet: the transferred curtain path against 1.5 MiB (Phase 11).
 
 ## Purpose
 

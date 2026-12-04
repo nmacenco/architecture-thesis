@@ -10,9 +10,13 @@ type StoryImageProps = {
   alt: string;
   unavailableLabel: string;
   sizes: string;
-  caption?: string;
+  /** Visible caption; defaults to the alternative. `null` when the owner renders its own label. */
+  caption?: string | null;
   credit?: string | null;
+  /** Renders a status badge on the frame and describes the image with it. */
   candidateStatus?: { id: string; label: string };
+  /** Describes the image with a status marker the owner renders once for a group. */
+  describedBy?: string;
   fit?: "intrinsic" | "cover";
   priority?: boolean;
   tone?: "light" | "dark";
@@ -24,7 +28,8 @@ type StoryImageProps = {
  * A prepared story derivative (`<picture>` with AVIF/WebP, or a drawing SVG)
  * with its persistent caption. The caption follows LandingImage: it stays
  * visible outside the frame and is hidden from assistive technology only when
- * it repeats the image alternative.
+ * it repeats the image alternative. A scene that labels the image itself
+ * passes `caption={null}`; the alternative stays on the image.
  */
 export function StoryImage({
   sectionId,
@@ -35,6 +40,7 @@ export function StoryImage({
   caption = alt,
   credit,
   candidateStatus,
+  describedBy,
   fit = "intrinsic",
   priority = false,
   tone = "light",
@@ -56,7 +62,7 @@ export function StoryImage({
             unavailableLabel={unavailableLabel}
             fit={fit}
             priority={priority}
-            describedBy={candidateStatus?.id}
+            describedBy={candidateStatus?.id ?? describedBy}
           />
         ) : (
           <MediaPlaceholder
@@ -74,13 +80,15 @@ export function StoryImage({
           </span>
         ) : null}
       </div>
-      <figcaption
-        className={`mt-2 text-xs leading-[1.5] [overflow-wrap:anywhere] ${tone === "dark" ? "text-white/80" : "text-[var(--text-secondary)]"}`}
-        aria-hidden={caption === alt && !credit ? true : undefined}
-      >
-        <span aria-hidden={caption === alt && credit ? true : undefined}>{caption}</span>
-        {credit ? <span className="mt-1 block">{credit}</span> : null}
-      </figcaption>
+      {caption === null ? null : (
+        <figcaption
+          className={`mt-2 text-xs leading-[1.5] [overflow-wrap:anywhere] ${tone === "dark" ? "text-white/80" : "text-[var(--text-secondary)]"}`}
+          aria-hidden={caption === alt && !credit ? true : undefined}
+        >
+          <span aria-hidden={caption === alt && credit ? true : undefined}>{caption}</span>
+          {credit ? <span className="mt-1 block">{credit}</span> : null}
+        </figcaption>
+      )}
     </figure>
   );
 }

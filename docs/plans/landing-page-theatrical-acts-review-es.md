@@ -73,8 +73,20 @@ a 7. (`history-captions`)
       supermercado. ¿Es correcto el año y la descripción?
 - [ ] **«Principios del siglo XX — Máximo esplendor».** ¿Es correcto vincularlo
       con la llegada del ferrocarril?
-- [ ] **Textos de cada época** (se escriben en la fase 3, se listarán aquí para
-      su aprobación).
+- [ ] **Textos de cada época** (visibles desde el 4 de diciembre, con la marca
+      «Leyendas provisorias · fechas a confirmar»). Las épocas marcadas «A
+      confirmar» en el sitio son 1889, la demolición y 1996:
+      - 1885 — «Se funda la bodega. Muros de ladrillo y arcos de medio punto
+        definen su carácter.»
+      - 1889 — «El conjunto crece junto a quienes lo trabajan.»
+      - Principios s. XX — «El ferrocarril llega a sus puertas.»
+      - Demolición — «Parte del conjunto original desaparece.»
+      - 1996 — «Un nuevo uso comercial ocupa parte del predio.»
+      - 2009 — «Declaración patrimonial.»
+      - Actualidad — «Los muros siguen en pie. Las naves, en silencio.»
+- [ ] **Escena «La misma esquina».** Hoy: «San Martín y Rivadavia» · «La misma
+      esquina, ciento cuarenta años después.» · «Contenedor · 1885» /
+      «Contenido · 2026». ¿Es correcto presentar el render como «2026»?
 
 ## 4. Imágenes candidatas (necesitan aprobación para publicarse)
 
@@ -137,11 +149,17 @@ Ya visibles en el sitio:
 - [ ] Maqueta: el texto actual dice que las fotografías «se incorporarán cuando
       estén disponibles».
 
+- [ ] Telón: «Facultad de Arquitectura · UNCuyo · presenta», «una obra en
+      cuatro actos», «Deslizá para abrir el telón». ¿«UNCuyo» es la forma
+      correcta de nombrar a la universidad en una portada? (depende también de
+      `institution-degree`)
+- [ ] Introducción del Acto I: «I» · «La memoria» · «Antes de ser ruina fue
+      bodega. Antes de ser teatro fue vino, ferrocarril y barrio. Todo empieza
+      en una esquina de Godoy Cruz.»
+
 Se incorporan en las próximas fases (se podrán revisar ya en el sitio):
 
-- [ ] Introducciones de los actos I, II y IV.
-- [ ] Telón: «Facultad de Arquitectura · UNCuyo · presenta», «una obra en
-      cuatro actos», «Deslizá para abrir el telón».
+- [ ] Introducciones de los actos II y IV.
 - [ ] Acto II: patologías (físicas, mecánicas, biológicas, antrópicas) y los
       criterios conservar / intervenir / demoler, resumidos de las láminas.
 - [ ] **«Nave Teatro · 20:30 h»**: la hora es inventada para la escena
@@ -181,6 +199,19 @@ Sección «Habitar Tomba» (Acto IV). (`experience-narrative`)
       imágenes.
 
 ## 10. Revisión visual del sitio
+
+Decisiones de composición tomadas en la fase 3 (se pueden cambiar):
+
+- [ ] **La foto de 1885 aparece dos veces**: detrás del telón y en «La misma
+      esquina». Para no repetirla una tercera vez, la sección «Sitio» ahora
+      muestra solo el estado actual (vista aérea y fotografía actual).
+- [ ] **El render general exterior** (portada anterior) ya no se ve en la
+      portada; volverá en el epílogo, detrás de la reflexión final (fase 7).
+- [ ] **Lámina completa de historia** (HISTORIA 7): queda disponible en un
+      desplegable «Investigación histórica» entre la línea de tiempo y la
+      esquina. ¿Alcanza así o debería verse siempre?
+- [ ] **Telón**: color rojo teatro y apertura con el desplazamiento. ¿Gusta el
+      efecto en el proyector?
 
 Para hacer juntas, con el sitio abierto (idealmente también en el proyector de
 la defensa):

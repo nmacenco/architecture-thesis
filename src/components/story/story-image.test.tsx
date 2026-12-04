@@ -55,6 +55,14 @@ describe("StoryImage", () => {
     expect(html).not.toMatch(/<figcaption[^>]*aria-hidden="true"/);
   });
 
+  it("omits its caption when the scene labels the image, and can point to a shared status", () => {
+    const html = render({ sectionId: "history", assetId: "history-era-1", caption: null, describedBy: "history-media-status" });
+    expect(html).not.toContain("<figcaption");
+    expect(html).toContain('alt="Corner photograph"');
+    expect(html).toContain('aria-describedby="history-media-status"');
+    expect(html).not.toContain('id="history-media-status"');
+  });
+
   it("falls back to the unavailable placeholder when no derivative resolves", () => {
     const html = render({ sectionId: "physical-model", assetId: "model-general" });
     expect(html).toContain('role="img"');

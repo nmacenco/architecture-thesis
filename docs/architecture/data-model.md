@@ -27,6 +27,21 @@ status and source under their new owner sections, and only their `altKey` moves
 to the new namespace. Three unresolved decisions were added:
 `history-captions`, `story-working-copy` and `theatrical-vocabulary`.
 
+### Act cards and scene media (2026-12-04)
+
+An act may declare its opening card with `numeralKey?`, `titleKey?` and
+`introKey?`; the card renders only when both title and intro exist (Act I in
+Phase 3). A section may declare `sceneMedia: { <slot>: { sectionId, assetId } }`
+for media a scene borrows: `hero.backdrop` → `site/site-historical`,
+`history.cornerBefore` → `site/site-historical`, `history.cornerAfter` →
+`proposal/proposal-corner`. `resolveSceneMedia` returns nothing when the owner
+is disabled or no longer lists the asset; ownership, status and credit stay
+with the owner. Tests check that every reference resolves to a prepared story
+derivative. The new catalog keys (`landing.hero.curtain.*`,
+`landing.history.{eras,captionsStatus,confirmLabel,corner.*}`,
+`landing.story.acts.memory.{numeral,title,intro}`) are Spanish working copy with
+pending English.
+
 ### Story media candidates (2026-12-04)
 
 Thirteen asset records were added with status `candidate`, `required: false`

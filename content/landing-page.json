@@ -21,7 +21,13 @@
         "authors": "landing.hero.authors",
         "institution": "landing.hero.institution",
         "year": "landing.hero.year",
-        "scrollLabel": "landing.hero.scrollLabel"
+        "scrollLabel": "landing.hero.scrollLabel",
+        "curtainPresents": "landing.hero.curtain.presents",
+        "curtainPlayTitle": "landing.hero.curtain.playTitle",
+        "curtainCue": "landing.hero.curtain.cue"
+      },
+      "sceneMedia": {
+        "backdrop": { "sectionId": "site", "assetId": "site-historical" }
       },
       "assets": [
         { "id": "hero-primary", "src": "/images/hero/RENDER GENERAL EXTERIOR.svg", "type": "render", "altKey": "landing.hero.assets.primary.alt", "credit": null, "status": "approved", "required": true }
@@ -75,7 +81,18 @@
       "textKeys": {
         "eyebrow": "landing.history.eyebrow",
         "title": "landing.history.title",
-        "stage": "landing.history.stage"
+        "stage": "landing.history.stage",
+        "eras": "landing.history.eras",
+        "captionsStatus": "landing.history.captionsStatus",
+        "confirmLabel": "landing.history.confirmLabel",
+        "cornerEyebrow": "landing.history.corner.eyebrow",
+        "cornerLine": "landing.history.corner.line",
+        "cornerBefore": "landing.history.corner.beforeLabel",
+        "cornerAfter": "landing.history.corner.afterLabel"
+      },
+      "sceneMedia": {
+        "cornerBefore": { "sectionId": "site", "assetId": "site-historical" },
+        "cornerAfter": { "sectionId": "proposal", "assetId": "proposal-corner" }
       },
       "assets": [
         { "id": "process-history", "src": "/images/process/HISTORIA 7.svg", "type": "diagram", "altKey": "landing.history.assets.timeline.alt", "credit": null, "status": "approved", "required": true },
@@ -504,7 +521,7 @@
   ],
   "acts": [
     { "id": "curtain", "tone": "dark", "labelKey": "landing.story.acts.curtain.label", "sectionIds": ["hero"] },
-    { "id": "memory", "tone": "memory", "labelKey": "landing.story.acts.memory.label", "sectionIds": ["concept", "site", "history"] },
+    { "id": "memory", "tone": "memory", "labelKey": "landing.story.acts.memory.label", "numeralKey": "landing.story.acts.memory.numeral", "titleKey": "landing.story.acts.memory.title", "introKey": "landing.story.acts.memory.intro", "sectionIds": ["concept", "site", "history"] },
     { "id": "silence", "tone": "silence", "labelKey": "landing.story.acts.silence.label", "sectionIds": ["process"] },
     { "id": "transformation", "tone": "afternoon", "labelKey": "landing.story.acts.transformation.label", "sectionIds": ["arc", "references", "programme", "materiality"] },
     { "id": "performance", "tone": "dusk", "labelKey": "landing.story.acts.performance.label", "sectionIds": ["experience", "proposal", "physical-model"] },

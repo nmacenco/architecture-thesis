@@ -1,6 +1,6 @@
 # Theatrical acts narrative — implementation plan
 
-> Status: **in progress** · 2026-12-04 · Phases 0–2 delivered; D1–D9 accepted; Phases 3–11 not authorized
+> Status: **in progress** · 2026-12-04 · Phases 0–3 delivered; D1–D9 accepted; Phases 4–11 not authorized
 
 ## Goal
 
@@ -47,7 +47,8 @@ The work is done when:
 | Phase 0 execution | authorized and delivered | user, 2026-12-03 (`/execute-plan fase 0`) |
 | Phase 1 execution | authorized and delivered | user, 2026-12-03 (`/execute-plan fase 1`; photo stays in Sitio; reservations visible) |
 | Phase 2 execution | authorized and delivered | user, 2026-12-04 (`/execute-plan fase 2`) |
-| Phases 3–11 | **not authorized** | — |
+| Phase 3 execution | authorized and delivered (visual acceptance pending) | user, 2026-12-04 (`/execute-plan fase 3`) |
+| Phases 4–11 | **not authorized** | — |
 
 ## Context
 
@@ -306,25 +307,106 @@ AVIF q50 / WebP q78 on a projector.
 Purpose: the scenes with the most impact, validated first on the real
 projector or screen.
 
-- [ ] `build-landing-section hero`: the curtain. Shorter than the prototype
+- [x] `build-landing-section hero`: the curtain. Shorter than the prototype
       (about 1.5 viewports). Title scrims for contrast, a skip link, a
       static fallback showing the open curtain and the title.
-- [ ] `build-landing-section concept`: the Act I intro (title, body, keywords).
-      The quote moves to Interlude 2.
-- [ ] `build-landing-section site`: map, conditions, facts (verification
+- [x] `build-landing-section concept`: the Act I intro (title, body, keywords).
+      The quote moves to Interlude 2. Delivered as the Act I card (numeral,
+      title, intro; act card keys in the manifest) followed by `concept`.
+- [x] `build-landing-section site`: map, conditions, facts (verification
       markers preserved), current-state photographs.
-- [ ] `build-landing-section history`:
-  - [ ] a horizontal timeline pinned by sticky positioning on desktop, vertical
+- [x] `build-landing-section history`:
+  - [x] a horizontal timeline pinned by sticky positioning on desktop, vertical
         on mobile and with reduced motion;
-  - [ ] the large year follows the active step;
-  - [ ] captions stay marked as pending until D4 is resolved;
-  - [ ] the same-corner scene ends the section: `site-historical` revealed into
+  - [x] the large year follows the active step;
+  - [x] captions stay marked as pending until D4 is resolved;
+  - [x] the same-corner scene ends the section: `site-historical` revealed into
         the corner render, scroll-linked with a static side-by-side fallback.
-- [ ] `audit-landing-flow` over hero → concept → site → history → Interlude 1.
+- [x] `audit-landing-flow` over hero → concept → site → history → Interlude 1.
 
 Acceptance: production-browser evidence at 1440×900, a projector-like
 1920×1080, 1024×700, 390×844 and with reduced motion. The keyboard reaches
 every control, and there is no horizontal overflow on mobile.
+
+Delivered (2026-12-04):
+
+- Shared: a `scene` Tailwind variant (media query matching the controller's
+  gate, including `scripting: enabled`) so tall sticky layouts are decided
+  before hydration; `--p` defaults to the final state outside it. Stepped
+  scenes (`data-scene-step` / `data-current`, `getActiveStep`). Manifest
+  `sceneMedia` references (`resolveSceneMedia`) and act card keys. `StoryImage`
+  gains `caption={null}` and `describedBy`.
+- `hero`: the curtain (150 vh, drapes over the borrowed 1885 corner, the only
+  eager image); static open curtain elsewhere. `hero-primary` is not shown
+  until the epilogue borrows it (Phase 7). The ledger's `curtain.lede` was not
+  added (the hero body keeps that role).
+- Act I card before `concept`; `concept` composition kept, title tracking made
+  Fraunces-safe.
+- `site`: current-state pair (prepared aerial derivative + `site-current`);
+  `site-historical` moved to a `scene` slot group (owned by `site`, staged by
+  the curtain and the corner).
+- `history`: 600 vh horizontal timeline with a large year and a rail; seven
+  eras with working-copy captions, a shared provisional-captions marker, a
+  shared candidate-media marker and "A confirmar" on 1889, the demolition and
+  1996; the approved sheet in a native disclosure; the 250 vh same-corner wipe
+  with a labelled static pair.
+
+Evidence (2026-12-04, Node 24.11.1, pnpm 11.1.2, production build on :3123,
+Chromium headless shell 1234 driven by a scratch `playwright-core`, not a
+repository dependency):
+
+- `pnpm lint`, `pnpm typecheck`, `pnpm test` (113 tests, 28 files),
+  `pnpm test:coverage` (routing-only scope) and `pnpm build` exit 0.
+  `pnpm media:optimize --collection story --check` (23 records, 9.15 MiB),
+  `--check` (9 records, 5.79 MiB) and `--collection closing --check` (3
+  records, 2.08 MiB) pass unchanged.
+- Scene mode active at 1440×900, 1920×1080 and 1024×700; static at 390×844
+  (reduced motion), 320×640 (`/en`), 1440×900 without JavaScript and 1440×900
+  with reduced motion. No horizontal overflow and no console errors in any run.
+- Curtain reviewed at progress 0, 0.35, 0.7 and 1 (closed with title → drapes
+  parting → open with act list and lower band); 1024×700 fits the open state.
+  Timeline at 0, 17, 50, 83 and 100 %: the track slides, the year follows
+  (1885 → 1889 → Demolición → … → Actualidad) and the last era ends at the
+  right margin. Corner at 0, 50 and 100 %: the wipe, seam and both labels at
+  full contrast (a stacking-context bug that dimmed "Contenido · 2026" was
+  found and fixed by clipping the figure instead of its wrapper).
+- Keyboard from the top: "Saltar el telón" (→ `#act-memory`), "Programa", ES,
+  EN, "Descubrí el proyecto", then "Investigación histórica".
+- Blocked images (all AVIF/WebP/SVG aborted): curtain, timeline and corner keep
+  text, geometry and the unavailable label.
+- Static desktop timeline height went from 5,207 px to 2,551 px after the
+  two-column list (reduced motion, 1440×900).
+
+Flow audit (`audit-landing-flow`, hero → concept → site → history →
+Interlude 1, read-only findings; fixes applied only inside this phase):
+
+- Grammar: curtain (dark, full bleed, centered title, ruled lower band) → Act I
+  card (sepia, centered typographic pause) → concept (asymmetric title/body,
+  palimpsest collage) → site (surface field, ruled conditions, contained
+  drawings, facts, bottom-aligned current pair) → history (sticky horizontal
+  track and large year, disclosure, full-bleed wipe) → Interlude 1 (dark
+  centered sentence). The three centered moments are the frame devices
+  (curtain, act card, interlude) and read as cadence, not as a template. The
+  1885 photograph opens and closes the act on purpose.
+- Fixed in this phase: Fraunces word collisions in the `concept` and `site`
+  titles; the dimmed corner label; the very tall static timeline.
+- Open, medium: tone boundaries are still hard edges (curtain → Act I card,
+  corner → Interlude 1); gradual tone changes and interlude lighting belong to
+  Phase 4 and the Phase 11 review.
+- Open, medium (performance): `concept` and `site` still lazy-load multi-MiB
+  SVG originals (collage 2.6, existing photo 2.8, regional map 4.9, location
+  plan 12.6, current view 7.1 MiB). Adding them to the story collection is a
+  media-pipeline follow-up; the curtain path itself is unaffected.
+- Open, low: `site`'s small context drawings leave wide margins (pre-existing);
+  the tight `-0.065em`/`-0.075em` headings in process, arc, references,
+  programme, experience, proposal and physical-model are revised in their own
+  phases; the `StoryImage` candidate badge stays over a failed image, and the
+  curtain's unavailable label is faint under the scrim.
+
+Not reviewed: real devices and the defense projector, a screen reader,
+contrast measurement per tone, touch input, the transferred curtain path
+against 1.5 MiB (Phase 11), and reader acceptance of the curtain, the timeline
+pacing (600 vh) and the corner wipe.
 
 ### Phase 4 — Interludes and Act II · Silence
 
@@ -461,7 +543,8 @@ its new pending items there.
 
 ## Next step
 
-Authorize Phase 3 (curtain and Act I), which will use `StoryImage` with the
-prepared derivatives. In parallel, the authors can review the 13 candidate
-media records (`story-candidate-assets`), the 1899/1889 discrepancy
-(`history-captions`) and the source of the watermarked HISTORIA 3 photograph.
+Visual review of the curtain and Act I in a browser (ideally on the defense
+projector), then authorize Phase 4 (interludes and Act II · Silence). The
+authors can review the new Phase 3 items in the
+[review checklist](landing-page-theatrical-acts-review-es.md): era captions,
+curtain lines, the Act I introduction and the composition choices.

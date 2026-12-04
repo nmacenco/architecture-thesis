@@ -66,7 +66,7 @@ export async function ConceptSection({ section }: ConceptSectionProps) {
           {t(section.textKeys.eyebrow)}
         </p>
         <h2
-          className="m-0 max-w-[10ch] text-[clamp(3rem,7.4vw,7.4rem)] leading-[0.86] font-normal tracking-[-0.075em] [overflow-wrap:anywhere] md:col-span-7"
+          className="m-0 max-w-[10ch] text-[clamp(3rem,7.4vw,7.4rem)] leading-[0.9] font-light tracking-[-0.035em] [overflow-wrap:anywhere] md:col-span-7"
           id="concept-title"
         >
           {t(section.textKeys.title)}

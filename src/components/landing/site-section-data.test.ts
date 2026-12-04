@@ -69,6 +69,12 @@ describe("site section data", () => {
     expect(slots.find(({ id }) => id === "site-location-plan")?.asset).toBeUndefined();
   });
 
+  it("stages the 1885 corner photograph in the curtain and corner scenes, not in the site photographs", () => {
+    const slots = getSiteMediaSlots(section([asset("site-historical", true), asset("site-current", true)]));
+    expect(slots.filter(({ group }) => group === "photographs").map(({ id }) => id)).toEqual(["site-current"]);
+    expect(slots.find(({ id }) => id === "site-historical")?.group).toBe("scene");
+  });
+
   it("preserves the optional aerial when its manifest slot exists", () => {
     const slots = getSiteMediaSlots(
       section([

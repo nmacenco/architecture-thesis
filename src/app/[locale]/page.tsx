@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { landingSectionRegistry } from "@/components/landing/section-registry";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { ActCard } from "@/components/story/act-card";
 import { Interlude } from "@/components/story/interlude";
 import { StoryChrome, type StoryChromeAct } from "@/components/story/story-chrome";
 import { getInterludesAfter, resolveStoryActs } from "@/components/story/story-data";
@@ -72,6 +73,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       <main>
         {acts.map((act) => (
           <div className="story-act" data-story-act={act.id} data-tone={act.tone} id={act.anchor} key={act.id}>
+            {act.card ? (
+              <ActCard
+                actId={act.id}
+                numeral={act.card.numeralKey ? t(act.card.numeralKey) : undefined}
+                title={t(act.card.titleKey)}
+                intro={t(act.card.introKey)}
+              />
+            ) : null}
             {act.sections.map((section) => [
               renderSection(section),
               ...getInterludesAfter(section.id, interludes).map((interlude) => (

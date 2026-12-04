@@ -44,52 +44,50 @@ module adds focused tests in proportion to its data or interaction behavior.
 
 ### 1. `hero`
 
-- **Purpose and position:** Opening identity before `concept`. Implemented in
-  `src/components/landing/hero-section.tsx` and selected by the typed registry in
-  `src/components/landing/section-registry.ts`; module-local presentation uses
-  colocated Tailwind utilities.
-- **Contract:** Receives the resolved manifest section and next enabled anchor;
-  reads `landing.hero` through every manifest `textKeys` reference, navigation
-  metadata, and the required `hero-primary` render. Hero/credits decisions cover
-  official title, authors, institution/degree, and year.
-- **Media:** Meaningful primary render in a viewport-covering frame. At the
-  320-pixel completion gate the provisional frame is at least `320:768`; larger
-  mobile and desktop frames follow the viewport with a 48-rem/52-rem minimum,
-  and the approved landscape media crops with `object-cover`. The current asset
-  uses its translated alt-key description and renders through `next/image` with
-  priority; credit remains pending. Pending or unavailable fallback states retain
-  a stable full-cover placeholder using the complete `hero` variant instead of
-  layering position/background overrides on the shared default.
-- **Composition:** Semantic source order is eyebrow, page title, subtitle, body,
-  project metadata, media, and next-section cue. The 320-pixel/mobile layout uses
-  one protected reading column in a minimum 48-rem cover, with the subtitle and
-  body held by a vertical rule and metadata wrapping below a horizontal rule.
-  Tablet/desktop preserves that order while expanding into an asymmetric
-  12-column field: the title spans the image horizon, metadata anchors the lower
-  left, and the narrative occupies a narrower right rail. This single immersive
-  cover contracts into the next section's light collage-and-diagram palimpsest;
-  the concept assets could not replace the hero render without rebuilding the
-  composition. A strong mobile vertical scrim protects the complete reading
-  column; desktop combines a vertical scrim with a left-to-right directional
-  layer so the title remains legible without flattening the image's focal area.
-- **Behavior and semantics:** Labelled section and page `h1`, semantic metadata
-  list, meaningful media alternative, and translated link to the next enabled
-  manifest anchor. There is no module animation or pointer-only behavior;
-  reduced motion changes nothing and the full reading remains available without
-  JavaScript. Small supporting text uses high-opacity white over the protected
-  image zones, while the title shadow only reinforces the scrim rather than
-  serving as the primary contrast mechanism.
-- **States, dependencies, tests, status:** Enabled and navigation-excluded as
-  declared; the required asset is approved. Disabled returns no module; pending
-  and candidate media use a placeholder,
-  unavailable/malformed approved media use an unavailable placeholder, and
-  approved sourced media renders as an image. Uses
-  `src/content/landing-page.ts` and the Tailwind-styled shared media
-  placeholder.
-  Implemented; accessor/order and media-state branches have focused tests.
-  Browser viewport review remains required before publication. Official title,
-  authors, institution/degree, and year remain unresolved editorial decisions,
-  so the module visibly labels its editorial details as pending confirmation.
+> Rebuilt as the curtain on 2026-12-04 (theatrical acts, Phase 3). The previous
+> cover composition is superseded.
+
+- **Purpose and position:** The curtain, the only section of the `curtain` act
+  (tone `dark`), before Act I. Implemented in
+  `src/components/landing/hero-section.tsx` (Server Component) and selected by
+  the typed registry.
+- **Contract:** Reads every `landing.hero` text key, including the curtain keys
+  `curtainPresents`, `curtainPlayTitle` and `curtainCue` (working copy under
+  `story-working-copy` and `theatrical-vocabulary`). The backdrop comes from
+  `sceneMedia.backdrop` → `{site, site-historical}` (D3): the photograph stays
+  owned by `site`, with its status and credit. The hero's own `hero-primary`
+  render is kept in the manifest but not shown here; the epilogue borrows it in
+  Phase 7. The act list comes from the resolved acts without the curtain and
+  the epilogue (`getPlayActs`).
+- **Media:** The prepared 1600-px AVIF/WebP derivative of the 1885 corner,
+  `fit="cover"`, the only eagerly loaded image (`fetchPriority="high"`), with a
+  sepia/brightness treatment and radial + vertical scrims. No visible caption:
+  the alternative stays on the image. Failure shows the unavailable placeholder
+  behind the complete text.
+- **Composition brief:** The narrative job is to open the play: who presents,
+  the title, "una obra en cuatro actos", the four acts, then the thesis
+  descriptor and the authors. Evidence: the 1885 corner, the same photograph
+  that Act I closes on (the same-corner scene), so the story starts and turns
+  on one place. Gesture: a theatre curtain parts over that photograph. Centered
+  title over a lower ruled band (eyebrow, subtitle, body; metadata on the
+  right). It hands off to the Act I card, a centered typographic pause on sepia
+  paper.
+- **Scene:** Under the `scene` variant (JavaScript, motion allowed, ≥ 1024×700)
+  the section is 150 vh with a sticky 100 svh stage; `--p` opens the drapes over
+  the first 70 %, scales and brightens the photograph, fades the "presents" line
+  and the scroll cue out and the act list and lower band in from `--p` 0.55.
+  Everywhere else (mobile, short windows, reduced motion, no JavaScript) the
+  drapes are not rendered and the curtain is open, with every text visible.
+- **Behavior and semantics:** Labelled section, page `h1`, ordered act list
+  labelled "Los actos", metadata list, review marker and the translated link to
+  the next enabled section. Drapes, valance and scroll cue are `aria-hidden`.
+  The skip-curtain link in the chrome remains the first focus stop.
+- **States, tests, status:** Disabled returns nothing; no backdrop reference
+  leaves the scrims and text. Tests: source order of the complete reading,
+  eager backdrop, decorative drapes and cue, reserved English, review-marker
+  and link omission, disabled. Reviewed in a production browser 2026-12-04 at
+  1440×900, 1920×1080, 1024×700 (scene), 390×844 and 320×640 (static), with
+  reduced motion and without JavaScript, and with blocked images.
 
 ### 2. `concept`
 
@@ -147,6 +145,13 @@ module adds focused tests in proportion to its data or interaction behavior.
   viewports with browser-emulated reduced motion; the complete static reading
   and media hierarchy remain available.
 
+Phase 3 update (2026-12-04): `concept` now follows the Act I card on the
+`memory` tone; the quote lives in Interlude 2. Its title tracking was relaxed to
+`-0.035em` (light weight) because the self-hosted Fraunces ran words together
+at the Georgia-era `-0.075em`. Composition and media are otherwise unchanged;
+the three approved sheets still load their multi-MiB originals (measured in
+Phase 11).
+
 ### 3. `site`
 
 - **Purpose and position:** Explain urban and heritage context between `concept`
@@ -189,6 +194,57 @@ module adds focused tests in proportion to its data or interaction behavior.
   mobile and desktop widths remains pending because this environment has no
   browser runner; English content collections remain reserved pending editorial
   translation.
+
+Phase 3 update (2026-12-04): `site` closes its photographs with the
+current-state pair only: the aerial (now the prepared 391 KB SVG derivative
+through `StoryImage`, `md:col-span-7`) and `site-current` (`md:col-span-5`),
+aligned to the bottom. `site-historical` moved to the `scene` slot group: still
+owned and listed by `site`, it is staged by reference as the curtain backdrop
+and the first half of the same-corner scene, so the module does not show the
+1885 photograph a third time. Title tracking relaxed as in `concept`. Facts and
+their review marker are unchanged. Reviewed with its neighbors on 2026-12-04
+(see the theatrical acts plan, Phase 3 evidence).
+
+### `history` (Act I, added 2026-12-03, rebuilt 2026-12-04)
+
+- **Purpose and position:** Closes Act I after `site`, before Interlude 1.
+  `src/components/landing/history-section.tsx` (Server Component), data in
+  `history-section-data.ts`. Anchor `#history`, not in the index.
+- **Contract:** `landing.history` keys `eyebrow`, `title`, `stage` (the sheet
+  disclosure label), `eras` (seven `{id, mark, caption, verification?}`
+  entries, working copy), `captionsStatus`, `confirmLabel` and the `corner.*`
+  lines. Each era `era-N` pairs with the candidate crop `history-era-N`;
+  malformed or duplicated entries are dropped without shifting the others.
+  `sceneMedia.cornerBefore` → `{site, site-historical}` and `cornerAfter` →
+  `{proposal, proposal-corner}` (candidate). Decisions: `history-captions`,
+  `story-candidate-assets`, `story-working-copy`.
+- **Composition brief:** Narrative job: 140 years at one corner, from the
+  founding to the silent naves, ending where the project begins. Evidence: the
+  seven era photographs, then the 1885 photograph and the 2026 corner render.
+  Gesture: time moves sideways while the reader scrolls down, and a large year
+  holds the current era; then one image is wiped into the other at the same
+  framing. Entry from `site`'s measured current-state pair; exit into the dark
+  Interlude 1 sentence.
+- **Scene (≥ 1024×700, motion, JavaScript):** a 600 vh timeline whose sticky
+  stage (`@container`) translates the era track by `--p × (100cqw − 100%)`, a
+  progress rail, and a large decorative year: the controller marks the nearest
+  `[data-scene-step]` with `data-current` (`getActiveStep`). Then a 250 vh corner
+  scene: the render's figure is clipped from the right over the middle 70 % of
+  `--p`, with a seam, scrims and the two labels "Contenedor · 1885" /
+  "Contenido · 2026".
+- **Static reading:** the eras are a list (one column on mobile, two from
+  768 px) with mark, caption and photograph; the corner is a labelled
+  side-by-side pair (stacked on mobile). Nothing is hidden behind motion.
+- **States and markers:** one shared "Leyendas provisorias · fechas a
+  confirmar" marker; one shared "Material visual pendiente" marker that every
+  candidate crop references through `aria-describedby`; "A confirmar" on the
+  three events awaiting the authors (1889, demolition, 1996); the corner render
+  carries its own pending badge. The approved `process-history` sheet stays in a
+  native `<details>` ("Investigación histórica") between the two scenes. An
+  empty era collection renders no list; missing references omit the corner.
+- **Tests:** era pairing and validation; source order, markers, decorative
+  steps, the two scenes, the disclosure, the corner pair and empty states.
+  Reviewed in a production browser on 2026-12-04 (see the plan's evidence).
 
 ### 4. `references`
 

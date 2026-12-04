@@ -1,9 +1,13 @@
-import Image from "next/image";
 import { MoveDown } from "lucide-react";
 import { getTranslations } from "next-intl/server";
-import type { LandingSection } from "@/content/landing-page";
-import { getLandingMediaState } from "@/components/landing/media-state";
-import { MediaPlaceholder } from "@/components/landing/media-placeholder";
+import { StoryImage } from "@/components/story/story-image";
+import { getPlayActs, resolveStoryActs } from "@/components/story/story-data";
+import {
+  getLandingActs,
+  landingPageManifest,
+  resolveSceneMedia,
+  type LandingSection,
+} from "@/content/landing-page";
 
 type HeroSectionProps = {
   section: LandingSection;
@@ -11,6 +15,14 @@ type HeroSectionProps = {
   hasUnresolvedDecisions?: boolean;
 };
 
+const sections = landingPageManifest.sections as unknown as LandingSection[];
+
+/**
+ * The curtain. On a large window with motion allowed, the drapes open over
+ * the 1885 corner photograph as the reader scrolls through 1.5 viewports;
+ * everywhere else the curtain is shown open, with the complete hero reading
+ * (title, subtitle, body, metadata, act list and next-section link).
+ */
 export async function HeroSection({
   section,
   nextAnchor,
@@ -19,105 +31,109 @@ export async function HeroSection({
   if (!section.enabled) return null;
 
   const t = await getTranslations();
-  const primaryAsset = section.assets.find((asset) => asset.id === "hero-primary");
-  const mediaState = getLandingMediaState(primaryAsset);
-  const mediaDescription = primaryAsset
-    ? t(primaryAsset.altKey)
-    : t("landing.media.missingDescription");
+  const backdrop = resolveSceneMedia(section, "backdrop");
+  const playActs = getPlayActs(resolveStoryActs(getLandingActs(), sections));
 
   return (
     <section
-      className="relative isolate flex min-h-[max(100svh,48rem)] items-end overflow-hidden text-[var(--bg-surface)] md:min-h-[max(100svh,52rem)]"
+      className="relative scene:h-[150vh]"
       id={section.navigation.anchor}
       aria-labelledby="hero-title"
+      data-scene
     >
-      <div className="relative z-[2] mx-auto grid w-full max-w-[96rem] min-w-0 grid-cols-1 gap-y-6 px-5 pt-32 pb-28 sm:px-8 md:grid-cols-12 md:gap-x-5 md:gap-y-8 md:px-[8vw] md:pt-40 md:pb-24">
-        <p className="m-0 text-[0.65rem] tracking-[0.13em] text-white/90 uppercase md:col-span-12">
-          {t(section.textKeys.eyebrow)}
-        </p>
-        <h1
-          className="m-0 max-w-[12ch] text-[clamp(3.15rem,15.5vw,4.75rem)] leading-[0.86] font-normal tracking-[-0.075em] [overflow-wrap:anywhere] [text-shadow:0_2px_28px_rgb(0_0_0/55%)] md:col-span-11 md:text-[clamp(5rem,8.5vw,8.4rem)]"
-          id="hero-title"
-        >
-          {t(section.textKeys.title)}
-        </h1>
-
-        <div className="min-w-0 border-l border-white/55 pl-4 md:col-span-5 md:col-start-8 md:row-start-3 md:pl-6">
-          <p className="m-0 max-w-[42rem] font-serif text-[clamp(1.2rem,2.3vw,2rem)] leading-[1.15]">
-            {t(section.textKeys.subtitle)}
-          </p>
-          <p className="mt-4 mb-0 max-w-[35rem] text-[0.88rem] leading-[1.6] text-white/90 md:text-[0.95rem]">
-            {t(section.textKeys.body)}
-          </p>
-        </div>
-
-        <ul
-          className="m-0 grid min-w-0 list-none gap-2 border-t border-white/50 p-0 pt-4 text-[0.68rem] leading-[1.5] tracking-[0.06em] uppercase sm:grid-cols-3 sm:gap-5 md:col-span-7 md:row-start-3 md:self-end"
-          aria-label={t("landing.media.projectDetailsLabel")}
-        >
-          <li className="min-w-0 [overflow-wrap:anywhere]">
-            {t(section.textKeys.authors)}
-          </li>
-          <li className="min-w-0 [overflow-wrap:anywhere]">
-            {t(section.textKeys.institution)}
-          </li>
-          <li className="min-w-0 [overflow-wrap:anywhere]">
-            {t(section.textKeys.year)}
-          </li>
-        </ul>
-        {hasUnresolvedDecisions ? (
-          <p className="m-0 w-fit border border-white/55 bg-black/35 px-[0.65rem] py-[0.45rem] text-[0.6rem] tracking-[0.08em] text-white/90 uppercase md:col-span-7">
-            {t("landing.status.editorialReviewLabel")}
-          </p>
-        ) : null}
-      </div>
-
-      {mediaState === "approved" && primaryAsset?.src ? (
-        <figure className="absolute inset-0 m-0 min-h-full bg-[linear-gradient(120deg,var(--color-terracotta-dark),var(--color-primary-base)_35%,var(--color-secondary-base)_72%,var(--text-primary))]">
-          <Image
-            className="object-cover"
-            src={primaryAsset.src}
-            alt={mediaDescription}
-            fill
-            priority
+      <div className="relative isolate flex min-h-[100svh] flex-col overflow-hidden scene:sticky scene:top-0 scene:h-[100svh] scene:min-h-0">
+        {backdrop ? (
+          <StoryImage
+            sectionId={backdrop.section.id}
+            assetId={backdrop.asset.id}
+            alt={t(backdrop.asset.altKey)}
+            unavailableLabel={t("landing.media.unavailableLabel")}
             sizes="100vw"
+            caption={null}
+            fit="cover"
+            priority
+            tone="dark"
+            className="absolute inset-0 -z-20"
+            frameClassName="curtain-photo h-full"
           />
-          {primaryAsset.credit ? (
-            <figcaption className="absolute right-4 bottom-4 z-[3] text-[0.61rem] tracking-[0.09em] uppercase">
-              {primaryAsset.credit}
-            </figcaption>
-          ) : null}
-        </figure>
-      ) : (
-        <MediaPlaceholder
-          description={mediaDescription}
-          label={t(
-            mediaState === "unavailable"
-              ? "landing.media.unavailableLabel"
-              : "landing.media.pendingLabel",
-          )}
-          variant="hero"
-        />
-      )}
+        ) : null}
+        <div className="curtain-scrim absolute inset-0 -z-10" aria-hidden="true" />
 
-      <div
-        className="absolute inset-0 z-[1] bg-[linear-gradient(180deg,rgb(20_9_5/60%)_0%,rgb(20_9_5/42%)_45%,rgb(20_9_5/92%)_100%)] md:bg-[linear-gradient(180deg,rgb(20_9_5/52%)_0%,rgb(20_9_5/18%)_38%,rgb(20_9_5/90%)_100%)]"
-        aria-hidden="true"
-      />
-      <div
-        className="absolute inset-0 z-[1] hidden bg-[linear-gradient(90deg,rgb(20_9_5/62%)_0%,rgb(20_9_5/32%)_55%,transparent_82%)] md:block"
-        aria-hidden="true"
-      />
+        <div className="curtain-drape absolute inset-y-0 left-0 z-[3] hidden w-[51%] scene:block" data-side="left" aria-hidden="true" />
+        <div className="curtain-drape absolute inset-y-0 right-0 z-[3] hidden w-[51%] scene:block" data-side="right" aria-hidden="true" />
+        <div className="curtain-valance absolute inset-x-0 top-0 z-[3] hidden h-[9vh] scene:block" aria-hidden="true" />
 
-      {nextAnchor ? (
-        <a
-          className="absolute right-5 bottom-4 z-[2] flex min-h-11 items-center gap-[0.55rem] py-1 text-[0.65rem] tracking-[0.1em] uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white md:right-[8vw] md:bottom-8"
-          href={`#${nextAnchor}`}
-        >
-          <MoveDown aria-hidden="true" size={18} />
-          {t(section.textKeys.scrollLabel)}
-        </a>
-      ) : null}
+        <div className="relative z-[4] mx-auto flex w-full max-w-[96rem] min-w-0 flex-1 flex-col px-5 pt-24 pb-6 sm:px-8 md:px-[8vw] md:pt-28 scene:pt-20 scene:pb-5">
+          <div className="flex flex-1 flex-col items-center justify-center gap-4 py-6 text-center [text-shadow:0_2px_30px_rgb(0_0_0/70%)]">
+            <p className="curtain-early m-0 font-mono text-[0.68rem] leading-[1.6] tracking-[0.14em] uppercase">
+              {t(section.textKeys.curtainPresents)}
+            </p>
+            <h1
+              className="m-0 max-w-[14ch] text-[clamp(2.6rem,11vw,4.4rem)] leading-[0.92] font-light tracking-[-0.03em] [overflow-wrap:anywhere] md:text-[clamp(4.2rem,7.2vw,7rem)]"
+              id="hero-title"
+            >
+              {t(section.textKeys.title)}
+            </h1>
+            <p className="m-0 text-[clamp(1.4rem,4.5vw,2rem)] leading-[1.1] font-light text-[var(--color-primary-hover)] italic md:text-[clamp(1.9rem,3vw,2.9rem)]">
+              {t(section.textKeys.curtainPlayTitle)}
+            </p>
+            {playActs.length > 0 ? (
+              <ol
+                className="curtain-late m-0 mt-3 flex max-w-[48rem] list-none flex-wrap justify-center gap-x-5 gap-y-2 p-0 font-mono text-[0.64rem] leading-[1.5] tracking-[0.12em] uppercase"
+                aria-label={t("landing.story.chrome.indexTitle")}
+              >
+                {playActs.map((act) => (
+                  <li key={act.id}>{t(act.labelKey)}</li>
+                ))}
+              </ol>
+            ) : null}
+          </div>
+
+          <div className="curtain-late grid min-w-0 gap-5 border-t border-[var(--text-primary)]/35 pt-5 md:grid-cols-12 md:gap-x-8">
+            <div className="min-w-0 md:col-span-7">
+              <p className="m-0 font-mono text-[0.64rem] tracking-[0.13em] text-[var(--text-secondary)] uppercase">
+                {t(section.textKeys.eyebrow)}
+              </p>
+              <p className="mt-2 mb-0 font-serif text-[clamp(1.15rem,2vw,1.6rem)] leading-[1.15]">
+                {t(section.textKeys.subtitle)}
+              </p>
+              <p className="mt-3 mb-0 max-w-[40rem] text-[0.9rem] leading-[1.6] text-[var(--text-secondary)]">
+                {t(section.textKeys.body)}
+              </p>
+            </div>
+            <div className="flex min-w-0 flex-col gap-3 md:col-span-5 md:items-end md:justify-end md:text-right">
+              <ul
+                className="m-0 grid min-w-0 list-none gap-1 p-0 font-mono text-[0.64rem] leading-[1.6] tracking-[0.08em] uppercase"
+                aria-label={t("landing.media.projectDetailsLabel")}
+              >
+                <li className="min-w-0 [overflow-wrap:anywhere]">{t(section.textKeys.authors)}</li>
+                <li className="min-w-0 [overflow-wrap:anywhere]">{t(section.textKeys.institution)}</li>
+                <li className="min-w-0 [overflow-wrap:anywhere]">{t(section.textKeys.year)}</li>
+              </ul>
+              {hasUnresolvedDecisions ? (
+                <p className="m-0 w-fit border border-[var(--text-primary)]/50 bg-black/35 px-[0.65rem] py-[0.45rem] font-mono text-[0.58rem] tracking-[0.08em] uppercase">
+                  {t("landing.status.editorialReviewLabel")}
+                </p>
+              ) : null}
+            </div>
+          </div>
+
+          <div className="mt-4 flex min-w-0 items-end justify-between gap-4">
+            <p className="curtain-early curtain-cue m-0 hidden font-mono text-[0.64rem] tracking-[0.12em] uppercase scene:block" aria-hidden="true">
+              {t(section.textKeys.curtainCue)}
+            </p>
+            {nextAnchor ? (
+              <a
+                className="ml-auto flex min-h-11 items-center gap-[0.55rem] py-1 font-mono text-[0.64rem] tracking-[0.1em] uppercase focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
+                href={`#${nextAnchor}`}
+              >
+                <MoveDown aria-hidden="true" size={18} />
+                {t(section.textKeys.scrollLabel)}
+              </a>
+            ) : null}
+          </div>
+        </div>
+      </div>
     </section>
   );
 }

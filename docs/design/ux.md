@@ -173,8 +173,36 @@ Tone boundaries are hard edges in this phase; scene motion is added per act in
 later phases. The physical-model section is now visible with its two pending
 photograph reservations, by user decision of 2026-12-03.
 
-The hero and credits keep the light token set because their current
-compositions invert it for their own dark registers. Phases 3 and 7 rebuild them
-as the curtain and the playbill. The persistent sticky field described in the
+The credits keep the light token set because their current composition inverts
+it for its own dark register; Phase 7 rebuilds them as the playbill. The hero
+was rebuilt as the curtain in Phase 3 and uses the `dark` tone. The persistent sticky field described in the
 2026-12-02 passage below is retired. Its per-beat prose and canonical figures
 remain as a linear reading.
+
+## Curtain and Act I (2026-12-04, Phase 3)
+
+Scroll scenes apply only under the `scene` variant: JavaScript on, motion
+allowed and a window of at least 1024×700. Their layout is decided by CSS before
+hydration, so there is no jump when the controller starts; elsewhere the same
+markup is the complete static reading.
+
+- **Curtain:** 1.5 viewports. Closed, it shows the "presents" line, the title,
+  "una obra en cuatro actos" and a decorative scroll cue; the drapes part over
+  the 1885 corner while the four act names, the descriptor, the body and the
+  metadata fade in. The static curtain is open with everything visible. The
+  skip-curtain link stays first in focus order, then the index, the languages
+  and the next-section link. The hero supersedes the former cover rule above.
+- **Act I card:** a centered pause (numeral, "La memoria", introduction) before
+  `concept`. Static at every width.
+- **Timeline:** horizontal and sticky in the scene; the large year follows the
+  nearest era and is hidden from assistive technology, because every era
+  carries its own mark in the list. Static: a list of eras, two columns from
+  768 px. Captions are working copy with a shared marker, and the three
+  unconfirmed events carry "A confirmar".
+- **The same corner:** 2.5 viewports; the render is wiped in over the 1885
+  photograph. Static: two labelled figures side by side (stacked on mobile).
+- **Research sheet:** the approved HISTORIA sheet is one native disclosure
+  away, between the timeline and the corner; it works without JavaScript and
+  its image loads only when opened.
+- Failed media keeps text, geometry and the unavailable label in every scene.
+

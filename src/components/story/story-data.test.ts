@@ -3,9 +3,11 @@ import type { LandingAct, LandingSection } from "@/content/landing-page";
 import {
   canAnimateScenes,
   getActAnchor,
+  getActiveStep,
   getActCoverageIssues,
   getInterludesAfter,
   getJourneyProgress,
+  getPlayActs,
   getSceneProgress,
   resolveStoryActs,
 } from "./story-data";
@@ -36,6 +38,20 @@ describe("story acts", () => {
     expect(getActCoverageIssues([act("a", ["hero", "concept", "site", "credits"]), act("a", [])], ids)).toEqual(["duplicate act id", "empty act: a"]);
   });
 
+  it("declares an act card only when both title and intro keys exist", () => {
+    const withCard = { ...act("one", ["hero"]), numeralKey: "n", titleKey: "t", introKey: "i" };
+    const titleOnly = { ...act("two", ["concept"]), titleKey: "t" };
+    const [first, second] = resolveStoryActs([withCard, titleOnly], sections);
+    expect(first.card).toEqual({ numeralKey: "n", titleKey: "t", introKey: "i" });
+    expect(second.card).toBeUndefined();
+  });
+
+  it("announces the play's acts without the opening and closing frames", () => {
+    const resolved = resolveStoryActs([act("curtain", ["hero"]), act("memory", ["concept"]), act("epilogue", ["credits"])], sections);
+    expect(getPlayActs(resolved).map(({ id }) => id)).toEqual(["memory"]);
+    expect(getPlayActs(resolved.slice(0, 2))).toEqual([]);
+  });
+
   it("finds interludes by the section they follow", () => {
     const interludes = [{ id: "x", afterSectionId: "hero", textKey: "k" }, { id: "y", afterSectionId: "credits", textKey: "k" }] as const;
     expect(getInterludesAfter("hero", [...interludes]).map(({ id }) => id)).toEqual(["x"]);
@@ -61,6 +77,18 @@ describe("scroll progress", () => {
     expect(getJourneyProgress(2000, 5000, 1000)).toBe(0.5);
     expect(getJourneyProgress(9000, 5000, 1000)).toBe(1);
     expect(getJourneyProgress(0, 800, 1000)).toBe(1);
+  });
+
+  it("picks the nearest step of a stepped scene and clamps both ends", () => {
+    expect(getActiveStep(0, 7)).toBe(0);
+    expect(getActiveStep(0.08, 7)).toBe(0);
+    expect(getActiveStep(0.09, 7)).toBe(1);
+    expect(getActiveStep(0.5, 7)).toBe(3);
+    expect(getActiveStep(1, 7)).toBe(6);
+    expect(getActiveStep(-1, 7)).toBe(0);
+    expect(getActiveStep(2, 7)).toBe(6);
+    expect(getActiveStep(0.7, 1)).toBe(0);
+    expect(getActiveStep(0.7, 0)).toBe(0);
   });
 
   it("animates only with normal motion on large enough viewports", () => {

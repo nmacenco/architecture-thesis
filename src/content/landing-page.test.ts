@@ -14,7 +14,9 @@ import {
   getNextEnabledSection,
   getUnresolvedDecisionsForSection,
   landingActTones,
+  resolveSceneMedia,
 } from "./landing-page";
+import { getStoryMedia } from "../components/story/story-media";
 
 const expectedSectionIds = [
   "hero",
@@ -164,6 +166,42 @@ describe("landing-page content manifest", () => {
     }
     const resolved = resolveStoryActs(acts, manifest.sections as unknown as LandingSection[]);
     expect(resolved.flatMap(({ sections }) => sections.map(({ id }) => id))).toEqual(expectedSectionIds);
+  });
+
+  it("declares act cards whose keys resolve in both locales", () => {
+    const withCards = getLandingActs().filter(({ titleKey }) => titleKey);
+    expect(withCards.map(({ id }) => id)).toEqual(["memory"]);
+    for (const act of withCards) {
+      for (const key of [act.numeralKey, act.titleKey, act.introKey]) {
+        expect(key, act.id).toBeTypeOf("string");
+        expect(String(getValue(spanish, key!) ?? "").trim(), key).not.toBe("");
+        expect(String(getValue(english, key!) ?? "").trim(), key).not.toBe("");
+      }
+    }
+  });
+
+  it("resolves scene media references to prepared assets their owners still list", () => {
+    const references = (manifest.sections as unknown as LandingSection[]).flatMap((section) =>
+      Object.keys(section.sceneMedia ?? {}).map((slot) => [section.id, slot] as const),
+    );
+    expect(references).toEqual([["hero", "backdrop"], ["history", "cornerBefore"], ["history", "cornerAfter"]]);
+    for (const [sectionId, slot] of references) {
+      const resolved = resolveSceneMedia(getLandingSection(sectionId), slot);
+      expect(resolved, `${sectionId}.${slot}`).toBeDefined();
+      expect(getStoryMedia(resolved!.section.id, resolved!.asset.id), `${sectionId}.${slot}`).not.toBeNull();
+    }
+    expect(resolveSceneMedia(getLandingSection("hero"), "missing")).toBeUndefined();
+    expect(resolveSceneMedia({ sceneMedia: { x: { sectionId: "site", assetId: "ghost" } } }, "x")).toBeUndefined();
+    expect(resolveSceneMedia({}, "backdrop")).toBeUndefined();
+  });
+
+  it("pairs every history era with its candidate crop in both locales", () => {
+    const assetIds = getLandingSection("history").assets.map(({ id }) => id);
+    const ids = (catalog: unknown) =>
+      (getValue(catalog, "landing.history.eras") as { id: string }[]).map(({ id }) => id);
+    expect(ids(spanish)).toEqual(["era-1", "era-2", "era-3", "era-4", "era-5", "era-6", "era-7"]);
+    expect(ids(english)).toEqual(ids(spanish));
+    for (const id of ids(spanish)) expect(assetIds).toContain(`history-${id}`);
   });
 
   it("resolves every story chrome label in both locales", () => {
