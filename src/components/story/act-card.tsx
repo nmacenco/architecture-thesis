@@ -1,5 +1,9 @@
+import type { LandingActTone } from "@/content/landing-page";
+
 type ActCardProps = {
   actId: string;
+  /** Tone of the act before, when no interlude bridges the boundary: the card fades in from it. */
+  fromTone?: LandingActTone;
   numeral?: string;
   title: string;
   intro: string;
@@ -10,14 +14,15 @@ type ActCardProps = {
  * introduction. Static and complete without JavaScript or motion; the numeral
  * repeats the act label shown in the chrome, so it is decorative.
  */
-export function ActCard({ actId, numeral, title, intro }: ActCardProps) {
+export function ActCard({ actId, fromTone, numeral, title, intro }: ActCardProps) {
   if (!title.trim() || !intro.trim()) return null;
   const titleId = `act-${actId}-title`;
 
   return (
     <header
-      className="grid min-h-[70svh] place-content-center justify-items-center gap-5 px-5 pt-28 pb-20 text-center sm:px-8 md:min-h-[85svh] md:px-[8vw]"
+      className="act-card grid min-h-[70svh] place-content-center justify-items-center gap-5 px-5 pt-28 pb-20 text-center sm:px-8 md:min-h-[85svh] md:px-[8vw]"
       aria-labelledby={titleId}
+      data-from={fromTone}
     >
       {numeral ? (
         <p

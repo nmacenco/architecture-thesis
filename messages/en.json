@@ -274,6 +274,9 @@
         "corner": {"alt": "Pending English image description"},
         "theatreNight": {"alt": "Pending English image description"}
       },
+      "lights": {"eyebrow": "Pending English translation", "before": "Pending English translation", "after": "Pending English translation"},
+      "billing": {"eyebrow": "Pending English translation", "title": "Pending English translation", "spotlightHint": "Pending English translation"},
+      "drawingsLabel": "Pending English translation",
       "narrative": {
         "publicSpace": {
           "title": "Public space opens the ensemble",
@@ -337,6 +340,19 @@
         "detail": { "alt": "Pending English image description" }
       }
     },
+    "digitalModel": {
+      "navLabel": "3D model",
+      "eyebrow": "Pending English translation",
+      "title": "Pending English translation",
+      "body": "Pending English translation",
+      "budget": "Pending English translation",
+      "loadLabel": "Pending English translation",
+      "status": "Pending English translation",
+      "assets": {
+        "poster": { "alt": "Pending English image description" },
+        "model": { "alt": "Pending English image description" }
+      }
+    },
     "reflection": {
       "navLabel": "Reflection",
       "eyebrow": "Pending English translation",
@@ -374,7 +390,7 @@
         "memory": {"label": "Act I · Memory", "numeral": "I", "title": "Pending English translation", "intro": "Pending English translation"},
         "silence": {"label": "Act II · Silence", "numeral": "II", "title": "Pending English translation", "intro": "Pending English translation"},
         "transformation": {"label": "Act III · Transformation"},
-        "performance": {"label": "Act IV · The performance"},
+        "performance": {"label": "Act IV · The performance", "numeral": "IV", "title": "Pending English translation", "intro": "Pending English translation"},
         "epilogue": {"label": "Epilogue"}
       },
       "interludeLabel": "Interlude",

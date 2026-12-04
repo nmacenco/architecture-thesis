@@ -126,11 +126,14 @@ h1, h2, h3, blockquote { font-family: var(--font-serif); }
    (`data-from` / `data-to`), inside its own padding, so the text always sits
    on the dark tone. */
 .story-interlude { background: linear-gradient(180deg, var(--edge-from, var(--bg-main)) 0, var(--bg-main) 16vh, var(--bg-main) calc(100% - 16vh), var(--edge-to, var(--bg-main)) 100%); }
-.story-interlude[data-from="memory"] { --edge-from: var(--tone-memory-bg); }
-.story-interlude[data-from="silence"] { --edge-from: var(--tone-silence-bg); }
-.story-interlude[data-from="afternoon"] { --edge-from: var(--tone-afternoon-bg); }
-.story-interlude[data-from="dusk"] { --edge-from: var(--tone-dusk-bg); }
-.story-interlude[data-from="night"] { --edge-from: var(--tone-night-bg); }
+/* An act card that no interlude precedes fades in from the act before it. */
+.act-card { background: linear-gradient(180deg, var(--edge-from, var(--bg-main)) 0, var(--bg-main) 22vh); }
+:is(.story-interlude, .act-card)[data-from="dark"] { --edge-from: var(--tone-dark-bg); }
+:is(.story-interlude, .act-card)[data-from="memory"] { --edge-from: var(--tone-memory-bg); }
+:is(.story-interlude, .act-card)[data-from="silence"] { --edge-from: var(--tone-silence-bg); }
+:is(.story-interlude, .act-card)[data-from="afternoon"] { --edge-from: var(--tone-afternoon-bg); }
+:is(.story-interlude, .act-card)[data-from="dusk"] { --edge-from: var(--tone-dusk-bg); }
+:is(.story-interlude, .act-card)[data-from="night"] { --edge-from: var(--tone-night-bg); }
 .story-interlude[data-to="memory"] { --edge-to: var(--tone-memory-bg); }
 .story-interlude[data-to="silence"] { --edge-to: var(--tone-silence-bg); }
 .story-interlude[data-to="afternoon"] { --edge-to: var(--tone-afternoon-bg); }
@@ -196,12 +199,30 @@ h1, h2, h3, blockquote { font-family: var(--font-serif); }
   .arc-readings:has(.arc-reading[data-scene-step="0"][data-current]) .arc-stack-figure[data-figure="0"],
   .arc-readings:has(.arc-reading[data-scene-step="1"][data-current]) .arc-stack-figure[data-figure="1"],
   .arc-readings:has(.arc-reading[data-scene-step="2"][data-current]) .arc-stack-figure[data-figure="2"] { opacity: 1; transform: none; }
+
+  /* Act IV lights on: the night entrance brightens from dark to lit while
+     "silence" gives way to "the show begins". Outside the scene the render is
+     lit and both lines are read in order. */
+  .lights-photo img { filter: brightness(calc(.16 + var(--p) * .84)) saturate(calc(.3 + var(--p) * .7)); }
+  .lights-before { opacity: calc(1 - clamp(0, (var(--p) - .3) * 3.5, 1)); }
+  .lights-after { --on: clamp(0, (var(--p) - .55) * 3, 1); opacity: var(--on); translate: 0 calc((1 - var(--on)) * 1.5rem); }
 }
 /* Programme comparison: the current state is cut at the range value over the
    proposal; only with scripting, where the range input works. */
 @media (scripting: enabled) {
   .programme-compare-before { clip-path: inset(0 calc(100% - var(--x, 50%)) 0 0); }
   .programme-compare-handle { left: var(--x, 50%); }
+}
+/* Act IV billing: a fine pointer is the follow spot. The rooms are lit by
+   default (touch, keyboard, reduced motion); the beam only darkens around the
+   pointer while it is over a room. */
+.room-spotlight-beam { position: absolute; z-index: 1; inset: 0; pointer-events: none; opacity: 0; background: radial-gradient(circle at var(--sx, 50%) var(--sy, 50%), transparent 0 4.5rem, rgb(8 4 3 / 88%) 10rem); transition: opacity .4s ease; }
+.room-spotlight-hint { display: none; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .room-spotlight[data-spot] .room-spotlight-beam { opacity: 1; }
+}
+@media (scripting: enabled) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .room-spotlight-hint { display: block; }
 }
 .arch-through { --arch-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 150'%3E%3Cpath d='M0 150V50A50 50 0 0 1 100 50V150Z'/%3E%3C/svg%3E"); }
 .arch-bricks { opacity: .35; background: repeating-linear-gradient(0deg, transparent 0 26px, rgb(0 0 0 / 35%) 26px 28px), repeating-linear-gradient(90deg, transparent 0 58px, rgb(0 0 0 / 30%) 58px 60px), var(--color-secondary-base); }

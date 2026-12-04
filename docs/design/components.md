@@ -95,6 +95,32 @@
   synced on mount. Labels stay as `js:sr-only` text over the overlay and repeat
   in a decorative legend. Without scripting both drawings stand side by side
   with their visible labels and no slider.
+- **Act card entry edge** (`act-card.tsx`, Phase 6): `fromTone` (from
+  `getActEntryTone`) fades the card in from the previous act's tone when no
+  interlude bridges the boundary (`.act-card[data-from]`, the same tone
+  background tokens as the interludes). Applies to Acts I and IV.
+- **Experience section** (`experience-section.tsx`, Phase 6): Act IV opens on
+  the users. The groups' decorative SVG lines converge where the ordered route
+  line begins (from 1024 px); elsewhere a wrapped group list above a vertical
+  route. Beats are read with `getBeatCopy` (`narrative-copy.ts`), which the
+  proposal also uses; `NarrativeBeats` stays for `programme` only.
+- **Proposal section** (`proposal-section.tsx`, Phase 6): public space, silos
+  (one drawing, its enlargement and three uses), the lights-on scene
+  (`lights-photo`, `lights-before`, `lights-after` in `globals.css`), the facade
+  beat, the full-bleed hall, the billing and the pending drawings. From the
+  lights on, a local `data-tone="night"` wrapper changes the tokens.
+- **Room spotlight** (`room-spotlight.tsx`, client, Phase 6): wraps one room
+  render; on `pointermove` from a fine, non-touch pointer it writes `--sx`/`--sy`
+  and `data-spot`, and removes the attribute on leave. The beam is a decorative
+  sibling (`.room-spotlight-beam`) visible only under `(hover: hover) and
+  (pointer: fine) and (prefers-reduced-motion: no-preference)`. No re-render.
+- **Physical model / Digital model** (`physical-model-section.tsx`,
+  `digital-model-section.tsx`, Phase 6): the backstage pair in the night tone.
+  The 3D slot shows the pending poster, the budget and a disabled load button
+  (label in an inner span, because the global `button { font: inherit }` rule
+  resets utilities on the button) described by a status line;
+  `getDigitalModelSlots` reports readiness only for an approved project-relative
+  model, and no loader exists until Phase 9.
 - **Curtain** (`hero-section.tsx`): the hero rebuilt as a theatre curtain over
   the borrowed 1885 photograph; static and open outside the `scene` variant.
 - **Editorial section**: narrative block with label, headline, and concise copy.

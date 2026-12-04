@@ -5,7 +5,7 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import { ActCard } from "@/components/story/act-card";
 import { Interlude } from "@/components/story/interlude";
 import { StoryChrome, type StoryChromeAct } from "@/components/story/story-chrome";
-import { getInterludesAfter, getInterludeTones, resolveStoryActs } from "@/components/story/story-data";
+import { getActEntryTone, getInterludesAfter, getInterludeTones, resolveStoryActs } from "@/components/story/story-data";
 import {
   getLandingActs,
   getLandingInterludes,
@@ -76,6 +76,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
             {act.card ? (
               <ActCard
                 actId={act.id}
+                fromTone={getActEntryTone(acts, actIndex, interludes)}
                 numeral={act.card.numeralKey ? t(act.card.numeralKey) : undefined}
                 title={t(act.card.titleKey)}
                 intro={t(act.card.introKey)}

@@ -1,6 +1,6 @@
 # Theatrical acts narrative — implementation plan
 
-> Status: **in progress** · 2026-12-04 · Phases 0–5 delivered; D1–D9 accepted; Phases 6–11 not authorized
+> Status: **in progress** · 2026-12-04 · Phases 0–6 delivered; D1–D9 accepted; Phases 7–11 not authorized
 
 ## Goal
 
@@ -50,7 +50,8 @@ The work is done when:
 | Phase 3 execution | authorized and delivered (visual acceptance pending) | user, 2026-12-04 (`/execute-plan fase 3`) |
 | Phase 4 execution | authorized and delivered (visual acceptance pending) | user, 2026-12-04 (`/execute-plan fase 4`) |
 | Phase 5 execution | authorized and delivered (visual acceptance pending) | user, 2026-12-04 (`/execute-plan fase 5`) |
-| Phases 6–11 | **not authorized** | — |
+| Phase 6 execution | authorized and delivered (visual acceptance pending) | user, 2026-12-04 (`/execute-plan fase 6`; `digital-model` visible; "20:30 h" dropped) |
+| Phases 7–11 | **not authorized** | — |
 
 ## Context
 
@@ -626,23 +627,126 @@ pacing, the readings, the strip and the comparison pairing.
 
 ### Phase 6 — Act IV · Performance
 
-- [ ] `build-landing-section experience`: users and the meeting of routes. The
+- [x] `build-landing-section experience`: users and the meeting of routes. The
       circulation diagram stays reserved (`experience-narrative` stays open).
-- [ ] `build-landing-section proposal`:
-  - [ ] public space and silos;
-  - [ ] "lights on": the night render brightens with scroll (static lit state
+- [x] `build-landing-section proposal`:
+  - [x] public space and silos;
+  - [x] "lights on": the night render brightens with scroll (static lit state
         with reduced motion);
-  - [ ] the hall;
-  - [ ] room billing with the spotlight on fine pointers only, already lit on
+  - [x] the hall;
+  - [x] room billing with the spotlight on fine pointers only, already lit on
         touch, with reduced motion and for assistive technology;
-  - [ ] pending technical drawings as captioned reservations.
-- [ ] `build-landing-section physical-model`: keep it disabled until photos are
-      approved, or enable it with supported placeholders. This is the user's
-      choice under `physical-model`.
-- [ ] Add a 3D slot (new disabled section, `digital-model`): poster, budget
-      text, a disabled load control until a model exists (D9).
-- [ ] `audit-landing-flow` over materiality → experience → proposal →
-      physical-model → reflection.
+  - [x] pending technical drawings as captioned reservations.
+- [x] `build-landing-section physical-model`: enabled with supported
+      placeholders (user decision of 2026-12-03, kept); now in the night tone.
+- [x] Add a 3D slot (new section, `digital-model`): poster, budget text, a
+      disabled load control until a model exists (D9). Visible by user decision
+      (2026-12-04), resolving the plan's "disabled section" against the
+      feature doc's "visible reservation".
+- [x] `audit-landing-flow` over materiality → experience → proposal →
+      physical-model → digital-model → reflection.
+
+Delivered (2026-12-04):
+
+- Act IV card from `acts.performance.{numeral,title,intro}`. New shared rule:
+  an act card that no interlude precedes fades in from the previous act's tone
+  (`getActEntryTone`, `.act-card[data-from]`): afternoon → dusk here, and
+  dark → sepia for Act I (the open Phase 3 "curtain → Act I card" edge).
+- `experience`: heading, then the meeting of routes (five groups whose
+  decorative SVG lines converge where the seven-stop route line begins, from
+  1024 px; wrapped names above a vertical route below), the `sharedGround`
+  and `manyWaysToInhabit` beats with the compact circulation reservation, and
+  the `publicSpaceHandoff` beat as the exit. `NarrativeBeats` is no longer used
+  here (it stays for `programme`).
+- `proposal`: heading; public space beside its beat; one silos drawing, its
+  native enlargement and the three uses; a local `night` tone from an 18 vh
+  dusk → night gradient; the 220 vh lights-on scene over the candidate
+  `proposal-theatre-night` (eyebrow "Nave Teatro", the invented time dropped);
+  the facade beat; the full-bleed hall (`StoryImage`); the billing (marquee,
+  three posters, names from `spaces[0–2]`, readings from the room beats,
+  `RoomSpotlight`); "Documentación técnica" over the three pending drawings.
+  The daytime `proposal-theatre-exterior` is not repeated (decided here; it
+  opens Act III), closing the Phase 5 open item.
+- `physical-model`: night tone, Act III/IV typography, smaller reservations
+  (3:2 general, 4:3 detail).
+- `digital-model`: new enabled section, pending poster and model, budget
+  line, disabled load button described by its status; new decision
+  `digital-model`. Registry, section ID list and act mapping updated.
+- Removed dead proposal helpers; added `getBeatCopy`, `getProposalRooms`,
+  `getExperienceBeats` and `getDigitalModelSlots`.
+
+Evidence (2026-12-04, Node 24.11.1, pnpm 11.1.2, production build on :3123,
+Chromium headless shell 1234 driven by a scratch `playwright-core` 1.55.1, not a
+repository dependency):
+
+- `pnpm lint`, `pnpm typecheck`, `pnpm test` (156 tests, 38 files),
+  `pnpm test:coverage` (routing-only scope) and `pnpm build` exit 0.
+  `pnpm media:optimize --collection story --check` (23 records, 9.15 MiB),
+  `--check` (9 records, 5.79 MiB) and `--collection closing --check` (3
+  records, 2.08 MiB) pass unchanged.
+- Scene mode at 1440×900, 1920×1080 and 1024×700: the chrome reads "Acto IV ·
+  La función" at the card, whose background starts at the afternoon paper
+  (`linear-gradient(rgb(245 230 216) 0, rgb(58 28 20) 22vh)`); the route
+  drawing and the group list are both 280 px tall and the convergence point,
+  the route line and all seven dots share one y coordinate; the lights scene
+  measures `--p` 0 / 0.5 / 1 with `brightness(.16 / .58 / 1)` and the lines at
+  opacity 1 / 0.30 / 0 ("before") and 0 / 0 / 1 ("after"); a mouse over the
+  Circular room sets `data-spot` with the beam at opacity 1 and the other rooms
+  at 0, and leaving restores 0; the hint is shown. All three room renders,
+  the hall and the night render load. No horizontal overflow and no console
+  errors.
+- Static: 390×844 (reduced motion, touch), 320×640 (`/en`, touch), 1440×900
+  (reduced motion), 1440×900 and 390×844 without JavaScript: no active scene,
+  the night render unfiltered with both lines at opacity 1 (scene height 470 /
+  446 / 1,018 px), no spotlight hint, a tap on a room does not darken it, the
+  route drawing hidden below 1024 px and absent in English. No overflow, no
+  console errors.
+- Keyboard from the `experience` title: the silos enlargement summary, then
+  the credits link; Act IV has no other tab stops (the disabled 3D button is
+  skipped), each focus with a solid outline.
+- Blocked images (AVIF/WebP/SVG/PNG/JPG and `/_next/image` aborted) at
+  1440×900 and 390×844: every Act IV picture reports `error` and keeps its
+  frame and text; only the aborted requests are logged.
+- Fixed during review: the stale server from the previous build served 500 for
+  the new CSS (restarted; not a code defect); the "Nave Teatro" `h3` lost the
+  mono face to the global heading rule (`font-mono!`); the disabled button lost
+  its typography to `button { font: inherit }` (label moved to a span); the
+  physical-model reservations were oversized blocks in the night tone.
+
+Flow audit (`audit-landing-flow`, materiality → experience → proposal →
+physical-model → digital-model → reflection; read-only findings, fixes only
+inside this phase):
+
+- Grammar: materiality (afternoon; ruled register, caption-led reservations) →
+  Act IV card (fading from afternoon into dusk, centred numeral) → experience
+  (large italic title; the converging-routes drawing; two beat columns; an
+  offset handoff line) → proposal heading (title left, body right) → public
+  space (wide render, reading at its right edge) → silos (centred drawing, three
+  ruled uses) → dusk → night gradient → lights on (full-bleed scene, centred
+  lines) → facade beat (two columns) → hall (full bleed, offset reading) →
+  billing (double-ruled marquee, three posters) → drawings (three compact
+  reservations) → physical model (title/body, two reservations) → 3D slot
+  (text beside poster) → reflection (night, unchanged).
+- Successful: the afternoon → dusk edge no longer cuts; "Cae la tarde…" is
+  answered by the tone turning to night right before "Se encienden las luces";
+  the routes drawing hands off to the public-space render it names; the night
+  entrance answers the daytime one seen through the arch; the hall introduces
+  the three rooms the billing then shows.
+- Open, low: the silos uses and the billing both use numbered three-column
+  groups (comparison of three of a kind; the billing differs by the marquee and
+  the posters); the experience and proposal headings both use the
+  title-left/body-right grid within one act; the "unavailable" label of a
+  failed night render is faint under the vignette (the Phase 3 `StoryImage`
+  finding); the room spotlight is subtle on the dark renders.
+- Open, medium (Phase 7): reflection keeps its pre-theatrical composition, so
+  the night tone continues into an unrebuilt section.
+
+Not reviewed: real devices and the defense projector, a screen reader (the
+disabled button's description and the decorative routes/beam were checked in
+markup only), touch on a physical device (touch was emulated), contrast
+measurement in the dusk and night tones, and reader acceptance of the routes
+drawing, the lights scene pacing (220 vh), the billing spotlight and the
+backstage reservations.
 
 ### Phase 7 — Epilogue and playbill
 
@@ -733,11 +837,10 @@ its new pending items there.
 
 ## Next step
 
-Visual review of Act III in a browser (ideally on the defense projector):
-the arch pacing, the readings, the rehearsal strip and the comparison. Then
-authorize Phase 6 (Act IV · Performance), which also resolves the
-materiality → experience edge and the repeated entrance render. The authors
-can review the new Phase 5 items in the
-[review checklist](landing-page-theatrical-acts-review-es.md): the reading
-labels, "Ensayos", the comparison lines, the diagram pairing and the two
-compared drawings.
+Visual review of Act IV in a browser (ideally on the defense projector): the
+routes drawing, the lights-on pacing, the hall and the billing spotlight with a
+mouse. Then authorize Phase 7 (epilogue and playbill), which rebuilds
+`reflection` and `credits` in the night tone. The authors can review the new
+Phase 6 items in the [review checklist](landing-page-theatrical-acts-review-es.md):
+the Act IV introduction, the night-scene lines (the dropped "20:30 h"), the
+billing lines, the 3D slot copy and the composition choices.

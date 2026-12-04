@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { LandingSection } from "../../content/landing-page";
-import { getExperienceDiagram, getExperienceItems } from "./experience-section-data";
+import { getExperienceBeats, getExperienceDiagram, getExperienceItems } from "./experience-section-data";
 
 describe("experience section data", () => {
   it("keeps only nonempty localized labels", () => {
@@ -20,5 +20,15 @@ describe("experience section data", () => {
     } as LandingSection;
     expect(getExperienceDiagram(section)?.id).toBe("journey-circulation");
     expect(getExperienceDiagram({ assets: [] } as unknown as LandingSection)).toBeUndefined();
+  });
+
+  it("reads the three beats by role and leaves a missing beat empty", () => {
+    const beats = getExperienceBeats({
+      sharedGround: { title: "Shared", body: "Ground." },
+      manyWaysToInhabit: { title: "Route", body: "Conceptual." },
+    });
+    expect(beats.sharedGround).toEqual({ title: "Shared", body: "Ground." });
+    expect(beats.route?.title).toBe("Route");
+    expect(beats.handoff).toBeUndefined();
   });
 });

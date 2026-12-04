@@ -319,6 +319,41 @@ completed image.
   `programme/programme-axonometry-new` (candidate).
 - III5: unchanged content; typography only.
 
+## Phase 6 notes (2026-12-04)
+
+- IV0: implemented from `acts.performance.{numeral,title,intro}` (ledger
+  copy). With no interlude before it, the card fades in from the afternoon
+  tone (`getActEntryTone`); the same rule now fades the Act I card in from the
+  curtain's dark tone.
+- IV1: `experience` draws the five user groups as lines that converge where
+  the seven-stop route line begins (desktop, decorative SVG); elsewhere the
+  groups wrap above a vertical route. The three experience beats are reused as
+  scene copy (`sharedGround`, `manyWaysToInhabit` with the circulation
+  reservation, `publicSpaceHandoff` as the handoff line).
+- IV2: the public-space render beside its beat; one silos drawing with its
+  enlargement and the three silos beats as a ruled triad below it.
+- IV3: 220 vh as planned. The eyebrow is "Nave Teatro" (the invented "20:30 h"
+  was dropped, user decision 2026-12-04). The render brightens from
+  `brightness(.16)` to 1; "Silencio en la sala…" fades out by 60 % and
+  "Comienza la función." rises from 55 %. The tone turns to `night` just before
+  this scene and stays there through `digital-model`. The daytime
+  `proposal-theatre-exterior` is not repeated in Act IV (it opens Act III
+  through the arch); its beat ("Distinguir lo nuevo de lo existente") follows
+  the night scene instead.
+- IV4: the hall render full bleed (21:9 from 768 px), its beat offset to the
+  right.
+- IV5: the billing as three posters under a double-ruled marquee; room names
+  come from `spaces[0–2]` and the readings from the room beats. The spotlight
+  is a decorative radial beam that follows a fine pointer only while it is over
+  a room; the hint shows only for fine pointers with motion allowed.
+- IV6: "Documentación técnica" (`proposal.drawingsLabel`, N) over the three
+  pending drawings.
+- IV7: `physical-model` keeps its two reservations in the night tone;
+  `digital-model` is a new visible section (user decision 2026-12-04) with a
+  pending poster, the budget line and a disabled "Cargar modelo 3D" button
+  described by its status. New keys: `digitalModel.{navLabel,eyebrow,title,
+  body,budget,loadLabel,status}` and the poster/model alternatives.
+
 ## Phase 2 notes (2026-12-04)
 
 - Prepared story records: every full-bleed scene image (C2, I3, I4, II1, III1,

@@ -387,6 +387,9 @@
         "corner": {"alt": "Render de la esquina de San Martín y Rivadavia con el nuevo acceso al Centro de Artes Escénicas."},
         "theatreNight": {"alt": "Render nocturno del acceso iluminado a la Nave Teatro."}
       },
+      "lights": {"eyebrow": "Nave Teatro", "before": "Silencio en la sala…", "after": "Comienza la función."},
+      "billing": {"eyebrow": "Cartelera", "title": "Tres salas, tres formas de mirar", "spotlightHint": "Mové el cursor: sos el foco"},
+      "drawingsLabel": "Documentación técnica",
       "narrative": {
         "publicSpace": {
           "title": "El espacio público abre el conjunto",
@@ -459,6 +462,19 @@
         "detail": { "alt": "Fotografía de detalle pendiente de la relación entre las naves existentes y la intervención." }
       }
     },
+    "digitalModel": {
+      "navLabel": "Modelo 3D",
+      "eyebrow": "Modelo 3D",
+      "title": "Recorrer la nave",
+      "body": "El modelo se carga solo si lo pedís.",
+      "budget": "Peso máximo previsto: 8 MiB, con una imagen fija mientras tanto.",
+      "loadLabel": "Cargar modelo 3D",
+      "status": "El modelo 3D todavía no está disponible.",
+      "assets": {
+        "poster": { "alt": "Imagen fija pendiente del modelo 3D de la Nave Teatro." },
+        "model": { "alt": "Modelo 3D pendiente de la Nave Teatro." }
+      }
+    },
     "reflection": {
       "navLabel": "Reflexión",
       "eyebrow": "Reflexión final",
@@ -498,7 +514,7 @@
         "memory": {"label": "Acto I · La memoria", "numeral": "I", "title": "La memoria", "intro": "Antes de ser ruina fue bodega. Antes de ser teatro fue vino, ferrocarril y barrio. Todo empieza en una esquina de Godoy Cruz."},
         "silence": {"label": "Acto II · El silencio", "numeral": "II", "title": "El silencio", "intro": "Un edificio abandonado no muere de golpe. Lo erosionan la humedad, el tiempo, los usos que no le corresponden. Escucharlo es el primer paso del proyecto."},
         "transformation": {"label": "Acto III · La transformación"},
-        "performance": {"label": "Acto IV · La función"},
+        "performance": {"label": "Acto IV · La función", "numeral": "IV", "title": "La función", "intro": "Cae la tarde en Godoy Cruz. Las naves que guardaban vino ahora guardan público. Se encienden las luces."},
         "epilogue": {"label": "Epílogo"}
       },
       "interludeLabel": "Entreacto",

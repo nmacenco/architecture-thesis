@@ -66,6 +66,21 @@ arc readings pair `structure` → `process-arc`, `protection` →
 unknown, repeated or incomplete entries are dropped. `references` and
 `programme` join `story-working-copy`. No asset status, owner or credit changed.
 
+Phase 6 (2026-12-04) declares the Act IV card
+(`landing.story.acts.performance.{numeral,title,intro}`) and adds the
+`proposal` text keys `lightsEyebrow`, `lightsBefore`, `lightsAfter`,
+`billingEyebrow`, `billingTitle`, `spotlightHint` and `drawingsLabel`. A new
+section, `digital-model` (`landing.digitalModel`), sits between
+`physical-model` and `reflection` in the `performance` act: enabled, outside
+navigation (anchor `#digital-model`), with the text keys `eyebrow`, `title`,
+`body`, `budget`, `loadLabel` and `status` and two pending assets without a
+source, `model-3d-poster` (required, type `render`) and `model-3d` (optional,
+type `model`). The new decision `digital-model` asks whether a publishable
+glTF (≤ 8 MiB) and poster will exist; `proposal` and `digital-model` join
+`story-working-copy`. The billing pairs each room with its render, its
+`spaces` slot (0–2) and its narrative beat by fixed ID
+(`proposal-section-data.ts`). No asset status, owner or credit changed.
+
 ### Story media candidates (2026-12-04)
 
 Thirteen asset records were added with status `candidate`, `required: false`

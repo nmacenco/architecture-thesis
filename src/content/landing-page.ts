@@ -13,6 +13,7 @@ export const landingSectionIds = [
   "experience",
   "proposal",
   "physical-model",
+  "digital-model",
   "reflection",
   "credits",
 ] as const;

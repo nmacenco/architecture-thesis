@@ -3,6 +3,7 @@ import type { LandingSection, LandingSectionId } from "@/content/landing-page";
 import { ArcSection } from "@/components/landing/arc-section";
 import { ConceptSection } from "@/components/landing/concept-section";
 import { CreditsSection } from "@/components/landing/credits-section";
+import { DigitalModelSection } from "@/components/landing/digital-model-section";
 import { ExperienceSection } from "@/components/landing/experience-section";
 import { HeroSection } from "@/components/landing/hero-section";
 import { HistorySection } from "@/components/landing/history-section";
@@ -34,6 +35,7 @@ type ImplementedLandingSectionId =
   | "experience"
   | "proposal"
   | "physical-model"
+  | "digital-model"
   | "reflection"
   | "credits";
 
@@ -50,6 +52,7 @@ export const landingSectionRegistry = {
   experience: ExperienceSection,
   proposal: ProposalSection,
   "physical-model": PhysicalModelSection,
+  "digital-model": DigitalModelSection,
   reflection: ReflectionSection,
   credits: CreditsSection,
 } satisfies Record<

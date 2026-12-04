@@ -503,6 +503,17 @@ their review marker are unchanged. Reviewed with its neighbors on 2026-12-04
 
 ### 7. `experience`
 
+> 2026-12-04 (theatrical acts, Phase 6): `experience` opens Act IV after the
+> "IV · La función" card. It no longer renders `NarrativeBeats`: the heading
+> (eyebrow, a large italic title, body and review marker) is followed by the
+> meeting of routes (five group names whose decorative lines converge into the
+> seven-stop route line from 1024 px; wrapped names above a vertical route
+> below), then the `sharedGround` beat beside the `manyWaysToInhabit` beat and
+> the compact circulation reservation, and the `publicSpaceHandoff` beat as the
+> handoff into `proposal`. No programme or proposal media is shown here
+> anymore. English (empty lists) omits the drawing. `experience-narrative`
+> stays open; the composition below is superseded.
+
 - **Purpose/position:** Human bridge between programme and proposal, implemented
   in `experience-section.tsx`. Enabled, navigation-included, existing anchor.
 - **Contract/media:** `landing.experience`, stable narrative beats and explicit
@@ -524,6 +535,18 @@ their review marker are unchanged. Reviewed with its neighbors on 2026-12-04
   circulation evidence, image rights and human/publication acceptance stay open.
 
 ### 8. `proposal`
+
+> 2026-12-04 (theatrical acts, Phase 6): rebuilt as Act IV's evening. Heading
+> → public space (render beside its beat) → one silos drawing, its enlargement
+> and the three uses → the night tone: the 220 vh lights-on scene over the
+> candidate `proposal-theatre-night` (static: lit, both lines) → the facade
+> beat → the full-bleed hall → the billing (three room posters, names from
+> `spaces`, readings from the room beats, a fine-pointer spotlight) →
+> "Documentación técnica" over the three pending drawings. The daytime
+> `proposal-theatre-exterior` is no longer rendered here (the arch borrows it);
+> ownership and status are unchanged. Story images (`StoryImage`) serve the
+> night render, the hall and the rooms; public space and silos keep their SVG
+> derivatives. The composition below is superseded.
 
 - **Purpose/position:** Architectural evidence between experience and materiality,
   implemented in `proposal-section.tsx`, enabled and navigation-included as before.
@@ -597,6 +620,13 @@ their review marker are unchanged. Reviewed with its neighbors on 2026-12-04
 
 ### 10. `physical-model`
 
+> 2026-12-04 (theatrical acts, Phases 1 and 6): enabled with both pending
+> reservations by user decision (2026-12-03), outside navigation. Phase 6 sets
+> it in the night tone as the first half of the backstage: mono eyebrow, light
+> Fraunces title beside the body, then the general (3:2, seven columns) and
+> detail (4:3, four columns, bottom-aligned) reservations. The "disabled"
+> statements below are historical.
+
 - **Purpose and position:** Optional representation between `materiality` and
   `reflection`. Implemented in
   `src/components/landing/physical-model-section.tsx` and selected by the
@@ -618,6 +648,27 @@ their review marker are unchanged. Reviewed with its neighbors on 2026-12-04
   test covers disabled media selection; manifest and static-page checks cover
   output, navigation, and section continuity. Future enabled visual behavior
   remains unreviewed.
+
+
+### 10b. `digital-model`
+
+- **Purpose/position:** The 3D slot (D9), second half of Act IV's backstage,
+  between `physical-model` and `reflection`. Added in Phase 6
+  (`digital-model-section.tsx`); enabled by user decision (2026-12-04),
+  outside navigation, anchor `#digital-model`.
+- **Contract/media:** `landing.digitalModel`; required `model-3d-poster` and
+  optional `model-3d`, both pending without a source. Decisions:
+  `digital-model`, `story-working-copy`.
+- **Composition:** night tone; the poster frame (16:9, seven columns, right)
+  beside the eyebrow, title, the "loaded only on request" line, the 8 MiB budget,
+  the disabled load button and its status line; stacked on mobile with the
+  poster first.
+- **Behavior/semantics:** labelled `h2`; the button is disabled and described by
+  the status line; no request is made. The poster placeholder exposes its
+  alternative once. Phase 9 chooses the runtime and adds the click-to-load
+  loader when an approved model exists.
+- **Evidence/status:** markup, data and manifest tests; production screenshots
+  at 1440×900, 390×844 and 320×640 (see the plan's Phase 6 evidence).
 
 ### 11. `reflection`
 

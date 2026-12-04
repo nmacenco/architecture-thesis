@@ -37,3 +37,12 @@ Phase 5 (2026-12-04) adds Spanish working copy for Act III with pending English:
 `landing.programme.compare.{title,instruction,beforeLabel,afterLabel,rangeLabel}`.
 `landing.arc.principles` entries gain fixed IDs (`structure`, `protection`,
 `memory`) that pair them with their diagrams; English keeps an empty list.
+Phase 6 (2026-12-04) adds Spanish working copy for Act IV with pending English:
+`landing.story.acts.performance.{numeral,title,intro}`,
+`landing.proposal.lights.{eyebrow,before,after}` (the eyebrow is "Nave Teatro";
+the ledger's invented time was dropped), `landing.proposal.billing.{eyebrow,
+title,spotlightHint}`, `landing.proposal.drawingsLabel` and the new
+`landing.digitalModel` namespace (English: "3D model" for the navigation label,
+pending text otherwise). The Act IV scenes reuse the existing experience and
+proposal narrative beats as scene copy; English keeps `userGroups`, `route` and
+`spaces` empty, so the route drawing and the room names are omitted there.

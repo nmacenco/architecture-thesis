@@ -10,6 +10,12 @@ import type { LandingSection } from "@/content/landing-page";
 
 type PhysicalModelSectionProps = { section: LandingSection };
 
+/**
+ * Backstage, first half (IV7): the physical model. The night tone continues
+ * from the billing; the two photographs stay pending reservations until the
+ * `physical-model` decision supplies approved images (plan Phase 9 builds the
+ * approach sequence then).
+ */
 export async function PhysicalModelSection({ section }: PhysicalModelSectionProps) {
   if (!section.enabled) return null;
 
@@ -18,25 +24,26 @@ export async function PhysicalModelSection({ section }: PhysicalModelSectionProp
 
   return (
     <section
-      className="overflow-hidden border-t border-[var(--border-color)] bg-[var(--bg-surface)] px-5 py-20 sm:px-8 md:px-[8vw] md:py-28"
+      className="overflow-x-clip bg-[var(--bg-main)] px-5 pb-20 text-[var(--text-primary)] sm:px-8 md:px-[8vw] md:pb-28"
+      data-tone="night"
       id={section.navigation.anchor}
       aria-labelledby="physical-model-title"
     >
-      <div className="max-w-[52rem]">
-        <p className="m-0 mb-4 text-[0.65rem] tracking-[0.13em] text-[var(--text-secondary)] uppercase">
+      <div className="grid gap-6 border-t border-[var(--border-color)] pt-6 md:grid-cols-12 md:gap-x-8">
+        <p className="m-0 font-mono text-[0.65rem] tracking-[0.13em] text-[var(--text-secondary)] uppercase md:col-span-12">
           {t(section.textKeys.eyebrow)}
         </p>
         <h2
-          className="m-0 text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.96] font-normal tracking-[-0.055em] [overflow-wrap:anywhere]"
+          className="m-0 max-w-[18ch] text-[clamp(2.2rem,4.4vw,3.8rem)] leading-[1.02] font-light [overflow-wrap:anywhere] md:col-span-7"
           id="physical-model-title"
         >
           {t(section.textKeys.title)}
         </h2>
-        <p className="mt-8 mb-0 max-w-[40rem] text-base leading-[1.7] text-[var(--text-secondary)] sm:text-[1.08rem]">
+        <p className="m-0 max-w-[36rem] text-base leading-[1.7] text-[var(--text-secondary)] md:col-span-5 md:self-end">
           {t(section.textKeys.body)}
         </p>
       </div>
-      <div className="mt-16 grid gap-6 md:grid-cols-12 md:gap-8">
+      <div className="mt-12 grid gap-6 md:mt-16 md:grid-cols-12 md:items-end md:gap-8">
         {media.map(({ id, asset }) => {
           const state = getLandingMediaState(asset);
           const candidate = canPreviewLandingCandidate(asset);
@@ -45,7 +52,7 @@ export async function PhysicalModelSection({ section }: PhysicalModelSectionProp
             : t("landing.media.missingDescription");
           return (
             <figure
-              className={`relative m-0 grid aspect-[4/3] min-w-0 overflow-hidden bg-[var(--bg-main)] ${id === "model-general" ? "md:col-span-8" : "md:col-span-4"}`}
+              className={`relative m-0 grid min-w-0 overflow-hidden bg-[var(--bg-surface)] ${id === "model-general" ? "aspect-[3/2] md:col-span-7" : "aspect-[4/3] md:col-span-4 md:col-start-9"}`}
               key={id}
             >
               {(state === "approved" || candidate) && asset?.src ? (

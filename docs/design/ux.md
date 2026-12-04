@@ -252,3 +252,30 @@ markup is the complete static reading.
   the two drawings stand side by side (stacked on mobile) with their labels.
 - **Materiality:** unchanged behaviour (static register, native enlargements);
   only its typography joined Act III.
+
+## Act IV (2026-12-04, Phase 6)
+
+- **Act card:** "IV · La función" fades in from the afternoon paper (no
+  interlude precedes it); the Act I card now fades in from the curtain's dark
+  tone the same way.
+- **Meeting of routes:** from 1024 px five group names at the left, decorative
+  lines converging into a horizontal route of seven stops (labels alternate
+  above and below the line). Below 1024 px the groups wrap as one line of names
+  and the route is a vertical list. Static, no controls; English (empty lists)
+  omits the drawing and keeps the prose.
+- **Silos:** one drawing with its native enlargement (`details`, focusable
+  scroll region), then three numbered uses (three columns from 768 px).
+- **Lights on:** 2.2 viewports in the scene. The night entrance brightens
+  (`brightness` .16 → 1, `saturate` .3 → 1); "Silencio en la sala…" fades out
+  between 30 % and 60 %, "Comienza la función." rises from 55 %. Static
+  (reduced motion, no JavaScript, below 1024×700): the lit render, then both
+  lines in order. The tone turns from dusk to night over an 18 vh gradient just
+  before the scene and stays night until the end of the page.
+- **Billing:** three posters (three columns from 768 px). With a fine pointer
+  and motion allowed, the room under the pointer darkens except a circle around
+  it and the hint "Mové el cursor: sos el foco" is shown; touch, keyboard,
+  reduced motion and no JavaScript always see the rooms lit and no hint. The
+  rooms have no controls and no tab stops.
+- **3D slot:** the "Cargar modelo 3D" button is disabled (not focusable), and
+  its status line explains why; nothing is downloaded.
+

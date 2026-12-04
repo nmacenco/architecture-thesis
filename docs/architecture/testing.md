@@ -79,6 +79,17 @@ Theatrical acts (2026-12-03) tests cover:
   comparison when a drawing is not referenced; the Act III scene media
   references; and the `fill` placeholder regression
   (`media-placeholder-styles.test.ts`).
+- since Phase 6: the act-card entry tone (`getActEntryTone`, both sides of an
+  interlude and the ends), beat copy parsing (`narrative-copy.test.ts`), the
+  room pairing by ID with reserved English lists, the 3D readiness rule
+  (`digital-model-section-data.test.ts`), and the server-rendered Act IV:
+  `experience` (one decorative line per group, ordered route, beats and the
+  circulation reservation, no drawing in English), `proposal` (scene order,
+  the silos regression, both lights lines and the candidate status, the
+  billing and decorative beams, no daytime entrance, single drawing
+  reservations) and `digital-model` (disabled control described by its status,
+  pending poster); plus the Act IV keys and the `digital-model` manifest
+  contract.
 
 Narrative beat data keeps its ownership and copy regressions. Browser behavior
 (the tone and label per act, the index, the skip link, no JavaScript, mobile)

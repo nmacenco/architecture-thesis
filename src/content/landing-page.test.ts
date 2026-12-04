@@ -31,6 +31,7 @@ const expectedSectionIds = [
   "experience",
   "proposal",
   "physical-model",
+  "digital-model",
   "reflection",
   "credits",
 ];
@@ -85,6 +86,8 @@ const expectedAssetIds = [
   "proposal-theatre-night",
   "model-general",
   "model-detail",
+  "model-3d-poster",
+  "model-3d",
   "reflection-final",
 ];
 
@@ -116,7 +119,8 @@ describe("landing-page content manifest", () => {
     expect(getNextEnabledSection("references")?.id).toBe("programme");
     expect(getNextEnabledSection("materiality")?.id).toBe("experience");
     expect(getNextEnabledSection("proposal")?.id).toBe("physical-model");
-    expect(getNextEnabledSection("physical-model")?.id).toBe("reflection");
+    expect(getNextEnabledSection("physical-model")?.id).toBe("digital-model");
+    expect(getNextEnabledSection("digital-model")?.id).toBe("reflection");
     expect(getNextEnabledSection("credits")).toBeUndefined();
     expect(getUnresolvedDecisionsForSection("hero").map(({ id }) => id)).toEqual([
       "official-title",
@@ -153,6 +157,15 @@ describe("landing-page content manifest", () => {
       "story-working-copy",
     ]);
     expect(getUnresolvedDecisionsForSection("materiality")).toEqual([]);
+    expect(getUnresolvedDecisionsForSection("proposal").map(({ id }) => id)).toEqual([
+      "experience-narrative",
+      "story-candidate-assets",
+      "story-working-copy",
+    ]);
+    expect(getUnresolvedDecisionsForSection("digital-model").map(({ id }) => id)).toEqual([
+      "digital-model",
+      "story-working-copy",
+    ]);
   });
 
   it("keeps the approved section order and the visible model reservation", () => {
@@ -160,8 +173,11 @@ describe("landing-page content manifest", () => {
     expect(manifest.localization).toEqual({ es: "editorial-review", en: "pending" });
     expect(manifest.sections.map(({ id }) => id)).toEqual(expectedSectionIds);
     expect(manifest.sections.find(({ id }) => id === "physical-model")?.enabled).toBe(true);
-    expect(manifest.sections.filter(({ enabled }) => enabled)).toHaveLength(14);
+    expect(manifest.sections.filter(({ enabled }) => enabled)).toHaveLength(15);
     expect(getLandingSection("physical-model").assets.every(({ status }) => status === "pending")).toBe(true);
+    expect(getLandingSection("digital-model").enabled).toBe(true);
+    expect(getLandingSection("digital-model").navigation.included).toBe(false);
+    expect(getLandingSection("digital-model").assets.every(({ status, src }) => status === "pending" && src === null)).toBe(true);
   });
 
   it("assigns every section to exactly one act in manifest order", () => {
@@ -179,7 +195,7 @@ describe("landing-page content manifest", () => {
 
   it("declares act cards whose keys resolve in both locales", () => {
     const withCards = getLandingActs().filter(({ titleKey }) => titleKey);
-    expect(withCards.map(({ id }) => id)).toEqual(["memory", "silence"]);
+    expect(withCards.map(({ id }) => id)).toEqual(["memory", "silence", "performance"]);
     for (const act of withCards) {
       for (const key of [act.numeralKey, act.titleKey, act.introKey]) {
         expect(key, act.id).toBeTypeOf("string");
@@ -231,6 +247,18 @@ describe("landing-page content manifest", () => {
     expect(ids(spanish)).toEqual(["era-1", "era-2", "era-3", "era-4", "era-5", "era-6", "era-7"]);
     expect(ids(english)).toEqual(ids(spanish));
     for (const id of ids(spanish)) expect(assetIds).toContain(`history-${id}`);
+  });
+
+  it("keeps the Act IV scene keys in both locales, with English reserved", () => {
+    const keys = ["lightsEyebrow", "lightsBefore", "lightsAfter", "billingEyebrow", "billingTitle", "spotlightHint", "drawingsLabel"];
+    for (const key of keys) {
+      const path = getLandingSection("proposal").textKeys[key];
+      expect(path, key).toBeTypeOf("string");
+      expect(String(getValue(spanish, path) ?? "").trim(), path).not.toBe("");
+      expect(getValue(english, path), path).toBe("Pending English translation");
+    }
+    // The invented "20:30 h" from the ledger is not used (user decision, 2026-12-04).
+    expect(getValue(spanish, "landing.proposal.lights.eyebrow")).toBe("Nave Teatro");
   });
 
   it("resolves every story chrome label in both locales", () => {

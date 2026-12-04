@@ -337,7 +337,14 @@
         "body": "landing.proposal.body",
         "route": "landing.proposal.route",
         "spaces": "landing.proposal.spaces",
-        "narrative": "landing.proposal.narrative"
+        "narrative": "landing.proposal.narrative",
+        "lightsEyebrow": "landing.proposal.lights.eyebrow",
+        "lightsBefore": "landing.proposal.lights.before",
+        "lightsAfter": "landing.proposal.lights.after",
+        "billingEyebrow": "landing.proposal.billing.eyebrow",
+        "billingTitle": "landing.proposal.billing.title",
+        "spotlightHint": "landing.proposal.billing.spotlightHint",
+        "drawingsLabel": "landing.proposal.drawingsLabel"
       },
       "assets": [
         { "id": "proposal-public-space", "src": "/images/proposal/optimized/proposal-public-space.svg", "type": "render", "altKey": "landing.proposal.assets.publicSpace.alt", "credit": null, "status": "approved", "required": true },
@@ -492,6 +499,25 @@
       ]
     },
     {
+      "id": "digital-model",
+      "name": "Digital 3D model",
+      "translationKey": "landing.digitalModel",
+      "enabled": true,
+      "navigation": { "included": false, "anchor": "digital-model", "labelKey": "landing.digitalModel.navLabel" },
+      "textKeys": {
+        "eyebrow": "landing.digitalModel.eyebrow",
+        "title": "landing.digitalModel.title",
+        "body": "landing.digitalModel.body",
+        "budget": "landing.digitalModel.budget",
+        "loadLabel": "landing.digitalModel.loadLabel",
+        "status": "landing.digitalModel.status"
+      },
+      "assets": [
+        { "id": "model-3d-poster", "src": null, "type": "render", "altKey": "landing.digitalModel.assets.poster.alt", "credit": null, "status": "pending", "required": true },
+        { "id": "model-3d", "src": null, "type": "model", "altKey": "landing.digitalModel.assets.model.alt", "credit": null, "status": "pending", "required": false }
+      ]
+    },
+    {
       "id": "reflection",
       "name": "Editorial reflection",
       "translationKey": "landing.reflection",
@@ -538,12 +564,13 @@
     { "id": "public-contact", "sections": ["credits"], "status": "unresolved", "question": "Approve the public contact channels and destinations." },
     { "id": "thesis-pdf", "sections": ["credits"], "status": "unresolved", "question": "Confirm whether a downloadable final thesis PDF will be published." },
     { "id": "physical-model", "sections": ["physical-model"], "status": "unresolved", "question": "Confirm whether publication-ready physical-model photography exists." },
+    { "id": "digital-model", "sections": ["digital-model"], "status": "unresolved", "question": "Confirm whether a publishable 3D model (glTF, at most 8 MiB) and its poster image will exist, and choose the runtime once it does." },
     { "id": "historical-and-area-claims", "sections": ["site", "process", "programme"], "status": "unresolved", "question": "Verify dates, heritage status, site and programme areas, and audience capacities against the final thesis." },
     { "id": "experience-narrative", "sections": ["experience", "proposal"], "status": "unresolved", "question": "Approve the Habitar Tomba title, user groups, and city-to-halls route." },
     { "id": "reference-credits", "sections": ["references"], "status": "unresolved", "question": "Confirm precedent metadata, image rights, sources, and required credits." },
     { "id": "history-captions", "sections": ["history"], "status": "unresolved", "question": "Confirm the 1889, demolition and 1996 events and the wording of every timeline caption; the HISTORIA 2 sheet labels its year 1899 (death of Antonio Tomba) while the later sheets show 1889." },
     { "id": "story-candidate-assets", "sections": ["history", "process", "arc", "programme", "proposal"], "status": "unresolved", "question": "Approve the story candidate crops, renders and diagrams as publishable media, and confirm the source and credit of the watermarked HISTORIA 3 photograph." },
-    { "id": "story-working-copy", "sections": ["hero", "history", "process", "arc", "references", "programme", "physical-model"], "status": "unresolved", "question": "Approve the act, interlude, curtain, history, process (current-state lines, the pathology transcription and the intervention criteria), arc (title, threshold line and reading labels), references (the rehearsals framing), programme (the container/content comparison lines), physical-model and playbill working copy." },
+    { "id": "story-working-copy", "sections": ["hero", "history", "process", "arc", "references", "programme", "proposal", "physical-model", "digital-model"], "status": "unresolved", "question": "Approve the act, interlude, curtain, history, process (current-state lines, the pathology transcription and the intervention criteria), arc (title, threshold line and reading labels), references (the rehearsals framing), programme (the container/content comparison lines), proposal (the lights-on lines, the billing and spotlight lines and the technical-drawings label), physical-model, digital-model and playbill working copy." },
     { "id": "theatrical-vocabulary", "sections": ["hero", "credits"], "status": "unresolved", "question": "Confirm that the play vocabulary (presents, cast, direction, end) suits the thesis audience." }
   ],
   "acts": [
@@ -551,7 +578,7 @@
     { "id": "memory", "tone": "memory", "labelKey": "landing.story.acts.memory.label", "numeralKey": "landing.story.acts.memory.numeral", "titleKey": "landing.story.acts.memory.title", "introKey": "landing.story.acts.memory.intro", "sectionIds": ["concept", "site", "history"] },
     { "id": "silence", "tone": "silence", "labelKey": "landing.story.acts.silence.label", "numeralKey": "landing.story.acts.silence.numeral", "titleKey": "landing.story.acts.silence.title", "introKey": "landing.story.acts.silence.intro", "sectionIds": ["process"] },
     { "id": "transformation", "tone": "afternoon", "labelKey": "landing.story.acts.transformation.label", "sectionIds": ["arc", "references", "programme", "materiality"] },
-    { "id": "performance", "tone": "dusk", "labelKey": "landing.story.acts.performance.label", "sectionIds": ["experience", "proposal", "physical-model"] },
+    { "id": "performance", "tone": "dusk", "labelKey": "landing.story.acts.performance.label", "numeralKey": "landing.story.acts.performance.numeral", "titleKey": "landing.story.acts.performance.title", "introKey": "landing.story.acts.performance.intro", "sectionIds": ["experience", "proposal", "physical-model", "digital-model"] },
     { "id": "epilogue", "tone": "night", "labelKey": "landing.story.acts.epilogue.label", "sectionIds": ["reflection", "credits"] }
   ],
   "interludes": [

@@ -4,7 +4,8 @@
 > interludes, fonts, single controller); Phase 2 story media collection
 > prepared (2026-12-04); Phase 3 curtain and Act I implemented (2026-12-04);
 > Phase 4 interludes and Act II implemented (2026-12-04); Phase 5 Act III
-> implemented (2026-12-04); Act IV, epilogue, defense mode and English pending · 2026-12-03 · decision:
+> implemented (2026-12-04); Phase 6 Act IV implemented (2026-12-04); epilogue,
+> defense mode and English pending · 2026-12-03 · decision:
 > [theatrical acts ADR](../decisions/2026-12-03-theatrical-acts-narrative.md) (accepted) ·
 > plan: [implementation plan](../plans/landing-page-theatrical-acts.md) ·
 > scenes: [storyboard and copy ledger](../plans/landing-page-theatrical-acts-storyboard.md)
@@ -87,6 +88,25 @@ delivered. Section compositions not yet rebuilt are still described by
 - Infrastructure: arc and programme `sceneMedia`, the `fill` placeholder
   variant (fixes the failure frame of every story picture), `--arch-wall`.
 
+### Delivered in Phase 6 (2026-12-04)
+
+- **Act IV card**: "IV · La función" and its introduction, fading in from the
+  afternoon tone (the Act I card now fades in from the curtain the same way).
+- **Living Tomba** (`experience`): the five user groups drawn converging into
+  the route from the city to the rooms; the beats, and the circulation diagram
+  as a visible reservation.
+- **Public space and silos** (`proposal`): the render with its reading; one
+  silos drawing and its three uses.
+- **Lights on**: the tone turns to night; the night entrance (candidate)
+  brightens over 2.2 viewports while "Silencio en la sala…" gives way to
+  "Comienza la función."; static: lit with both lines. The daytime entrance is
+  not repeated (it opens Act III).
+- **Hall and billing**: the hall full bleed; three room posters with a follow
+  spot for fine pointers, lit for everyone else.
+- **Backstage**: the technical drawings, the physical model and the new
+  `digital-model` slot as visible reservations; the 3D load control is
+  disabled until a model exists.
+
 ## Purpose
 
 The landing tells the thesis — the reuse of the Ex Bodega Tomba as the Centro
@@ -111,7 +131,10 @@ exactly one act, and act order follows section order.
 | Epilogue | `night` | `reflection`, `credits` |
 
 By user decision (2026-12-03), `physical-model` is shown with its pending
-reservations. `digital-model` is added as a visible reservation in Phase 6.
+reservations. `digital-model` was added as a visible reservation in Phase 6
+(user decision, 2026-12-04). Act IV runs in `dusk` until the lights-on scene and
+in `night` from there (a local tone wrapper inside `proposal`, and the
+`physical-model` and `digital-model` sections).
 
 ## Behavior
 

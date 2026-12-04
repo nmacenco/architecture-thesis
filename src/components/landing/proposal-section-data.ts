@@ -1,14 +1,5 @@
 import type { LandingAsset, LandingSection } from "@/content/landing-page";
-
-export const proposalSceneIds = [
-  "proposal-public-space",
-  "proposal-silos",
-  "proposal-theatre-exterior",
-  "proposal-hall",
-  "proposal-italian-hall",
-  "proposal-circular-hall",
-  "proposal-experimental-hall",
-] as const;
+import { getBeatCopy } from "./narrative-copy";
 
 export const proposalDrawingIds = [
   "proposal-plans",
@@ -16,30 +7,31 @@ export const proposalDrawingIds = [
   "proposal-elevations",
 ] as const;
 
-export type ProposalSceneId = (typeof proposalSceneIds)[number];
+/**
+ * The billing (IV5): each room pairs its render, its catalog beat and its
+ * position in `spaces` (the first three entries are the rooms; the fourth is
+ * the silos). Identity comes from these IDs, never from the render order.
+ */
+export const proposalRooms = [
+  { id: "italian", assetId: "proposal-italian-hall", beatKey: "italianRoom", spaceIndex: 0 },
+  { id: "circular", assetId: "proposal-circular-hall", beatKey: "circularRoom", spaceIndex: 1 },
+  { id: "experimental", assetId: "proposal-experimental-hall", beatKey: "experimentalRoom", spaceIndex: 2 },
+] as const;
 
-export type ProposalScene = {
-  id: ProposalSceneId;
+export type ProposalRoomId = (typeof proposalRooms)[number]["id"];
+
+export type ProposalRoom = {
+  id: ProposalRoomId;
   asset?: LandingAsset;
-  label?: string;
+  name?: string;
+  title?: string;
+  body?: string;
 };
 
 export type ProposalSpace = {
   name: string;
   description: string;
 };
-
-export function getProposalScenes(section: LandingSection, value: unknown): ProposalScene[] {
-  const labels = Array.isArray(value) ? value : [];
-  return proposalSceneIds.map((id, index) => ({
-    id,
-    asset: section.assets.find((asset) => asset.id === id),
-    label:
-      typeof labels[index] === "string" && labels[index].trim().length > 0
-        ? labels[index]
-        : undefined,
-  }));
-}
 
 export function getProposalDrawings(section: LandingSection) {
   return proposalDrawingIds.map((id) => ({
@@ -63,21 +55,22 @@ export function getProposalSpaces(value: unknown): ProposalSpace[] {
   });
 }
 
-export function canPreviewProposalCandidate(asset: LandingAsset | undefined): boolean {
-  return Boolean(
-    asset?.status === "candidate" &&
-      asset.src?.startsWith("/") &&
-      !asset.src.startsWith("//"),
-  );
-}
-
-export function getProposalSpaceGroups(value: unknown): {
-  halls: ProposalSpace[];
-  silos: ProposalSpace | undefined;
-} {
-  const items = Array.isArray(value) ? value : [];
-  return {
-    halls: getProposalSpaces(items.slice(0, 3)),
-    silos: getProposalSpaces(items.slice(3, 4))[0],
-  };
+/**
+ * Resolves the three rooms in billing order. A room keeps its slot when its
+ * render, name or beat is missing (English reserves `spaces` as empty), so a
+ * name is never paired with another room's render.
+ */
+export function getProposalRooms(section: LandingSection, spaces: unknown, narrative: unknown): ProposalRoom[] {
+  const entries = Array.isArray(spaces) ? spaces : [];
+  return proposalRooms.map(({ id, assetId, beatKey, spaceIndex }) => {
+    const space = getProposalSpaces([entries[spaceIndex]])[0];
+    const beat = getBeatCopy(narrative, beatKey);
+    return {
+      id,
+      asset: section.assets.find((asset) => asset.id === assetId),
+      name: space?.name,
+      title: beat?.title,
+      body: beat?.body,
+    };
+  });
 }

@@ -193,13 +193,23 @@ Ya visibles en el sitio:
       únicamente un edificio; recuperamos un lugar para la cultura y la
       comunidad.»
 
-Se incorporan en las próximas fases (se podrán revisar ya en el sitio):
+Visibles desde la fase 6 (Acto IV):
 
-- [ ] Introducción del Acto IV.
-- [ ] **«Nave Teatro · 20:30 h»**: la hora es inventada para la escena
-      nocturna. ¿Se quita o se confirma?
-- [ ] Cartelera de salas: «Tres salas, tres formas de mirar».
-- [ ] Modelo 3D: textos del espacio reservado.
+- [ ] Introducción del Acto IV: «IV» · «La función» · «Cae la tarde en Godoy
+      Cruz. Las naves que guardaban vino ahora guardan público. Se encienden
+      las luces.»
+- [ ] **Escena nocturna**: «Nave Teatro» · «Silencio en la sala…» ·
+      «Comienza la función.» La hora «20:30 h» del borrador se quitó porque
+      era inventada (decisión del 4/12/2026); se puede volver a agregar si los
+      autores la confirman.
+- [ ] **Cartelera**: «Cartelera» · «Tres salas, tres formas de mirar» · en
+      computadora con mouse: «Mové el cursor: sos el foco».
+- [ ] **Planos pendientes**: etiqueta «Documentación técnica» sobre las
+      reservas de plantas, cortes y elevaciones.
+- [ ] **Modelo 3D** (espacio reservado): «Modelo 3D» · «Recorrer la nave» ·
+      «El modelo se carga solo si lo pedís.» · «Peso máximo previsto: 8 MiB,
+      con una imagen fija mientras tanto.» · botón «Cargar modelo 3D»
+      (desactivado) · «El modelo 3D todavía no está disponible.»
 
 ## 7. Vocabulario teatral
 
@@ -219,6 +229,10 @@ Sección «Habitar Tomba» (Acto IV). (`experience-narrative`)
 - [ ] Grupos de usuarios: visitantes, artistas, estudiantes, trabajadores,
       vecinos.
 - [ ] Recorrido de la ciudad hacia las salas.
+- [ ] **Dibujo de recorridos** (fase 6): en computadora, los cinco grupos se
+      dibujan como líneas que convergen en la línea del recorrido (Ciudad →
+      Salas). Es un dibujo conceptual, no el diagrama de circulación. ¿Puede
+      leerse como un dato del proyecto que no es?
 - [ ] Diagrama de circulación: falta la imagen. ¿Existe?
 
 ## 9. Material que falta
@@ -226,7 +240,9 @@ Sección «Habitar Tomba» (Acto IV). (`experience-narrative`)
 - [ ] **Fotografías de la maqueta física** listas para publicar.
       (`physical-model`)
 - [ ] **Modelo 3D**, si se quiere incluir (formato glTF/GLB o el original del
-      programa de modelado).
+      programa de modelado). Desde la fase 6 el sitio muestra un espacio
+      reservado con el botón desactivado; el modelo debería pesar 8 MiB como
+      máximo y tener una imagen fija. (`digital-model`)
 - [ ] **Dibujos técnicos pendientes**: plantas, cortes y elevaciones de la
       propuesta.
 - [ ] **Sustentabilidad y acústica** (sección Materialidad): faltan las
@@ -281,6 +297,24 @@ Decisiones de composición tomadas en la fase 5 (se pueden cambiar):
 - [ ] **Referentes en una tira**: las tres fotos comparten altura y cada una
       ocupa el ancho que le da su proporción.
 
+Decisiones de composición tomadas en la fase 6 (se pueden cambiar):
+
+- [ ] **El render diurno del acceso a la Nave Teatro** ya abre el Acto III (a
+      través del arco), así que el Acto IV no lo repite: muestra el mismo
+      acceso de noche, que se ilumina al desplazarse («Silencio en la sala…» →
+      «Comienza la función.»). El texto «Distinguir lo nuevo de lo existente»
+      queda debajo de esa escena.
+- [ ] **El color pasa de atardecer a noche** justo antes de la escena
+      nocturna, y la noche sigue hasta el final (maqueta, modelo 3D y
+      epílogo).
+- [ ] **Los silos**: una sola lámina y debajo sus tres usos (mirador sonoro,
+      experiencia inmersiva, microteatros).
+- [ ] **Cartelera**: las tres salas como afiches. Con mouse, la sala bajo el
+      cursor se oscurece salvo un círculo de luz; en el celular, con teclado o
+      con movimiento reducido las salas se ven siempre iluminadas. ¿Gusta?
+- [ ] **Maqueta y modelo 3D** quedan como espacios reservados visibles al final
+      del Acto IV (el modelo 3D se decidió mostrar el 4/12/2026).
+
 Para hacer juntas, con el sitio abierto (idealmente también en el proyector de
 la defensa):
 
@@ -303,4 +337,6 @@ Anotar aquí la fecha, el punto y lo decidido, para trasladarlo al sitio.
 
 | Fecha | Punto | Decisión |
 |---|---|---|
+| 2026-12-04 | 6 · «Nave Teatro · 20:30 h» | Se quita la hora inventada; la escena dice «Nave Teatro» (decidido al implementar, a confirmar con los autores). |
+| 2026-12-04 | 9 · Modelo 3D | El espacio reservado del modelo 3D se muestra en el sitio, con el botón desactivado (decidido al implementar). |
 | | | |

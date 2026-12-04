@@ -3,6 +3,7 @@ import type { LandingAct, LandingSection } from "@/content/landing-page";
 import {
   canAnimateScenes,
   getActAnchor,
+  getActEntryTone,
   getActiveStep,
   getActCoverageIssues,
   getInterludesAfter,
@@ -64,6 +65,26 @@ describe("story acts", () => {
     expect(getInterludeTones(acts, 0, "concept")).toEqual({ from: "memory", to: "memory" });
     expect(getInterludeTones(acts, 1, "process")).toEqual({ from: "silence", to: "silence" });
     expect(getInterludeTones(acts, 2, "process")).toBeUndefined();
+  });
+
+  it("fades an act card in from the previous act only where no interlude bridges the boundary", () => {
+    const acts: Pick<StoryAct, "tone" | "sections">[] = [
+      { tone: "dark", sections: [section("hero")] },
+      { tone: "memory", sections: [section("concept"), section("history")] },
+      { tone: "silence", sections: [section("process")] },
+      { tone: "afternoon", sections: [section("arc")] },
+      { tone: "afternoon", sections: [section("programme")] },
+      { tone: "dusk", sections: [] },
+    ];
+    const interludes = [{ id: "memory", afterSectionId: "history" as const, textKey: "k" }];
+    expect(getActEntryTone(acts, 0, interludes)).toBeUndefined();
+    expect(getActEntryTone(acts, 1, interludes)).toBe("dark");
+    expect(getActEntryTone(acts, 2, interludes)).toBeUndefined();
+    expect(getActEntryTone(acts, 3, interludes)).toBe("silence");
+    expect(getActEntryTone(acts, 4, interludes)).toBeUndefined();
+    expect(getActEntryTone(acts, 5, interludes)).toBe("afternoon");
+    expect(getActEntryTone([{ tone: "dark", sections: [] }, { tone: "memory", sections: [] }], 1, interludes)).toBeUndefined();
+    expect(getActEntryTone(acts, 9, interludes)).toBeUndefined();
   });
 
   it("finds interludes by the section they follow", () => {

@@ -99,6 +99,24 @@ export function getInterludeTones(
   return { from: act.tone, to: isLast ? (acts[actIndex + 1]?.tone ?? act.tone) : act.tone };
 }
 
+/**
+ * The tone an act card fades in from: the previous act's tone, unless an
+ * interlude closes that act (the interlude already fades into this act) or
+ * both acts share a tone.
+ */
+export function getActEntryTone(
+  acts: readonly Pick<StoryAct, "tone" | "sections">[],
+  actIndex: number,
+  interludes: readonly LandingInterlude[],
+): LandingActTone | undefined {
+  const previous = acts[actIndex - 1];
+  const current = acts[actIndex];
+  const last = previous?.sections.at(-1);
+  if (!previous || !current || !last) return undefined;
+  if (getInterludesAfter(last.id, interludes).length > 0) return undefined;
+  return previous.tone === current.tone ? undefined : previous.tone;
+}
+
 export function getInterludesAfter(
   sectionId: LandingSectionId,
   interludes: readonly LandingInterlude[],
