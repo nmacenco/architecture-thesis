@@ -27,7 +27,7 @@ export async function ProgrammeSection({ section, hasUnresolvedDecisions = false
         <aside className="my-6 border-l-2 border-[var(--color-primary-base)] pl-5">
           {hasUnresolvedDecisions ? <p className="mt-0 mb-5 text-xs leading-[1.5] text-[var(--text-secondary)]">{t("landing.status.editorialReviewLabel")}</p> : null}
           <dl className="m-0 grid gap-5 sm:grid-cols-2">
-            {facts.map(fact => <div key={fact.label}><dt className="text-xs leading-[1.5] text-[var(--text-secondary)]">{fact.label}</dt><dd className="mt-2 ml-0 font-[Georgia,'Times_New_Roman',serif] text-3xl tracking-[-0.03em]">{fact.value}</dd></div>)}
+            {facts.map(fact => <div key={fact.label}><dt className="text-xs leading-[1.5] text-[var(--text-secondary)]">{fact.label}</dt><dd className="mt-2 ml-0 font-serif text-3xl tracking-[-0.03em]">{fact.value}</dd></div>)}
           </dl>
         </aside>
       ) : null}

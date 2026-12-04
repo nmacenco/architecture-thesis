@@ -1,5 +1,9 @@
 # Spatial narrative integration review — 2026-12-03
 
+> Historical record. The reviewed `SpatialNarrative` modules were removed on
+> 2026-12-03 by the [theatrical acts ADR](../decisions/2026-12-03-theatrical-acts-narrative.md), so
+> the source links below no longer resolve.
+
 > Technical delivery complete; independent reader, assistive-technology/device,
 > editorial and publication acceptance remain pending.
 

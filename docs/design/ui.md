@@ -1,6 +1,6 @@
 # Visual system
 
-The tone is editorial and appropriate for an architecture studio: expressive serif type for headlines, technical sans serif for metadata, abundant negative space, and a terracotta palette.
+The tone is editorial and appropriate for an architecture studio: expressive serif type, technical monospace for chrome and metadata, abundant negative space, and a terracotta palette. Since 2026-12-03 the type is self-hosted Fraunces (variable, optical size) for headlines and text and IBM Plex Mono for the story chrome. Both are OFL, latin subset, in `src/app/fonts/`, exposed as `font-serif` / `font-mono`.
 
 The landing is a continuous visual narrative, not a vertical deck of autonomous
 slides. Shared tokens and primitives provide coherence, but sections must not
@@ -56,3 +56,14 @@ emphasis, without route arrows or a synthetic before/after. The desktop field
 releases at pending technical drawings; materiality retains its own composition.
 The linear version uses the same text and canonical images, with no paragraph
 hidden behind animation. Earlier static rhythm notes describe their dated version.
+
+## Act tones (2026-12-03)
+
+The theatrical acts narrative replaces the unused `[data-theme="dark"]` set with
+six act tones declared on `[data-tone]`: `dark`, `memory` (sepia paper),
+`silence` (cold grey), `afternoon` (warm), `dusk` and `night`. Each tone re-declares
+`--bg-main`, `--bg-surface`, `--border-color`, `--text-primary`,
+`--text-secondary` and `--color-primary-base/hover`. Sections that already use
+these tokens adapt without per-section changes. Accent colors are adjusted per
+tone so small accent text keeps AA contrast on the background. Until their
+rebuilds, the hero and credits keep the light token set (see UX).

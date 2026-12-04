@@ -1,5 +1,5 @@
 import type { LandingSection } from "./landing-page";
-import { getNarrativeGroupSections } from "../components/landing/spatial-narrative-data";
+import { getActCoverageIssues, resolveStoryActs } from "../components/story/story-data";
 import { existsSync } from "node:fs";
 import { resolve } from "node:path";
 
@@ -8,21 +8,26 @@ import manifest from "../../content/landing-page.json";
 import english from "../../messages/en.json";
 import spanish from "../../messages/es.json";
 import {
+  getLandingActs,
+  getLandingInterludes,
   getLandingSection,
   getNextEnabledSection,
   getUnresolvedDecisionsForSection,
+  landingActTones,
 } from "./landing-page";
 
 const expectedSectionIds = [
   "hero",
   "concept",
   "site",
-  "references",
+  "history",
   "process",
+  "arc",
+  "references",
   "programme",
+  "materiality",
   "experience",
   "proposal",
-  "materiality",
   "physical-model",
   "reflection",
   "credits",
@@ -38,16 +43,20 @@ const expectedAssetIds = [
   "site-aerial",
   "site-historical",
   "site-current",
-  "reference-marconetti",
-  "reference-agueda",
-  "reference-san-martin",
   "process-history",
   "process-diagnosis",
   "process-heritage-value",
   "process-intervention",
   "process-arc",
+  "reference-marconetti",
+  "reference-agueda",
+  "reference-san-martin",
   "programme-masterplan",
   "programme-axonometry",
+  "material-structure",
+  "material-envelope",
+  "material-sustainability",
+  "material-acoustics",
   "journey-circulation",
   "proposal-public-space",
   "proposal-silos",
@@ -59,10 +68,6 @@ const expectedAssetIds = [
   "proposal-plans",
   "proposal-sections",
   "proposal-elevations",
-  "material-structure",
-  "material-envelope",
-  "material-sustainability",
-  "material-acoustics",
   "model-general",
   "model-detail",
   "reflection-final",
@@ -85,18 +90,30 @@ describe("landing-page content manifest", () => {
     expect(getLandingSection("references").translationKey).toBe("landing.references");
     expect(getLandingSection("process").translationKey).toBe("landing.process");
     expect(getLandingSection("programme").translationKey).toBe("landing.programme");
+    expect(getLandingSection("history").translationKey).toBe("landing.history");
+    expect(getLandingSection("arc").translationKey).toBe("landing.arc");
     expect(getNextEnabledSection("hero")?.id).toBe("concept");
     expect(getNextEnabledSection("concept")?.id).toBe("site");
-    expect(getNextEnabledSection("site")?.id).toBe("references");
-    expect(getNextEnabledSection("references")?.id).toBe("process");
-    expect(getNextEnabledSection("process")?.id).toBe("programme");
-    expect(getNextEnabledSection("materiality")?.id).toBe("reflection");
+    expect(getNextEnabledSection("site")?.id).toBe("history");
+    expect(getNextEnabledSection("history")?.id).toBe("process");
+    expect(getNextEnabledSection("process")?.id).toBe("arc");
+    expect(getNextEnabledSection("arc")?.id).toBe("references");
+    expect(getNextEnabledSection("references")?.id).toBe("programme");
+    expect(getNextEnabledSection("materiality")?.id).toBe("experience");
+    expect(getNextEnabledSection("proposal")?.id).toBe("physical-model");
+    expect(getNextEnabledSection("physical-model")?.id).toBe("reflection");
     expect(getNextEnabledSection("credits")).toBeUndefined();
     expect(getUnresolvedDecisionsForSection("hero").map(({ id }) => id)).toEqual([
       "official-title",
       "author-names",
       "institution-degree",
       "presentation-year",
+      "story-working-copy",
+      "theatrical-vocabulary",
+    ]);
+    expect(getUnresolvedDecisionsForSection("history").map(({ id }) => id)).toEqual([
+      "history-captions",
+      "story-working-copy",
     ]);
     expect(getUnresolvedDecisionsForSection("site").map(({ id }) => id)).toEqual([
       "historical-and-area-claims",
@@ -110,12 +127,47 @@ describe("landing-page content manifest", () => {
     ]);
   });
 
-  it("keeps the approved section order and optional model state", () => {
+  it("keeps the approved section order and the visible model reservation", () => {
     expect(manifest.status).toBe("editorial-review");
     expect(manifest.localization).toEqual({ es: "editorial-review", en: "pending" });
     expect(manifest.sections.map(({ id }) => id)).toEqual(expectedSectionIds);
-    expect(manifest.sections.find(({ id }) => id === "physical-model")?.enabled).toBe(false);
-    expect(manifest.sections.filter(({ enabled }) => enabled)).toHaveLength(11);
+    expect(manifest.sections.find(({ id }) => id === "physical-model")?.enabled).toBe(true);
+    expect(manifest.sections.filter(({ enabled }) => enabled)).toHaveLength(14);
+    expect(getLandingSection("physical-model").assets.every(({ status }) => status === "pending")).toBe(true);
+  });
+
+  it("assigns every section to exactly one act in manifest order", () => {
+    const acts = getLandingActs();
+    expect(acts.map(({ id }) => id)).toEqual(["curtain", "memory", "silence", "transformation", "performance", "epilogue"]);
+    expect(getActCoverageIssues(acts, manifest.sections as unknown as LandingSection[])).toEqual([]);
+    for (const act of acts) {
+      expect(landingActTones).toContain(act.tone);
+      expect(getValue(spanish, act.labelKey), act.labelKey).toBeTypeOf("string");
+      expect(getValue(english, act.labelKey), act.labelKey).toBeTypeOf("string");
+    }
+    const resolved = resolveStoryActs(acts, manifest.sections as unknown as LandingSection[]);
+    expect(resolved.flatMap(({ sections }) => sections.map(({ id }) => id))).toEqual(expectedSectionIds);
+  });
+
+  it("resolves every story chrome label in both locales", () => {
+    const keys = ["indexLabel", "indexTitle", "closeIndex", "skipCurtain", "progressLabel", "progressStart", "progressEnd"]
+      .map((key) => `landing.story.chrome.${key}`)
+      .concat("landing.story.interludeLabel");
+    for (const key of keys) {
+      expect(String(getValue(spanish, key) ?? "").trim(), key).not.toBe("");
+      expect(String(getValue(english, key) ?? "").trim(), key).not.toBe("");
+    }
+  });
+
+  it("places interludes after enabled sections with copy in both locales", () => {
+    const interludes = getLandingInterludes();
+    expect(interludes.map(({ id, afterSectionId }) => [id, afterSectionId])).toEqual([["memory", "history"], ["silence", "process"]]);
+    for (const interlude of interludes) {
+      expect(getLandingSection(interlude.afterSectionId).enabled).toBe(true);
+      expect(String(getValue(spanish, interlude.textKey)).trim()).not.toBe("");
+      expect(getValue(english, interlude.textKey)).toBeTypeOf("string");
+    }
+    expect(getLandingSection("concept").textKeys.quote).toBeUndefined();
   });
 
   it("uses unique section IDs, navigation anchors, and asset IDs", () => {
@@ -206,10 +258,7 @@ describe("landing-page content manifest", () => {
       }
     }
     expect(new Set(allIds).size).toBe(allIds.length);
-    expect(manifest.narrativeGroups).toHaveLength(1);
-    const group = manifest.narrativeGroups[0];
-    expect(group.id).toBe("spatial-journey");
-    expect(getNarrativeGroupSections(group.sectionIds, sections).map(section => section.id)).toEqual(["programme", "experience", "proposal"]);
+    expect("narrativeGroups" in manifest).toBe(false);
   });
 
   it("records unresolved decisions against known sections", () => {

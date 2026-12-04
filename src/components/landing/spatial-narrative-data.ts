@@ -55,31 +55,3 @@ export function getNarrativeBeats(
     };
   });
 }
-
-export function getNarrativeGroupSections(
-  ids: readonly string[], sections: readonly LandingSection[],
-): LandingSection[] {
-  if (!ids.length || new Set(ids).size !== ids.length) return [];
-  const selected = sections.filter(section => ids.includes(section.id));
-  if (selected.length !== ids.length || selected.some((section, index) => !section.enabled || section.id !== ids[index])) return [];
-  const start = sections.indexOf(selected[0]);
-  if (selected.some((section, index) => sections[start + index] !== section)) return [];
-  return selected;
-}
-
-export function getNarrativeMediaKey(beat: Pick<NarrativeBeat, "media">): string {
-  return beat.media.map(asset => `${asset.owner}:${asset.id}:${asset.src}`).join("|");
-}
-
-export function selectNarrativeBeat(
-  bounds: readonly { id: string; top: number; bottom: number }[],
-  reference: number, viewportHeight: number, exitTop = Infinity,
-): string | undefined {
-  if (!bounds.length || bounds[0].top > viewportHeight || bounds.at(-1)!.bottom < 0 || exitTop <= reference) return undefined;
-  let selected = bounds[0].id;
-  for (const bound of bounds) {
-    if (bound.top > reference) break;
-    selected = bound.id;
-  }
-  return selected;
-}

@@ -1,7 +1,24 @@
 # Components
 
-- **Site header**: anchor navigation and language selector. It does not render a
-  logo or placeholder monogram until a project identity is approved.
+- **Story chrome** (`src/components/story/story-chrome.tsx`, client): fixed bar
+  that replaced the site header on 2026-12-03. It shows the active act label
+  (decorative), a 1885 → 2026 journey line (decorative), the act index and the
+  language selector. The index is a native `<details>` disclosure listing every
+  act and its sections with `navigation.included`, so it works without
+  JavaScript. A skip-curtain link is the first focusable element. The component
+  also owns the single scroll loop: journey progress and a 0–1 `--p` for every
+  `[data-scene]`, which is 1 with reduced motion or below 1024×700. Observers,
+  frames and listeners are cleaned up. It does not render a logo until a project
+  identity is approved.
+- **Interlude** (`src/components/story/interlude.tsx`): server-rendered aside
+  holding one complete sentence between acts, in the dark tone.
+- **Stage figure** (`src/components/landing/stage-figure.tsx`): research diagram
+  with approved, candidate-preview, pending or unavailable state, shared by
+  `history`, `process` and `arc`.
+- **History / Arc sections** (`history-section.tsx`, `arc-section.tsx`): split out
+  of `process` (D1). `history` holds the timeline sheet and its stage label;
+  `arc` holds the arch diagram, its caption and the three principles. In Phase 1
+  their compositions are static; their scenes arrive in Phases 3 and 5.
 - **Editorial section**: narrative block with label, headline, and concise copy.
 - **Media placeholder** (`src/components/landing/media-placeholder.tsx`):
   identifiable visual reservation shared by extracted and legacy sections. It
@@ -101,12 +118,10 @@
   media, place, title, and lesson. It deliberately exposes no link indicator or
   hover affordance while destinations and image rights remain unresolved.
 - **Language switcher**: client control that preserves the route while switching between `/es` and `/en`.
-- **Scroll narrative**: client boundary that coordinates Lenis and GSAP ScrollTrigger.
-  A media-query subscription tears both down when reduced motion is enabled,
-  restores them when it is disabled, and cleans up on unmount. Cleanup resets
-  Lenis through `stop()` before destruction so deferred native-scroll work cannot
-  restore its classes after teardown.
-- **Plan reveal**: accessible inline SVG whose meaningful paths draw with scroll and are fully visible without motion.
+- **Scroll narrative** (retired 2026-12-03): the Lenis/GSAP coordinator, its
+  generic section reveals and the scroll-drawn plan paths were removed with the
+  theatrical acts structure. Scroll progress now comes from the story chrome.
+- **Plan reveal**: accessible inline SVG whose meaningful paths are fully drawn (scroll drawing was retired with GSAP on 2026-12-03).
 - **Site map** (`src/components/site-map.tsx`): local accessible SVG abstraction
   available as a fallback if the regional-map source is missing or unusable.
   Its translated alternative and placeholder caption come from the owning

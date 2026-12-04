@@ -1,6 +1,6 @@
 # Theatrical acts narrative — implementation plan
 
-> Status: **in progress** · 2026-12-03 · Phase 0 delivered (documentation); D1–D9 and the storyboard await agreement; Phases 1–11 not authorized
+> Status: **in progress** · 2026-12-03 · Phases 0–1 delivered; D1–D9 accepted; Phases 2–11 not authorized
 
 ## Goal
 
@@ -43,9 +43,10 @@ The work is done when:
 | English localization as the last content phase | agreed | user, 2026-12-03 ("3 al final") |
 | Prior spatial-narrative work committed as baseline | done by user | `25bd30b` |
 | Agreed adjustments: act index, skip curtain, shorter curtain, mobile fallbacks, self-hosted fonts, act tones as tokens, single scroll controller, media pipeline, lazy 3D, maqueta sequence | agreed in principle | conversation, 2026-12-03 |
-| Decisions D1–D9 | **awaiting agreement** | this plan |
+| Decisions D1–D9 | agreed | user authorized Phase 1 after review, 2026-12-03 |
 | Phase 0 execution | authorized and delivered | user, 2026-12-03 (`/execute-plan fase 0`) |
-| Phases 1–11 | **not authorized** | — |
+| Phase 1 execution | authorized and delivered | user, 2026-12-03 (`/execute-plan fase 1`; photo stays in Sitio; reservations visible) |
+| Phases 2–11 | **not authorized** | — |
 
 ## Context
 
@@ -148,32 +149,35 @@ the application is unchanged.
 Purpose: the new order and the act frame working across the existing modules,
 for early observable feedback. Section compositions stay as they are.
 
-- [ ] `content/landing-page.json`:
-  - [ ] add the `history` and `arc` sections (D1), reorder (D2) and remove the
+- [x] `content/landing-page.json`:
+  - [x] add the `history` and `arc` sections (D1), reorder (D2) and remove the
         `spatial-journey` group;
-  - [ ] add top-level `acts`: `id`, `toneId`, `labelKey`, `introKey?`,
+  - [x] add top-level `acts`: `id`, `toneId`, `labelKey`, `introKey?`,
         ordered `sectionIds`;
-  - [ ] add `interludes`: `id`, `afterSectionId`, `textKey`;
-  - [ ] add the new unresolved decisions.
-- [ ] Update the `src/content/landing-page.ts` types and tests. Each enabled
+  - [x] add `interludes`: `id`, `afterSectionId`, `textKey`;
+  - [x] add the new unresolved decisions.
+- [x] Update the `src/content/landing-page.ts` types and tests. Each enabled
       section belongs to exactly one act; act order matches section order;
       every key resolves in both catalogs; interludes point to enabled sections.
-- [ ] Move `steps`/`history` and `arcPrinciples` catalog keys under the new
+- [x] Move `steps`/`history` and `arcPrinciples` catalog keys under the new
       sections. Keep `es`/`en` parity, with English reserved as pending.
-- [ ] Add `src/components/story/`:
-  - [ ] the pure progress/act helpers (tested);
-  - [ ] `StoryController` (client: one rAF, IntersectionObserver for the active
-        act and tone, `--p` for `[data-scene]`, reduced-motion and size gates,
-        full cleanup);
-  - [ ] `ActChrome` (act label, 1885→2026 progress, act index dialog,
-        skip-curtain link);
-  - [ ] `Interlude`.
-- [ ] Add tone tokens and self-hosted fonts in `src/app/globals.css` and the
+- [x] Add `src/components/story/`:
+  - [x] the pure progress/act helpers (tested);
+  - [x] `StoryController` and `ActChrome`, merged into one client component,
+        `StoryChrome`: one rAF loop, IntersectionObserver for the active act,
+        `--p` for `[data-scene]`, reduced-motion and size gates, full cleanup,
+        act label, 1885→2026 journey line, act index as a native `<details>`
+        disclosure, skip-curtain link;
+  - [x] `Interlude`.
+- [x] Add tone tokens and self-hosted fonts in `src/app/globals.css` and the
       layout (D7).
-- [ ] Remove `ScrollNarrative`, `SpatialNarrative` and their data/controller
-      along with their tests. Keep `NarrativeBeats` only if a later phase uses
-      it.
-- [ ] Remove GSAP, Lenis and the motion library if nothing imports them (D8).
+- [x] Remove `ScrollNarrative`, `SpatialNarrative` and their data/controller
+      along with their tests. `NarrativeBeats` and `getNarrativeBeats` are kept,
+      because programme, experience and proposal render their beats with them;
+      the spatial-only helpers were removed. The unused `ImageComparison`,
+      `scroll-motion-preference` and the `[data-theme="dark"]` tokens were also
+      removed.
+- [x] Remove GSAP, Lenis and the motion library if nothing imports them (D8).
 
 Affected contracts:
 
@@ -197,6 +201,38 @@ Acceptance:
 
 Docs: data model, content and localization, overview, config-env, components,
 UX, feature, changelog.
+
+Additional delivered items (user decisions of 2026-12-03):
+
+- [x] `physical-model` is enabled with its two pending reservations, and its
+      body no longer says the section stays disabled (working copy).
+- [x] `site-current` stays in `site`.
+- [x] The hero and credits keep the light token set until their rebuilds,
+      because their current compositions invert the tokens.
+
+Evidence (2026-12-03, Node 24.11.1, pnpm 11.1.2, production build on :3123,
+Chromium headless shell 1234):
+
+- `pnpm lint`, `pnpm typecheck` and `pnpm test` (78 tests, 22 files) pass.
+  `pnpm test:coverage` passes; the configured coverage scope is routing only.
+  `pnpm build` passes. `pnpm media:optimize --check` (9 records, 5.79 MiB) and
+  `--collection closing --check` (3 records, 2.08 MiB) pass unchanged.
+- At 1440×900, the six acts render in order with tones dark, memory, silence,
+  afternoon, dusk and night. The label follows the act after a jump; the bar
+  stays at `top: 0`. The history sheet loads. The index opens, lists the acts
+  and navigable sections, and closes after a link.
+- Keyboard: the first Tab focuses "Saltar el telón", and Enter lands
+  `#act-memory` at 72 px under the bar. The index is reachable and operable with
+  the keyboard.
+- Without JavaScript: all six act wrappers and both interludes render; the
+  native index opens.
+- 390×844 (es) and 320×640 (en) with reduced motion: no horizontal overflow; the
+  journey line is hidden; the act label truncates with an ellipsis at 320 px.
+- Direct hash loads (`#experience`, `#credits`) settle under the bar or at the
+  page end, with the right act label.
+
+Not reviewed: real devices, a projector, screen readers, contrast measurement
+per tone, and reader acceptance of the hard tone boundaries.
 
 ### Phase 2 — Story media collection
 
@@ -378,8 +414,7 @@ affects. Passing automation does not close visual or editorial acceptance.
 
 ## Next step
 
-Review the [storyboard](landing-page-theatrical-acts-storyboard.md) and the
-[ADR](../decisions/2026-12-03-theatrical-acts-narrative.md), then agree on (or
-adjust) D1–D9 and the Phase 1 open points: `site-current` placement and whether
-the model slots are visible. Once agreed, the ADR becomes accepted and Phase 1
-can be authorized.
+Review Phase 1 in the browser (`pnpm build && pnpm start`), especially the hard
+tone boundaries and the chrome. Then authorize Phase 2 (story media collection)
+or Phase 3 (curtain and Act I). Phase 3 can start with the approved media; the
+new candidate crops and renders need Phase 2.

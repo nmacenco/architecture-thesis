@@ -102,11 +102,10 @@
   section has no reveal opt-in; its source-order conclusion is complete without
   JavaScript or motion. No approved selection, framing, or credit state changes.
 - Navigation, links, and controls must work with a keyboard and have translated accessible labels.
-- On small screens, the composition becomes a single column and primary navigation is hidden until a functional mobile menu exists.
+- On small screens, the composition becomes a single column. Wayfinding is the act index in the story chrome, which works at every width and without JavaScript; the journey line is hidden below 760 px.
 - Scroll scenes may reveal, draw, or persist an element only when that motion explains the thesis narrative. The spatial passage uses native CSS sticky without a synthetic pin or spacer.
-- `prefers-reduced-motion` removes smooth scrolling, pinning, scrub animation, and continuous transforms while retaining the complete visual reading. Changing the preference while the page is open also stops or restores Lenis and scroll reveals.
-- The retained image-comparison component is inactive until a real comparison
-  pair is defined by the editorial manifest.
+- `prefers-reduced-motion` removes smooth scrolling, pinning, scrub animation, and continuous transforms while retaining the complete visual reading. Since 2026-12-03 there is no smooth-scroll library: scenes receive their final state (`--p: 1`) with reduced motion or below 1024×700, and live preference changes update immediately.
+- The former image-comparison component was removed on 2026-12-03. The container/content comparison planned for `programme` (Phase 5) will use a native range input.
 - The credits footer presents attribution and bilingual rights notices before
   pending PDF/contact labels and the translated back-to-top link. Its modest heading and shorter pauses close the narrative; attribution grows
   from one to two/three columns without changing source order. The review marker
@@ -158,3 +157,24 @@ remain available in small/short/no-JavaScript/reduced-motion readings. Failed
 enhancement restores the linear group without changing editorial approval.
 Live viewport/preference changes and unmount clean scoped work; no blank timeline
 spacer or old-image/new-text pairing is an accepted state.
+
+## Theatrical acts (2026-12-03, Phase 1)
+
+The [theatrical acts narrative](../features/theatrical-narrative.md) supersedes the
+spatial-narrative revision below. Sections are grouped into acts in manifest
+order: curtain, I Memory, II Silence, III Transformation, IV Performance, epilogue.
+Each act wrapper sets its tone. Interludes sit after `history` and `process`.
+`process` is split into `history`, `process` and `arc` (D1), and the concept quote
+moves to Interlude 2.
+
+The skip-curtain link is the first focusable element and jumps to Act I. The act
+index lists the acts and their navigable sections and closes after a choice.
+Tone boundaries are hard edges in this phase; scene motion is added per act in
+later phases. The physical-model section is now visible with its two pending
+photograph reservations, by user decision of 2026-12-03.
+
+The hero and credits keep the light token set because their current
+compositions invert it for their own dark registers. Phases 3 and 7 rebuild them
+as the curtain and the playbill. The persistent sticky field described in the
+2026-12-02 passage below is retired. Its per-beat prose and canonical figures
+remain as a linear reading.

@@ -13,3 +13,16 @@ section IDs. Cross-section projections retain the original asset owner and do no
 duplicate inventory, change selection/credit status, or turn JSON into import paths.
 The prose stays in the two catalogs; the group is local presentation structure,
 not persistence. See the [feature](../features/spatial-narrative.md).
+
+### Acts and interludes (2026-12-03)
+
+The manifest gains two top-level arrays. `acts` lists `{ id, tone, labelKey,
+introKey?, sectionIds }`; every section belongs to exactly one act, and
+concatenating the acts reproduces section order (both are tested). `interludes`
+lists `{ id, afterSectionId, textKey }`. `narrativeGroups` was removed with the
+spatial narrative, while section-local `narrative.beats` remain as linear
+reading data. The `process` section was split into `history`, `process` and
+`arc`. The `process-history` and `process-arc` asset IDs keep their identity,
+status and source under their new owner sections, and only their `altKey` moves
+to the new namespace. Three unresolved decisions were added:
+`history-captions`, `story-working-copy` and `theatrical-vocabulary`.

@@ -243,6 +243,14 @@ module adds focused tests in proportion to its data or interaction behavior.
 
 ### 5. `process`
 
+> 2026-12-03 (theatrical acts, Phase 1): `process` now sits alone in Act II,
+> between `history` and `arc`. It renders three stages (diagnosis, heritage
+> valuation, intervention criteria). The timeline stage moved to the new
+> `history` section and the arc stage and principles to the new `arc` section,
+> both through the shared `StageFigure`. Section order and neighbors are listed
+> in the [theatrical narrative feature](theatrical-narrative.md); the contract
+> below describes the earlier five-stage version.
+
 - **Purpose and position:** Explain design reasoning between `references` and
   `programme`. Implemented in
   `src/components/landing/process-section.tsx` and selected by the typed

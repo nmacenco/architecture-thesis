@@ -4,12 +4,14 @@ export const landingSectionIds = [
   "hero",
   "concept",
   "site",
-  "references",
+  "history",
   "process",
+  "arc",
+  "references",
   "programme",
+  "materiality",
   "experience",
   "proposal",
-  "materiality",
   "physical-model",
   "reflection",
   "credits",
@@ -58,7 +60,32 @@ export type LandingUnresolvedDecision = {
   question: string;
 };
 
+export const landingActTones = ["dark", "memory", "silence", "afternoon", "dusk", "night"] as const;
+export type LandingActTone = (typeof landingActTones)[number];
+
+export type LandingAct = {
+  id: string;
+  tone: LandingActTone;
+  labelKey: string;
+  introKey?: string;
+  sectionIds: LandingSectionId[];
+};
+
+export type LandingInterlude = {
+  id: string;
+  afterSectionId: LandingSectionId;
+  textKey: string;
+};
+
 export const landingPageManifest = manifest;
+
+export function getLandingActs(): LandingAct[] {
+  return manifest.acts as unknown as LandingAct[];
+}
+
+export function getLandingInterludes(): LandingInterlude[] {
+  return manifest.interludes as unknown as LandingInterlude[];
+}
 
 export function getLandingSection(id: LandingSectionId): LandingSection {
   const section = manifest.sections.find((candidate) => candidate.id === id);

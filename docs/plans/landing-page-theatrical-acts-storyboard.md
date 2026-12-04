@@ -238,9 +238,16 @@ scene targets the scene's final state: the curtain open, the corner fully
 revealed, the arch passed, the lights on. One keypress therefore shows a
 completed image.
 
-## Open points for Phase 1
+## Resolved for Phase 1 (2026-12-03)
 
-- Confirm D1–D9.
-- Decide whether `site-current` stays in `site` or opens Act II.
-- Decide whether `physical-model` and `digital-model` are shown as
-  reservations or stay disabled.
+- D1–D9 accepted.
+- `site-current` stays in `site`.
+- `physical-model` is visible with its pending reservations now;
+  `digital-model` follows in Phase 6.
+- Implemented keys so far: `landing.story.chrome.*`, `landing.story.acts.*.label`,
+  `landing.story.interludeLabel`, `landing.story.interludes.memory`,
+  `landing.history.{navLabel,eyebrow,title,stage}`,
+  `landing.arc.{navLabel,eyebrow,title,caption,stage,principles}`. The arc
+  eyebrow is "Reinterpretación del arco" rather than "Acto III", because the act
+  label already shows in the chrome. The remaining ledger keys arrive with their
+  scenes.

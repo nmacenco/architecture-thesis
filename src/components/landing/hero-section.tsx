@@ -43,7 +43,7 @@ export async function HeroSection({
         </h1>
 
         <div className="min-w-0 border-l border-white/55 pl-4 md:col-span-5 md:col-start-8 md:row-start-3 md:pl-6">
-          <p className="m-0 max-w-[42rem] font-[Georgia,'Times_New_Roman',serif] text-[clamp(1.2rem,2.3vw,2rem)] leading-[1.15]">
+          <p className="m-0 max-w-[42rem] font-serif text-[clamp(1.2rem,2.3vw,2rem)] leading-[1.15]">
             {t(section.textKeys.subtitle)}
           </p>
           <p className="mt-4 mb-0 max-w-[35rem] text-[0.88rem] leading-[1.6] text-white/90 md:text-[0.95rem]">

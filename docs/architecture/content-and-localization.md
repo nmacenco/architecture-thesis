@@ -16,3 +16,13 @@ steps. Spanish remains in editorial review and English remains pending; these
 drafts do not approve publication translation. Legacy reserved collections remain
 supported. Narrative ID/media/copy correspondence is tested explicitly in addition
 to catalog key parity, because parity treats arrays as leaf values.
+
+Since 2026-12-03 the catalogs add `landing.history`, `landing.arc` and
+`landing.story` (chrome labels, act labels, interlude label and the first
+interlude). The moved values (`process.steps[0]` → `history.stage`,
+`process.steps[4]` → `arc.stage`, `process.arcPrinciples` → `arc.principles`,
+and the two image alternatives) keep their Spanish text. New Spanish values are
+working copy tracked by `story-working-copy` in the
+[storyboard ledger](../plans/landing-page-theatrical-acts-storyboard.md).
+English chrome and act labels are working drafts; English editorial copy stays
+"Pending English translation" until Phase 10. `landing.spatial` was removed.

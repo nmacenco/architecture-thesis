@@ -78,19 +78,36 @@
         "sanMartin": { "alt": "Pending English image description" }
       }
     },
+    "history": {
+      "navLabel": "History",
+      "eyebrow": "Pending English translation",
+      "title": "Pending English translation",
+      "stage": "Pending English translation",
+      "assets": {
+        "timeline": {"alt": "Pending English image description"}
+      }
+    },
     "process": {
       "navLabel": "Process",
       "eyebrow": "Pending English translation",
       "title": "Pending English translation",
       "body": "Pending English translation",
       "steps": [],
-      "arcPrinciples": [],
       "assets": {
-        "history": { "alt": "Pending English image description" },
-        "diagnosis": { "alt": "Pending English image description" },
-        "heritageValue": { "alt": "Pending English image description" },
-        "intervention": { "alt": "Pending English image description" },
-        "arc": { "alt": "Pending English image description" }
+        "diagnosis": {"alt": "Pending English image description"},
+        "heritageValue": {"alt": "Pending English image description"},
+        "intervention": {"alt": "Pending English image description"}
+      }
+    },
+    "arc": {
+      "navLabel": "The arch",
+      "eyebrow": "Pending English translation",
+      "title": "Pending English translation",
+      "caption": "Pending English translation",
+      "stage": "Pending English translation",
+      "principles": [],
+      "assets": {
+        "arc": {"alt": "Pending English image description"}
       }
     },
     "programme": {
@@ -279,9 +296,26 @@
       "downloadLabel": "Thesis PDF pending",
       "contactLabel": "Contact pending confirmation"
     },
-    "spatial": {
-      "stageLabel": "Reading the project",
-      "loadingLabel": "Loading image"
+    "story": {
+      "chrome": {
+        "indexLabel": "Programme",
+        "indexTitle": "The acts",
+        "closeIndex": "Close the programme",
+        "skipCurtain": "Skip the curtain",
+        "progressLabel": "Journey from 1885 to 2026",
+        "progressStart": "1885",
+        "progressEnd": "2026"
+      },
+      "acts": {
+        "curtain": {"label": "Curtain"},
+        "memory": {"label": "Act I · Memory"},
+        "silence": {"label": "Act II · Silence"},
+        "transformation": {"label": "Act III · Transformation"},
+        "performance": {"label": "Act IV · The performance"},
+        "epilogue": {"label": "Epilogue"}
+      },
+      "interludeLabel": "Interlude",
+      "interludes": {"memory": "Pending English translation"}
     }
   }
 }

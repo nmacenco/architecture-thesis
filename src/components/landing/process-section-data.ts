@@ -5,15 +5,27 @@ export type ProcessArcPrinciple = {
   description: string;
 };
 
+/**
+ * The research sequence spans three acts (D1): the timeline opens Act I in
+ * `history`, diagnosis, valuation and criteria stay in `process` (Act II) and
+ * the arc reinterpretation opens Act III in `arc`. Asset IDs are unchanged.
+ */
+export const historyMediaSlots = [{ id: "process-history", required: true }] as const;
+
 export const processMediaSlots = [
-  { id: "process-history", required: true },
   { id: "process-diagnosis", required: true },
   { id: "process-heritage-value", required: true },
   { id: "process-intervention", required: true },
-  { id: "process-arc", required: true },
 ] as const;
 
-export type ProcessMediaId = (typeof processMediaSlots)[number]["id"];
+export const arcMediaSlots = [{ id: "process-arc", required: true }] as const;
+
+type StageSlots =
+  | typeof historyMediaSlots
+  | typeof processMediaSlots
+  | typeof arcMediaSlots;
+
+export type ProcessMediaId = StageSlots[number]["id"];
 
 export type ProcessStage = {
   id: ProcessMediaId;
@@ -34,10 +46,11 @@ export function canPreviewProcessCandidate(
 export function getProcessStages(
   section: LandingSection,
   value: unknown,
+  slots: StageSlots = processMediaSlots,
 ): ProcessStage[] {
-  const labels = Array.isArray(value) ? value : [];
+  const labels = Array.isArray(value) ? value : typeof value === "string" && slots.length === 1 ? [value] : [];
 
-  return processMediaSlots.map((slot, index) => {
+  return slots.map((slot, index) => {
     const label = labels[index];
 
     return {

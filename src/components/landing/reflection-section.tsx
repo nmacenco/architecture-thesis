@@ -41,7 +41,7 @@ export async function ReflectionSection({ section }: ReflectionSectionProps) {
         </p>
       </div>
 
-      <blockquote className="mt-10 mb-0 max-w-[52rem] font-[Georgia,'Times_New_Roman',serif] text-[clamp(1.9rem,4vw,3.75rem)] leading-[1.2] tracking-[-0.035em] [overflow-wrap:anywhere] md:mt-16 md:ml-[16%]">
+      <blockquote className="mt-10 mb-0 max-w-[52rem] font-serif text-[clamp(1.9rem,4vw,3.75rem)] leading-[1.2] tracking-[-0.035em] [overflow-wrap:anywhere] md:mt-16 md:ml-[16%]">
         {t(section.textKeys.quote)}
       </blockquote>
 

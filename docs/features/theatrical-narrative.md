@@ -1,14 +1,32 @@
 # Feature: theatrical acts narrative
 
-> Status: **planned**, not implemented · 2026-12-03 · decision:
-> [theatrical acts ADR](../decisions/2026-12-03-theatrical-acts-narrative.md) (proposed) ·
+> Status: **in progress**: Phase 1 implemented (structure, tones, chrome,
+> interludes, fonts, single controller); scenes, media, defense mode and
+> English pending · 2026-12-03 · decision:
+> [theatrical acts ADR](../decisions/2026-12-03-theatrical-acts-narrative.md) (accepted) ·
 > plan: [implementation plan](../plans/landing-page-theatrical-acts.md) ·
 > scenes: [storyboard and copy ledger](../plans/landing-page-theatrical-acts-storyboard.md)
 
-This document describes the target behavior. Until implementation phases are
-delivered, the current landing behavior is described by
-[landing sections](landing-page-sections.md) and the
-[persistent spatial narrative](spatial-narrative.md).
+This document describes the target behavior and records what each phase has
+delivered. Section compositions not yet rebuilt are still described by
+[landing sections](landing-page-sections.md).
+
+### Delivered in Phase 1 (2026-12-03)
+
+- The manifest has `acts` and `interludes`, the split into `history`, `process`
+  and `arc`, the new order, and `physical-model` visible with pending
+  reservations.
+- Act wrappers (`#act-<id>`, `data-tone`) set tones server-side, so tones work
+  without JavaScript; boundaries are hard edges for now.
+- Interludes: Interlude 1 (working copy) after `history`; Interlude 2 (concept
+  quote) after `process`. The text is static; the word lighting arrives in
+  Phase 4.
+- Story chrome: act label, journey line, native-disclosure act index, language
+  selector, skip-curtain link, and the scene-progress loop (no scenes use it
+  yet).
+- Self-hosted Fraunces and IBM Plex Mono; GSAP, Lenis and Framer Motion removed.
+- Not yet: curtain and act cards, per-act scenes, story media collection,
+  defense mode, 3D slot, English copy.
 
 ## Purpose
 
@@ -33,8 +51,8 @@ exactly one act, and act order follows section order.
 | IV · Performance | `dusk`, `night` | `experience`, `proposal`, `physical-model`, `digital-model` |
 | Epilogue | `night` | `reflection`, `credits` |
 
-`physical-model` and `digital-model` stay disabled until their material exists
-or the user decides to show the reservations.
+By user decision (2026-12-03), `physical-model` is shown with its pending
+reservations. `digital-model` is added as a visible reservation in Phase 6.
 
 ## Behavior
 

@@ -32,7 +32,6 @@ export async function ReferencesSection({
   return (
     <section
       className="overflow-hidden px-5 pb-20 sm:px-8 md:px-[8vw] md:pb-28 lg:pb-36"
-      data-scroll-scene
       id={section.navigation.anchor}
       aria-labelledby="references-title"
     >

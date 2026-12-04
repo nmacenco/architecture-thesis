@@ -31,9 +31,8 @@ contract tests. The environment remains Node. Media budget/provenance tests
 prevent oversized original SVGs returning to the spatial-flow manifest slots;
 server-rendered image tests retain visible alternatives before JavaScript.
 
-The scroll coordinator regression tests model Lenis's deferred native-scroll
-reset surviving destruction. Cleanup must stop/reset the instance before
-destroying it, both on reduced-motion changes and unmount.
+The Lenis/GSAP scroll coordinator, the spatial-narrative controller and their
+regressions were removed with those modules on 2026-12-03.
 
 Closing-media delivery has its own three-asset budget/hash/vector-structure
 checks in `src/content/closing-media.test.ts`. The owning materiality/reflection
@@ -57,3 +56,18 @@ coverage checks restoration without pulling a reader back to a departed hash.
 The [production review](../reviews/spatial-narrative-2026-12-03.md) records 80 tests
 in 25 files and actual geometry/input/media checks; configured coverage still
 covers only routing, not all of the new browser behavior.
+
+Theatrical acts (2026-12-03) tests cover:
+
+- act coverage (each section in exactly one act, act order equal to section
+  order, known tones, act labels in both locales);
+- interlude placement and copy;
+- the story chrome labels;
+- the visible physical-model reservations;
+- the history/process/arc stage split;
+- the pure story helpers: act resolution, coverage issues, scene and journey
+  progress, and the viewport/motion gate (`src/components/story/story-data.test.ts`).
+
+Narrative beat data keeps its ownership and copy regressions. Browser behavior
+(the tone and label per act, the index, the skip link, no JavaScript, mobile)
+is reviewed in the production build, because Vitest runs in Node.

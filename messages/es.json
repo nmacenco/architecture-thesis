@@ -95,23 +95,40 @@
         "sanMartin": { "alt": "Imagen de referencia del Teatro Municipal General San Martín y sus salas." }
       }
     },
+    "history": {
+      "navLabel": "Historia",
+      "eyebrow": "Línea de tiempo",
+      "title": "Ciento cuarenta años en una esquina",
+      "stage": "Investigación histórica",
+      "assets": {
+        "timeline": {"alt": "Línea de tiempo de la evolución histórica de la Ex Bodega Tomba."}
+      }
+    },
     "process": {
       "navLabel": "Proceso",
       "eyebrow": "Proceso de diseño",
       "title": "Del análisis a la propuesta",
       "body": "El proyecto surge de relevamientos, estudios patrimoniales, análisis urbanos y entrevistas. Estas instancias permitieron definir qué elementos conservar, cuáles transformar y cómo incorporar nuevos espacios sin alterar la identidad del conjunto. La reinterpretación del arco existente se convierte en el principal recurso compositivo de la nueva intervención.",
-      "steps": ["Investigación histórica", "Relevamiento y diagnóstico", "Valoración patrimonial", "Criterios de intervención", "Transformación del arco"],
-      "arcPrinciples": [
-        { "name": "Estructura", "description": "La nueva estructura metálica traduce la geometría curva de los arcos históricos." },
-        { "name": "Protección", "description": "Los parasoles semicilíndricos reinterpretan el arco para regular el asoleamiento." },
-        { "name": "Memoria", "description": "Una línea metálica recupera el perfil de los arcos desaparecidos." }
+      "steps": ["Relevamiento y diagnóstico", "Valoración patrimonial", "Criterios de intervención"],
+      "assets": {
+        "diagnosis": {"alt": "Diagrama del relevamiento y estado de conservación del conjunto."},
+        "heritageValue": {"alt": "Semaforización del valor patrimonial de las naves existentes."},
+        "intervention": {"alt": "Diagrama que cruza valor y conservación para definir qué conservar, intervenir o demoler."}
+      }
+    },
+    "arc": {
+      "navLabel": "El arco",
+      "eyebrow": "Reinterpretación del arco",
+      "title": "Atravesar el arco",
+      "caption": "El arco deja de ser muro y se vuelve umbral.",
+      "stage": "Transformación del arco",
+      "principles": [
+        {"name": "Estructura", "description": "La nueva estructura metálica traduce la geometría curva de los arcos históricos."},
+        {"name": "Protección", "description": "Los parasoles semicilíndricos reinterpretan el arco para regular el asoleamiento."},
+        {"name": "Memoria", "description": "Una línea metálica recupera el perfil de los arcos desaparecidos."}
       ],
       "assets": {
-        "history": { "alt": "Línea de tiempo de la evolución histórica de la Ex Bodega Tomba." },
-        "diagnosis": { "alt": "Diagrama del relevamiento y estado de conservación del conjunto." },
-        "heritageValue": { "alt": "Semaforización del valor patrimonial de las naves existentes." },
-        "intervention": { "alt": "Diagrama que cruza valor y conservación para definir qué conservar, intervenir o demoler." },
-        "arc": { "alt": "Diagrama de la transformación del arco histórico en estructura, protección y memoria." }
+        "arc": {"alt": "Diagrama de la transformación del arco histórico en estructura, protección y memoria."}
       }
     },
     "programme": {
@@ -373,7 +390,7 @@
       "navLabel": "Maqueta",
       "eyebrow": "Maqueta física",
       "title": "Comprender el proyecto a través de la representación",
-      "body": "La maqueta permitiría verificar las relaciones espaciales entre las naves, comprender la escala del conjunto y comunicar el diálogo entre la arquitectura histórica y las nuevas incorporaciones. Esta sección permanecerá deshabilitada hasta confirmar fotografías publicables.",
+      "body": "La maqueta permitiría verificar las relaciones espaciales entre las naves, comprender la escala del conjunto y comunicar el diálogo entre la arquitectura histórica y las nuevas incorporaciones. Las fotografías de la maqueta se incorporarán cuando estén disponibles.",
       "assets": {
         "general": { "alt": "Fotografía general pendiente de la maqueta física del conjunto." },
         "detail": { "alt": "Fotografía de detalle pendiente de la relación entre las naves existentes y la intervención." }
@@ -403,9 +420,26 @@
       "downloadLabel": "Memoria PDF pendiente",
       "contactLabel": "Contacto por confirmar"
     },
-    "spatial": {
-      "stageLabel": "Lectura del proyecto",
-      "loadingLabel": "Cargando imagen"
+    "story": {
+      "chrome": {
+        "indexLabel": "Programa",
+        "indexTitle": "Los actos",
+        "closeIndex": "Cerrar el programa",
+        "skipCurtain": "Saltar el telón",
+        "progressLabel": "Recorrido de 1885 a 2026",
+        "progressStart": "1885",
+        "progressEnd": "2026"
+      },
+      "acts": {
+        "curtain": {"label": "Telón"},
+        "memory": {"label": "Acto I · La memoria"},
+        "silence": {"label": "Acto II · El silencio"},
+        "transformation": {"label": "Acto III · La transformación"},
+        "performance": {"label": "Acto IV · La función"},
+        "epilogue": {"label": "Epílogo"}
+      },
+      "interludeLabel": "Entreacto",
+      "interludes": {"memory": "El patrimonio no debe permanecer inmóvil, sino adaptarse a cada época sin perder su identidad."}
     }
   }
 }

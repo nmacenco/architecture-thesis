@@ -13,8 +13,8 @@ Canonical source for the site's architecture, decisions, and visual system.
 
 ## Features
 
-- [Theatrical acts narrative (planned)](features/theatrical-narrative.md)
-- [Persistent spatial narrative](features/spatial-narrative.md)
+- [Theatrical acts narrative (in progress)](features/theatrical-narrative.md)
+- [Persistent spatial narrative (retired)](features/spatial-narrative.md)
 - [Agent planning, execution and staged review](features/agent-workflows.md)
 - [Editorial landing page](features/architecture-thesis-landing.md)
 - [Landing-page section modules](features/landing-page-sections.md)
@@ -31,8 +31,8 @@ Canonical source for the site's architecture, decisions, and visual system.
 
 ## Decisions
 
-- [2026-12-03 Theatrical acts narrative (proposed)](decisions/2026-12-03-theatrical-acts-narrative.md)
-- [2026-12-02 Persistent spatial narrative](decisions/2026-12-02-persistent-spatial-narrative.md)
+- [2026-12-03 Theatrical acts narrative](decisions/2026-12-03-theatrical-acts-narrative.md)
+- [2026-12-02 Persistent spatial narrative (superseded)](decisions/2026-12-02-persistent-spatial-narrative.md)
 - [2026-08-03 Local content without a database](decisions/2026-08-03-local-content-no-database.md)
 - [2026-08-04 Locale prefix routing](decisions/2026-08-04-locale-prefix-routing.md)
 - [2026-08-05 SVG-first immersive narrative](decisions/2026-08-05-svg-first-immersive-narrative.md)

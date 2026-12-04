@@ -131,7 +131,6 @@ export async function SiteSection({
   return (
     <section
       className="overflow-hidden border-t border-[var(--border-color)] bg-[var(--bg-surface)] px-5 pt-20 pb-16 sm:px-8 md:px-[8vw] md:pt-28 md:pb-20 lg:pt-40 lg:pb-24"
-      data-scroll-scene
       id={section.navigation.anchor}
       aria-labelledby="site-title"
     >
@@ -193,7 +192,7 @@ export async function SiteSection({
                 <dt className="text-[0.62rem] leading-[1.45] tracking-[0.08em] text-[var(--text-secondary)] uppercase [overflow-wrap:anywhere]">
                   {fact.label}
                 </dt>
-                <dd className="mt-2 ml-0 font-[Georgia,'Times_New_Roman',serif] text-[clamp(1.35rem,2.4vw,2rem)] leading-tight [overflow-wrap:anywhere]">
+                <dd className="mt-2 ml-0 font-serif text-[clamp(1.35rem,2.4vw,2rem)] leading-tight [overflow-wrap:anywhere]">
                   {fact.value}
                 </dd>
               </div>

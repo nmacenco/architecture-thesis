@@ -1,7 +1,7 @@
 # Persistent evidence for the spatial narrative
 
 - **Date:** 2026-12-02
-- **Status:** accepted and implemented; browser integration verified, human acceptance pending
+- **Status:** superseded on 2026-12-03 by [theatrical acts narrative](2026-12-03-theatrical-acts-narrative.md); implementation removed in its Phase 1
 - **Extends:** [spatial narrative direction](2026-10-26-spatial-scroll-narrative.md)
 
 ## Context and authority

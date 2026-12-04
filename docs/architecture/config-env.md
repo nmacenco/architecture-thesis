@@ -1,6 +1,6 @@
 # Configuration and environment
 
-This version requires no environment variables. The site uses only local content and does not consume external services. Scroll animation uses GSAP, Lenis, and Framer Motion entirely in the browser; the site map is a local SVG rather than a Mapbox integration.
+This version requires no environment variables. The site uses only local content and does not consume external services. Scroll behavior is native: since 2026-12-03 GSAP, Lenis and Framer Motion are no longer dependencies, and one small client component derives scene progress. The site map is a local SVG rather than a Mapbox integration. Fonts (Fraunces, IBM Plex Mono; SIL OFL 1.1, latin subset from Fontsource 5.3.0) are committed under `src/app/fonts/` with their licenses and loaded through `next/font/local`, so builds need no font network access.
 
 Install dependencies with `pnpm install`; `pnpm-lock.yaml` is the only permitted lockfile. `pnpm-workspace.yaml` records the native dependency builds approved by pnpm.
 

@@ -37,7 +37,6 @@
         "eyebrow": "landing.concept.eyebrow",
         "title": "landing.concept.title",
         "body": "landing.concept.body",
-        "quote": "landing.concept.quote",
         "keywords": "landing.concept.keywords"
       },
       "assets": [
@@ -68,6 +67,56 @@
       ]
     },
     {
+      "id": "history",
+      "name": "History",
+      "translationKey": "landing.history",
+      "enabled": true,
+      "navigation": { "included": false, "anchor": "history", "labelKey": "landing.history.navLabel" },
+      "textKeys": {
+        "eyebrow": "landing.history.eyebrow",
+        "title": "landing.history.title",
+        "stage": "landing.history.stage"
+      },
+      "assets": [
+        { "id": "process-history", "src": "/images/process/HISTORIA 7.svg", "type": "diagram", "altKey": "landing.history.assets.timeline.alt", "credit": null, "status": "approved", "required": true }
+      ]
+    },
+    {
+      "id": "process",
+      "name": "Design process",
+      "translationKey": "landing.process",
+      "enabled": true,
+      "navigation": { "included": true, "anchor": "process", "labelKey": "landing.process.navLabel" },
+      "textKeys": {
+        "eyebrow": "landing.process.eyebrow",
+        "title": "landing.process.title",
+        "body": "landing.process.body",
+        "steps": "landing.process.steps"
+      },
+      "assets": [
+        { "id": "process-diagnosis", "src": "/images/process/COCLUSION PATOLOGIAS GENERALES DEBIDO AL RELEVAMIENTO DEL ESTADO ACTUAL DEL EDIFICIO.svg", "type": "diagram", "altKey": "landing.process.assets.diagnosis.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "process-heritage-value", "src": "/images/process/DIAGRAMA VALORACION.svg", "type": "diagram", "altKey": "landing.process.assets.heritageValue.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "process-intervention", "src": "/images/process/DIAGRAMA CONSERVACION.svg", "type": "diagram", "altKey": "landing.process.assets.intervention.alt", "credit": null, "status": "approved", "required": true }
+      ]
+    },
+    {
+      "id": "arc",
+      "name": "Arc reinterpretation",
+      "translationKey": "landing.arc",
+      "enabled": true,
+      "navigation": { "included": false, "anchor": "arc", "labelKey": "landing.arc.navLabel" },
+      "textKeys": {
+        "eyebrow": "landing.arc.eyebrow",
+        "title": "landing.arc.title",
+        "caption": "landing.arc.caption",
+        "stage": "landing.arc.stage",
+        "principles": "landing.arc.principles"
+      },
+      "assets": [
+        { "id": "process-arc", "src": "/images/proposal/arc-reinterpretation/GRAFICO REINT ARCO COMO ESTRUCTURA.svg", "type": "diagram", "altKey": "landing.arc.assets.arc.alt", "credit": null, "status": "approved", "required": true }
+      ]
+    },
+    {
       "id": "references",
       "name": "References",
       "translationKey": "landing.references",
@@ -83,27 +132,6 @@
         { "id": "reference-marconetti", "src": "/images/references/Molino Marconetti.jpg", "type": "photograph", "altKey": "landing.references.assets.marconetti.alt", "credit": null, "status": "approved", "required": true },
         { "id": "reference-agueda", "src": "/images/references/CENTRO DE ARTES AGUEDA.jpg", "type": "photograph", "altKey": "landing.references.assets.agueda.alt", "credit": null, "status": "approved", "required": true },
         { "id": "reference-san-martin", "src": "/images/references/TEATRO SAN MARTIN_.jpg", "type": "photograph", "altKey": "landing.references.assets.sanMartin.alt", "credit": null, "status": "approved", "required": true }
-      ]
-    },
-    {
-      "id": "process",
-      "name": "Design process",
-      "translationKey": "landing.process",
-      "enabled": true,
-      "navigation": { "included": true, "anchor": "process", "labelKey": "landing.process.navLabel" },
-      "textKeys": {
-        "eyebrow": "landing.process.eyebrow",
-        "title": "landing.process.title",
-        "body": "landing.process.body",
-        "steps": "landing.process.steps",
-        "arcPrinciples": "landing.process.arcPrinciples"
-      },
-      "assets": [
-        { "id": "process-history", "src": "/images/process/HISTORIA 7.svg", "type": "diagram", "altKey": "landing.process.assets.history.alt", "credit": null, "status": "approved", "required": true },
-        { "id": "process-diagnosis", "src": "/images/process/COCLUSION PATOLOGIAS GENERALES DEBIDO AL RELEVAMIENTO DEL ESTADO ACTUAL DEL EDIFICIO.svg", "type": "diagram", "altKey": "landing.process.assets.diagnosis.alt", "credit": null, "status": "approved", "required": true },
-        { "id": "process-heritage-value", "src": "/images/process/DIAGRAMA VALORACION.svg", "type": "diagram", "altKey": "landing.process.assets.heritageValue.alt", "credit": null, "status": "approved", "required": true },
-        { "id": "process-intervention", "src": "/images/process/DIAGRAMA CONSERVACION.svg", "type": "diagram", "altKey": "landing.process.assets.intervention.alt", "credit": null, "status": "approved", "required": true },
-        { "id": "process-arc", "src": "/images/proposal/arc-reinterpretation/GRAFICO REINT ARCO COMO ESTRUCTURA.svg", "type": "diagram", "altKey": "landing.process.assets.arc.alt", "credit": null, "status": "approved", "required": true }
       ]
     },
     {
@@ -169,6 +197,26 @@
           }
         ]
       }
+    },
+    {
+      "id": "materiality",
+      "name": "Materiality, structure, and sustainability",
+      "translationKey": "landing.materiality",
+      "enabled": true,
+      "navigation": { "included": false, "anchor": "materiality", "labelKey": "landing.materiality.navLabel" },
+      "textKeys": {
+        "eyebrow": "landing.materiality.eyebrow",
+        "title": "landing.materiality.title",
+        "body": "landing.materiality.body",
+        "systems": "landing.materiality.systems",
+        "acoustics": "landing.materiality.acoustics"
+      },
+      "assets": [
+        { "id": "material-structure", "src": "/images/materiality/optimized/material-structure.svg", "type": "diagram", "altKey": "landing.materiality.assets.structure.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "material-envelope", "src": "/images/materiality/optimized/material-envelope.svg", "type": "diagram", "altKey": "landing.materiality.assets.envelope.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "material-sustainability", "src": null, "type": "diagram", "altKey": "landing.materiality.assets.sustainability.alt", "credit": null, "status": "pending", "required": true },
+        { "id": "material-acoustics", "src": null, "type": "diagram", "altKey": "landing.materiality.assets.acoustics.alt", "credit": null, "status": "pending", "required": false }
+      ]
     },
     {
       "id": "experience",
@@ -371,30 +419,10 @@
       }
     },
     {
-      "id": "materiality",
-      "name": "Materiality, structure, and sustainability",
-      "translationKey": "landing.materiality",
-      "enabled": true,
-      "navigation": { "included": false, "anchor": "materiality", "labelKey": "landing.materiality.navLabel" },
-      "textKeys": {
-        "eyebrow": "landing.materiality.eyebrow",
-        "title": "landing.materiality.title",
-        "body": "landing.materiality.body",
-        "systems": "landing.materiality.systems",
-        "acoustics": "landing.materiality.acoustics"
-      },
-      "assets": [
-        { "id": "material-structure", "src": "/images/materiality/optimized/material-structure.svg", "type": "diagram", "altKey": "landing.materiality.assets.structure.alt", "credit": null, "status": "approved", "required": true },
-        { "id": "material-envelope", "src": "/images/materiality/optimized/material-envelope.svg", "type": "diagram", "altKey": "landing.materiality.assets.envelope.alt", "credit": null, "status": "approved", "required": true },
-        { "id": "material-sustainability", "src": null, "type": "diagram", "altKey": "landing.materiality.assets.sustainability.alt", "credit": null, "status": "pending", "required": true },
-        { "id": "material-acoustics", "src": null, "type": "diagram", "altKey": "landing.materiality.assets.acoustics.alt", "credit": null, "status": "pending", "required": false }
-      ]
-    },
-    {
       "id": "physical-model",
       "name": "Physical model",
       "translationKey": "landing.physicalModel",
-      "enabled": false,
+      "enabled": true,
       "navigation": { "included": false, "anchor": "physical-model", "labelKey": "landing.physicalModel.navLabel" },
       "textKeys": {
         "eyebrow": "landing.physicalModel.eyebrow",
@@ -455,16 +483,21 @@
     { "id": "physical-model", "sections": ["physical-model"], "status": "unresolved", "question": "Confirm whether publication-ready physical-model photography exists." },
     { "id": "historical-and-area-claims", "sections": ["site", "programme"], "status": "unresolved", "question": "Verify dates, heritage status, site and programme areas, and audience capacities against the final thesis." },
     { "id": "experience-narrative", "sections": ["experience", "proposal"], "status": "unresolved", "question": "Approve the Habitar Tomba title, user groups, and city-to-halls route." },
-    { "id": "reference-credits", "sections": ["references"], "status": "unresolved", "question": "Confirm precedent metadata, image rights, sources, and required credits." }
+    { "id": "reference-credits", "sections": ["references"], "status": "unresolved", "question": "Confirm precedent metadata, image rights, sources, and required credits." },
+    { "id": "history-captions", "sections": ["history"], "status": "unresolved", "question": "Confirm the 1889, demolition and 1996 events and the wording of every timeline caption." },
+    { "id": "story-working-copy", "sections": ["hero", "history", "arc", "physical-model"], "status": "unresolved", "question": "Approve the act, interlude, curtain, history, arc, physical-model and playbill working copy." },
+    { "id": "theatrical-vocabulary", "sections": ["hero", "credits"], "status": "unresolved", "question": "Confirm that the play vocabulary (presents, cast, direction, end) suits the thesis audience." }
   ],
-  "narrativeGroups": [
-    {
-      "id": "spatial-journey",
-      "sectionIds": [
-        "programme",
-        "experience",
-        "proposal"
-      ]
-    }
+  "acts": [
+    { "id": "curtain", "tone": "dark", "labelKey": "landing.story.acts.curtain.label", "sectionIds": ["hero"] },
+    { "id": "memory", "tone": "memory", "labelKey": "landing.story.acts.memory.label", "sectionIds": ["concept", "site", "history"] },
+    { "id": "silence", "tone": "silence", "labelKey": "landing.story.acts.silence.label", "sectionIds": ["process"] },
+    { "id": "transformation", "tone": "afternoon", "labelKey": "landing.story.acts.transformation.label", "sectionIds": ["arc", "references", "programme", "materiality"] },
+    { "id": "performance", "tone": "dusk", "labelKey": "landing.story.acts.performance.label", "sectionIds": ["experience", "proposal", "physical-model"] },
+    { "id": "epilogue", "tone": "night", "labelKey": "landing.story.acts.epilogue.label", "sectionIds": ["reflection", "credits"] }
+  ],
+  "interludes": [
+    { "id": "memory", "afterSectionId": "history", "textKey": "landing.story.interludes.memory" },
+    { "id": "silence", "afterSectionId": "process", "textKey": "landing.concept.quote" }
   ]
 }

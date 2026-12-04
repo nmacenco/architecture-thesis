@@ -1,6 +1,6 @@
 # Feature: persistent spatial narrative
 
-> Status: implemented on the spatial-narrative branch; production integration verified; human acceptance pending · 2026-12-03
+> Status: **retired** · 2026-12-03. Superseded by the [theatrical acts narrative](theatrical-narrative.md). The sticky field, its controller and `narrativeGroups` were removed. Narrative beats remain as linear reading data. The text below is the historical record.
 
 ## Scope and content ownership
 

@@ -1,9 +1,11 @@
 # Theatrical acts narrative for Tomba
 
 - **Date:** 2026-12-03
-- **Status:** proposed. The act structure, defense mode and English-last order
-  are agreed by the user. Decisions D1–D9 await agreement. Not implemented.
-- **Supersedes (when accepted):** [persistent spatial narrative](2026-12-02-persistent-spatial-narrative.md)
+- **Status:** accepted on 2026-12-03, when the user authorized Phase 1 after
+  reviewing D1–D9 and resolved its open points: `site-current` stays in `site`,
+  and the model slots are shown as reservations. Phase 1 is implemented; later
+  phases are pending.
+- **Supersedes:** [persistent spatial narrative](2026-12-02-persistent-spatial-narrative.md)
 - **Extends:** [spatial scroll narrative for Tomba](2026-10-26-spatial-scroll-narrative.md)
 - **Plan:** [theatrical acts implementation plan](../plans/landing-page-theatrical-acts.md)
 - **Storyboard:** [scene inventory and copy ledger](../plans/landing-page-theatrical-acts-storyboard.md)
