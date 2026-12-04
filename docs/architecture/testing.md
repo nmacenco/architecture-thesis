@@ -71,3 +71,20 @@ Theatrical acts (2026-12-03) tests cover:
 Narrative beat data keeps its ownership and copy regressions. Browser behavior
 (the tone and label per act, the index, the skip link, no JavaScript, mobile)
 is reviewed in the production build, because Vitest runs in Node.
+
+Story media (2026-12-04, Phase 2 of the theatrical acts plan):
+`src/content/story-media.test.ts` checks the declared budgets, every
+derivative's bytes and hash, both formats at every width, widths never above the
+recorded source detail, untouched originals, preserved drawing annotations,
+manifest identity/ownership (including the prepared spatial/closing derivative
+of an approved source), candidate status for the 13 new records, the history
+crop boxes, refusal of moved or non-displayable slots, and a partial curtain
+bound (curtain image plus fonts ≤ 768 KiB; the full 1.5 MiB curtain path is
+measured in the browser once the curtain exists).
+`src/components/story/story-image.test.tsx` checks the server markup: AVIF/WebP
+sources, encoded paths, intrinsic size, lazy and priority loading, the blur
+placeholder, caption/candidate/credit accessibility and the unavailable
+placeholder. `pnpm media:optimize --collection story --check` regenerates the
+collection in memory and must match byte for byte. The spatial-flow regression
+now counts only the nine non-candidate slots of programme/proposal and requires
+their story candidates to be in the story provenance.

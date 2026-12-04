@@ -21,6 +21,7 @@ Canonical source for the site's architecture, decisions, and visual system.
 - [Spatial-flow media delivery](features/landing-media-delivery.md)
 - [Spatial-flow media provenance](assets/spatial-flow-media.json)
 - [Prepared closing-media provenance](assets/closing-media.json)
+- [Story media provenance](assets/story-media.json)
 
 ## Design
 
@@ -71,6 +72,7 @@ Canonical source for the site's architecture, decisions, and visual system.
 
 ## Changelog
 
+- [2026-12-04](changelog/2026/2026-12-04.md)
 - [2026-12-03](changelog/2026/2026-12-03.md)
 - [2026-12-02](changelog/2026/2026-12-02.md)
 - [2026-12-01](changelog/2026/2026-12-01.md)

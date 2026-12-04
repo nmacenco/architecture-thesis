@@ -84,7 +84,14 @@
       "title": "Pending English translation",
       "stage": "Pending English translation",
       "assets": {
-        "timeline": {"alt": "Pending English image description"}
+        "timeline": {"alt": "Pending English image description"},
+        "era1": {"alt": "Pending English image description"},
+        "era2": {"alt": "Pending English image description"},
+        "era3": {"alt": "Pending English image description"},
+        "era4": {"alt": "Pending English image description"},
+        "era5": {"alt": "Pending English image description"},
+        "era6": {"alt": "Pending English image description"},
+        "era7": {"alt": "Pending English image description"}
       }
     },
     "process": {
@@ -96,7 +103,8 @@
       "assets": {
         "diagnosis": {"alt": "Pending English image description"},
         "heritageValue": {"alt": "Pending English image description"},
-        "intervention": {"alt": "Pending English image description"}
+        "intervention": {"alt": "Pending English image description"},
+        "currentState": {"alt": "Pending English image description"}
       }
     },
     "arc": {
@@ -107,7 +115,9 @@
       "stage": "Pending English translation",
       "principles": [],
       "assets": {
-        "arc": {"alt": "Pending English image description"}
+        "arc": {"alt": "Pending English image description"},
+        "protection": {"alt": "Pending English image description"},
+        "memory": {"alt": "Pending English image description"}
       }
     },
     "programme": {
@@ -124,7 +134,8 @@
         },
         "axonometry": {
           "alt": "Programme axonometry showing the uses distributed across the buildings."
-        }
+        },
+        "axonometryNew": {"alt": "Pending English image description"}
       },
       "narrative": {
         "ensembleOverview": {
@@ -209,7 +220,9 @@
         },
         "elevations": {
           "alt": "Pending English image description"
-        }
+        },
+        "corner": {"alt": "Pending English image description"},
+        "theatreNight": {"alt": "Pending English image description"}
       },
       "narrative": {
         "publicSpace": {

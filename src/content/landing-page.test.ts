@@ -44,15 +44,26 @@ const expectedAssetIds = [
   "site-historical",
   "site-current",
   "process-history",
+  "history-era-1",
+  "history-era-2",
+  "history-era-3",
+  "history-era-4",
+  "history-era-5",
+  "history-era-6",
+  "history-era-7",
   "process-diagnosis",
   "process-heritage-value",
   "process-intervention",
+  "process-current-state",
   "process-arc",
+  "arc-protection",
+  "arc-memory",
   "reference-marconetti",
   "reference-agueda",
   "reference-san-martin",
   "programme-masterplan",
   "programme-axonometry",
+  "programme-axonometry-new",
   "material-structure",
   "material-envelope",
   "material-sustainability",
@@ -68,6 +79,8 @@ const expectedAssetIds = [
   "proposal-plans",
   "proposal-sections",
   "proposal-elevations",
+  "proposal-corner",
+  "proposal-theatre-night",
   "model-general",
   "model-detail",
   "reflection-final",
@@ -113,6 +126,7 @@ describe("landing-page content manifest", () => {
     ]);
     expect(getUnresolvedDecisionsForSection("history").map(({ id }) => id)).toEqual([
       "history-captions",
+      "story-candidate-assets",
       "story-working-copy",
     ]);
     expect(getUnresolvedDecisionsForSection("site").map(({ id }) => id)).toEqual([
@@ -121,9 +135,12 @@ describe("landing-page content manifest", () => {
     expect(getUnresolvedDecisionsForSection("references").map(({ id }) => id)).toEqual([
       "reference-credits",
     ]);
-    expect(getUnresolvedDecisionsForSection("process")).toEqual([]);
+    expect(getUnresolvedDecisionsForSection("process").map(({ id }) => id)).toEqual([
+      "story-candidate-assets",
+    ]);
     expect(getUnresolvedDecisionsForSection("programme").map(({ id }) => id)).toEqual([
       "historical-and-area-claims",
+      "story-candidate-assets",
     ]);
   });
 

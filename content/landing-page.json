@@ -78,7 +78,14 @@
         "stage": "landing.history.stage"
       },
       "assets": [
-        { "id": "process-history", "src": "/images/process/HISTORIA 7.svg", "type": "diagram", "altKey": "landing.history.assets.timeline.alt", "credit": null, "status": "approved", "required": true }
+        { "id": "process-history", "src": "/images/process/HISTORIA 7.svg", "type": "diagram", "altKey": "landing.history.assets.timeline.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "history-era-1", "src": "/images/process/HISTORIA 1.svg", "type": "photograph", "altKey": "landing.history.assets.era1.alt", "credit": null, "status": "candidate", "required": false },
+        { "id": "history-era-2", "src": "/images/process/HISTORIA 2.svg", "type": "photograph", "altKey": "landing.history.assets.era2.alt", "credit": null, "status": "candidate", "required": false },
+        { "id": "history-era-3", "src": "/images/process/HISTORIA 3.svg", "type": "photograph", "altKey": "landing.history.assets.era3.alt", "credit": null, "status": "candidate", "required": false },
+        { "id": "history-era-4", "src": "/images/process/HISTORIA 4.svg", "type": "photograph", "altKey": "landing.history.assets.era4.alt", "credit": null, "status": "candidate", "required": false },
+        { "id": "history-era-5", "src": "/images/process/HISTORIA 5.svg", "type": "photograph", "altKey": "landing.history.assets.era5.alt", "credit": null, "status": "candidate", "required": false },
+        { "id": "history-era-6", "src": "/images/process/HISTORIA 6.svg", "type": "photograph", "altKey": "landing.history.assets.era6.alt", "credit": null, "status": "candidate", "required": false },
+        { "id": "history-era-7", "src": "/images/process/HISTORIA 7.svg", "type": "photograph", "altKey": "landing.history.assets.era7.alt", "credit": null, "status": "candidate", "required": false }
       ]
     },
     {
@@ -96,7 +103,8 @@
       "assets": [
         { "id": "process-diagnosis", "src": "/images/process/COCLUSION PATOLOGIAS GENERALES DEBIDO AL RELEVAMIENTO DEL ESTADO ACTUAL DEL EDIFICIO.svg", "type": "diagram", "altKey": "landing.process.assets.diagnosis.alt", "credit": null, "status": "approved", "required": true },
         { "id": "process-heritage-value", "src": "/images/process/DIAGRAMA VALORACION.svg", "type": "diagram", "altKey": "landing.process.assets.heritageValue.alt", "credit": null, "status": "approved", "required": true },
-        { "id": "process-intervention", "src": "/images/process/DIAGRAMA CONSERVACION.svg", "type": "diagram", "altKey": "landing.process.assets.intervention.alt", "credit": null, "status": "approved", "required": true }
+        { "id": "process-intervention", "src": "/images/process/DIAGRAMA CONSERVACION.svg", "type": "diagram", "altKey": "landing.process.assets.intervention.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "process-current-state", "src": "/images/site/VISTA ACTUAL 2.svg", "type": "photograph", "altKey": "landing.process.assets.currentState.alt", "credit": null, "status": "candidate", "required": false }
       ]
     },
     {
@@ -113,7 +121,9 @@
         "principles": "landing.arc.principles"
       },
       "assets": [
-        { "id": "process-arc", "src": "/images/proposal/arc-reinterpretation/GRAFICO REINT ARCO COMO ESTRUCTURA.svg", "type": "diagram", "altKey": "landing.arc.assets.arc.alt", "credit": null, "status": "approved", "required": true }
+        { "id": "process-arc", "src": "/images/proposal/arc-reinterpretation/GRAFICO REINT ARCO COMO ESTRUCTURA.svg", "type": "diagram", "altKey": "landing.arc.assets.arc.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "arc-protection", "src": "/images/proposal/arc-reinterpretation/GRAFICO COMO PROTECCION REINT.svg", "type": "diagram", "altKey": "landing.arc.assets.protection.alt", "credit": null, "status": "candidate", "required": false },
+        { "id": "arc-memory", "src": "/images/proposal/arc-reinterpretation/GRAFICO COMO MEMORIA.svg", "type": "diagram", "altKey": "landing.arc.assets.memory.alt", "credit": null, "status": "candidate", "required": false }
       ]
     },
     {
@@ -151,7 +161,8 @@
       },
       "assets": [
         { "id": "programme-masterplan", "src": "/images/programme/optimized/programme-masterplan.svg", "type": "plan", "altKey": "landing.programme.assets.masterplan.alt", "credit": null, "status": "approved", "required": true },
-        { "id": "programme-axonometry", "src": "/images/programme/optimized/programme-axonometry.svg", "type": "diagram", "altKey": "landing.programme.assets.axonometry.alt", "credit": null, "status": "approved", "required": true }
+        { "id": "programme-axonometry", "src": "/images/programme/optimized/programme-axonometry.svg", "type": "diagram", "altKey": "landing.programme.assets.axonometry.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "programme-axonometry-new", "src": "/images/proposal/AXONOMETRIA CONJUNTO NUEVO.svg", "type": "diagram", "altKey": "landing.programme.assets.axonometryNew.alt", "credit": null, "status": "candidate", "required": false }
       ],
       "narrative": {
         "beats": [
@@ -294,7 +305,9 @@
         { "id": "proposal-experimental-hall", "src": "/images/proposal/optimized/proposal-experimental-hall.svg", "type": "render", "altKey": "landing.proposal.assets.experimentalHall.alt", "credit": null, "status": "approved", "required": true },
         { "id": "proposal-plans", "src": null, "type": "plan", "altKey": "landing.proposal.assets.plans.alt", "credit": null, "status": "pending", "required": true },
         { "id": "proposal-sections", "src": null, "type": "section", "altKey": "landing.proposal.assets.sections.alt", "credit": null, "status": "pending", "required": true },
-        { "id": "proposal-elevations", "src": null, "type": "elevation", "altKey": "landing.proposal.assets.elevations.alt", "credit": null, "status": "pending", "required": false }
+        { "id": "proposal-elevations", "src": null, "type": "elevation", "altKey": "landing.proposal.assets.elevations.alt", "credit": null, "status": "pending", "required": false },
+        { "id": "proposal-corner", "src": "/images/proposal/RENDER VISTA ESQUINA SAN MARTIN Y RIVADAVIA- ENTRADA.svg", "type": "render", "altKey": "landing.proposal.assets.corner.alt", "credit": null, "status": "candidate", "required": false },
+        { "id": "proposal-theatre-night", "src": "/images/proposal/RENDER ENTRADA NAVE TEATRO NOCHE.svg", "type": "render", "altKey": "landing.proposal.assets.theatreNight.alt", "credit": null, "status": "candidate", "required": false }
       ],
       "narrative": {
         "beats": [
@@ -484,7 +497,8 @@
     { "id": "historical-and-area-claims", "sections": ["site", "programme"], "status": "unresolved", "question": "Verify dates, heritage status, site and programme areas, and audience capacities against the final thesis." },
     { "id": "experience-narrative", "sections": ["experience", "proposal"], "status": "unresolved", "question": "Approve the Habitar Tomba title, user groups, and city-to-halls route." },
     { "id": "reference-credits", "sections": ["references"], "status": "unresolved", "question": "Confirm precedent metadata, image rights, sources, and required credits." },
-    { "id": "history-captions", "sections": ["history"], "status": "unresolved", "question": "Confirm the 1889, demolition and 1996 events and the wording of every timeline caption." },
+    { "id": "history-captions", "sections": ["history"], "status": "unresolved", "question": "Confirm the 1889, demolition and 1996 events and the wording of every timeline caption; the HISTORIA 2 sheet labels its year 1899 (death of Antonio Tomba) while the later sheets show 1889." },
+    { "id": "story-candidate-assets", "sections": ["history", "process", "arc", "programme", "proposal"], "status": "unresolved", "question": "Approve the story candidate crops, renders and diagrams as publishable media, and confirm the source and credit of the watermarked HISTORIA 3 photograph." },
     { "id": "story-working-copy", "sections": ["hero", "history", "arc", "physical-model"], "status": "unresolved", "question": "Approve the act, interlude, curtain, history, arc, physical-model and playbill working copy." },
     { "id": "theatrical-vocabulary", "sections": ["hero", "credits"], "status": "unresolved", "question": "Confirm that the play vocabulary (presents, cast, direction, end) suits the thesis audience." }
   ],

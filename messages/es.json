@@ -101,7 +101,14 @@
       "title": "Ciento cuarenta años en una esquina",
       "stage": "Investigación histórica",
       "assets": {
-        "timeline": {"alt": "Línea de tiempo de la evolución histórica de la Ex Bodega Tomba."}
+        "timeline": {"alt": "Línea de tiempo de la evolución histórica de la Ex Bodega Tomba."},
+        "era1": {"alt": "Fotografía histórica de la fachada de la bodega sobre la esquina de Rivadavia y San Martín, con muros de ladrillo y arcos de medio punto."},
+        "era2": {"alt": "Fotografía histórica del patio interno del complejo, con carros y un grupo de personas junto a los muros."},
+        "era3": {"alt": "Fotografía histórica de una locomotora en el interior de la bodega, junto a los muros y los toneles."},
+        "era4": {"alt": "Fotografía histórica panorámica desde uno de los patios de la bodega, con toneles, galpones y un vagón de ferrocarril."},
+        "era5": {"alt": "Fotografía del supermercado que ocupa parte del predio, con muros de ladrillo y arcos."},
+        "era6": {"alt": "Fotografía de la fachada de ladrillo con el cartel TOMBA y los silos al fondo."},
+        "era7": {"alt": "Fotografía actual del patio interior, con naves de arcos de ladrillo y equipamiento en desuso."}
       }
     },
     "process": {
@@ -113,7 +120,8 @@
       "assets": {
         "diagnosis": {"alt": "Diagrama del relevamiento y estado de conservación del conjunto."},
         "heritageValue": {"alt": "Semaforización del valor patrimonial de las naves existentes."},
-        "intervention": {"alt": "Diagrama que cruza valor y conservación para definir qué conservar, intervenir o demoler."}
+        "intervention": {"alt": "Diagrama que cruza valor y conservación para definir qué conservar, intervenir o demoler."},
+        "currentState": {"alt": "Vista elevada del estado actual del conjunto: cubiertas de chapa deterioradas, muros de ladrillo y la chimenea."}
       }
     },
     "arc": {
@@ -128,7 +136,9 @@
         {"name": "Memoria", "description": "Una línea metálica recupera el perfil de los arcos desaparecidos."}
       ],
       "assets": {
-        "arc": {"alt": "Diagrama de la transformación del arco histórico en estructura, protección y memoria."}
+        "arc": {"alt": "Diagrama de la transformación del arco histórico en estructura, protección y memoria."},
+        "protection": {"alt": "Diagrama del arco reinterpretado como protección."},
+        "memory": {"alt": "Diagrama del arco reinterpretado como memoria."}
       }
     },
     "programme": {
@@ -198,7 +208,8 @@
         },
         "axonometry": {
           "alt": "Axonometría programática con los usos distribuidos por nave."
-        }
+        },
+        "axonometryNew": {"alt": "Axonometría del conjunto con la nueva intervención."}
       },
       "narrative": {
         "ensembleOverview": {
@@ -322,7 +333,9 @@
         },
         "elevations": {
           "alt": "Elevaciones pendientes de las fachadas oeste, sur y este de la Nave Teatro."
-        }
+        },
+        "corner": {"alt": "Render de la esquina de San Martín y Rivadavia con el nuevo acceso al Centro de Artes Escénicas."},
+        "theatreNight": {"alt": "Render nocturno del acceso iluminado a la Nave Teatro."}
       },
       "narrative": {
         "publicSpace": {

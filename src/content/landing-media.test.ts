@@ -3,16 +3,22 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import manifest from "../../content/landing-page.json";
 import provenance from "../../docs/assets/spatial-flow-media.json";
+import storyProvenance from "../../docs/assets/story-media.json";
 
 const publicFile = (src: string) => new URL(`../../public${src}`, import.meta.url);
 const digest = (value: string | Buffer) => createHash("sha256").update(value).digest("hex");
 
 describe("spatial flow media delivery regression", () => {
   it("serves all nine selected assets within per-file and combined budgets", () => {
-    const selected = manifest.sections
+    let selected = manifest.sections
       .filter(({ id }) => id === "programme" || id === "proposal")
       .flatMap(({ assets }) => assets)
       .filter(({ src }) => src !== null);
+    // Story candidates in these sections are served only through the story
+    // collection's prepared derivatives (src/content/story-media.test.ts).
+    const storyCandidates = selected.filter(({ status }) => status === "candidate");
+    expect(storyCandidates.map(({ id }) => id).every((id) => storyProvenance.assets.some((record) => record.id === id))).toBe(true);
+    selected = selected.filter(({ status }) => status !== "candidate");
     expect(selected).toHaveLength(9);
     expect(new Set(provenance.assets.map(({ id }) => id))).toEqual(new Set(selected.map(({ id }) => id)));
     let totalBytes = 0;

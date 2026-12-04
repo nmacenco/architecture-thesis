@@ -105,9 +105,9 @@ arch scene itself, so there is no separate card.
 Experience beats and proposal beats from the spatial narrative stay as catalog
 copy and are reused per scene. The persistent projection is removed (D2).
 `proposal-experimental-hall`: the current optimized SVG did not rasterize in
-the prototype tooling, so the prototype used RENDER INT SALA EXP 2. Phase 2
-must render the approved original or confirm the substitution with the
-authors.
+the prototype tooling, so the prototype used RENDER INT SALA EXP 2. Resolved in
+Phase 2 (2026-12-04): the approved original rasterizes correctly, so the story
+collection uses it and no substitution is needed.
 
 ### Epilogue — `reflection`, `credits` (tone `night`)
 
@@ -251,3 +251,21 @@ completed image.
   eyebrow is "Reinterpretación del arco" rather than "Acto III", because the act
   label already shows in the chrome. The remaining ledger keys arrive with their
   scenes.
+
+## Phase 2 notes (2026-12-04)
+
+- Prepared story records: every full-bleed scene image (C2, I3, I4, II1, III1,
+  IV3–IV5, E1), the decide diagrams (II3), the arc readings (III2) and the new
+  axonometry (III4). The other references (IV2's public space and silos, which
+  keep their spatial-flow SVG derivatives; the concept and site sheets,
+  `process-history`, `process-diagnosis`, `process-arc`, the reference
+  photographs, the masterplan/axonometry, materiality) keep their current
+  originals or derivatives until their section pass decides otherwise.
+- `history-era-1…7` crop the photographs out of the HISTORIA sheets. The
+  HISTORIA 2 sheet reads "1899 · Fallecimiento Antonio Tomba" while the later
+  sheets show 1889 (recorded under `history-captions`). The HISTORIA 3
+  photograph carries a "MENDOZANTIGUA" watermark (recorded under
+  `story-candidate-assets`).
+- The new candidate records, their alternatives (Spanish working copy, English
+  pending) and `story-candidate-assets` are in the manifest.
+

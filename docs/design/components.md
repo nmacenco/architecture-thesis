@@ -12,6 +12,22 @@
   identity is approved.
 - **Interlude** (`src/components/story/interlude.tsx`): server-rendered aside
   holding one complete sentence between acts, in the dark tone.
+- **Story image** (`src/components/story/story-image.tsx`, server, with the
+  client leaf `story-picture.tsx`): one prepared story derivative resolved by
+  `{sectionId, assetId}` through `story-media.ts`. Renders use `<picture>` with
+  an AVIF source and a WebP `<img>` (`srcset`/`sizes`, intrinsic `width`/
+  `height`); drawings use their SVG derivative. `fit="intrinsic"` sizes the
+  frame with an `aria-hidden` SVG spacer (no inline style); `fit="cover"` fills
+  a frame the scene sizes. A tiny blurred WebP sits behind the image until it
+  loads (its fade is motion-safe). Images load lazily unless `priority` (the
+  curtain only), which sets `loading="eager"` and `fetchPriority="high"`. The
+  caption stays outside the frame with the `LandingImage` rules; an optional
+  candidate marker is announced through `aria-describedby`. With JavaScript, a
+  load failure (including one before hydration) shows the unavailable
+  placeholder with the alternative; without JavaScript the native picture and
+  caption remain. When no derivative resolves (unknown or moved asset, changed
+  source, pending status) it renders the placeholder. Not yet used by a
+  section: the acts adopt it from Phase 3.
 - **Stage figure** (`src/components/landing/stage-figure.tsx`): research diagram
   with approved, candidate-preview, pending or unavailable state, shared by
   `history`, `process` and `arc`.

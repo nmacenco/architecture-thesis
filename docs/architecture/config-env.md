@@ -28,6 +28,15 @@ selected collection without writing; contradictory collection/section selectors
 are rejected. The script never edits manifest sources. It requires no new
 dependency or environment variable. See [media delivery](../features/landing-media-delivery.md).
 
+`--collection story` (or `--section hero|site|history|process|arc` and, with
+the explicit collection, `programme|proposal`) prepares the theatrical-acts
+story collection: AVIF and WebP rasters at up to 800/1600/2400 px plus a blur
+data URI for renders, history crops from declared boxes, and SVG derivatives for
+drawings, recorded in `docs/assets/story-media.json`. Rasterizing the sheets uses
+the librsvg build bundled with the same Sharp; no dependency, network access or
+environment variable is added. A full export takes about 2.5 minutes. The shared
+SVG-derivative code lives in `scripts/svg-derivative.mjs`.
+
 The development server explicitly permits `127.0.0.1` in `allowedDevOrigins` so
 both `localhost` and its IPv4 loopback alias can initialize Next's development
 client. Without the alias, Next 16 can block the HMR connection and leave only

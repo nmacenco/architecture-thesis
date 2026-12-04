@@ -26,3 +26,17 @@ reading data. The `process` section was split into `history`, `process` and
 status and source under their new owner sections, and only their `altKey` moves
 to the new namespace. Three unresolved decisions were added:
 `history-captions`, `story-working-copy` and `theatrical-vocabulary`.
+
+### Story media candidates (2026-12-04)
+
+Thirteen asset records were added with status `candidate`, `required: false`
+and no credit: `history-era-1…7` (crops of the HISTORIA 1–7 sheets),
+`process-current-state` (VISTA ACTUAL 2), `arc-protection`, `arc-memory`,
+`programme-axonometry-new`, `proposal-corner` and `proposal-theatre-night` (a
+new slot for the same original as `reflection-final`). Their `src` is the
+untouched original; the served files are prepared derivatives resolved by
+`{sectionId, assetId}` from `docs/assets/story-media.json`, which a stale or
+moved record cannot match. The decision `story-candidate-assets` tracks their
+approval and the watermarked HISTORIA 3 photograph. Existing approved slots that
+also gained story derivatives keep their identity, status and `src`.
+

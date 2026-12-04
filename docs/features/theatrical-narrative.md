@@ -1,8 +1,8 @@
 # Feature: theatrical acts narrative
 
 > Status: **in progress**: Phase 1 implemented (structure, tones, chrome,
-> interludes, fonts, single controller); scenes, media, defense mode and
-> English pending · 2026-12-03 · decision:
+> interludes, fonts, single controller); Phase 2 story media collection
+> prepared (2026-12-04); scenes, defense mode and English pending · 2026-12-03 · decision:
 > [theatrical acts ADR](../decisions/2026-12-03-theatrical-acts-narrative.md) (accepted) ·
 > plan: [implementation plan](../plans/landing-page-theatrical-acts.md) ·
 > scenes: [storyboard and copy ledger](../plans/landing-page-theatrical-acts-storyboard.md)
@@ -25,8 +25,11 @@ delivered. Section compositions not yet rebuilt are still described by
   selector, skip-curtain link, and the scene-progress loop (no scenes use it
   yet).
 - Self-hosted Fraunces and IBM Plex Mono; GSAP, Lenis and Framer Motion removed.
-- Not yet: curtain and act cards, per-act scenes, story media collection,
-  defense mode, 3D slot, English copy.
+- Story media collection (Phase 2, 2026-12-04): 23 prepared records (17
+  rasters, 6 drawings) and the `StoryImage` component; no section uses them
+  yet. See [media delivery](landing-media-delivery.md#story-collection--prepared-2026-12-04).
+- Not yet: curtain and act cards, per-act scenes, defense mode, 3D slot,
+  English copy.
 
 ## Purpose
 

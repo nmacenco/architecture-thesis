@@ -1,8 +1,9 @@
-import { createHash } from "node:crypto";
 import { readFile, writeFile, mkdir } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { hash, optimizeSvg, structure, svgEncoderSettings } from "./svg-derivative.mjs";
+import { runStoryCollection, storySections } from "./story-media.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 // Use the same installed image processor as Next; no separate native toolchain.
@@ -27,20 +28,23 @@ const closingEntries = [
   // Original storage location differs from the owning manifest section.
   ["reflection-final", "reflection", "RENDER ENTRADA NAVE TEATRO NOCHE.svg", "render", "proposal"],
 ];
-const rasterPattern = /data:image\/(?:png|webp);base64,[A-Za-z0-9+/=]+/g;
-const hash = (value) => createHash("sha256").update(value).digest("hex");
-const structure = (svg) => svg.replace(rasterPattern, "RASTER");
 const args = process.argv.slice(2);
 let check = false;
 let section;
 let requestedCollection;
 for (let index = 0; index < args.length; index += 1) {
   if (args[index] === "--check") check = true;
-  else if (args[index] === "--section" && ["programme", "proposal", "materiality", "reflection"].includes(args[index + 1])) section = args[++index];
-  else if (args[index] === "--collection" && ["spatial-flow", "closing"].includes(args[index + 1])) requestedCollection = args[++index];
-  else throw new Error("Supported arguments: --check, --section programme|proposal|materiality|reflection, --collection spatial-flow|closing");
+  else if (args[index] === "--section" && [...new Set(["programme", "proposal", "materiality", "reflection", ...storySections])].includes(args[index + 1])) section = args[++index];
+  else if (args[index] === "--collection" && ["spatial-flow", "closing", "story"].includes(args[index + 1])) requestedCollection = args[++index];
+  else throw new Error(`Supported arguments: --check, --section <owner>, --collection spatial-flow|closing|story`);
 }
-const collection = requestedCollection ?? (["materiality", "reflection"].includes(section) ? "closing" : "spatial-flow");
+const collection = requestedCollection
+  ?? (["materiality", "reflection"].includes(section) ? "closing"
+    : section && !["programme", "proposal"].includes(section) ? "story" : "spatial-flow");
+if (collection === "story") {
+  await runStoryCollection({ root, sharp, check, section });
+  process.exit(0);
+}
 const entries = collection === "closing" ? closingEntries : spatialEntries;
 if (section && !entries.some(([, owner]) => owner === section)) {
   throw new Error(`Section ${section} does not belong to collection ${collection}`);
@@ -60,36 +64,7 @@ for (const [id, owner, sourceName, kind, sourceOwner = owner] of entries) {
   const source = `/images/${sourceOwner}/${sourceName}`;
   const output = `/images/${owner}/optimized/${id}.svg`;
   const original = await readFile(resolve(root, `public${source}`), "utf8");
-  const cache = new Map();
-  const replacements = [];
-  const rasters = [];
-  for (const match of original.matchAll(rasterPattern)) {
-    const payload = match[0];
-    if (!payload.startsWith("data:image/png;")) throw new Error(`Unexpected original raster: ${id}`);
-    const input = Buffer.from(payload.slice(payload.indexOf(",") + 1), "base64");
-    const digest = hash(input);
-    if (!cache.has(digest)) {
-      const metadata = await sharp(input).metadata();
-      const maxSide = kind === "drawing" ? 2560 : 1920;
-      const encoded = input.length < 32768 ? input : await sharp(input)
-        .resize({ width: maxSide, height: maxSide, fit: "inside", withoutEnlargement: true })
-        .webp({ quality: 88, alphaQuality: 100, effort: 5 })
-        .toBuffer();
-      const mime = encoded === input ? "png" : "webp";
-      cache.set(digest, `data:image/${mime};base64,${encoded.toString("base64")}`);
-      rasters.push({ width: metadata.width, height: metadata.height, sourceBytes: input.length, outputBytes: encoded.length });
-    }
-    replacements.push({ start: match.index, end: match.index + payload.length, value: cache.get(digest) });
-  }
-  // Build from original offsets so duplicate payloads and later matches stay exact.
-  let optimized = "";
-  let cursor = 0;
-  for (const replacement of replacements) {
-    optimized += original.slice(cursor, replacement.start) + replacement.value;
-    cursor = replacement.end;
-  }
-  optimized += original.slice(cursor);
-  if (structure(original) !== structure(optimized)) throw new Error(`Vector structure changed: ${id}`);
+  const { optimized, embeddedImageCount, rasters } = await optimizeSvg(sharp, original, { id, kind });
   const outputBytes = Buffer.byteLength(optimized);
   const budgetBytes = (kind === "drawing" ? 2 : 1) * 1024 * 1024;
   if (outputBytes > budgetBytes) throw new Error(`Media budget exceeded: ${id}`);
@@ -98,7 +73,7 @@ for (const [id, owner, sourceName, kind, sourceOwner = owner] of entries) {
     sourceBytes: Buffer.byteLength(original), outputBytes, budgetBytes,
     sourceSha256: hash(original), outputSha256: hash(optimized),
     vectorStructureSha256: hash(structure(original)),
-    embeddedImageCount: replacements.length, rasters,
+    embeddedImageCount, rasters,
   };
   if (check) {
     const existing = await readFile(resolve(root, `public${output}`));
@@ -119,7 +94,7 @@ if (!check) {
   await mkdir(dirname(reportPath), { recursive: true });
   await writeFile(reportPath, `${JSON.stringify({
     version: 1,
-    encoder: { sharp: sharp.versions.sharp, webp: sharp.versions.webp, quality: 88, alphaQuality: 100, effort: 5, drawingMaxSide: 2560, renderMaxSide: 1920, preservePngBelowBytes: 32768 },
+    encoder: { sharp: sharp.versions.sharp, webp: sharp.versions.webp, ...svgEncoderSettings },
     assets: ordered,
   }, null, 2)}\n`);
 }

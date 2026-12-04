@@ -1,6 +1,6 @@
 # Theatrical acts narrative — implementation plan
 
-> Status: **in progress** · 2026-12-03 · Phases 0–1 delivered; D1–D9 accepted; Phases 2–11 not authorized
+> Status: **in progress** · 2026-12-04 · Phases 0–2 delivered; D1–D9 accepted; Phases 3–11 not authorized
 
 ## Goal
 
@@ -46,7 +46,8 @@ The work is done when:
 | Decisions D1–D9 | agreed | user authorized Phase 1 after review, 2026-12-03 |
 | Phase 0 execution | authorized and delivered | user, 2026-12-03 (`/execute-plan fase 0`) |
 | Phase 1 execution | authorized and delivered | user, 2026-12-03 (`/execute-plan fase 1`; photo stays in Sitio; reservations visible) |
-| Phases 2–11 | **not authorized** | — |
+| Phase 2 execution | authorized and delivered | user, 2026-12-04 (`/execute-plan fase 2`) |
+| Phases 3–11 | **not authorized** | — |
 
 ## Context
 
@@ -239,26 +240,66 @@ per tone, and reader acceptance of the hard tone boundaries.
 Purpose: lightweight, traceable derivatives for every scene before the acts use
 them.
 
-- [ ] Extend `scripts/optimize-landing-media.mjs` with `--collection story`:
-  - [ ] raster kinds produce AVIF + WebP at 800/1600/2400 plus a blur data URI;
-  - [ ] drawing kinds reuse the SVG-derivative path;
-  - [ ] history crops use declared crop boxes;
-  - [ ] `--check` is deterministic.
-- [ ] Add a provenance record `docs/assets/story-media.json` (hashes, sizes,
+- [x] Extend `scripts/optimize-landing-media.mjs` with `--collection story`
+      (implemented in `scripts/story-media.mjs`; the shared SVG code moved to
+      `scripts/svg-derivative.mjs`):
+  - [x] raster kinds produce AVIF + WebP at 800/1600/2400 plus a blur data URI
+        (widths capped at the source detail, never enlarged);
+  - [x] drawing kinds reuse the SVG-derivative path;
+  - [x] history crops use declared crop boxes;
+  - [x] `--check` is deterministic.
+- [x] Add a provenance record `docs/assets/story-media.json` (hashes, sizes,
       crops, settings) and the budgets:
   - render ≤ 350 KiB at 1600 px;
   - drawing ≤ 2 MiB;
   - curtain path (the HTML document, fonts, JS and the curtain image) ≤ 1.5 MiB
-    transferred.
-- [ ] Add the new asset records as `candidate` (D5). The approved ones keep
+    transferred (only the image + fonts part, ≤ 768 KiB, is tested now; the
+    transfer is measured with the curtain in Phase 3);
+  - added: render ≤ 700 KiB above 1600 px; collection ≤ 12 MiB on disk.
+- [x] Add the new asset records as `candidate` (D5). The approved ones keep
       their status. No originals are modified.
-- [ ] Add a `StoryImage` server component (`<picture>`, intrinsic ratio,
+- [x] Add a `StoryImage` server component (`<picture>`, intrinsic ratio,
       persistent caption, failure state). It reuses `LandingImage` semantics
       where they apply.
 
 Acceptance: `pnpm media:optimize --collection story --check` passes; the budget
 and provenance tests pass; the existing spatial and closing collections are
 unchanged. Docs: media delivery, config-env, testing.
+
+Delivered (2026-12-04):
+
+- 23 story records (17 rasters with 74 AVIF/WebP files, 6 SVG drawings),
+  9.15 MiB from 105.74 MiB of originals. Records: `hero-primary`,
+  `site-historical`, `site-aerial`, `history-era-1…7`,
+  `process-current-state`, `process-heritage-value`, `process-intervention`,
+  `arc-protection`, `arc-memory`, `programme-axonometry-new`,
+  `proposal-corner`, `proposal-theatre-exterior`, `proposal-theatre-night`,
+  `proposal-hall` and the three hall renders.
+- 13 new `candidate` manifest records with Spanish working-copy alternatives
+  and pending English, plus the `story-candidate-assets` decision.
+- D5 resolution: the approved `RENDER INT SALA EXP.svg` rasterizes, so
+  `RENDER INT SALA EXP 2` was not added. The `RENDER HALL SUBSUELO` sheets were
+  left out.
+- `StoryImage` and `StoryPicture` are built and tested in server markup only;
+  no section renders them yet.
+
+Evidence (2026-12-04, Node 24.11.1, pnpm 11.1.2, Sharp 0.34.5 / libvips
+8.17.3 / librsvg 2.61.2 / aom 3.13.1):
+
+- `pnpm media:optimize --collection story --check`: "Verified 23 story
+  records; 9.15 MiB total" (a full in-memory regeneration that matched byte for
+  byte).
+- `pnpm media:optimize --check` (9 records, 5.79 MiB) and
+  `--collection closing --check` (3 records, 2.08 MiB) pass after the
+  refactor.
+- All 74 raster files decode with Sharp at their recorded dimensions; the seven
+  crops were inspected visually (no sheet margins).
+- `pnpm lint` (no warnings), `pnpm typecheck`, `pnpm test` (91 tests, 24
+  files), `pnpm test:coverage` (routing-only scope) and `pnpm build` pass.
+
+Not reviewed: browser decoding and rendering of the derivatives and of
+`StoryImage` (first use in Phase 3), transfer sizes, and the visual quality of
+AVIF q50 / WebP q78 on a projector.
 
 ### Phase 3 — Curtain and Act I · Memory
 
@@ -407,14 +448,15 @@ affects. Passing automation does not close visual or editorial acceptance.
   - the 3D model;
   - the circulation diagram;
   - the pending technical drawings.
-- **Rights and credits:** precedent images (`reference-credits`), tutor,
-  contact, thesis PDF.
+- **Rights and credits:** precedent images (`reference-credits`), the source
+  and credit of the watermarked HISTORIA 3 photograph, tutor, contact, thesis
+  PDF.
 - **Visual:** reader review of each act, and review on a real projector.
 - **Translation:** English approved for publication.
 
 ## Next step
 
-Review Phase 1 in the browser (`pnpm build && pnpm start`), especially the hard
-tone boundaries and the chrome. Then authorize Phase 2 (story media collection)
-or Phase 3 (curtain and Act I). Phase 3 can start with the approved media; the
-new candidate crops and renders need Phase 2.
+Authorize Phase 3 (curtain and Act I), which will use `StoryImage` with the
+prepared derivatives. In parallel, the authors can review the 13 candidate
+media records (`story-candidate-assets`), the 1899/1889 discrepancy
+(`history-captions`) and the source of the watermarked HISTORIA 3 photograph.

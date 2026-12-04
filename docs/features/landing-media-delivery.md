@@ -1,6 +1,6 @@
 # Feature: spatial-flow media delivery
 
-> Status: optimized SVG derivatives and failure/disclosure contracts technically verified; human review pending · 2026-11-29
+> Status: optimized SVG derivatives and failure/disclosure contracts technically verified; story collection prepared 2026-12-04; human review pending · 2026-11-29
 
 ## Scope and provenance
 
@@ -154,3 +154,70 @@ same cacheable derivative. The
 [spatial review](../reviews/spatial-narrative-2026-12-03.md) recorded nine unique
 existing URLs and 3,804,751 transferred bytes in one fresh local traversal;
 compression/headers differ from on-disk bytes. This is not a full-page benchmark.
+
+## Story collection — prepared 2026-12-04
+
+The theatrical-acts story collection (plan Phase 2, decisions D5/D6) has its
+own [provenance record](../assets/story-media.json). Run
+`pnpm media:optimize --collection story` to export it (about 2.5 minutes) and
+`pnpm media:optimize --collection story --check` to regenerate it in memory and
+verify every file and record byte for byte. `--section <owner>` limits an
+export to one owning section. The spatial-flow and closing collections, their
+files and their provenance are unchanged.
+
+- **Renders and photographs** (17 records, 74 files): each original sheet is
+  rasterized with the librsvg bundled in Sharp, at the density that makes the
+  largest output exact, then encoded as AVIF (quality 50, effort 4) and WebP
+  (quality 78, effort 5) at 800, 1600 and 2400 px. A width is capped at the
+  record's `detailWidth`: the width of the embedded photograph or render, so
+  nothing is enlarged (for example 1392 px for the night render and 933 px for
+  the HISTORIA 6 photograph). A 24 px WebP blur placeholder (under 300 bytes as
+  a data URI) is stored in the record.
+- **History crops**: `history-era-1…7` crop the photograph out of each HISTORIA
+  sheet with a declared box in the sheet's 1920×1080 rendering, recorded in
+  provenance and checked to stay inside the sheet.
+- **Drawings** (6 records): the existing SVG-derivative path (now
+  `scripts/svg-derivative.mjs`, shared with the other collections) keeps vector
+  annotations byte-identical.
+- **Output paths**: `/images/<owner>/optimized/<id>-<width>.<avif|webp>` and
+  `/images/<owner>/optimized/<id>.svg`. Referenced assets keep their owner, so
+  the curtain uses `site-historical` from `/images/site/optimized/`.
+
+Budgets, all enforced by the exporter and by `src/content/story-media.test.ts`:
+
+| Budget | Limit | Largest now |
+|---|---|---|
+| Render file at ≤ 1600 px | 350 KiB | 291 KiB (`proposal-corner-1600.webp`) |
+| Render file above 1600 px | 700 KiB | 368 KiB (`process-current-state-2400.webp`) |
+| Drawing SVG | 2 MiB | 793 KiB (`arc-protection`) |
+| Collection on disk | 12 MiB | 9.15 MiB (from 105.74 MiB of originals) |
+| Curtain image + fonts (partial curtain path) | 768 KiB | 168 KiB + 174 KiB |
+
+The 1.5 MiB curtain-path budget also counts the HTML document and JavaScript,
+so it is measured in the production browser when the curtain is built
+(Phase 3). On-disk sizes are not transfer measurements.
+
+Records resolve at runtime through `src/components/story/story-media.ts`, which
+serves a derivative only when the owning manifest section still lists the asset
+with the same original (directly, or through its spatial/closing SVG derivative)
+and an `approved` or `candidate` status. `StoryImage` renders them; see
+[components](../design/components.md).
+
+Thirteen records are new `candidate` slots awaiting the
+`story-candidate-assets` decision; preparing a derivative approves nothing.
+The prepared approved originals (`hero-primary`, `site-historical`,
+`site-aerial`, `process-heritage-value`, `process-intervention` and the six
+proposal renders) keep their manifest `src`, status and credit until their
+sections adopt the story derivatives in Phases 3–7.
+
+Findings while preparing:
+
+- The approved `RENDER INT SALA EXP.svg` rasterizes correctly with Sharp, so
+  the prototype's substitution with `RENDER INT SALA EXP 2` is not needed.
+- The HISTORIA 2 sheet labels its year "1899 · Fallecimiento Antonio Tomba";
+  the later sheets show 1889. Recorded under `history-captions`.
+- The HISTORIA 3 photograph carries a "MENDOZANTIGUA" watermark; its source and
+  credit are recorded under `story-candidate-assets`.
+- Every generated AVIF and WebP was decoded with Sharp (74 files, dimensions
+  matching provenance). Browser decoding is reviewed when the first scene uses
+  them.
