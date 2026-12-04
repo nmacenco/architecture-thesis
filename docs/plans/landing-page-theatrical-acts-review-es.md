@@ -1,0 +1,207 @@
+# Puntos pendientes de revisión — Centro de Artes Escénicas Tomba
+
+> Documento de trabajo para la revisión final con las autoras · iniciado el
+> 4 de diciembre de 2026 · acompaña al
+> [plan de implementación](landing-page-theatrical-acts.md) (en inglés).
+>
+> Excepción de idioma: la documentación del repositorio se escribe en inglés,
+> pero este documento está en español a pedido del equipo, porque lo revisa una
+> de las arquitectas autoras. Se actualiza en cada fase del plan.
+
+## Cómo usar este documento
+
+Mientras se completa el plan, el sitio usa **textos de trabajo** y **imágenes
+candidatas** para no detener el desarrollo. Nada de eso está aprobado. Cada
+punto de esta lista indica:
+
+- **Qué hay hoy** en el sitio (o qué se propone).
+- **Qué hace falta**: confirmar, corregir, elegir o aportar material.
+- **Dónde aparece** en la página.
+
+Para responder alcanza con marcar la casilla y escribir la decisión o la
+corrección debajo del punto. El código entre comillas invertidas (por ejemplo
+`history-captions`) es solo la referencia interna; se puede ignorar.
+
+---
+
+## 1. Datos oficiales de la tesis
+
+Aparecen en la portada (telón) y en los créditos finales.
+
+- [ ] **Título oficial y su puntuación.** Hoy: «Centro de Artes Escénicas
+      Tomba», con el subtítulo «Refuncionalización de la Ex Bodega Tomba».
+      (`official-title`)
+- [ ] **Nombres completos de las autoras, tildes y orden.** Hoy: «Valentina
+      Lopez Dupertuis, Rocío Macenco y Valentina Najul». ¿«Lopez» lleva tilde
+      (López)? (`author-names`)
+- [ ] **Institución y título de grado oficiales.** Hoy: «Facultad de
+      Arquitectura, Universidad Nacional de Cuyo» y «Trabajo final de grado —
+      Arquitectura». (`institution-degree`)
+- [ ] **Año de presentación.** Hoy: 2026. (`presentation-year`)
+- [ ] **Nombre completo del tutor o la tutora.** Hoy: «Tutor o tutora por
+      confirmar». (`tutor`)
+- [ ] **Contacto público.** ¿Se publica algún medio de contacto (correo, red
+      social)? ¿Cuál? Hoy: «Contacto por confirmar». (`public-contact`)
+- [ ] **Memoria en PDF.** ¿Se publicará la tesis final para descargar? Hoy:
+      «Memoria PDF pendiente». (`thesis-pdf`)
+
+## 2. Datos y cifras a verificar contra la tesis final
+
+Aparecen en «Sitio» y «Programa» con una marca de «verificación pendiente».
+(`historical-and-area-claims`)
+
+- [ ] Superficie del área a intervenir: **21.850 m²**.
+- [ ] Área cubierta actual: **6.545 m²**.
+- [ ] Capacidad total estimada: **500–600** personas.
+- [ ] Año de fundación de la bodega: **1885**.
+- [ ] Declaración patrimonial: **2009** (las láminas dicen «Monumento Histórico
+      Provincial»).
+- [ ] Programa interior: **6.935 m²**.
+- [ ] Programa exterior: **10.853 m²**.
+
+## 3. Línea de tiempo histórica
+
+Sección «Historia» (Acto I). Se usan las fotografías de las láminas HISTORIA 1
+a 7. (`history-captions`)
+
+- [ ] **¿1889 o 1899?** La lámina HISTORIA 2 dice «**1899** · Fallecimiento
+      Antonio Tomba», pero las láminas siguientes muestran ese hito como
+      **1889**. ¿Cuál es el año correcto y qué ocurrió?
+- [ ] **Demolición del conjunto original.** ¿En qué fecha (aunque sea
+      aproximada) y qué parte se demolió?
+- [ ] **1996.** Las láminas dicen «Transformación funcional» y muestran el
+      supermercado. ¿Es correcto el año y la descripción?
+- [ ] **«Principios del siglo XX — Máximo esplendor».** ¿Es correcto vincularlo
+      con la llegada del ferrocarril?
+- [ ] **Textos de cada época** (se escriben en la fase 3, se listarán aquí para
+      su aprobación).
+
+## 4. Imágenes candidatas (necesitan aprobación para publicarse)
+
+Se prepararon versiones livianas a partir de las láminas originales, que no se
+modificaron. Mientras no se aprueben, se muestran con la marca «pendiente».
+(`story-candidate-assets`)
+
+| ¿Aprobada? | Imagen | De dónde sale | Dónde se usa |
+|---|---|---|---|
+| [ ] | Época 1: fachada de la esquina | recorte de la lámina HISTORIA 1 | Historia |
+| [ ] | Época 2: patio interno con carros | recorte de HISTORIA 2 | Historia |
+| [ ] | Época 3: locomotora en la bodega | recorte de HISTORIA 3 | Historia |
+| [ ] | Época 4: vista desde un patio | recorte de HISTORIA 4 | Historia |
+| [ ] | Época 5: supermercado actual | recorte de HISTORIA 5 | Historia |
+| [ ] | Época 6: cartel TOMBA | recorte de HISTORIA 6 | Historia |
+| [ ] | Época 7: patio interior actual | recorte de HISTORIA 7 | Historia |
+| [ ] | Vista elevada del estado actual | VISTA ACTUAL 2 | Acto II, apertura |
+| [ ] | El arco como protección | GRAFICO COMO PROTECCION REINT | El arco (Acto III) |
+| [ ] | El arco como memoria | GRAFICO COMO MEMORIA | El arco (Acto III) |
+| [ ] | Axonometría del conjunto nuevo | AXONOMETRIA CONJUNTO NUEVO | Programa: antes y después |
+| [ ] | Esquina San Martín y Rivadavia | RENDER VISTA ESQUINA SAN MARTIN Y RIVADAVIA- ENTRADA | «La misma esquina», 1885 / 2026 |
+| [ ] | Nave Teatro de noche | RENDER ENTRADA NAVE TEATRO NOCHE | «Se encienden las luces» (Acto IV) |
+
+Además:
+
+- [ ] **Fotografía con marca de agua.** La foto de la locomotora (HISTORIA 3)
+      tiene la marca «MENDOZANTIGUA». ¿De dónde proviene, se puede publicar y
+      qué crédito lleva?
+- [ ] **Créditos de las fotos históricas en general.** ¿Llevan fuente o
+      archivo? Hoy no tienen crédito.
+- [ ] **Descripciones de las imágenes** (texto alternativo para lectores de
+      pantalla). Son borradores en español; confirmar que describen bien cada
+      imagen.
+
+## 5. Referentes
+
+Sección «Referencias» (Acto III, presentada como «ensayos»).
+(`reference-credits`)
+
+- [ ] Datos de cada referente (Molino Marconetti, Centro de Artes Águeda,
+      Teatro San Martín): nombre, ubicación, autores.
+- [ ] Derechos de las fotografías y créditos que corresponde poner.
+
+## 6. Textos de trabajo (redactados para el sitio, sin aprobar)
+
+(`story-working-copy`)
+
+Ya visibles en el sitio:
+
+- [ ] Nombres de los actos: «Telón», «Acto I · La memoria», «Acto II · El
+      silencio», «Acto III · La transformación», «Acto IV · La función»,
+      «Epílogo».
+- [ ] Menú: «Programa» (índice de actos), «Los actos», «Saltar el telón»,
+      «Recorrido de 1885 a 2026».
+- [ ] Entreacto 1: «El patrimonio no debe permanecer inmóvil, sino adaptarse a
+      cada época sin perder su identidad.» (condensado del texto de concepto).
+- [ ] Historia: «Línea de tiempo» · «Ciento cuarenta años en una esquina».
+- [ ] El arco: «Reinterpretación del arco» · «Atravesar el arco» · «El arco
+      deja de ser muro y se vuelve umbral.»
+- [ ] Maqueta: el texto actual dice que las fotografías «se incorporarán cuando
+      estén disponibles».
+
+Se incorporan en las próximas fases (se podrán revisar ya en el sitio):
+
+- [ ] Introducciones de los actos I, II y IV.
+- [ ] Telón: «Facultad de Arquitectura · UNCuyo · presenta», «una obra en
+      cuatro actos», «Deslizá para abrir el telón».
+- [ ] Acto II: patologías (físicas, mecánicas, biológicas, antrópicas) y los
+      criterios conservar / intervenir / demoler, resumidos de las láminas.
+- [ ] **«Nave Teatro · 20:30 h»**: la hora es inventada para la escena
+      nocturna. ¿Se quita o se confirma?
+- [ ] Cartelera de salas: «Tres salas, tres formas de mirar».
+- [ ] Modelo 3D: textos del espacio reservado.
+
+## 7. Vocabulario teatral
+
+(`theatrical-vocabulary`)
+
+- [ ] ¿Es adecuado para un jurado de tesis presentar el sitio como una obra?
+      Incluye «presenta», «una obra en cuatro actos», y en los créditos finales
+      un «programa de mano» con «Elenco» (las autoras), «Dirección» (tutoría),
+      «Producción» (la facultad), «Escenografía» (los referentes), «Libreto»
+      (la memoria) y el cierre «Fin.».
+
+## 8. Recorrido y usuarios
+
+Sección «Habitar Tomba» (Acto IV). (`experience-narrative`)
+
+- [ ] Título «Habitar Tomba».
+- [ ] Grupos de usuarios: visitantes, artistas, estudiantes, trabajadores,
+      vecinos.
+- [ ] Recorrido de la ciudad hacia las salas.
+- [ ] Diagrama de circulación: falta la imagen. ¿Existe?
+
+## 9. Material que falta
+
+- [ ] **Fotografías de la maqueta física** listas para publicar.
+      (`physical-model`)
+- [ ] **Modelo 3D**, si se quiere incluir (formato glTF/GLB o el original del
+      programa de modelado).
+- [ ] **Dibujos técnicos pendientes**: plantas, cortes y elevaciones de la
+      propuesta.
+- [ ] **Sustentabilidad y acústica** (sección Materialidad): faltan las
+      imágenes.
+
+## 10. Revisión visual del sitio
+
+Para hacer juntas, con el sitio abierto (idealmente también en el proyector de
+la defensa):
+
+- [ ] Recorrido completo de principio a fin en computadora.
+- [ ] Recorrido en el celular.
+- [ ] Los cambios de color entre actos (sepia, gris, tarde, atardecer, noche).
+- [ ] Calidad de las imágenes en pantalla grande.
+- [ ] Modo defensa (avanzar escena por escena con el control remoto).
+
+## 11. Versión en inglés
+
+- [ ] ¿Se publica una versión en inglés? Si es así, ¿quién revisa la
+      traducción? Hoy los textos en inglés figuran como pendientes.
+
+---
+
+## Registro de decisiones
+
+Anotar aquí la fecha, el punto y lo decidido, para trasladarlo al sitio.
+
+| Fecha | Punto | Decisión |
+|---|---|---|
+| | | |

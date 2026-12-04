@@ -56,6 +56,7 @@ Canonical source for the site's architecture, decisions, and visual system.
 - [Spatial narrative storyboard and working copy](plans/landing-page-spatial-narrative-storyboard.md)
 - [Theatrical acts narrative — implementation plan](plans/landing-page-theatrical-acts.md)
 - [Theatrical acts — storyboard and copy ledger](plans/landing-page-theatrical-acts-storyboard.md)
+- [Theatrical acts — author review checklist (Spanish)](plans/landing-page-theatrical-acts-review-es.md)
 - [Theatrical story review prototype](prototypes/story/index.html)
 - [Spatial flow post-audit remediation sequence](plans/landing-page-spatial-flow-prototype.md#post-audit-remediation-sequence-2026-11-28)
 - [Closing sections — materiality, reflection, and credits](plans/landing-page-closing-sections.md)

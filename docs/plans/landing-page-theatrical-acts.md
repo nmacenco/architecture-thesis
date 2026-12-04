@@ -438,6 +438,11 @@ affects. Passing automation does not close visual or editorial acceptance.
 
 ## Remaining acceptance (not implementation tasks)
 
+Every item below is also tracked, in Spanish, in the
+[author review checklist](landing-page-theatrical-acts-review-es.md), which the
+team reviews with one of the authors when the plan is complete. Each phase adds
+its new pending items there.
+
 - **Editorial:**
   - D4 working copy, including the 1889, demolition and 1996 captions;
   - whether the theatrical vocabulary suits a thesis jury;
