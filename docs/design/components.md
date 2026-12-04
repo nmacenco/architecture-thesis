@@ -11,7 +11,11 @@
   frames and listeners are cleaned up. It does not render a logo until a project
   identity is approved. Since Phase 3 it also marks the nearest
   `[data-scene-step]` of a stepped scene with `data-current`
-  (`getActiveStep`), used by the timeline's large year.
+  (`getActiveStep`), used by the timeline's large year. Since Phase 4 it also
+  marks every step up to the current one with `data-reached`, and a scene
+  declared `data-scene="reveal"` takes its progress from its position in
+  ordinary flow (`getRevealProgress`: 0 at 90 % of the window, 1 at 40 %)
+  instead of a pinned span.
 - **Scene variant** (`globals.css`): `@custom-variant scene` matches the
   controller's gate as a media query (`scripting: enabled`, no reduced motion,
   ≥ 1024×700). Scene layout (tall sections, sticky stages, drapes) uses
@@ -24,8 +28,25 @@
   act, rendered by the page when the act declares title and intro keys: a
   decorative numeral, the act `h2` and the introduction, centered in a tall
   static field. No motion.
+- **JS variant** (`globals.css`, Phase 4): `@custom-variant js` matches
+  `scripting: enabled`. Controls that only work with JavaScript are laid out
+  with `js:` utilities, so the interactive and the static readings are decided
+  before hydration.
 - **Interlude** (`src/components/story/interlude.tsx`): server-rendered aside
-  holding one complete sentence between acts, in the dark tone.
+  holding one complete sentence between acts, in the dark tone. Since Phase 4
+  the sentence is read once from a visually hidden copy, and its words are
+  decorative `data-scene-step` spans in a `reveal` scene; unreached words dim
+  only while the controller runs (`data-scene-active`). `tones` (from
+  `getInterludeTones`) set `data-from`/`data-to`, which fade the interlude's
+  padding in from the act it leaves and out into the act it opens, using the
+  tone background tokens.
+- **Process verdict** (`src/components/landing/process-verdict.tsx`, client,
+  Phase 4): conserve / intervene / demolish. A `role="group"` of three native
+  buttons with `aria-pressed` and `aria-controls`; one criterion panel
+  (description and server-rendered diagram) shows at a time. Without scripting
+  the buttons stay hidden and every criterion is listed with its `h4` and
+  diagram. The verb typography sits on an inner span because the global
+  `button { font: inherit }` rule resets the button's own font.
 - **Story image** (`src/components/story/story-image.tsx`, server, with the
   client leaf `story-picture.tsx`): one prepared story derivative resolved by
   `{sectionId, assetId}` through `story-media.ts`. Renders use `<picture>` with
@@ -48,6 +69,10 @@
 - **Stage figure** (`src/components/landing/stage-figure.tsx`): research diagram
   with approved, candidate-preview, pending or unavailable state, shared by
   `history`, `process` and `arc`.
+- **Process section** (`process-section.tsx`, Phase 4): Act II · Silence. The
+  pinned current-state photograph that loses its colour, the heading, the
+  diagnosis sheet (on the dark tone's surface) beside the pathology list, and
+  the process verdict. See [landing sections](../features/landing-page-sections.md).
 - **History / Arc sections** (`history-section.tsx`, `arc-section.tsx`): split out
   of `process` (D1). Since Phase 3 `history` holds the era timeline, the research
   sheet disclosure and the same-corner scene (see

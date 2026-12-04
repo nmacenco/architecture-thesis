@@ -4,6 +4,10 @@
    gate (`canAnimateScenes`): JavaScript on, motion allowed, at least 1024×700.
    Everything outside this variant is the complete static reading. */
 @custom-variant scene (@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (min-height: 700px));
+/* Controls that only work with JavaScript (for example the intervention
+   criteria selector) are laid out with this variant, decided before hydration;
+   without scripting the complete static list shows instead. */
+@custom-variant js (@media (scripting: enabled));
 
 :root {
   /* Brand Base */
@@ -24,6 +28,14 @@
   --color-warning: #D97724;
   --color-error: #B83226;
   --color-info: #3B7A9E;
+
+  /* Act tone backgrounds, shared by the tone sets and the interlude edges. */
+  --tone-dark-bg: #0D0A09;
+  --tone-memory-bg: #EEE5D6;
+  --tone-silence-bg: #E6E4E0;
+  --tone-afternoon-bg: #F5E6D8;
+  --tone-dusk-bg: #3A1C14;
+  --tone-night-bg: #140C0A;
 }
 
 @theme inline {
@@ -34,32 +46,32 @@
 /* Act tones (theatrical narrative, ADR 2026-12-03). Each act wrapper and the
    chrome re-declare the semantic tokens, so sections keep using var(--*). */
 [data-tone="dark"] {
-  --bg-main: #0D0A09; --bg-surface: #1A1311; --border-color: #3A2B24;
+  --bg-main: var(--tone-dark-bg); --bg-surface: #1A1311; --border-color: #3A2B24;
   --text-primary: #F3E6DA; --text-secondary: #CDB6A6;
   --color-primary-base: #E8957A; --color-primary-hover: #F0A27A;
 }
 [data-tone="memory"] {
-  --bg-main: #EEE5D6; --bg-surface: #F6F0E6; --border-color: #D6C8B3;
+  --bg-main: var(--tone-memory-bg); --bg-surface: #F6F0E6; --border-color: #D6C8B3;
   --text-primary: #33241A; --text-secondary: #6B5440;
   --color-primary-base: #8A4A2F; --color-primary-hover: #6E3A24;
 }
 [data-tone="silence"] {
-  --bg-main: #E6E4E0; --bg-surface: #F1EFEC; --border-color: #CFCBC5;
+  --bg-main: var(--tone-silence-bg); --bg-surface: #F1EFEC; --border-color: #CFCBC5;
   --text-primary: #262422; --text-secondary: #5E5A56;
   --color-primary-base: #8F4632; --color-primary-hover: #6E3526;
 }
 [data-tone="afternoon"] {
-  --bg-main: #F5E6D8; --bg-surface: #FBF3EC; --border-color: #E2CDBB;
+  --bg-main: var(--tone-afternoon-bg); --bg-surface: #FBF3EC; --border-color: #E2CDBB;
   --text-primary: #2C130B; --text-secondary: #6E4334;
   --color-primary-base: #A94F39; --color-primary-hover: #8A3F2D;
 }
 [data-tone="dusk"] {
-  --bg-main: #3A1C14; --bg-surface: #4A261C; --border-color: #6A3A2C;
+  --bg-main: var(--tone-dusk-bg); --bg-surface: #4A261C; --border-color: #6A3A2C;
   --text-primary: #F6E3D4; --text-secondary: #DCC3B2;
   --color-primary-base: #F0A27A; --color-primary-hover: #F6BC9C;
 }
 [data-tone="night"] {
-  --bg-main: #140C0A; --bg-surface: #21140F; --border-color: #3A2620;
+  --bg-main: var(--tone-night-bg); --bg-surface: #21140F; --border-color: #3A2620;
   --text-primary: #F3E6DA; --text-secondary: #CDB6A6;
   --color-primary-base: #E8957A; --color-primary-hover: #F0A27A;
 }
@@ -108,6 +120,20 @@ h1, h2, h3, blockquote { font-family: var(--font-serif); }
 .story-interlude { display: grid; min-height: 90vh; place-content: center; gap: 2rem; padding: 18vh 8vw; text-align: center; }
 .story-interlude-label { margin: 0; color: var(--text-secondary); font-family: var(--font-mono); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; }
 .story-interlude-text { max-width: 60rem; margin: 0 auto; font-size: clamp(1.9rem, 4.2vw, 3.7rem); font-weight: 300; line-height: 1.18; letter-spacing: -.01em; }
+/* The interlude fades in from the act it leaves and out into the act it opens
+   (`data-from` / `data-to`), inside its own padding, so the text always sits
+   on the dark tone. */
+.story-interlude { background: linear-gradient(180deg, var(--edge-from, var(--bg-main)) 0, var(--bg-main) 16vh, var(--bg-main) calc(100% - 16vh), var(--edge-to, var(--bg-main)) 100%); }
+.story-interlude[data-from="memory"] { --edge-from: var(--tone-memory-bg); }
+.story-interlude[data-from="silence"] { --edge-from: var(--tone-silence-bg); }
+.story-interlude[data-from="afternoon"] { --edge-from: var(--tone-afternoon-bg); }
+.story-interlude[data-from="dusk"] { --edge-from: var(--tone-dusk-bg); }
+.story-interlude[data-from="night"] { --edge-from: var(--tone-night-bg); }
+.story-interlude[data-to="memory"] { --edge-to: var(--tone-memory-bg); }
+.story-interlude[data-to="silence"] { --edge-to: var(--tone-silence-bg); }
+.story-interlude[data-to="afternoon"] { --edge-to: var(--tone-afternoon-bg); }
+.story-interlude[data-to="dusk"] { --edge-to: var(--tone-dusk-bg); }
+.story-interlude[data-to="night"] { --edge-to: var(--tone-night-bg); }
 
 /* Story scenes. `--p` (0–1) comes from StoryChrome; it defaults to the final
    state (1) and to the opening state (0) only where the scene layout applies,
@@ -135,6 +161,16 @@ h1, h2, h3, blockquote { font-family: var(--font-serif); }
   /* The same corner: the render is wiped in over the middle 70 % of the scene. */
   .corner-after { clip-path: inset(0 0 0 calc((1 - clamp(0, (var(--p) - .15) / .7, 1)) * 100%)); }
   .corner-seam { left: calc((1 - clamp(0, (var(--p) - .15) / .7, 1)) * 100%); }
+
+  /* Interludes: the words light up as the sentence rises (dimmed only once the
+     controller runs, so a failed script never leaves the text dim). */
+  .story-interlude-words > span { transition: opacity .45s ease; }
+  .story-interlude-words[data-scene-active] > span:not([data-reached]) { opacity: .14; }
+
+  /* Act II current state: the photograph falls silent (loses its colour) and
+     the survey caption rises. Outside the scene the photograph keeps its colour. */
+  .process-ruin img { filter: grayscale(calc(var(--p) * .85)) contrast(calc(1 + var(--p) * .06)); }
+  .process-ruin-caption { --rise: clamp(0, (var(--p) - .1) * 3, 1); opacity: var(--rise); translate: 0 calc((1 - var(--rise)) * 1.5rem); }
 }
 .curtain-scrim { background: radial-gradient(ellipse at 50% 42%, rgb(10 5 4 / 45%) 0%, rgb(10 5 4 / 30%) 45%, rgb(10 5 4 / 82%) 100%), linear-gradient(180deg, rgb(10 5 4 / 35%) 0%, transparent 30%, rgb(10 5 4 / 88%) 100%); }
 .curtain-drape { background: repeating-linear-gradient(90deg, rgb(0 0 0 / 38%) 0 2.5%, rgb(255 255 255 / 5%) 4%, rgb(0 0 0 / 25%) 6.5%, rgb(0 0 0 / 45%) 8.5%), linear-gradient(180deg, #6D1712 0%, #4B0D0A 60%, #2E0705 100%); box-shadow: inset 0 -40px 80px rgb(0 0 0 / 60%); }

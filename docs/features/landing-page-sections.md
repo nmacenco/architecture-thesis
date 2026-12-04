@@ -299,6 +299,52 @@ their review marker are unchanged. Reviewed with its neighbors on 2026-12-04
 
 ### 5. `process`
 
+> 2026-12-04 (theatrical acts, Phase 4): `process` is Act II · Silence. This
+> block is the current contract; the 2026-12-03 note and the earlier contract
+> below are history.
+>
+> - **Position:** after Interlude 1 and the Act II card, before Interlude 2 and
+>   `arc`. Anchor `#process`, navigation-included.
+> - **Narrative job and evidence:** listen to the building before changing it:
+>   the current-state photograph, the approved diagnosis sheet, the valuation
+>   and conservation diagrams.
+> - **Source order:** the current-state figure (caption: eyebrow, "Lo que el
+>   tiempo dejó", the covered area with "A confirmar"), the eyebrow, `h2` and
+>   body, the working-copy marker, the diagnosis `h3` (`steps[0]`) with the
+>   approved sheet and the ordered pathology list, then the valuation eyebrow
+>   (`steps[1]`), the criteria `h3` (`steps[2]`) and the criteria selector.
+> - **Composition brief:** the act card's "Escucharlo" is answered by a
+>   full-bleed photograph that falls silent (desaturates) under the reader's
+>   scroll; the section's own gesture is the decision, three large verbs that
+>   the reader presses. It differs from `history` (horizontal track) and `arc`
+>   (title beside one diagram, three principle cells). The heading puts the
+>   body on a rule to the right instead of the concept/site two-column shell.
+> - **Media:** `process-current-state` (candidate, prepared render, cover, 4:3
+>   mobile, 16:9 tablet, full window in the scene; pending marker),
+>   `process-diagnosis` (approved original SVG through `StageFigure`, 16:9 on
+>   the dark tone because it is lettered in white), and the three criteria
+>   diagrams as prepared drawings resolved through `sceneMedia`
+>   (`process-intervention`, `process-heritage-value`, `site/site-aerial`),
+>   intrinsic ratio with their alternatives as captions.
+> - **Responsive and motion:** the scene (`scene` variant) pins the
+>   photograph for 1.7 viewports, desaturating it up to 85 % while the caption
+>   rises. Static (mobile, short windows, reduced motion, no JavaScript): the
+>   photograph in colour with the caption below. Pathologies are one column,
+>   two from 640 px, one beside the sheet from 768 px.
+> - **Interaction:** `ProcessVerdict`: native buttons with `aria-pressed` in a
+>   labelled group, keyboard and touch; one panel visible. Without JavaScript
+>   the buttons are hidden and the three criteria and diagrams are listed.
+> - **States:** missing derivative → the current-state scene is omitted;
+>   failed image → unavailable placeholder with the alternative; malformed
+>   pathologies or criteria → dropped entries (no empty list or selector);
+>   missing step labels → headings omitted.
+> - **Decisions:** `historical-and-area-claims` (6.545 m²),
+>   `story-candidate-assets` (current state), `story-working-copy` (current
+>   state lines, pathology transcription, criteria and their pairing).
+> - **Tests:** `process-section-data.test.ts`, `process-section.test.tsx`,
+>   manifest scene media and locale ID correspondence. Browser evidence is in
+>   the [plan](../plans/landing-page-theatrical-acts.md#phase-4--interludes-and-act-ii--silence).
+
 > 2026-12-03 (theatrical acts, Phase 1): `process` now sits alone in Act II,
 > between `history` and `arc`. It renders three stages (diagnosis, heritage
 > valuation, intervention criteria). The timeline stage moved to the new

@@ -64,6 +64,48 @@ export function getProcessStages(
   });
 }
 
+export type ProcessListEntry<Id extends string = string> = {
+  id: Id;
+  name: string;
+  description: string;
+};
+
+export const processPathologyIds = ["physical", "mechanical", "biological", "anthropic"] as const;
+export const processCriterionIds = ["conserve", "intervene", "demolish"] as const;
+export type ProcessCriterionId = (typeof processCriterionIds)[number];
+
+/** The diagram each intervention criterion is paired with (manifest `sceneMedia` slots). */
+export const processCriterionMediaSlots = {
+  conserve: "decideConserve",
+  intervene: "decideIntervene",
+  demolish: "decideDemolish",
+} as const satisfies Record<ProcessCriterionId, string>;
+
+const isText = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
+
+/**
+ * Validates catalog entries `{id, name, description}` against known IDs, in
+ * catalog order. Unknown, duplicated or incomplete entries are dropped, so a
+ * bad entry never pairs another entry's text with the wrong diagram.
+ */
+function getKnownEntries<Id extends string>(value: unknown, ids: readonly Id[]): ProcessListEntry<Id>[] {
+  if (!Array.isArray(value)) return [];
+  const seen = new Set<string>();
+
+  return value.flatMap((entry): ProcessListEntry<Id>[] => {
+    if (typeof entry !== "object" || entry === null) return [];
+    const { id, name, description } = entry as Record<string, unknown>;
+    if (typeof id !== "string" || !ids.includes(id as Id) || seen.has(id) || !isText(name) || !isText(description)) {
+      return [];
+    }
+    seen.add(id);
+    return [{ id: id as Id, name, description }];
+  });
+}
+
+export const getProcessPathologies = (value: unknown) => getKnownEntries(value, processPathologyIds);
+export const getProcessCriteria = (value: unknown) => getKnownEntries(value, processCriterionIds);
+
 export function getProcessArcPrinciples(value: unknown): ProcessArcPrinciple[] {
   if (!Array.isArray(value)) return [];
 

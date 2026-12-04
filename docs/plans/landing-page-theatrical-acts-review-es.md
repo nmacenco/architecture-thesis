@@ -51,7 +51,9 @@ Aparecen en «Sitio» y «Programa» con una marca de «verificación pendiente�
 (`historical-and-area-claims`)
 
 - [ ] Superficie del área a intervenir: **21.850 m²**.
-- [ ] Área cubierta actual: **6.545 m²**.
+- [ ] Área cubierta actual: **6.545 m²**. Desde la fase 4 también aparece en
+      la apertura del Acto II («6.545 m² cubiertos esperando un nuevo uso.»),
+      con la marca «A confirmar».
 - [ ] Capacidad total estimada: **500–600** personas.
 - [ ] Año de fundación de la bodega: **1885**.
 - [ ] Declaración patrimonial: **2009** (las láminas dicen «Monumento Histórico
@@ -157,11 +159,30 @@ Ya visibles en el sitio:
       bodega. Antes de ser teatro fue vino, ferrocarril y barrio. Todo empieza
       en una esquina de Godoy Cruz.»
 
+- [ ] Introducción del Acto II: «II» · «El silencio» · «Un edificio
+      abandonado no muere de golpe. Lo erosionan la humedad, el tiempo, los
+      usos que no le corresponden. Escucharlo es el primer paso del proyecto.»
+- [ ] Apertura del Acto II (sobre la vista elevada actual): «Relevamiento ·
+      estado actual» · «Lo que el tiempo dejó» · «6.545 m² cubiertos esperando
+      un nuevo uso.»
+- [ ] **Patologías** (transcriptas de la lámina de diagnóstico, con la marca
+      «Textos de trabajo · a confirmar con los autores»): Físicas — «Humedad
+      ascendente. Erosión de materiales.» · Mecánicas — «Fisuras,
+      deformaciones, hundimientos.» · Biológicas — «Anidamiento de organismos
+      vivos. Presencia de excremento.» · Antrópicas — «Pérdidas de material.
+      Suciedad.»
+- [ ] **Criterios de intervención** (resumidos de la lámina de conservación):
+      Conservar — «Las naves de mayor valor conservan su lectura histórica.» ·
+      Intervenir — «Las naves de valor medio se adaptan para alojar el nuevo
+      programa.» · Demoler — «Lo que no tiene valor patrimonial deja lugar al
+      espacio público.»
+- [ ] Entreacto 2: usa la cita del concepto, sin cambios: «No restauramos
+      únicamente un edificio; recuperamos un lugar para la cultura y la
+      comunidad.»
+
 Se incorporan en las próximas fases (se podrán revisar ya en el sitio):
 
-- [ ] Introducciones de los actos II y IV.
-- [ ] Acto II: patologías (físicas, mecánicas, biológicas, antrópicas) y los
-      criterios conservar / intervenir / demoler, resumidos de las láminas.
+- [ ] Introducción del Acto IV.
 - [ ] **«Nave Teatro · 20:30 h»**: la hora es inventada para la escena
       nocturna. ¿Se quita o se confirma?
 - [ ] Cartelera de salas: «Tres salas, tres formas de mirar».
@@ -212,6 +233,23 @@ Decisiones de composición tomadas en la fase 3 (se pueden cambiar):
       esquina. ¿Alcanza así o debería verse siempre?
 - [ ] **Telón**: color rojo teatro y apertura con el desplazamiento. ¿Gusta el
       efecto en el proyector?
+
+Decisiones de composición tomadas en la fase 4 (se pueden cambiar):
+
+- [ ] **Qué lámina acompaña a cada criterio.** Hoy, siguiendo el prototipo:
+      «Conservar» muestra el diagrama de conservación (que en realidad cruza
+      los tres criterios), «Intervenir» la semaforización del valor
+      patrimonial y «Demoler» la vista aérea del conjunto. ¿Es correcta esta
+      correspondencia o conviene otra?
+- [ ] **La vista elevada actual pierde el color** al desplazarse (el edificio
+      «se queda en silencio»). En el celular y con movimiento reducido se ve en
+      color. ¿Gusta el efecto?
+- [ ] **Lámina de diagnóstico sobre fondo oscuro**: sus textos son blancos, así
+      que se muestra sobre un recuadro oscuro dentro del acto gris.
+- [ ] **Entreactos**: las palabras se iluminan una a una al desplazarse, y el
+      color de fondo pasa gradualmente de un acto al siguiente. Entre el
+      Entreacto 1 y la imagen del Acto II hay dos pausas tipográficas seguidas
+      (el entreacto y la presentación del acto). ¿Se siente largo?
 
 Para hacer juntas, con el sitio abierto (idealmente también en el proyector de
 la defensa):

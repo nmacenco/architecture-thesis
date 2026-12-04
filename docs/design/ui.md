@@ -80,3 +80,16 @@ timeline's large year is light, tabular and right-aligned; the corner labels
 are large white serif over scrims. Media treatments (sepia, scale) apply only to
 the curtain backdrop; historical photographs elsewhere are shown unfiltered.
 
+## Interludes and Act II (2026-12-04)
+
+Tone backgrounds are tokens (`--tone-<tone>-bg`) shared by the tone sets and
+the interlude edges, which blend over 16vh of the interlude's own padding so the
+sentence always sits on the dark tone. Unlit interlude words are 14 % opaque.
+In the Act II scene the current-state photograph is desaturated up to 85 % with
+a slight contrast lift and a bottom scrim under white text; the static
+photograph keeps its colour (the storyboard fallback). The diagnosis sheet is
+lettered in white, so it sits on the dark tone's surface. The criteria verbs are
+light Fraunces at `clamp(2rem, 5.2vw, 4.6rem)`; unpressed verbs use the
+secondary text colour at full opacity (≥ 3:1 for large text). The `process`
+title uses `-0.015em` tracking.
+

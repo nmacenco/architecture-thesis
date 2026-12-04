@@ -115,7 +115,20 @@
         "eyebrow": "landing.process.eyebrow",
         "title": "landing.process.title",
         "body": "landing.process.body",
-        "steps": "landing.process.steps"
+        "steps": "landing.process.steps",
+        "currentStateEyebrow": "landing.process.currentState.eyebrow",
+        "currentStateTitle": "landing.process.currentState.title",
+        "currentStateCaption": "landing.process.currentState.caption",
+        "confirmLabel": "landing.process.confirmLabel",
+        "copyStatus": "landing.process.copyStatus",
+        "pathologies": "landing.process.pathologies",
+        "criteria": "landing.process.criteria",
+        "criteriaGroupLabel": "landing.process.criteriaGroupLabel"
+      },
+      "sceneMedia": {
+        "decideConserve": { "sectionId": "process", "assetId": "process-intervention" },
+        "decideIntervene": { "sectionId": "process", "assetId": "process-heritage-value" },
+        "decideDemolish": { "sectionId": "site", "assetId": "site-aerial" }
       },
       "assets": [
         { "id": "process-diagnosis", "src": "/images/process/COCLUSION PATOLOGIAS GENERALES DEBIDO AL RELEVAMIENTO DEL ESTADO ACTUAL DEL EDIFICIO.svg", "type": "diagram", "altKey": "landing.process.assets.diagnosis.alt", "credit": null, "status": "approved", "required": true },
@@ -511,18 +524,18 @@
     { "id": "public-contact", "sections": ["credits"], "status": "unresolved", "question": "Approve the public contact channels and destinations." },
     { "id": "thesis-pdf", "sections": ["credits"], "status": "unresolved", "question": "Confirm whether a downloadable final thesis PDF will be published." },
     { "id": "physical-model", "sections": ["physical-model"], "status": "unresolved", "question": "Confirm whether publication-ready physical-model photography exists." },
-    { "id": "historical-and-area-claims", "sections": ["site", "programme"], "status": "unresolved", "question": "Verify dates, heritage status, site and programme areas, and audience capacities against the final thesis." },
+    { "id": "historical-and-area-claims", "sections": ["site", "process", "programme"], "status": "unresolved", "question": "Verify dates, heritage status, site and programme areas, and audience capacities against the final thesis." },
     { "id": "experience-narrative", "sections": ["experience", "proposal"], "status": "unresolved", "question": "Approve the Habitar Tomba title, user groups, and city-to-halls route." },
     { "id": "reference-credits", "sections": ["references"], "status": "unresolved", "question": "Confirm precedent metadata, image rights, sources, and required credits." },
     { "id": "history-captions", "sections": ["history"], "status": "unresolved", "question": "Confirm the 1889, demolition and 1996 events and the wording of every timeline caption; the HISTORIA 2 sheet labels its year 1899 (death of Antonio Tomba) while the later sheets show 1889." },
     { "id": "story-candidate-assets", "sections": ["history", "process", "arc", "programme", "proposal"], "status": "unresolved", "question": "Approve the story candidate crops, renders and diagrams as publishable media, and confirm the source and credit of the watermarked HISTORIA 3 photograph." },
-    { "id": "story-working-copy", "sections": ["hero", "history", "arc", "physical-model"], "status": "unresolved", "question": "Approve the act, interlude, curtain, history, arc, physical-model and playbill working copy." },
+    { "id": "story-working-copy", "sections": ["hero", "history", "process", "arc", "physical-model"], "status": "unresolved", "question": "Approve the act, interlude, curtain, history, process (current-state lines, the pathology transcription and the intervention criteria), arc, physical-model and playbill working copy." },
     { "id": "theatrical-vocabulary", "sections": ["hero", "credits"], "status": "unresolved", "question": "Confirm that the play vocabulary (presents, cast, direction, end) suits the thesis audience." }
   ],
   "acts": [
     { "id": "curtain", "tone": "dark", "labelKey": "landing.story.acts.curtain.label", "sectionIds": ["hero"] },
     { "id": "memory", "tone": "memory", "labelKey": "landing.story.acts.memory.label", "numeralKey": "landing.story.acts.memory.numeral", "titleKey": "landing.story.acts.memory.title", "introKey": "landing.story.acts.memory.intro", "sectionIds": ["concept", "site", "history"] },
-    { "id": "silence", "tone": "silence", "labelKey": "landing.story.acts.silence.label", "sectionIds": ["process"] },
+    { "id": "silence", "tone": "silence", "labelKey": "landing.story.acts.silence.label", "numeralKey": "landing.story.acts.silence.numeral", "titleKey": "landing.story.acts.silence.title", "introKey": "landing.story.acts.silence.intro", "sectionIds": ["process"] },
     { "id": "transformation", "tone": "afternoon", "labelKey": "landing.story.acts.transformation.label", "sectionIds": ["arc", "references", "programme", "materiality"] },
     { "id": "performance", "tone": "dusk", "labelKey": "landing.story.acts.performance.label", "sectionIds": ["experience", "proposal", "physical-model"] },
     { "id": "epilogue", "tone": "night", "labelKey": "landing.story.acts.epilogue.label", "sectionIds": ["reflection", "credits"] }

@@ -6,10 +6,13 @@ import {
   getActiveStep,
   getActCoverageIssues,
   getInterludesAfter,
+  getInterludeTones,
   getJourneyProgress,
   getPlayActs,
+  getRevealProgress,
   getSceneProgress,
   resolveStoryActs,
+  type StoryAct,
 } from "./story-data";
 
 const section = (id: string, enabled = true) =>
@@ -52,6 +55,17 @@ describe("story acts", () => {
     expect(getPlayActs(resolved.slice(0, 2))).toEqual([]);
   });
 
+  it("fades an interlude into the next act only after the act's last section", () => {
+    const acts: Pick<StoryAct, "tone" | "sections">[] = [
+      { tone: "memory", sections: [section("concept"), section("history")] },
+      { tone: "silence", sections: [section("process")] },
+    ];
+    expect(getInterludeTones(acts, 0, "history")).toEqual({ from: "memory", to: "silence" });
+    expect(getInterludeTones(acts, 0, "concept")).toEqual({ from: "memory", to: "memory" });
+    expect(getInterludeTones(acts, 1, "process")).toEqual({ from: "silence", to: "silence" });
+    expect(getInterludeTones(acts, 2, "process")).toBeUndefined();
+  });
+
   it("finds interludes by the section they follow", () => {
     const interludes = [{ id: "x", afterSectionId: "hero", textKey: "k" }, { id: "y", afterSectionId: "credits", textKey: "k" }] as const;
     expect(getInterludesAfter("hero", [...interludes]).map(({ id }) => id)).toEqual(["x"]);
@@ -70,6 +84,15 @@ describe("scroll progress", () => {
   it("completes a scene no taller than the viewport once reached", () => {
     expect(getSceneProgress(20, 800, 1000)).toBe(0);
     expect(getSceneProgress(0, 1000, 1000)).toBe(1);
+  });
+
+  it("reveals a sentence in flow between 90 % and 40 % of the window", () => {
+    expect(getRevealProgress(1000, 1000)).toBe(0);
+    expect(getRevealProgress(900, 1000)).toBe(0);
+    expect(getRevealProgress(650, 1000)).toBe(0.5);
+    expect(getRevealProgress(400, 1000)).toBe(1);
+    expect(getRevealProgress(-500, 1000)).toBe(1);
+    expect(getRevealProgress(0, 0)).toBe(1);
   });
 
   it("measures the whole journey and handles a page without scroll", () => {

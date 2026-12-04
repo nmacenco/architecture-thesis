@@ -42,6 +42,19 @@ derivative. The new catalog keys (`landing.hero.curtain.*`,
 `landing.story.acts.memory.{numeral,title,intro}`) are Spanish working copy with
 pending English.
 
+Phase 4 (2026-12-04) adds the Act II card keys
+(`landing.story.acts.silence.{numeral,title,intro}`) and, for `process`, the
+text keys `currentState{Eyebrow,Title,Caption}`, `confirmLabel`, `copyStatus`,
+`pathologies`, `criteria` and `criteriaGroupLabel`, plus three `sceneMedia`
+slots that pair the criteria with their diagrams: `decideConserve` →
+`process/process-intervention`, `decideIntervene` →
+`process/process-heritage-value`, `decideDemolish` → `site/site-aerial`.
+`pathologies` and `criteria` are lists of `{id, name, description}` with fixed
+IDs (`physical`, `mechanical`, `biological`, `anthropic`; `conserve`,
+`intervene`, `demolish`); unknown, repeated or incomplete entries are dropped,
+and both locales must list the same IDs. `process` now belongs to
+`historical-and-area-claims` (the covered area) and `story-working-copy`.
+
 ### Story media candidates (2026-12-04)
 
 Thirteen asset records were added with status `candidate`, `required: false`

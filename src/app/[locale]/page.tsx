@@ -5,7 +5,7 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import { ActCard } from "@/components/story/act-card";
 import { Interlude } from "@/components/story/interlude";
 import { StoryChrome, type StoryChromeAct } from "@/components/story/story-chrome";
-import { getInterludesAfter, resolveStoryActs } from "@/components/story/story-data";
+import { getInterludesAfter, getInterludeTones, resolveStoryActs } from "@/components/story/story-data";
 import {
   getLandingActs,
   getLandingInterludes,
@@ -71,7 +71,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <LanguageSwitcher />
       </StoryChrome>
       <main>
-        {acts.map((act) => (
+        {acts.map((act, actIndex) => (
           <div className="story-act" data-story-act={act.id} data-tone={act.tone} id={act.anchor} key={act.id}>
             {act.card ? (
               <ActCard
@@ -89,6 +89,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   key={`interlude-${interlude.id}`}
                   label={t("landing.story.interludeLabel")}
                   text={t(interlude.textKey)}
+                  tones={getInterludeTones(acts, actIndex, section.id)}
                 />
               )),
             ])}

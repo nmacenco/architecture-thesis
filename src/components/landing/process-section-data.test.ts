@@ -4,8 +4,12 @@ import {
   arcMediaSlots,
   canPreviewProcessCandidate,
   getProcessArcPrinciples,
+  getProcessCriteria,
+  getProcessPathologies,
   getProcessStages,
   historyMediaSlots,
+  processCriterionIds,
+  processCriterionMediaSlots,
 } from "./process-section-data";
 
 function asset(id: string): LandingAsset {
@@ -92,6 +96,38 @@ describe("process section data", () => {
     expect(emptyStages).toHaveLength(3);
     expect(emptyStages.every(({ asset, label }) => !asset && !label)).toBe(true);
     expect(malformedStages.every(({ label }) => !label)).toBe(true);
+  });
+
+  it("keeps known pathology and criterion entries in catalog order", () => {
+    expect(
+      getProcessPathologies([
+        { id: "mechanical", name: "Mechanical", description: "Cracks." },
+        { id: "physical", name: "Physical", description: "Rising damp." },
+        { id: "mechanical", name: "Repeated", description: "Dropped." },
+        { id: "seismic", name: "Unknown", description: "Dropped." },
+        { id: "biological", name: " ", description: "Dropped." },
+        null,
+      ]).map(({ id }) => id),
+    ).toEqual(["mechanical", "physical"]);
+    expect(
+      getProcessCriteria([
+        { id: "conserve", name: "Conserve", description: "Keep the highest value." },
+        { id: "demolish", name: "Demolish", description: "" },
+        { id: "intervene", name: "Intervene", description: "Adapt the rest." },
+      ]),
+    ).toEqual([
+      { id: "conserve", name: "Conserve", description: "Keep the highest value." },
+      { id: "intervene", name: "Intervene", description: "Adapt the rest." },
+    ]);
+    expect(getProcessCriteria("Conserve")).toEqual([]);
+  });
+
+  it("pairs every criterion with a scene media slot", () => {
+    expect(processCriterionIds.map((id) => processCriterionMediaSlots[id])).toEqual([
+      "decideConserve",
+      "decideIntervene",
+      "decideDemolish",
+    ]);
   });
 
   it("keeps only complete arc principles and tolerates non-list values", () => {

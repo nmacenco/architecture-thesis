@@ -138,7 +138,9 @@ describe("landing-page content manifest", () => {
       "reference-credits",
     ]);
     expect(getUnresolvedDecisionsForSection("process").map(({ id }) => id)).toEqual([
+      "historical-and-area-claims",
       "story-candidate-assets",
+      "story-working-copy",
     ]);
     expect(getUnresolvedDecisionsForSection("programme").map(({ id }) => id)).toEqual([
       "historical-and-area-claims",
@@ -170,7 +172,7 @@ describe("landing-page content manifest", () => {
 
   it("declares act cards whose keys resolve in both locales", () => {
     const withCards = getLandingActs().filter(({ titleKey }) => titleKey);
-    expect(withCards.map(({ id }) => id)).toEqual(["memory"]);
+    expect(withCards.map(({ id }) => id)).toEqual(["memory", "silence"]);
     for (const act of withCards) {
       for (const key of [act.numeralKey, act.titleKey, act.introKey]) {
         expect(key, act.id).toBeTypeOf("string");
@@ -184,7 +186,14 @@ describe("landing-page content manifest", () => {
     const references = (manifest.sections as unknown as LandingSection[]).flatMap((section) =>
       Object.keys(section.sceneMedia ?? {}).map((slot) => [section.id, slot] as const),
     );
-    expect(references).toEqual([["hero", "backdrop"], ["history", "cornerBefore"], ["history", "cornerAfter"]]);
+    expect(references).toEqual([
+      ["hero", "backdrop"],
+      ["history", "cornerBefore"],
+      ["history", "cornerAfter"],
+      ["process", "decideConserve"],
+      ["process", "decideIntervene"],
+      ["process", "decideDemolish"],
+    ]);
     for (const [sectionId, slot] of references) {
       const resolved = resolveSceneMedia(getLandingSection(sectionId), slot);
       expect(resolved, `${sectionId}.${slot}`).toBeDefined();
@@ -193,6 +202,16 @@ describe("landing-page content manifest", () => {
     expect(resolveSceneMedia(getLandingSection("hero"), "missing")).toBeUndefined();
     expect(resolveSceneMedia({ sceneMedia: { x: { sectionId: "site", assetId: "ghost" } } }, "x")).toBeUndefined();
     expect(resolveSceneMedia({}, "backdrop")).toBeUndefined();
+  });
+
+  it("keeps the same pathology and criterion IDs in both locales", () => {
+    const ids = (catalog: unknown, key: string) =>
+      (getValue(catalog, key) as { id: string }[]).map(({ id }) => id);
+    for (const key of ["landing.process.pathologies", "landing.process.criteria"]) {
+      expect(ids(english, key), key).toEqual(ids(spanish, key));
+    }
+    expect(ids(spanish, "landing.process.pathologies")).toEqual(["physical", "mechanical", "biological", "anthropic"]);
+    expect(ids(spanish, "landing.process.criteria")).toEqual(["conserve", "intervene", "demolish"]);
   });
 
   it("pairs every history era with its candidate crop in both locales", () => {

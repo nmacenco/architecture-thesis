@@ -1,6 +1,6 @@
 # Theatrical acts narrative — implementation plan
 
-> Status: **in progress** · 2026-12-04 · Phases 0–3 delivered; D1–D9 accepted; Phases 4–11 not authorized
+> Status: **in progress** · 2026-12-04 · Phases 0–4 delivered; D1–D9 accepted; Phases 5–11 not authorized
 
 ## Goal
 
@@ -48,7 +48,8 @@ The work is done when:
 | Phase 1 execution | authorized and delivered | user, 2026-12-03 (`/execute-plan fase 1`; photo stays in Sitio; reservations visible) |
 | Phase 2 execution | authorized and delivered | user, 2026-12-04 (`/execute-plan fase 2`) |
 | Phase 3 execution | authorized and delivered (visual acceptance pending) | user, 2026-12-04 (`/execute-plan fase 3`) |
-| Phases 4–11 | **not authorized** | — |
+| Phase 4 execution | authorized and delivered (visual acceptance pending) | user, 2026-12-04 (`/execute-plan fase 4`) |
+| Phases 5–11 | **not authorized** | — |
 
 ## Context
 
@@ -410,14 +411,104 @@ pacing (600 vh) and the corner wipe.
 
 ### Phase 4 — Interludes and Act II · Silence
 
-- [ ] Interlude 1 (D4 copy) and Interlude 2 (concept quote): words light up
+- [x] Interlude 1 (D4 copy) and Interlude 2 (concept quote): words light up
       with scroll; the whole text is visible with reduced motion and to screen
       readers (no per-word announcements).
-- [ ] `build-landing-section process`: a full-bleed current-state image, the
+- [x] `build-landing-section process`: a full-bleed current-state image, the
       four pathology families, and a conserve/intervene/demolish selector
       (native buttons with `aria-pressed`, each paired with its diagram).
-- [ ] `audit-landing-flow` over history → Interlude 1 → process → Interlude 2 →
+- [x] `audit-landing-flow` over history → Interlude 1 → process → Interlude 2 →
       arc.
+
+Delivered (2026-12-04):
+
+- Interludes: the sentence is split into decorative word spans inside a
+  `reveal` scene (progress from 90 % to 40 % of the window, no pinning); the
+  controller marks reached words, and only then are the others dimmed. A
+  visually hidden copy is the single announcement. Each interlude fades in from
+  the act it leaves and out into the act it opens (`data-from`/`data-to`, tone
+  background tokens), closing the Phase 3 "hard edge" finding at both
+  interludes.
+- Act II card (numeral, title, intro: working copy from the ledger) through the
+  act card keys.
+- `process`: II1 is a 170 vh pinned scene (the ledger said 100; a 100 vh scene
+  has no scrub span) in which the candidate `process-current-state` photograph
+  loses its colour and the survey caption rises, with the covered area marked
+  "A confirmar"; the static reading keeps the photograph in colour (storyboard
+  fallback). Then the section heading and body, the diagnosis (approved sheet
+  on the dark surface, because it is lettered in white, beside the four
+  pathology families as a numbered list) and the criteria selector
+  (`ProcessVerdict`, the only new client component). Criteria pair with
+  `process-intervention`, `process-heritage-value` and `site-aerial` through
+  three `sceneMedia` slots. Existing `steps` labels title the diagnosis, the
+  valuation eyebrow and the criteria.
+- Manifest: new `process` text keys and `sceneMedia`; `process` added to
+  `historical-and-area-claims` and `story-working-copy`. English is reserved as
+  pending for every new key.
+- Shared: a `js` Tailwind variant (`scripting: enabled`), `getRevealProgress`,
+  `getInterludeTones`, `data-reached` on stepped scenes, tone background tokens.
+
+Evidence (2026-12-04, Node 24.11.1, pnpm 11.1.2, production build on :3123,
+Chromium headless shell 1234 driven by a scratch `playwright-core` 1.55.1, not
+a repository dependency):
+
+- `pnpm lint`, `pnpm typecheck`, `pnpm test` (124 tests, 30 files),
+  `pnpm test:coverage` (routing-only scope) and `pnpm build` exit 0.
+  `pnpm media:optimize --collection story --check` (23 records, 9.15 MiB),
+  `--check` (9 records, 5.79 MiB) and `--collection closing --check` (3
+  records, 2.08 MiB) pass unchanged.
+- Scene mode at 1440×900, 1920×1080 and 1024×700: Interlude 1 lights 2/15,
+  8/15 and 15/15 words with its top at 85 %, 65 % and 40 % of the window; the
+  chrome reads "Acto II · El silencio" at the card; the ruin scene measures
+  `--p` 0 / 0.5 / 1 with `grayscale(0 / 0.42 / 0.85)` and the caption at
+  opacity 0 / 1 / 1; selecting each criterion leaves exactly one pressed button
+  and one visible panel with its image loaded. No horizontal overflow and no
+  console errors.
+- Keyboard: Tab moves between the three buttons with a visible solid outline;
+  Enter and Space toggle `aria-pressed`.
+- Static: 390×844 with reduced motion, 320×640 (`/en`) and 1440×900 with
+  reduced motion show every word lit, the photograph in colour, the caption
+  visible and the working selector; 1440×900 without JavaScript hides the
+  buttons and lists all three criteria with their headings and diagrams. No
+  overflow.
+- Blocked images (AVIF/WebP/SVG aborted) at 1440×900 and 390×844: the ruin and
+  the diagrams keep their frames and alternatives; only the aborted requests
+  are logged.
+- Fixed during review: the section's `overflow-hidden` broke the sticky ruin
+  (now `overflow-x-clip`); the global `button { font: inherit }` rule reset the
+  verb size (typography moved to the inner span); the approved diagnosis sheet
+  was invisible on the light surface (now on the dark tone); the `process`
+  title tracking loosened for Fraunces.
+
+Flow audit (`audit-landing-flow`, history → Interlude 1 → process →
+Interlude 2 → arc; read-only findings, fixes only inside this phase):
+
+- Grammar: corner wipe (full bleed, memory) → Interlude 1 (dark, centered,
+  words lit by scroll, fading edges) → Act II card (grey, centered numeral) →
+  ruin (full bleed, losing colour) → heading (left-aligned large title, body on
+  a rule to the right) → diagnosis (dark sheet beside a ruled numbered list) →
+  criteria (three large verbs against one diagram) → Interlude 2 (dark,
+  centered) → arc (afternoon, title and diagram). The full-bleed corner and the
+  full-bleed ruin bracket the interlude and card as one transition between two
+  photographs of the same building.
+- Successful: both interlude edges now fade between tones; the ruin answers the
+  act card's "Escucharlo"; the criteria hand off to the "No restauramos
+  únicamente un edificio" quote; the `process` body already names the arc.
+- Open, medium: Interlude 1 and the Act II card are two consecutive centered
+  typographic pauses (about 1.75 viewports before the ruin). It reads as
+  cadence in the reviewed screenshots but needs reader acceptance (author
+  checklist).
+- Open, low: the cover placeholder for a failed ruin image shows its label
+  under the chrome bar (the Phase 3 `StoryImage` finding); the left column of
+  the criteria leaves empty space under the verbs at desktop widths; the arc
+  title's tight tracking is revised in Phase 5; without JavaScript the chrome
+  label stays on the curtain (Phase 1 behaviour).
+
+Not reviewed: real devices and the defense projector, a screen reader (the
+single announcement of the interlude and the `aria-pressed` announcements were
+checked in markup only), touch input on a physical device, contrast
+measurement per tone, and reader acceptance of the word lighting, the
+desaturation and the criteria pairing.
 
 ### Phase 5 — Act III · Transformation
 
@@ -543,8 +634,9 @@ its new pending items there.
 
 ## Next step
 
-Visual review of the curtain and Act I in a browser (ideally on the defense
-projector), then authorize Phase 4 (interludes and Act II · Silence). The
-authors can review the new Phase 3 items in the
-[review checklist](landing-page-theatrical-acts-review-es.md): era captions,
-curtain lines, the Act I introduction and the composition choices.
+Visual review of the interludes and Act II in a browser (ideally on the defense
+projector), then authorize Phase 5 (Act III · Transformation). The authors can
+review the new Phase 4 items in the
+[review checklist](landing-page-theatrical-acts-review-es.md): the Act II
+introduction, the current-state lines, the pathology transcription, the three
+criteria and their diagram pairing.

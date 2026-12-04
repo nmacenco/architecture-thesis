@@ -121,7 +121,26 @@
       "eyebrow": "Pending English translation",
       "title": "Pending English translation",
       "body": "Pending English translation",
-      "steps": [],
+      "steps": ["Pending English translation", "Pending English translation", "Pending English translation"],
+      "currentState": {
+        "eyebrow": "Pending English translation",
+        "title": "Pending English translation",
+        "caption": "Pending English translation"
+      },
+      "confirmLabel": "Pending English translation",
+      "copyStatus": "Pending English translation",
+      "pathologies": [
+        {"id": "physical", "name": "Pending English translation", "description": "Pending English translation"},
+        {"id": "mechanical", "name": "Pending English translation", "description": "Pending English translation"},
+        {"id": "biological", "name": "Pending English translation", "description": "Pending English translation"},
+        {"id": "anthropic", "name": "Pending English translation", "description": "Pending English translation"}
+      ],
+      "criteria": [
+        {"id": "conserve", "name": "Pending English translation", "description": "Pending English translation"},
+        {"id": "intervene", "name": "Pending English translation", "description": "Pending English translation"},
+        {"id": "demolish", "name": "Pending English translation", "description": "Pending English translation"}
+      ],
+      "criteriaGroupLabel": "Pending English translation",
       "assets": {
         "diagnosis": {"alt": "Pending English image description"},
         "heritageValue": {"alt": "Pending English image description"},
@@ -344,7 +363,7 @@
       "acts": {
         "curtain": {"label": "Curtain"},
         "memory": {"label": "Act I · Memory", "numeral": "I", "title": "Pending English translation", "intro": "Pending English translation"},
-        "silence": {"label": "Act II · Silence"},
+        "silence": {"label": "Act II · Silence", "numeral": "II", "title": "Pending English translation", "intro": "Pending English translation"},
         "transformation": {"label": "Act III · Transformation"},
         "performance": {"label": "Act IV · The performance"},
         "epilogue": {"label": "Epilogue"}

@@ -139,6 +139,25 @@
       "title": "Del análisis a la propuesta",
       "body": "El proyecto surge de relevamientos, estudios patrimoniales, análisis urbanos y entrevistas. Estas instancias permitieron definir qué elementos conservar, cuáles transformar y cómo incorporar nuevos espacios sin alterar la identidad del conjunto. La reinterpretación del arco existente se convierte en el principal recurso compositivo de la nueva intervención.",
       "steps": ["Relevamiento y diagnóstico", "Valoración patrimonial", "Criterios de intervención"],
+      "currentState": {
+        "eyebrow": "Relevamiento · estado actual",
+        "title": "Lo que el tiempo dejó",
+        "caption": "6.545 m² cubiertos esperando un nuevo uso."
+      },
+      "confirmLabel": "A confirmar",
+      "copyStatus": "Textos de trabajo · a confirmar con los autores",
+      "pathologies": [
+        {"id": "physical", "name": "Físicas", "description": "Humedad ascendente. Erosión de materiales."},
+        {"id": "mechanical", "name": "Mecánicas", "description": "Fisuras, deformaciones, hundimientos."},
+        {"id": "biological", "name": "Biológicas", "description": "Anidamiento de organismos vivos. Presencia de excremento."},
+        {"id": "anthropic", "name": "Antrópicas", "description": "Pérdidas de material. Suciedad."}
+      ],
+      "criteria": [
+        {"id": "conserve", "name": "Conservar", "description": "Las naves de mayor valor conservan su lectura histórica."},
+        {"id": "intervene", "name": "Intervenir", "description": "Las naves de valor medio se adaptan para alojar el nuevo programa."},
+        {"id": "demolish", "name": "Demoler", "description": "Lo que no tiene valor patrimonial deja lugar al espacio público."}
+      ],
+      "criteriaGroupLabel": "Elegir un criterio de intervención",
       "assets": {
         "diagnosis": {"alt": "Diagrama del relevamiento y estado de conservación del conjunto."},
         "heritageValue": {"alt": "Semaforización del valor patrimonial de las naves existentes."},
@@ -468,7 +487,7 @@
       "acts": {
         "curtain": {"label": "Telón"},
         "memory": {"label": "Acto I · La memoria", "numeral": "I", "title": "La memoria", "intro": "Antes de ser ruina fue bodega. Antes de ser teatro fue vino, ferrocarril y barrio. Todo empieza en una esquina de Godoy Cruz."},
-        "silence": {"label": "Acto II · El silencio"},
+        "silence": {"label": "Acto II · El silencio", "numeral": "II", "title": "El silencio", "intro": "Un edificio abandonado no muere de golpe. Lo erosionan la humedad, el tiempo, los usos que no le corresponden. Escucharlo es el primer paso del proyecto."},
         "transformation": {"label": "Acto III · La transformación"},
         "performance": {"label": "Acto IV · La función"},
         "epilogue": {"label": "Epílogo"}

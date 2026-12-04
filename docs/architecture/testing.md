@@ -66,7 +66,12 @@ Theatrical acts (2026-12-03) tests cover:
 - the visible physical-model reservations;
 - the history/process/arc stage split;
 - the pure story helpers: act resolution, coverage issues, scene and journey
-  progress, and the viewport/motion gate (`src/components/story/story-data.test.ts`).
+  progress, and the viewport/motion gate (`src/components/story/story-data.test.ts`);
+- since Phase 4: reveal progress and interlude edge tones, the interlude markup
+  (one announcement, decorative word steps), the pathology/criteria parsing and
+  locale ID correspondence, the criteria scene media references, and the
+  server-rendered `process` order, selector and static list
+  (`process-section.test.tsx`).
 
 Narrative beat data keeps its ownership and copy regressions. Browser behavior
 (the tone and label per act, the index, the skip link, no JavaScript, mobile)

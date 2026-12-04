@@ -3,7 +3,8 @@
 > Status: **in progress**: Phase 1 implemented (structure, tones, chrome,
 > interludes, fonts, single controller); Phase 2 story media collection
 > prepared (2026-12-04); Phase 3 curtain and Act I implemented (2026-12-04);
-> Acts II–IV, epilogue, defense mode and English pending · 2026-12-03 · decision:
+> Phase 4 interludes and Act II implemented (2026-12-04); Acts III–IV,
+> epilogue, defense mode and English pending · 2026-12-03 · decision:
 > [theatrical acts ADR](../decisions/2026-12-03-theatrical-acts-narrative.md) (accepted) ·
 > plan: [implementation plan](../plans/landing-page-theatrical-acts.md) ·
 > scenes: [storyboard and copy ledger](../plans/landing-page-theatrical-acts-storyboard.md)
@@ -50,6 +51,22 @@ delivered. Section compositions not yet rebuilt are still described by
   `sceneMedia` references in the manifest, act card keys, stepped scenes in the
   controller, `StoryImage` `caption={null}` and `describedBy`.
 - Not measured yet: the transferred curtain path against 1.5 MiB (Phase 11).
+
+### Delivered in Phase 4 (2026-12-04)
+
+- **Interludes:** words light up as the sentence rises through the window
+  (a `reveal` scene, no pinning); the sentence is announced once. Both
+  interludes fade from the act they leave into the act they open.
+- **Act II card**: numeral, "El silencio" and its introduction.
+- **The current state** (`process`): the candidate aerial photograph loses its
+  colour across 1.7 viewports while the survey caption rises; the covered area
+  is marked "A confirmar".
+- **Diagnosis**: the approved sheet beside the four pathology families.
+- **Decide**: conserve / intervene / demolish as native toggle buttons, each
+  with its diagram (`process-intervention`, `process-heritage-value`,
+  `site-aerial` by reference); all three listed without JavaScript.
+- Infrastructure: `js` Tailwind variant, `reveal` scenes and `data-reached`
+  steps in the controller, tone background tokens, process `sceneMedia`.
 
 ## Purpose
 

@@ -26,3 +26,8 @@ working copy tracked by `story-working-copy` in the
 [storyboard ledger](../plans/landing-page-theatrical-acts-storyboard.md).
 English chrome and act labels are working drafts; English editorial copy stays
 "Pending English translation" until Phase 10. `landing.spatial` was removed.
+Phase 4 (2026-12-04) adds the Act II card and the `process` current-state,
+pathology and criteria copy in Spanish working copy, with the same IDs and
+pending English values; the existing `process.steps` labels now title the
+diagnosis, the valuation and the criteria (English reserves three pending
+labels instead of an empty list).

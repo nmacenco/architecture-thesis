@@ -271,6 +271,28 @@ completed image.
   verification?}`; `verification: "pending"` marks 1889, the demolition and
   1996. 1885 and 2009 keep the `site` facts' pending verification.
 
+## Phase 4 notes (2026-12-04)
+
+- X1/X2: no pinned height. The words light up in ordinary flow between 90 %
+  and 40 % of the window (`reveal` scene); the "120" scroll length was not
+  needed. Both interludes fade between the neighbouring act tones.
+- II0: implemented from `acts.silence.{numeral,title,intro}` (ledger copy).
+- II1: 170 vh rather than 100 (a pinned scene no taller than the window has no
+  scrub span). The photograph desaturates in the scene and keeps its colour in
+  the fallback, as the table says. The caption repeats the `site` covered-area
+  fact, so it carries "A confirmar" (`historical-and-area-claims`).
+- II2: `pathologies[]` became `landing.process.pathologies` as `{id, name,
+  description}` (`physical`, `mechanical`, `biological`, `anthropic`); the
+  approved diagnosis sheet is shown beside them. The heading reuses
+  `process.steps[0]` instead of a new "Diagnóstico · cuatro tipos" line.
+- II3: `criteria[]` became `landing.process.criteria` (`conserve`,
+  `intervene`, `demolish`), paired with `process-intervention`,
+  `process-heritage-value` and `site-aerial` through `sceneMedia`, following
+  the prototype. New keys: `confirmLabel`, `copyStatus`, `criteriaGroupLabel`.
+  `steps[1]` and `steps[2]` label the valuation eyebrow and the criteria
+  heading. The pairing (especially valuation ↔ "Intervenir" and the aerial
+  view ↔ "Demoler") is listed for the authors.
+
 ## Phase 2 notes (2026-12-04)
 
 - Prepared story records: every full-bleed scene image (C2, I3, I4, II1, III1,

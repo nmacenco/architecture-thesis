@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { LandingActTone } from "@/content/landing-page";
-import { canAnimateScenes, getActiveStep, getJourneyProgress, getSceneProgress } from "./story-data";
+import { canAnimateScenes, getActiveStep, getJourneyProgress, getRevealProgress, getSceneProgress } from "./story-data";
 
 export type StoryChromeAct = {
   id: string;
@@ -30,8 +30,10 @@ type StoryChromeProps = {
 /**
  * Persistent act indicator, act index and skip-curtain link. It also owns the
  * single scroll loop of the story: journey progress and the 0–1 progress of
- * every `[data-scene]`. In a stepped scene it marks the current
- * `[data-scene-step]` with `data-current`. Without JavaScript the links and the native disclosure
+ * every `[data-scene]` (pinned scenes by default; `data-scene="reveal"` for an
+ * element read in ordinary flow, such as an interlude sentence). In a stepped
+ * scene it marks the current `[data-scene-step]` with `data-current` and every
+ * step up to it with `data-reached`. Without JavaScript the links and the native disclosure
  * still work; with reduced motion or a small window every scene shows its final
  * state.
  */
@@ -69,15 +71,22 @@ export function StoryChrome({ acts, skipTarget, labels, children }: StoryChromeP
         getJourneyProgress(window.scrollY, document.documentElement.scrollHeight, viewportHeight).toFixed(4),
       );
       document.querySelectorAll<HTMLElement>("[data-scene]").forEach((scene) => {
-        const progress = animate
-          ? getSceneProgress(scene.getBoundingClientRect().top, scene.offsetHeight, viewportHeight)
-          : 1;
+        const top = scene.getBoundingClientRect().top;
+        const progress = !animate
+          ? 1
+          : scene.dataset.scene === "reveal"
+            ? getRevealProgress(top, viewportHeight)
+            : getSceneProgress(top, scene.offsetHeight, viewportHeight);
         scene.style.setProperty("--p", progress.toFixed(4));
         scene.toggleAttribute("data-scene-active", animate);
         const steps = scene.querySelectorAll<HTMLElement>("[data-scene-step]");
         if (steps.length) {
-          const current = String(getActiveStep(progress, steps.length));
-          steps.forEach((step) => step.toggleAttribute("data-current", step.dataset.sceneStep === current));
+          const current = getActiveStep(progress, steps.length);
+          steps.forEach((step) => {
+            const index = Number(step.dataset.sceneStep);
+            step.toggleAttribute("data-current", index === current);
+            step.toggleAttribute("data-reached", index <= current);
+          });
         }
       });
     };
@@ -97,7 +106,10 @@ export function StoryChrome({ acts, skipTarget, labels, children }: StoryChromeP
       document.querySelectorAll<HTMLElement>("[data-scene]").forEach((scene) => {
         scene.style.removeProperty("--p");
         scene.removeAttribute("data-scene-active");
-        scene.querySelectorAll("[data-current]").forEach((step) => step.removeAttribute("data-current"));
+        scene.querySelectorAll("[data-scene-step]").forEach((step) => {
+          step.removeAttribute("data-current");
+          step.removeAttribute("data-reached");
+        });
       });
     };
   }, []);

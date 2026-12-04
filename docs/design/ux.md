@@ -206,3 +206,24 @@ markup is the complete static reading.
   its image loads only when opened.
 - Failed media keeps text, geometry and the unavailable label in every scene.
 
+## Interludes and Act II (2026-12-04, Phase 4)
+
+- **Interludes:** the words light up as the sentence rises from 90 % to 40 % of
+  the window; nothing is pinned and scrolling is never held. Screen readers
+  hear the sentence once. With reduced motion, without JavaScript and below
+  1024×700 every word is lit. Each interlude fades from the act it leaves and
+  into the act it opens, so the act boundaries at both interludes are no
+  longer hard cuts.
+- **Act II card:** the same centered pause as Act I, in the silence tone.
+- **Current state:** 1.7 viewports in the scene: the photograph loses most of
+  its colour while the survey caption rises (the covered area carries "A
+  confirmar"). Static: the photograph in colour with the caption below.
+- **Diagnosis:** the approved sheet beside the four pathology families, a
+  numbered list; a shared working-copy marker describes the list and the
+  criteria.
+- **Criteria:** three large verbs are native toggle buttons (keyboard: Tab, then
+  Enter or Space; touch: tap; 44 px minimum height). The pressed verb is shown
+  by ink, an underline and a filled dot, not by colour alone. One criterion and
+  its diagram show at a time, with and without reduced motion and at every
+  width. Without JavaScript the three criteria and diagrams are listed.
+

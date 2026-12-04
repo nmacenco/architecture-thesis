@@ -84,6 +84,21 @@ export function getPlayActs(acts: readonly StoryAct[]): StoryAct[] {
   return acts.length > 2 ? acts.slice(1, -1) : [];
 }
 
+/**
+ * The tones an interlude fades from and into: the tone of the act it sits in,
+ * and the next act's tone when it follows that act's last enabled section.
+ */
+export function getInterludeTones(
+  acts: readonly Pick<StoryAct, "tone" | "sections">[],
+  actIndex: number,
+  sectionId: LandingSectionId,
+): { from: LandingActTone; to: LandingActTone } | undefined {
+  const act = acts[actIndex];
+  if (!act) return undefined;
+  const isLast = act.sections.at(-1)?.id === sectionId;
+  return { from: act.tone, to: isLast ? (acts[actIndex + 1]?.tone ?? act.tone) : act.tone };
+}
+
 export function getInterludesAfter(
   sectionId: LandingSectionId,
   interludes: readonly LandingInterlude[],
@@ -102,6 +117,16 @@ export function getSceneProgress(top: number, height: number, viewportHeight: nu
   const span = height - viewportHeight;
   if (span <= 0) return top <= 0 ? 1 : 0;
   return clamp(-top / span);
+}
+
+/**
+ * Progress (0–1) of an element read in ordinary flow (no pinning): 0 while its
+ * top is below 90 % of the viewport, 1 once its top reaches 40 %, so a
+ * centred sentence is complete by the time it sits in the middle of the window.
+ */
+export function getRevealProgress(top: number, viewportHeight: number): number {
+  if (viewportHeight <= 0) return 1;
+  return clamp((viewportHeight * 0.9 - top) / (viewportHeight * 0.5));
 }
 
 /** Overall reading progress (0–1) of the document. */
