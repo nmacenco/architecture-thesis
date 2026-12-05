@@ -63,7 +63,7 @@ export async function ProcessSection({ section }: ProcessSectionProps) {
       aria-labelledby="process-title"
     >
       {currentState && hasCurrentState ? (
-        <div className="relative scene:h-[170vh]" data-scene>
+        <div className="relative scene:h-[170vh]" data-scene data-stop="ruin" data-stop-at="end">
           <div className="relative scene:sticky scene:top-0 scene:h-[100svh] scene:overflow-hidden">
             <StoryImage
               sectionId={section.id}
@@ -96,7 +96,7 @@ export async function ProcessSection({ section }: ProcessSectionProps) {
         </div>
       ) : null}
 
-      <div className="px-5 pt-20 pb-24 sm:px-8 md:px-[8vw] md:pt-28 md:pb-32 lg:pt-36 lg:pb-40">
+      <div className="px-5 pt-20 pb-24 sm:px-8 md:px-[8vw] md:pt-28 md:pb-32 lg:pt-36 lg:pb-40" data-stop="process">
         <div className="grid gap-8 md:grid-cols-12 md:gap-x-8">
           <p className="m-0 font-mono text-[0.65rem] tracking-[0.13em] text-[var(--text-secondary)] uppercase md:col-span-12">
             {t(textKeys.eyebrow)}
@@ -153,7 +153,7 @@ export async function ProcessSection({ section }: ProcessSectionProps) {
         </div>
 
         {verdictOptions.length > 0 ? (
-          <div className="mt-24 border-t border-[var(--text-primary)] pt-6 md:mt-36">
+          <div className="mt-24 border-t border-[var(--text-primary)] pt-6 md:mt-36" data-stop="criteria">
             {valuationLabel ? (
               <p className="m-0 font-mono text-[0.65rem] tracking-[0.13em] text-[var(--text-secondary)] uppercase">{valuationLabel}</p>
             ) : null}

@@ -46,6 +46,11 @@ title,spotlightHint}`, `landing.proposal.drawingsLabel` and the new
 pending text otherwise). The Act IV scenes reuse the existing experience and
 proposal narrative beats as scene copy; English keeps `userGroups`, `route` and
 `spaces` empty, so the route drawing and the room names are omitted there.
+Phase 8 (2026-12-05) adds the defense-mode chrome labels
+`landing.story.chrome.{defenseToggle,defenseExit,defenseCounter,defenseFullscreen}`.
+Like the other chrome labels they have English values (parity does not approve
+them for publication). `defenseCounter` holds `{current}` and `{total}`; the
+page passes it raw and the client fills it.
 Phase 7 (2026-12-04) adds the playbill working copy under
 `landing.credits.playbill.*` (`season` interpolates `{year}`, the role labels,
 `stage`, `confirmLabel`, `end` "Fin."), English pending. The playbill reads the

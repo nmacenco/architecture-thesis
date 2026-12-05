@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { LandingActTone } from "@/content/landing-page";
+import { DefenseMode, type DefenseModeLabels } from "./defense-mode";
 import { canAnimateScenes, getActiveStep, getJourneyProgress, getRevealProgress, getSceneProgress } from "./story-data";
 
 export type StoryChromeAct = {
@@ -24,6 +25,7 @@ type StoryChromeProps = {
     progressStart: string;
     progressEnd: string;
   };
+  defenseLabels: DefenseModeLabels;
   children?: ReactNode;
 };
 
@@ -37,7 +39,7 @@ type StoryChromeProps = {
  * still work; with reduced motion or a small window every scene shows its final
  * state.
  */
-export function StoryChrome({ acts, skipTarget, labels, children }: StoryChromeProps) {
+export function StoryChrome({ acts, skipTarget, labels, defenseLabels, children }: StoryChromeProps) {
   const [activeId, setActiveId] = useState<string | undefined>(acts[0]?.id);
   const rootRef = useRef<HTMLDivElement>(null);
   const indexRef = useRef<HTMLDetailsElement>(null);
@@ -159,6 +161,7 @@ export function StoryChrome({ acts, skipTarget, labels, children }: StoryChromeP
             </button>
           </nav>
         </details>
+        <DefenseMode labels={defenseLabels} />
         {children}
       </div>
     </div>

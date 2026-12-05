@@ -56,7 +56,7 @@ export async function ArcSection({ section }: ArcSectionProps) {
   return (
     <section className="relative overflow-x-clip" id={section.navigation.anchor} aria-labelledby="arc-title">
       {/* III1 · Going through the arch. */}
-      <div className="relative scene:h-[250vh]" data-scene>
+      <div className="relative scene:h-[250vh]" data-scene data-stop="arch" data-stop-at="end">
         <div className="relative px-5 pt-20 pb-16 text-center sm:px-8 md:px-[8vw] md:pt-28 md:pb-20 scene:sticky scene:top-0 scene:h-[100svh] scene:overflow-hidden scene:bg-[var(--color-terracotta-dark)] scene:p-0">
           <div className="arch-bricks absolute inset-0 hidden scene:block" aria-hidden="true" />
           <div className="arch-words relative z-[2] scene:absolute scene:inset-x-0 scene:top-[15vh] scene:px-[8vw] scene:text-white">
@@ -110,6 +110,9 @@ export async function ArcSection({ section }: ArcSectionProps) {
                 <li
                   className="arc-reading grid min-w-0 gap-6 md:grid-cols-12 md:items-center md:gap-x-8 scene:flex scene:min-h-[80vh] scene:flex-col scene:justify-center"
                   data-scene-step={index}
+                  data-stop={`reading-${reading.id}`}
+                  data-stop-at="step"
+                  data-stop-step={index}
                   key={reading.id}
                 >
                   <div className="min-w-0 md:col-span-5">

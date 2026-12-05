@@ -1,6 +1,6 @@
 # Theatrical acts narrative — implementation plan
 
-> Status: **in progress** · 2026-12-04 · Phases 0–7 delivered; D1–D9 accepted; Phases 8–11 not authorized
+> Status: **in progress** · 2026-12-05 · Phases 0–8 delivered; D1–D9 accepted; Phases 9–11 not authorized
 
 ## Goal
 
@@ -52,7 +52,8 @@ The work is done when:
 | Phase 5 execution | authorized and delivered (visual acceptance pending) | user, 2026-12-04 (`/execute-plan fase 5`) |
 | Phase 6 execution | authorized and delivered (visual acceptance pending) | user, 2026-12-04 (`/execute-plan fase 6`; `digital-model` visible; "20:30 h" dropped) |
 | Phase 7 execution | authorized and delivered (visual acceptance pending) | user, 2026-12-04 (`/execute-plan fase 7`) |
-| Phases 8–11 | **not authorized** | — |
+| Phase 8 execution | authorized and delivered (projector and remote acceptance pending) | user, 2026-12-05 (`/execute-plan fase 8`) |
+| Phases 9–11 | **not authorized** | — |
 
 ## Context
 
@@ -851,17 +852,93 @@ playbill vocabulary and the repeated facts.
 
 ### Phase 8 — Defense mode
 
-- [ ] Each scene stop comes from the storyboard as a `data-stop` marker. A pure
+- [x] Each scene stop comes from the storyboard as a `data-stop` marker. A pure
       helper resolves the next and previous stop from the current scroll
       position, and is tested in both directions and at the ends.
-- [ ] A toggle in the chrome turns defense mode on. When on: key handlers (D9),
+- [x] A toggle in the chrome turns defense mode on. When on: key handlers (D9),
       a stop counter, optional fullscreen, and focus moves to each stop's
       heading for screen readers. When off: no key is taken over.
-- [ ] Live changes to reduced motion and resizing are handled, and listeners
+- [x] Live changes to reduced motion and resizing are handled, and listeners
       are cleaned up.
 
 Acceptance: a recorded run-through with a presentation remote or emulated
 PageDown events at 1920×1080. Esc restores normal reading.
+
+Delivered (2026-12-05):
+
+- `DefenseMode` (client, in the chrome bar): a toggle with `aria-pressed`
+  ("Modo defensa"), shown from 1024 px with scripting; while it is on, the
+  counter ("Escena n de N") in the journey line's place, a fullscreen toggle
+  (from 1280 px, when `document.fullscreenEnabled`) and the exit hint (from
+  1440 px). Keys: → / PageDown, ← / PageUp, Home, End, Esc; Space, the
+  vertical arrows, the wheel and touch are never taken over, modified keys are
+  ignored and keys in fields or the range input stay there. The last stop
+  reached is authoritative until the reader scrolls by other means (wheel,
+  touch, pointer, any other key); then the next key resolves from the
+  position. Targets are measured on every key press, so resizing and a live
+  reduced-motion change need no extra state; the counter follows the scroll.
+  Turning it off (toggle or Esc) removes the listeners, `data-defense`,
+  `data-stop-current` and the temporary `tabindex`, and leaves fullscreen.
+- Stops: 36 `data-stop` markers named from stable IDs (see the storyboard's
+  stop table). Deviation from the storyboard's 30: the timeline (S05) is split
+  into its seven eras, stepped like the readings, so a presenter can walk the
+  history with a remote (author checklist item). The 3D slot has no stop of
+  its own (S28 covers the backstage). Kinds: `end` (curtain, corner, ruin,
+  arch, lights: the scene's final state), `step` (eras and readings: each
+  step's progress), `reveal` (interludes: the sentence fully lit), `flow`
+  (the rest: the element's top under the bar). Focus goes to the stop's first
+  heading, or the stop itself (eras, ruin, interludes); headings show no ring
+  in defense mode. The rooms share one view, so `data-stop-group` dims the
+  other two.
+- D9 said "declared in the manifest"; as this phase and the storyboard
+  specify, the stops live in the markup of the sections that own the scenes
+  (data model note). Chrome keys `defenseToggle`, `defenseExit`,
+  `defenseCounter`, `defenseFullscreen` in both locales (English values like
+  the other chrome labels; not an editorial approval).
+
+Evidence (2026-12-05, Node 24.11.1, pnpm 11.1.2, production build on :3123,
+Chromium headless shell 1234 driven by a scratch `playwright-core` 1.55.1, not a
+repository dependency; PageDown, ArrowLeft, Home, End, Space and Escape sent
+as emulated key presses):
+
+- `pnpm lint`, `pnpm typecheck`, `pnpm test` (182 tests, 42 files),
+  `pnpm test:coverage` (routing-only scope) and `pnpm build` exit 0;
+  `pnpm media:optimize --collection story --check` (23 records, 9.15 MiB)
+  passes unchanged.
+- 1920×1080, motion allowed: the toggle reports `aria-pressed="true"`; 36
+  PageDown presses visit the 36 stops in order ("Escena 1 de 36" … "36 de
+  36") and a 37th stays on the last. Every stop focuses its heading (H1 for
+  the curtain, the act and section `h2`s, the scene `h3`s, the room `h4`s) or
+  the stop itself; none leaves focus on the body. Scene ends measure `--p`
+  1.0000 (curtain, corner, ruin, arch, lights); the eras measure 0 / 0.167 /
+  … / 1 with the large year following (1885 → … → Actualidad); the readings
+  0 / 0.50 / 1.00 with the current reading marked. The three rooms share one
+  scroll position, the counter advances and the other rooms dim. ArrowLeft
+  ×3 returns (reflection, physical model, Sala Experimental); Home and End
+  reach the curtain and the playbill. After a wheel scroll, the next key
+  resolves from the position. With the range input focused, ArrowLeft moves
+  the range (50 → 49) instead of the story. Space scrolls the page natively.
+  Esc turns the mode off with no leftover attribute, and a later ArrowRight
+  no longer moves the page. No overflow, no console errors.
+- 1440×900 with reduced motion: every stop is the element's top (eras two by
+  two in the static list); 36 stops reached with focus; same exits.
+  1440×900 `/en` and 1024×700 (`es` and `/en`): 36 stops, same checks.
+- Chrome bar, defense mode on, at the longest act label ("Acto III · La
+  transformación"): the language selector ends 32 px from the right edge at
+  1024, 1280, 1439, 1440 and 1920 px in both locales. First attempts showed
+  the toggle at 768 px (counter cut, fullscreen and ES/EN off screen) and the
+  fullscreen button and hint at 1024–1280 px (EN cut off); fixed by the
+  1024 / 1280 / 1440 px breakpoints. The toggle is hidden at 1023×800,
+  768×1024 and 390×844 and without JavaScript (1440×900).
+- One back-step in the harness read 47,062 instead of 46,392 for a room; a
+  150 ms trace showed the smooth scroll settling on 46,392 (the harness had
+  sampled before the scroll ended), not a defect.
+
+Not reviewed: a physical presentation remote (only emulated key events; some
+remotes send other keys), the defense projector, real fullscreen (headless),
+a screen reader (focus targets checked in the DOM only), touch devices with a
+hardware keyboard, and reader acceptance of the smooth travel through long
+scenes (the timeline's 600 vh between eras).
 
 ### Phase 9 — Physical model and 3D (blocked on material)
 
@@ -928,9 +1005,10 @@ its new pending items there.
 
 ## Next step
 
-Visual review of the epilogue in a browser (ideally on the defense projector):
-the daylight render after the night scenes, the quote over it and the
-playbill. Then authorize Phase 8 (defense mode). The authors can review the new
-Phase 7 items in the [review checklist](landing-page-theatrical-acts-review-es.md):
-the playbill vocabulary and stage line, references as "scenography", the
-repeated facts and the epilogue image.
+A rehearsal with the real presentation remote on the defense projector:
+defense mode at 1920×1080, all 36 stops, fullscreen and Esc. Phase 9 stays
+blocked until the physical-model photographs or the 3D model exist; Phase 10
+(English) or Phase 11 (hardening and review) can be authorized next. The
+authors can review the Phase 7 and Phase 8 items in the
+[review checklist](landing-page-theatrical-acts-review-es.md), including the
+seven timeline stops.

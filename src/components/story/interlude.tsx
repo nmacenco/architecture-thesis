@@ -25,6 +25,8 @@ export function Interlude({ id, label, text, tones }: InterludeProps) {
       className="story-interlude"
       data-from={tones?.from}
       data-to={tones?.to}
+      data-stop={`interlude-${id}`}
+      data-stop-at="reveal"
       data-tone="dark"
       id={`interlude-${id}`}
     >

@@ -23,6 +23,7 @@ export function ActCard({ actId, fromTone, numeral, title, intro }: ActCardProps
       className="act-card grid min-h-[70svh] place-content-center justify-items-center gap-5 px-5 pt-28 pb-20 text-center sm:px-8 md:min-h-[85svh] md:px-[8vw]"
       aria-labelledby={titleId}
       data-from={fromTone}
+      data-stop={`card-${actId}`}
     >
       {numeral ? (
         <p

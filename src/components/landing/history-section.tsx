@@ -78,8 +78,14 @@ export async function HistorySection({ section }: HistorySectionProps) {
 
           {eras.length > 0 ? (
             <ol className="history-track m-0 mt-12 grid list-none gap-14 p-0 md:mt-16 md:grid-cols-2 md:gap-x-8 md:gap-y-16 scene:my-auto scene:flex scene:w-max scene:gap-[6vw] scene:px-[6vw] scene:pt-6">
-              {eras.map((era) => (
-                <li className="min-w-0 scene:w-[min(46vw,48rem)]" key={era.id}>
+              {eras.map((era, index) => (
+                <li
+                  className="min-w-0 scene:w-[min(46vw,48rem)]"
+                  data-stop={era.id}
+                  data-stop-at="step"
+                  data-stop-step={index}
+                  key={era.id}
+                >
                   {era.asset ? (
                     <StoryImage
                       sectionId={section.id}
@@ -126,7 +132,7 @@ export async function HistorySection({ section }: HistorySectionProps) {
       ) : null}
 
       {cornerBefore && cornerAfter ? (
-        <div className="relative px-5 pt-20 pb-24 sm:px-8 md:px-[8vw] md:pt-28 scene:h-[250vh] scene:p-0" data-scene>
+        <div className="relative px-5 pt-20 pb-24 sm:px-8 md:px-[8vw] md:pt-28 scene:h-[250vh] scene:p-0" data-scene data-stop="corner" data-stop-at="end">
           <div className="relative scene:sticky scene:top-0 scene:h-[100svh] scene:overflow-hidden">
             <div className="text-center scene:absolute scene:inset-x-0 scene:top-[14vh] scene:z-[3] scene:px-[8vw] scene:text-white scene:[text-shadow:0_2px_30px_rgb(0_0_0/60%)]">
               <p className="m-0 font-mono text-[0.65rem] tracking-[0.13em] uppercase">{t(section.textKeys.cornerEyebrow)}</p>

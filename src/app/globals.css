@@ -114,6 +114,27 @@ h1, h2, h3, blockquote { font-family: var(--font-serif); }
 .story-index ol > li > a[aria-current] { color: var(--color-primary-base); }
 .story-index ul a { display: block; padding: .3rem 0 0 1rem; color: var(--text-secondary); font-family: var(--font-serif); font-size: .95rem; }
 .story-index-close { min-height: 2.75rem; margin-top: 1rem; padding: 0 .9rem; border: 1px solid var(--border-color); color: inherit; background: transparent; cursor: pointer; font-family: var(--font-mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; }
+/* Defense mode (Phase 8): shown from 1024 px with scripting (below that the bar
+   has no room for the counter and the language selector); while it is on the
+   counter takes the journey line's place. */
+.story-defense { display: none; align-items: center; gap: .75rem; }
+@media (scripting: enabled) and (min-width: 1024px) { .story-defense { display: flex; } }
+.story-defense-button { min-height: 2.75rem; padding: 0 .9rem; border: 1px solid var(--border-color); color: inherit; background: transparent; cursor: pointer; font-family: var(--font-mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+.story-defense-button[aria-pressed="true"] { border-color: var(--color-primary-base); color: var(--color-primary-base); }
+.story-defense-button:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.story-defense-counter { margin: 0; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* The fullscreen button (from 1280 px) and the exit hint (from 1440 px) need
+   the room of a wide bar; below that F11 still works and Esc still exits. */
+.story-defense-fullscreen, .story-defense-hint { display: none; }
+.story-defense-hint { margin: 0; color: var(--text-secondary); white-space: nowrap; }
+@media (min-width: 1280px) { .story-defense-fullscreen { display: inline-block; } }
+@media (min-width: 1440px) { .story-defense-hint { display: block; } }
+html[data-defense] .story-chrome-journey { visibility: hidden; }
+/* Focus follows the stops for screen readers; a heading is not a control, so
+   no ring is drawn over the projected scene. */
+html[data-defense] [data-stop-focus]:focus { outline: none; }
+/* Stops that share one view (the three rooms) dim all but the current one. */
+html[data-defense] [data-stop-group]:has(> [data-stop-current]) > [data-stop]:not([data-stop-current]) { opacity: .35; transition: opacity .4s ease; }
 .language-switcher { display: flex; gap: .25rem; }
 .language-switcher button { min-width: 2.75rem; min-height: 2.75rem; cursor: pointer; border: 0; color: var(--text-secondary); background: transparent; font-family: var(--font-mono); font-size: .68rem; letter-spacing: .08em; }
 .language-switcher .is-active { color: var(--text-primary); text-decoration: underline; text-underline-offset: .3rem; }

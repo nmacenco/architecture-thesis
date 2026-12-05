@@ -28,6 +28,7 @@ export async function PhysicalModelSection({ section }: PhysicalModelSectionProp
       data-tone="night"
       id={section.navigation.anchor}
       aria-labelledby="physical-model-title"
+      data-stop="physical-model"
     >
       <div className="grid gap-6 border-t border-[var(--border-color)] pt-6 md:grid-cols-12 md:gap-x-8">
         <p className="m-0 font-mono text-[0.65rem] tracking-[0.13em] text-[var(--text-secondary)] uppercase md:col-span-12">

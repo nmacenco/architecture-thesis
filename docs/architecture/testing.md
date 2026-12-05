@@ -97,6 +97,13 @@ Theatrical acts (2026-12-03) tests cover:
   values, one marker per pending fact and for the references, notices → "Fin."
   → back-to-top, omissions in English), and the playbill keys and decisions in
   the manifest test.
+- since Phase 8: the defense helpers (`defense-data.test.ts`: targets for flow,
+  scene-end, stepped and reveal stops, the static fallback and clamping;
+  navigation in both directions, at both ends, across stops that share one
+  position and after manual scrolling; the key map, modifiers and fields) and
+  the stop markers of the whole story in order (`defense-stops.test.tsx`,
+  streamed render of act cards, sections and interludes). The browser
+  run-through is recorded in the plan; it is not automated.
 
 Narrative beat data keeps its ownership and copy regressions. Browser behavior
 (the tone and label per act, the index, the skip link, no JavaScript, mobile)

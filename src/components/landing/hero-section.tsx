@@ -40,6 +40,8 @@ export async function HeroSection({
       id={section.navigation.anchor}
       aria-labelledby="hero-title"
       data-scene
+      data-stop="curtain"
+      data-stop-at="end"
     >
       <div className="relative isolate flex min-h-[100svh] flex-col overflow-hidden scene:sticky scene:top-0 scene:h-[100svh] scene:min-h-0">
         {backdrop ? (

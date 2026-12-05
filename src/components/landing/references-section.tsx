@@ -44,6 +44,7 @@ export async function ReferencesSection({
       className="overflow-x-clip px-5 pt-16 pb-20 sm:px-8 md:px-[4vw] md:pt-20 md:pb-28"
       id={section.navigation.anchor}
       aria-labelledby="references-title"
+      data-stop="references"
     >
       <div className="grid gap-6 md:grid-cols-12 md:gap-x-8 md:px-[4vw]">
         <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 md:col-span-12">

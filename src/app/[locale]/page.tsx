@@ -67,6 +67,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           progressStart: t("landing.story.chrome.progressStart"),
           progressEnd: t("landing.story.chrome.progressEnd"),
         }}
+        defenseLabels={{
+          toggle: t("landing.story.chrome.defenseToggle"),
+          exit: t("landing.story.chrome.defenseExit"),
+          counter: t.raw("landing.story.chrome.defenseCounter") as string,
+          fullscreen: t("landing.story.chrome.defenseFullscreen"),
+        }}
       >
         <LanguageSwitcher />
       </StoryChrome>

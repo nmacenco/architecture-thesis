@@ -93,6 +93,13 @@ and verification) and `site.facts`; the copy and its verification markers stay
 with their owners. `credits` joins `story-working-copy` and
 `historical-and-area-claims`. No asset status, owner or credit changed.
 
+Phase 8 (2026-12-05) adds no manifest field. D9 spoke of stops "declared in the
+manifest"; the plan's Phase 8 and the storyboard place them in the markup
+instead, as `data-stop` attributes on the scenes the sections already own
+(names derived from stable IDs: `card-<act>`, `interlude-<id>`, `era-<n>`,
+`reading-<id>`, `room-<id>` or the section ID), so a disabled section or a
+missing scene drops its stop with it. `defense-stops.test.tsx` pins the order.
+
 ### Story media candidates (2026-12-04)
 
 Thirteen asset records were added with status `candidate`, `required: false`

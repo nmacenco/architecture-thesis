@@ -154,6 +154,7 @@ export async function SiteSection({
       className="overflow-hidden border-t border-[var(--border-color)] bg-[var(--bg-surface)] px-5 pt-20 pb-16 sm:px-8 md:px-[8vw] md:pt-28 md:pb-20 lg:pt-40 lg:pb-24"
       id={section.navigation.anchor}
       aria-labelledby="site-title"
+      data-stop="site"
     >
       <div className="grid gap-10 md:grid-cols-12 md:gap-x-8 lg:gap-x-[6vw]">
         <div className="min-w-0 md:col-span-5">

@@ -395,7 +395,11 @@
         "skipCurtain": "Skip the curtain",
         "progressLabel": "Journey from 1885 to 2026",
         "progressStart": "1885",
-        "progressEnd": "2026"
+        "progressEnd": "2026",
+        "defenseToggle": "Defense mode",
+        "defenseExit": "Exit defense mode (Esc)",
+        "defenseCounter": "Scene {current} of {total}",
+        "defenseFullscreen": "Full screen"
       },
       "acts": {
         "curtain": {"label": "Curtain"},

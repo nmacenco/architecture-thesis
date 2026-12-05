@@ -103,6 +103,20 @@
   with reduced motion and without JavaScript. A failed render keeps its frame
   and the shared unavailable placeholder.
 - Navigation, links, and controls must work with a keyboard and have translated accessible labels.
+- Defense mode (Phase 8) is opt-in, from 1024 px with JavaScript. With it on,
+  → / PageDown and ← / PageUp (most presentation remotes) move between the 36
+  scene stops, Home / End go to the first and last, and Esc exits (in
+  fullscreen, the first Esc leaves fullscreen). Space, the vertical arrows,
+  the wheel and touch scrolling are never taken over; keys typed into a field
+  or the programme range stay there, and modified keys are ignored. A stop on a
+  running scroll-linked scene shows its final state (the curtain open, the
+  corner revealed, the arch passed, the lights on); stepped scenes (the seven
+  eras, the three arch readings) stop at each step; with reduced motion or a
+  short window every stop is the element's top. The move is smooth unless
+  reduced motion asks otherwise. Focus follows the stop's heading, without a
+  ring (a heading is not a control); the counter reads "Escena n de N". After
+  a manual scroll the next key resolves from the position. The three rooms
+  share one view: the current room stays lit and the other two dim.
 - On small screens, the composition becomes a single column. Wayfinding is the act index in the story chrome, which works at every width and without JavaScript; the journey line is hidden below 760 px.
 - Scroll scenes may reveal, draw, or persist an element only when that motion explains the thesis narrative. The spatial passage uses native CSS sticky without a synthetic pin or spacer.
 - `prefers-reduced-motion` removes smooth scrolling, pinning, scrub animation, and continuous transforms while retaining the complete visual reading. Since 2026-12-03 there is no smooth-scroll library: scenes receive their final state (`--p: 1`) with reduced motion or below 1024×700, and live preference changes update immediately.

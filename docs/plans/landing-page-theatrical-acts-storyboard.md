@@ -244,6 +244,29 @@ scene targets the scene's final state: the curtain open, the corner fully
 revealed, the arch passed, the lights on. One keypress therefore shows a
 completed image.
 
+Implemented in Phase 8 (2026-12-05) as `data-stop` markers, 36 in all: the
+timeline (S05) is split into its seven eras, stepped like the readings, so a
+presenter can walk the history with a remote. Stop names, in order:
+
+| Storyboard | `data-stop` | Reached as |
+|---|---|---|
+| S01 | `curtain` | scene end |
+| S02–S04 | `card-memory`, `concept`, `site` | flow |
+| S05 | `era-1` … `era-7` | timeline steps |
+| S06 | `corner` | scene end |
+| S07 | `interlude-memory` | sentence fully lit |
+| S08–S11 | `card-silence`, `ruin` (scene end), `process` (heading and diagnosis), `criteria` | flow except `ruin` |
+| S12 | `interlude-silence` | sentence fully lit |
+| S13 | `arch` | scene end |
+| S14–S16 | `reading-structure`, `reading-protection`, `reading-memory` | reading steps |
+| S17–S19 | `references`, `programme`, `materiality` | flow |
+| S20–S22 | `card-performance`, `experience`, `proposal` (heading, public space, silos) | flow |
+| S23 | `lights` | scene end |
+| S24 | `hall` | flow |
+| S25–S27 | `room-italian`, `room-circular`, `room-experimental` | one view; the other rooms dim |
+| S28 | `physical-model` (the 3D slot follows without its own stop) | flow |
+| S29–S30 | `reflection`, `credits` | flow |
+
 ## Resolved for Phase 1 (2026-12-03)
 
 - D1–D9 accepted.

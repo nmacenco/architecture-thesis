@@ -347,6 +347,22 @@ Decisiones de composición tomadas en la fase 7 (se pueden cambiar):
 - [ ] El grado («Trabajo final de grado — Arquitectura») aparece debajo del
       título del programa.
 
+Decisiones tomadas en la fase 8 (modo defensa, se pueden cambiar):
+
+- [ ] **Botón «Modo defensa»** en la barra superior, solo en pantallas de
+      1024 px o más (en el celular no aparece). Con el modo activo: → o
+      «Av Pág» avanza, ← o «Re Pág» retrocede, Inicio/Fin van a la primera y
+      a la última escena, Esc sale. La barra muestra «Escena n de 36»; desde
+      1280 px hay un botón «Pantalla completa» y desde 1440 px el texto
+      «Salir del modo defensa (Esc)».
+- [ ] **36 escenas en lugar de 30**: la línea de tiempo se recorre época por
+      época (siete paradas: 1885, 1889, principios del siglo XX, demolición,
+      1996, 2009 y actualidad). ¿Conviene así o una sola parada?
+- [ ] **Las tres salas** de la cartelera son tres paradas en la misma vista:
+      la sala actual queda iluminada y las otras dos se atenúan.
+- [ ] **Probar con el control remoto real** que se va a usar en la defensa
+      (algunos envían otras teclas).
+
 Para hacer juntas, con el sitio abierto (idealmente también en el proyector de
 la defensa):
 

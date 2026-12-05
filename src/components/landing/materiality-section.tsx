@@ -41,6 +41,7 @@ export async function MaterialitySection({ section }: MaterialitySectionProps) {
       className="overflow-x-clip px-5 pt-16 pb-16 sm:px-8 md:px-[8vw] md:pt-24 md:pb-24"
       id={section.navigation.anchor}
       aria-labelledby="materiality-title"
+      data-stop="materiality"
     >
       <div className="max-w-[52rem] border-t border-[var(--border-color)] pt-6">
         <p className="m-0 mb-4 font-mono text-[0.65rem] tracking-[0.13em] text-[var(--text-secondary)] uppercase">

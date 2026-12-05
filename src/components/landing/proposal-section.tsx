@@ -46,7 +46,7 @@ export async function ProposalSection({ section, hasUnresolvedDecisions = false 
   return (
     <section className="relative overflow-x-clip" id={section.navigation.anchor} aria-labelledby="proposal-title">
       {/* Dusk: the heading, the public space and the silos. */}
-      <div className="px-5 pt-16 pb-24 sm:px-8 md:px-[8vw] md:pt-24 md:pb-32">
+      <div className="px-5 pt-16 pb-24 sm:px-8 md:px-[8vw] md:pt-24 md:pb-32" data-stop="proposal">
         <div className="grid gap-8 border-t border-[var(--border-color)] pt-6 md:grid-cols-12 md:gap-x-8">
           <p className={`${monoLabel} text-[var(--text-secondary)] md:col-span-12`}>{t(textKeys.eyebrow)}</p>
           <h2
@@ -122,7 +122,7 @@ export async function ProposalSection({ section, hasUnresolvedDecisions = false 
 
         {/* IV3 · Lights on: the night render goes from dark to lit; the static reading shows it lit with both lines. */}
         {night ? (
-          <div className="relative scene:h-[220vh]" data-scene>
+          <div className="relative scene:h-[220vh]" data-scene data-stop="lights" data-stop-at="end">
             <div className="relative scene:sticky scene:top-0 scene:h-[100svh] scene:overflow-hidden">
               <StoryImage
                 sectionId={section.id}
@@ -164,7 +164,7 @@ export async function ProposalSection({ section, hasUnresolvedDecisions = false 
 
         {/* IV4 · The hall: one wide interior, its reading set off to the right. */}
         {hall ? (
-          <div className="pb-24 md:pb-32">
+          <div className="pb-24 md:pb-32" data-stop="hall">
             <StoryImage
               sectionId={section.id}
               assetId={hall.id}
@@ -195,9 +195,9 @@ export async function ProposalSection({ section, hasUnresolvedDecisions = false 
               {t(textKeys.spotlightHint)}
             </p>
           </div>
-          <ol className="m-0 mt-12 grid list-none gap-16 p-0 md:grid-cols-3 md:gap-x-8 md:gap-y-0">
+          <ol className="m-0 mt-12 grid list-none gap-16 p-0 md:grid-cols-3 md:gap-x-8 md:gap-y-0" data-stop-group>
             {rooms.map((room, index) => (
-              <li className="min-w-0" data-room={room.id} key={room.id}>
+              <li className="min-w-0" data-room={room.id} data-stop={`room-${room.id}`} key={room.id}>
                 <p aria-hidden="true" className="m-0 font-mono text-[0.65rem] tracking-[0.12em] text-[var(--color-primary-base)]">
                   {String(index + 1).padStart(2, "0")}
                 </p>

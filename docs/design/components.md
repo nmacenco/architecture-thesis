@@ -16,6 +16,20 @@
   declared `data-scene="reveal"` takes its progress from its position in
   ordinary flow (`getRevealProgress`: 0 at 90 % of the window, 1 at 40 %)
   instead of a pinned span.
+- **Defense mode** (`src/components/story/defense-mode.tsx`, client, Phase 8):
+  rendered inside the story chrome bar. A toggle (`aria-pressed`, "Modo
+  defensa") shown from 1024 px with scripting; while it is on, a counter
+  ("Escena n de N", in the journey line's place), a fullscreen toggle (from
+  1280 px, when the document allows it) and the exit hint (from 1440 px). It
+  reads the stops marked in the page, `data-stop="<name>"` with optional
+  `data-stop-at="end|step|reveal"` and `data-stop-step`, and moves between
+  them with the keys of D9. Pure helpers live in `defense-data.ts`
+  (`getStopTarget`, `getAdjacentStop`, `getStopAt`, `getDefenseKeyAction`,
+  `formatStopCounter`). Focus moves to each stop's first heading (or the stop
+  itself, with a temporary `tabindex="-1"`); the current stop gets
+  `data-stop-current`, and a `data-stop-group` (the three rooms) dims its
+  other stops. Turning it off removes every listener and attribute and leaves
+  fullscreen.
 - **Scene variant** (`globals.css`): `@custom-variant scene` matches the
   controller's gate as a media query (`scripting: enabled`, no reduced motion,
   ≥ 1024×700). Scene layout (tall sections, sticky stages, drapes) uses

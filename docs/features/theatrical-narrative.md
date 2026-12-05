@@ -5,7 +5,8 @@
 > prepared (2026-12-04); Phase 3 curtain and Act I implemented (2026-12-04);
 > Phase 4 interludes and Act II implemented (2026-12-04); Phase 5 Act III
 > implemented (2026-12-04); Phase 6 Act IV implemented (2026-12-04); Phase 7
-> epilogue and playbill implemented (2026-12-04); defense mode and English pending · 2026-12-03 · decision:
+> epilogue and playbill implemented (2026-12-04); Phase 8 defense mode
+> implemented (2026-12-05); English pending · 2026-12-03 · decision:
 > [theatrical acts ADR](../decisions/2026-12-03-theatrical-acts-narrative.md) (accepted) ·
 > plan: [implementation plan](../plans/landing-page-theatrical-acts.md) ·
 > scenes: [storyboard and copy ledger](../plans/landing-page-theatrical-acts-storyboard.md)
@@ -122,6 +123,15 @@ delivered. Section compositions not yet rebuilt are still described by
   Reference names and facts are read from `references` and `site`. The old
   light-token override for `#credits` is removed.
 
+### Delivered in Phase 8 (2026-12-05)
+
+- **Defense mode**: a "Modo defensa" toggle in the chrome (from 1024 px,
+  with JavaScript), the counter, an optional fullscreen toggle (from
+  1280 px) and the exit hint (from 1440 px). 36 stops are marked in the page
+  (`data-stop`): the storyboard's 30, with the timeline split into its seven
+  eras (S05 → 7 sub-stops) like the readings and the rooms. Behaviour and
+  keys: see the Behavior section and [UX](../design/ux.md).
+
 ## Purpose
 
 The landing tells the thesis — the reuse of the Ex Bodega Tomba as the Centro
@@ -166,14 +176,18 @@ in `night` from there (a local tone wrapper inside `proposal`, and the
   on).
 - **Interludes.** A single sentence between acts. Its words light up with
   scroll, but the whole sentence is always in the DOM and announced once.
-- **Defense mode.** Off by default and turned on by a visible toggle. While it
-  is on:
+- **Defense mode.** Off by default and turned on by a visible toggle (from
+  1024 px, with JavaScript). While it is on:
   - ←/→ and PageUp/PageDown (presentation remotes) and Home/End move between
-    declared scene stops;
+    the scene stops marked in the page (`data-stop`, 36 in Spanish);
+  - a stop on a running scroll-linked scene shows its final state, a stepped
+    scene stops at each step, and every stop is the element's top in the
+    static reading;
   - focus moves to each stop's heading;
-  - a stop counter is shown and fullscreen is optional;
+  - a stop counter is shown and fullscreen is optional (from 1280 px);
   - Esc exits.
-  Space and ordinary scrolling are never taken over.
+  Space, the vertical arrows and ordinary scrolling are never taken over;
+  keys in a field or the programme range stay there.
 - **Media.**
   - Photographs and renders come from the prepared `story` collection
     (AVIF/WebP at three widths, with a blur placeholder).

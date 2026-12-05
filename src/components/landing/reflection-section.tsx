@@ -25,6 +25,7 @@ export async function ReflectionSection({ section }: ReflectionSectionProps) {
       className="overflow-x-clip pt-20 pb-16 md:pt-28 md:pb-24"
       id={section.navigation.anchor}
       aria-labelledby="reflection-title"
+      data-stop="reflection"
     >
       <div className="mx-auto max-w-[46rem] px-5 text-center sm:px-8">
         <p className="m-0 font-mono text-[0.65rem] tracking-[0.13em] text-[var(--text-secondary)] uppercase">

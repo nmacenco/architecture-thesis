@@ -56,7 +56,7 @@ describe("proposal (Act IV) reading", () => {
   it("lights the night scene with both lines in source order and marks the candidate render", async () => {
     locale = "es";
     const html = await render();
-    expect(html).toMatch(/<div class="relative scene:h-\[220vh\]" data-scene="true">/);
+    expect(html).toMatch(/<div class="relative scene:h-\[220vh\]" data-scene="true" data-stop="lights" data-stop-at="end">/);
     expect(html.indexOf(es.landing.proposal.lights.before)).toBeLessThan(html.indexOf(es.landing.proposal.lights.after));
     expect(html).toContain(">Nave Teatro</h3>");
     expect(html).not.toContain("20:30");

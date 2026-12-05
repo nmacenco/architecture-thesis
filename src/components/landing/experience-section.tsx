@@ -32,6 +32,7 @@ export async function ExperienceSection({ section, hasUnresolvedDecisions = fals
       className="relative overflow-x-clip px-5 pt-16 pb-24 sm:px-8 md:px-[8vw] md:pt-24 md:pb-32"
       id={section.navigation.anchor}
       aria-labelledby="experience-title"
+      data-stop="experience"
     >
       <div className="grid gap-8 md:grid-cols-12 md:gap-x-8">
         <p className={`${monoLabel} md:col-span-12`}>{t(textKeys.eyebrow)}</p>

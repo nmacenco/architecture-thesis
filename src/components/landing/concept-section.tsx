@@ -51,6 +51,7 @@ export async function ConceptSection({ section }: ConceptSectionProps) {
       className="relative isolate overflow-hidden px-5 pt-16 pb-16 sm:px-8 md:px-[8vw] md:pt-24 md:pb-24 lg:pt-28 lg:pb-28"
       id={section.navigation.anchor}
       aria-labelledby="concept-title"
+      data-stop="concept"
     >
       <div
         className="absolute top-0 left-0 h-px w-full bg-[var(--border-color)]"

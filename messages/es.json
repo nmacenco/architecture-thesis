@@ -519,7 +519,11 @@
         "skipCurtain": "Saltar el telón",
         "progressLabel": "Recorrido de 1885 a 2026",
         "progressStart": "1885",
-        "progressEnd": "2026"
+        "progressEnd": "2026",
+        "defenseToggle": "Modo defensa",
+        "defenseExit": "Salir del modo defensa (Esc)",
+        "defenseCounter": "Escena {current} de {total}",
+        "defenseFullscreen": "Pantalla completa"
       },
       "acts": {
         "curtain": {"label": "Telón"},

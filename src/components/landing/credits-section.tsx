@@ -73,6 +73,7 @@ export async function CreditsSection({
       className="px-5 pt-10 pb-12 sm:px-8 md:px-[8vw] md:pt-16 md:pb-16"
       id={section.navigation.anchor}
       aria-labelledby="credits-title"
+      data-stop="credits"
     >
       <p className={`${monoLabel} m-0 text-center text-[var(--text-secondary)]`}>{t(textKeys.eyebrow)}</p>
 
