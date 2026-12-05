@@ -65,8 +65,15 @@ six act tones declared on `[data-tone]`: `dark`, `memory` (sepia paper),
 `--bg-main`, `--bg-surface`, `--border-color`, `--text-primary`,
 `--text-secondary` and `--color-primary-base/hover`. Sections that already use
 these tokens adapt without per-section changes. Accent colors are adjusted per
-tone so small accent text keeps AA contrast on the background. Until their
-rebuilds, the hero and credits keep the light token set (see UX).
+tone so small accent text keeps AA contrast on the background. The hero was
+rebuilt in the `dark` tone (Phase 3); the credits light-token override was
+removed when the playbill was built (Phase 7).
+
+**Paper (2026-12-04, Phase 7).** `.paper-sheet` is a local token set, not an act
+tone: the playbill sheet laid on the night tone (`--bg-main: #F4ECDF`, text
+`#2C130B` / `#6E4334`, accent `#A94F39`, rule `#CDB9A3`). It re-declares the same
+semantic tokens, so the sheet's children use `var(--*)` as everywhere else, and
+it leaves the chrome reading "Epílogo".
 
 ## Curtain and Act I (2026-12-04)
 

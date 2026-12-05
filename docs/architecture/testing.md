@@ -90,6 +90,13 @@ Theatrical acts (2026-12-03) tests cover:
   reservations) and `digital-model` (disabled control described by its status,
   pending poster); plus the Act IV keys and the `digital-model` manifest
   contract.
+- since Phase 7: the playbill helpers (`credits-section-data.test.ts`:
+  reference names and verification, malformed and empty catalogs, borrowed
+  keys), the server-rendered `reflection` (borrowed render, order, the in-flow
+  quote without a render, reserved English) and `credits` (role order and
+  values, one marker per pending fact and for the references, notices → "Fin."
+  → back-to-top, omissions in English), and the playbill keys and decisions in
+  the manifest test.
 
 Narrative beat data keeps its ownership and copy regressions. Browser behavior
 (the tone and label per act, the index, the skip link, no JavaScript, mobile)

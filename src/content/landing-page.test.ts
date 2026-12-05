@@ -219,6 +219,7 @@ describe("landing-page content manifest", () => {
       ["arc", "throughArch"],
       ["programme", "compareBefore"],
       ["programme", "compareAfter"],
+      ["reflection", "epilogue"],
     ]);
     for (const [sectionId, slot] of references) {
       const resolved = resolveSceneMedia(getLandingSection(sectionId), slot);
@@ -247,6 +248,21 @@ describe("landing-page content manifest", () => {
     expect(ids(spanish)).toEqual(["era-1", "era-2", "era-3", "era-4", "era-5", "era-6", "era-7"]);
     expect(ids(english)).toEqual(ids(spanish));
     for (const id of ids(spanish)) expect(assetIds).toContain(`history-${id}`);
+  });
+
+  it("keeps the playbill keys in both locales, with English reserved", () => {
+    const keys = ["playbillSeason", "castLabel", "directionLabel", "productionLabel", "scenographyLabel", "stageLabel", "stage", "scriptLabel", "confirmLabel", "end"];
+    for (const key of keys) {
+      const path = getLandingSection("credits").textKeys[key];
+      expect(path, key).toBe(`landing.credits.playbill.${key === "playbillSeason" ? "season" : key}`);
+      expect(String(getValue(spanish, path) ?? "").trim(), path).not.toBe("");
+      expect(getValue(english, path), path).toBe("Pending English translation");
+    }
+    expect(getValue(spanish, "landing.credits.playbill.season")).toContain("{year}");
+    const decisions = (id: string) => manifest.unresolvedDecisions.find((decision) => decision.id === id)?.sections;
+    expect(decisions("story-working-copy")).toContain("credits");
+    expect(decisions("theatrical-vocabulary")).toContain("credits");
+    expect(decisions("historical-and-area-claims")).toContain("credits");
   });
 
   it("keeps the Act IV scene keys in both locales, with English reserved", () => {

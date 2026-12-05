@@ -78,12 +78,12 @@
   --color-primary-base: #E8957A; --color-primary-hover: #F0A27A;
 }
 .story-act, .story-interlude { background: var(--bg-main); color: var(--text-primary); }
-/* The current credits composition inverts the light tokens for its own dark
-   register; it keeps the light set until Phase 7 rebuilds it as the playbill. */
-.story-act #credits {
-  --bg-main: #FAF7F5; --bg-surface: #FFFFFF; --border-color: #E5DCD6;
+/* Paper: the playbill sheet laid on the night tone (epilogue). A local token
+   set, not an act tone, so the chrome keeps reading "Epílogo". */
+.paper-sheet {
+  --bg-main: #F4ECDF; --bg-surface: #FBF6EE; --border-color: #CDB9A3;
   --text-primary: #2C130B; --text-secondary: #6E4334;
-  --color-primary-base: #CF6D55; --color-primary-hover: #A94F39;
+  --color-primary-base: #A94F39; --color-primary-hover: #8A3F2D;
 }
 
 * { box-sizing: border-box; }

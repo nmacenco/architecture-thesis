@@ -211,6 +211,20 @@ Visibles desde la fase 6 (Acto IV):
       con una imagen fija mientras tanto.» · botón «Cargar modelo 3D»
       (desactivado) · «El modelo 3D todavía no está disponible.»
 
+Visibles desde la fase 7 (epílogo y programa de mano):
+
+- [ ] **Programa de mano**: «Programa de mano · temporada 2026» · «Elenco» ·
+      «Dirección» · «Producción» · «Escenografía» · «Escenario» · «Libreto» ·
+      «A confirmar» · «Fin.».
+- [ ] **Escenario: «Ex Bodega Tomba (1885)»**. El año de fundación todavía
+      figura como dato a verificar.
+- [ ] **Escenografía = los referentes**: Ex-Molino Marconetti · Centro de Artes
+      Águeda · Teatro Municipal General San Martín, con «A confirmar» mientras
+      sus datos y créditos sigan pendientes. ¿Es correcto llamar
+      «escenografía» a los referentes?
+- [ ] La reflexión final no cambió de texto: título, cuerpo y cita son los
+      mismos de antes.
+
 ## 7. Vocabulario teatral
 
 (`theatrical-vocabulary`)
@@ -256,7 +270,8 @@ Decisiones de composición tomadas en la fase 3 (se pueden cambiar):
       esquina». Para no repetirla una tercera vez, la sección «Sitio» ahora
       muestra solo el estado actual (vista aérea y fotografía actual).
 - [ ] **El render general exterior** (portada anterior) ya no se ve en la
-      portada; volverá en el epílogo, detrás de la reflexión final (fase 7).
+      portada; desde la fase 7 está en el epílogo, detrás de la reflexión
+      final.
 - [ ] **Lámina completa de historia** (HISTORIA 7): queda disponible en un
       desplegable «Investigación histórica» entre la línea de tiempo y la
       esquina. ¿Alcanza así o debería verse siempre?
@@ -314,6 +329,23 @@ Decisiones de composición tomadas en la fase 6 (se pueden cambiar):
       con movimiento reducido las salas se ven siempre iluminadas. ¿Gusta?
 - [ ] **Maqueta y modelo 3D** quedan como espacios reservados visibles al final
       del Acto IV (el modelo 3D se decidió mostrar el 4/12/2026).
+
+Decisiones de composición tomadas en la fase 7 (se pueden cambiar):
+
+- [ ] **El epílogo responde al telón**: el telón mostraba el título sobre la
+      foto de 1885; el epílogo muestra la cita final sobre el render general
+      de 2026. Es un render de día (atardecer) después de las escenas de
+      noche: ¿se lee como «el día siguiente» o como un salto?
+- [ ] **El render final de la reflexión** (el que se veía antes en esta
+      sección) es el mismo original que la escena nocturna del Acto IV, por eso
+      no se repite aquí.
+- [ ] **El programa de mano** es una hoja de papel clara sobre la noche, con
+      los roles unidos por líneas punteadas, las cifras del sitio con
+      «A confirmar», los avisos legales y el contacto pendiente, y el cierre
+      «Fin.». Las cifras repiten las de la sección «Sitio»: ¿conviene
+      repetirlas o dejar solo los créditos?
+- [ ] El grado («Trabajo final de grado — Arquitectura») aparece debajo del
+      título del programa.
 
 Para hacer juntas, con el sitio abierto (idealmente también en el proyector de
 la defensa):

@@ -373,7 +373,19 @@
       "copyrightNotice": "© {year}. Rights holders: {authors}; {institution}. All rights reserved.",
       "rightsNotice": "The texts, drawings, diagrams and renders published on this website are protected by copyright. Their reproduction, distribution, modification or commercial use is not authorized without prior written permission from the rights holders, except as permitted by law.",
       "downloadLabel": "Thesis PDF pending",
-      "contactLabel": "Contact pending confirmation"
+      "contactLabel": "Contact pending confirmation",
+      "playbill": {
+        "season": "Pending English translation",
+        "castLabel": "Pending English translation",
+        "directionLabel": "Pending English translation",
+        "productionLabel": "Pending English translation",
+        "scenographyLabel": "Pending English translation",
+        "stageLabel": "Pending English translation",
+        "stage": "Pending English translation",
+        "scriptLabel": "Pending English translation",
+        "confirmLabel": "Pending English translation",
+        "end": "Pending English translation"
+      }
     },
     "story": {
       "chrome": {

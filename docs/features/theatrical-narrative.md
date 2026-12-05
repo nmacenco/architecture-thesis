@@ -4,8 +4,8 @@
 > interludes, fonts, single controller); Phase 2 story media collection
 > prepared (2026-12-04); Phase 3 curtain and Act I implemented (2026-12-04);
 > Phase 4 interludes and Act II implemented (2026-12-04); Phase 5 Act III
-> implemented (2026-12-04); Phase 6 Act IV implemented (2026-12-04); epilogue,
-> defense mode and English pending · 2026-12-03 · decision:
+> implemented (2026-12-04); Phase 6 Act IV implemented (2026-12-04); Phase 7
+> epilogue and playbill implemented (2026-12-04); defense mode and English pending · 2026-12-03 · decision:
 > [theatrical acts ADR](../decisions/2026-12-03-theatrical-acts-narrative.md) (accepted) ·
 > plan: [implementation plan](../plans/landing-page-theatrical-acts.md) ·
 > scenes: [storyboard and copy ledger](../plans/landing-page-theatrical-acts-storyboard.md)
@@ -106,6 +106,21 @@ delivered. Section compositions not yet rebuilt are still described by
 - **Backstage**: the technical drawings, the physical model and the new
   `digital-model` slot as visible reservations; the 3D load control is
   disabled until a model exists.
+
+### Delivered in Phase 7 (2026-12-04)
+
+- **Epilogue** (`reflection`): the closing quote over the general render
+  borrowed from `hero` (D3), the answer to the curtain's title over the 1885
+  corner. The render fades out of the night above and back into it under the
+  quote (overlapping from 768 px, following the image below that). The
+  section's own `reflection-final` is not repeated (the lights-on scene shows
+  the same original). No scene or motion.
+- **Playbill** (`credits`): one paper sheet on the night tone (`paper-sheet`
+  tokens): season, title and degree; the roles (cast, direction, production,
+  scenography, stage, script) as a definition list with dotted leaders; the
+  site facts with "A confirmar"; the notices and the pending contact; "Fin.".
+  Reference names and facts are read from `references` and `site`. The old
+  light-token override for `#credits` is removed.
 
 ## Purpose
 

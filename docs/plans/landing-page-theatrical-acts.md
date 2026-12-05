@@ -1,6 +1,6 @@
 # Theatrical acts narrative — implementation plan
 
-> Status: **in progress** · 2026-12-04 · Phases 0–6 delivered; D1–D9 accepted; Phases 7–11 not authorized
+> Status: **in progress** · 2026-12-04 · Phases 0–7 delivered; D1–D9 accepted; Phases 8–11 not authorized
 
 ## Goal
 
@@ -51,7 +51,8 @@ The work is done when:
 | Phase 4 execution | authorized and delivered (visual acceptance pending) | user, 2026-12-04 (`/execute-plan fase 4`) |
 | Phase 5 execution | authorized and delivered (visual acceptance pending) | user, 2026-12-04 (`/execute-plan fase 5`) |
 | Phase 6 execution | authorized and delivered (visual acceptance pending) | user, 2026-12-04 (`/execute-plan fase 6`; `digital-model` visible; "20:30 h" dropped) |
-| Phases 7–11 | **not authorized** | — |
+| Phase 7 execution | authorized and delivered (visual acceptance pending) | user, 2026-12-04 (`/execute-plan fase 7`) |
+| Phases 8–11 | **not authorized** | — |
 
 ## Context
 
@@ -750,13 +751,103 @@ backstage reservations.
 
 ### Phase 7 — Epilogue and playbill
 
-- [ ] `build-landing-section reflection`: the quote over the general render
+- [x] `build-landing-section reflection`: the quote over the general render
       (D3).
-- [ ] `build-landing-section credits`: the playbill. A semantic `dl` with the
+- [x] `build-landing-section credits`: the playbill. A semantic `dl` with the
       cast, production and scenography labels; the facts with their
       verification markers; the copyright and rights notices; the pending
       tutor/PDF/contact items stay visible. Ends with "Fin." (D4).
-- [ ] `audit-landing-flow` over the complete landing.
+- [x] `audit-landing-flow` over the complete landing.
+
+Delivered (2026-12-04):
+
+- `reflection` (E1): the curtain's gesture returned. A centred eyebrow and
+  upright title, then the general render borrowed from `hero`
+  (`sceneMedia.epilogue` → `hero-primary`, prepared AVIF/WebP, lazy) full
+  bleed (4:3 → 16:9, capped at the window height from 768 px), fading from the
+  night at its top and into it under the quote, which overlaps the render from
+  768 px and follows it below that (or when the render is unresolved). The
+  body closes as a narrow coda. `reflection-final` stays listed and approved
+  but is not rendered, because the Act IV lights-on scene shows the same
+  original. No scene (storyboard: flow).
+- `credits` (E2): one paper sheet (`.paper-sheet` local tokens) on the night
+  tone: the season line (`{year}`), the title and the degree, the review
+  marker; a role `dl` (Elenco, Dirección, Producción, Escenografía, Escenario,
+  Libreto) with decorative dotted leaders; the five `site` facts with one
+  "A confirmar" each; the notices and the pending contact as fine print;
+  "Fin.". Back-to-top sits under the sheet. Tutor, PDF and contact stay plain
+  pending text (dotted underline, no destination). Reference names and facts
+  are read from their owners (`getBorrowedTextKey`); with English reserved
+  both lists are empty, so the scenography row and the facts are omitted.
+- Manifest: `credits` playbill keys (new `stage` and `confirmLabel` beyond the
+  ledger), `credits` added to `story-working-copy` and
+  `historical-and-area-claims`. The `#credits` light-token override is removed.
+  No asset status, owner or credit changed.
+
+Evidence (2026-12-04, Node 24.11.1, pnpm 11.1.2, production build on :3123,
+Chromium headless shell 1234 driven by a scratch `playwright-core` 1.55.1, not a
+repository dependency):
+
+- `pnpm lint`, `pnpm typecheck`, `pnpm test` (166 tests, 40 files),
+  `pnpm test:coverage` (routing-only scope) and `pnpm build` exit 0.
+  `pnpm media:optimize --collection story --check` (23 records, 9.15 MiB),
+  `--check` (9 records, 5.79 MiB) and `--collection closing --check` (3
+  records, 2.08 MiB) pass unchanged.
+- 1440×900, 1920×1080 and 1024×700: the chrome reads "Epílogo"; the render
+  loads (frames 1440×810, 1920×1080, 1024×576) and the quote lies inside its
+  frame; the sheet is 768 px wide on `rgb(244 236 223)` with
+  `rgb(44 19 11)` text; six roles in order; the sheet ends with "Fin.". No
+  horizontal overflow, no console errors.
+- 390×844 (reduced motion) and 320×640 (`/en`, reduced motion): the quote
+  follows the render (4:3); the roles stack; at 320 px English shows five
+  roles (no scenography) and no facts; no overflow.
+- Without JavaScript (1440×900 and 390×844): the native picture shows, the
+  quote overlaps on desktop and the playbill is complete (the chrome label
+  stays on the curtain, Phase 1 behaviour).
+- Blocked images (AVIF/WebP/SVG/PNG/JPG and `/_next/image` aborted) at
+  1440×900 and 390×844: the render reports `error` and keeps its 16:9 / 4:3
+  frame with the placeholder; the quote and the playbill are unaffected.
+- Keyboard: the full tab order at 1440×900 (reduced motion) has 15 stops and
+  ends with "Volver al inicio" (solid outline); Enter returns to the top.
+- Fixed during review: the reflection title and the quote were both italic
+  (the title is now upright).
+
+Flow audit (`audit-landing-flow`, the complete landing hero → credits with
+both interludes and the three act cards; full-page strips at 1440×900 with
+reduced motion and at 320×640; read-only findings, fixes only inside this
+phase):
+
+- Sequence: curtain (dark) → Act I card → concept → site → history and the
+  corner → Interlude 1 → Act II card → process → Interlude 2 → arch → readings
+  → references → programme → materiality → Act IV card → experience →
+  proposal (dusk → night, lights, hall, billing, drawings) → physical-model →
+  digital-model → reflection → playbill. 36,503 px at 1440×900 (reduced
+  motion), 35,856 px at 320×640; heading order h1 → act and section `h2`s →
+  scene `h3`s with no skipped level.
+- Successful: the page now closes on the gesture it opened with (a centred
+  line over a photograph: 1885 at the curtain, 2026 at the epilogue); the
+  playbill is the only light paper object after Act I's sepia paper and reads
+  as the programme kept after the show; "Fin." answers "una obra en cuatro
+  actos". The epilogue's three centred moments (title, quote, sheet) are the
+  closing symmetry, not a template; the sections before them are left/right
+  compositions.
+- Open, medium: the epilogue render is a daylight (sunset) image after the
+  night scenes; the night fades soften it, but whether it reads as "the next
+  day" or as a jump needs reader acceptance (author checklist).
+- Open, low: the backstage before the epilogue shows three pending
+  placeholders in a row (two physical-model frames and the 3D poster), so the
+  render arrives after a run of placeholder colour (pre-existing, Phase 6;
+  resolved by the Phase 9 material); on desktop a failed epilogue render keeps
+  its "unavailable" label under the night gradient (the Phase 3 `StoryImage`
+  finding); the playbill repeats the `site` facts (plan requirement; whether to
+  keep them is an author question); without JavaScript the chrome label stays
+  on the curtain (Phase 1).
+
+Not reviewed: real devices and the defense projector, a screen reader (the
+role and fact `dl`s and the `display: contents` groups were checked in markup
+only), touch on a physical device, contrast measurement of the paper sheet and
+of the quote over the render, and reader acceptance of the epilogue image, the
+playbill vocabulary and the repeated facts.
 
 ### Phase 8 — Defense mode
 
@@ -837,10 +928,9 @@ its new pending items there.
 
 ## Next step
 
-Visual review of Act IV in a browser (ideally on the defense projector): the
-routes drawing, the lights-on pacing, the hall and the billing spotlight with a
-mouse. Then authorize Phase 7 (epilogue and playbill), which rebuilds
-`reflection` and `credits` in the night tone. The authors can review the new
-Phase 6 items in the [review checklist](landing-page-theatrical-acts-review-es.md):
-the Act IV introduction, the night-scene lines (the dropped "20:30 h"), the
-billing lines, the 3D slot copy and the composition choices.
+Visual review of the epilogue in a browser (ideally on the defense projector):
+the daylight render after the night scenes, the quote over it and the
+playbill. Then authorize Phase 8 (defense mode). The authors can review the new
+Phase 7 items in the [review checklist](landing-page-theatrical-acts-review-es.md):
+the playbill vocabulary and stage line, references as "scenography", the
+repeated facts and the epilogue image.

@@ -201,14 +201,19 @@
   manifest and therefore absent from the rendered page. If enabled after image
   review, it reserves meaningful general and optional detail photograph frames.
 - **Reflection section** (`src/components/landing/reflection-section.tsx`):
-  static Server Component whose modest introduction yields to the complete
-  quote, followed by one inward optimized night render through `LandingImage`.
-  It continues materiality's light field and opts out of whole-section reveal.
-- **Credits section** (`src/components/landing/credits-section.tsx`): Server
-  Component for attribution, rights notices, pending PDF/contact labels, and a
-  translated back-to-top link. A modest heading, wrapping review marker,
-  compact attribution columns and readable notices end reflection's night view.
-  It exposes no unapproved destination.
+  epilogue E1 (Phase 7). Static Server Component: centred eyebrow and title,
+  the general render borrowed from `hero` through `sceneMedia.epilogue` and
+  `StoryImage` (cover, 4:3 → 16:9, capped at the window height), night fades as
+  decorative overlays, and the `blockquote` over the lower edge from 768 px
+  (in the flow below that, or when the render is unresolved); the body follows.
+- **Credits section** (`src/components/landing/credits-section.tsx`): epilogue
+  E2, the playbill (Phase 7). Server Component: one `paper-sheet` with the
+  season/title/degree header and review marker, a role `dl` with decorative
+  dotted leaders, a facts `dl` with "A confirmar" markers, fine-print notices
+  and the pending contact, then "Fin."; the back-to-top link below the sheet.
+  It exposes no unapproved destination. Helpers in `credits-section-data.ts`:
+  `getPlaybillScenography` (reference names and their verification state) and
+  `getBorrowedTextKey` (a catalog key read from an enabled owner section).
 - **Landing media-state resolver**
   (`src/components/landing/media-state.ts`): shared pure guard used by extracted
   modules. Only approved project-relative sources are final media; candidate

@@ -81,6 +81,18 @@ glTF (≤ 8 MiB) and poster will exist; `proposal` and `digital-model` join
 `spaces` slot (0–2) and its narrative beat by fixed ID
 (`proposal-section-data.ts`). No asset status, owner or credit changed.
 
+Phase 7 (2026-12-04) adds `reflection.sceneMedia.epilogue` →
+`hero/hero-primary` (D3); `reflection-final` stays listed and approved but is
+not rendered (the Act IV night scene stages the same original). `credits` gains
+the text keys `playbillSeason` (ICU `{year}`), `castLabel`, `directionLabel`,
+`productionLabel`, `scenographyLabel`, `stageLabel`, `stage`, `scriptLabel`,
+`confirmLabel` and `end`, under `landing.credits.playbill.*`. The playbill also
+reads two catalog keys owned by other sections, resolved in code from the
+enabled owner's `textKeys` (`getBorrowedTextKey`): `references.items` (names
+and verification) and `site.facts`; the copy and its verification markers stay
+with their owners. `credits` joins `story-working-copy` and
+`historical-and-area-claims`. No asset status, owner or credit changed.
+
 ### Story media candidates (2026-12-04)
 
 Thirteen asset records were added with status `candidate`, `required: false`

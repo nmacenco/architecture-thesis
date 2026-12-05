@@ -529,6 +529,9 @@
         "body": "landing.reflection.body",
         "quote": "landing.reflection.quote"
       },
+      "sceneMedia": {
+        "epilogue": { "sectionId": "hero", "assetId": "hero-primary" }
+      },
       "assets": [
         { "id": "reflection-final", "src": "/images/reflection/optimized/reflection-final.svg", "type": "render", "altKey": "landing.reflection.assets.final.alt", "credit": null, "status": "approved", "required": true }
       ]
@@ -550,7 +553,17 @@
         "copyrightNotice": "landing.credits.copyrightNotice",
         "rightsNotice": "landing.credits.rightsNotice",
         "downloadLabel": "landing.credits.downloadLabel",
-        "contactLabel": "landing.credits.contactLabel"
+        "contactLabel": "landing.credits.contactLabel",
+        "playbillSeason": "landing.credits.playbill.season",
+        "castLabel": "landing.credits.playbill.castLabel",
+        "directionLabel": "landing.credits.playbill.directionLabel",
+        "productionLabel": "landing.credits.playbill.productionLabel",
+        "scenographyLabel": "landing.credits.playbill.scenographyLabel",
+        "stageLabel": "landing.credits.playbill.stageLabel",
+        "stage": "landing.credits.playbill.stage",
+        "scriptLabel": "landing.credits.playbill.scriptLabel",
+        "confirmLabel": "landing.credits.playbill.confirmLabel",
+        "end": "landing.credits.playbill.end"
       },
       "assets": []
     }
@@ -565,12 +578,12 @@
     { "id": "thesis-pdf", "sections": ["credits"], "status": "unresolved", "question": "Confirm whether a downloadable final thesis PDF will be published." },
     { "id": "physical-model", "sections": ["physical-model"], "status": "unresolved", "question": "Confirm whether publication-ready physical-model photography exists." },
     { "id": "digital-model", "sections": ["digital-model"], "status": "unresolved", "question": "Confirm whether a publishable 3D model (glTF, at most 8 MiB) and its poster image will exist, and choose the runtime once it does." },
-    { "id": "historical-and-area-claims", "sections": ["site", "process", "programme"], "status": "unresolved", "question": "Verify dates, heritage status, site and programme areas, and audience capacities against the final thesis." },
+    { "id": "historical-and-area-claims", "sections": ["site", "process", "programme", "credits"], "status": "unresolved", "question": "Verify dates, heritage status, site and programme areas, and audience capacities against the final thesis." },
     { "id": "experience-narrative", "sections": ["experience", "proposal"], "status": "unresolved", "question": "Approve the Habitar Tomba title, user groups, and city-to-halls route." },
     { "id": "reference-credits", "sections": ["references"], "status": "unresolved", "question": "Confirm precedent metadata, image rights, sources, and required credits." },
     { "id": "history-captions", "sections": ["history"], "status": "unresolved", "question": "Confirm the 1889, demolition and 1996 events and the wording of every timeline caption; the HISTORIA 2 sheet labels its year 1899 (death of Antonio Tomba) while the later sheets show 1889." },
     { "id": "story-candidate-assets", "sections": ["history", "process", "arc", "programme", "proposal"], "status": "unresolved", "question": "Approve the story candidate crops, renders and diagrams as publishable media, and confirm the source and credit of the watermarked HISTORIA 3 photograph." },
-    { "id": "story-working-copy", "sections": ["hero", "history", "process", "arc", "references", "programme", "proposal", "physical-model", "digital-model"], "status": "unresolved", "question": "Approve the act, interlude, curtain, history, process (current-state lines, the pathology transcription and the intervention criteria), arc (title, threshold line and reading labels), references (the rehearsals framing), programme (the container/content comparison lines), proposal (the lights-on lines, the billing and spotlight lines and the technical-drawings label), physical-model, digital-model and playbill working copy." },
+    { "id": "story-working-copy", "sections": ["hero", "history", "process", "arc", "references", "programme", "proposal", "physical-model", "digital-model", "credits"], "status": "unresolved", "question": "Approve the act, interlude, curtain, history, process (current-state lines, the pathology transcription and the intervention criteria), arc (title, threshold line and reading labels), references (the rehearsals framing), programme (the container/content comparison lines), proposal (the lights-on lines, the billing and spotlight lines and the technical-drawings label), physical-model, digital-model and playbill (season line, role labels, stage line and the end) working copy." },
     { "id": "theatrical-vocabulary", "sections": ["hero", "credits"], "status": "unresolved", "question": "Confirm that the play vocabulary (presents, cast, direction, end) suits the thesis audience." }
   ],
   "acts": [

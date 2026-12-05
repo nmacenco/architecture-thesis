@@ -96,22 +96,24 @@
   retain unavailable frames; absent optional records leave no gap.
 - The physical-model section contributes no markup, spacing, or anchor while
   disabled. The current reading moves directly from materiality to reflection.
-- The reflection section continues materiality's light field with a smaller
-  introduction, a dominant complete quote, and one inward 16:9 night view. Its
-  optimized source and descriptive caption reuse the failure contract. The
-  section has no reveal opt-in; its source-order conclusion is complete without
-  JavaScript or motion. No approved selection, framing, or credit state changes.
+- The reflection section (epilogue, Phase 7) answers the curtain: a centred
+  title, the general render full bleed, fading from the night at its top and
+  into it under the quote, which overlaps the render from 768 px and follows
+  it on narrow screens. No scene, motion or control; the reading is the same
+  with reduced motion and without JavaScript. A failed render keeps its frame
+  and the shared unavailable placeholder.
 - Navigation, links, and controls must work with a keyboard and have translated accessible labels.
 - On small screens, the composition becomes a single column. Wayfinding is the act index in the story chrome, which works at every width and without JavaScript; the journey line is hidden below 760 px.
 - Scroll scenes may reveal, draw, or persist an element only when that motion explains the thesis narrative. The spatial passage uses native CSS sticky without a synthetic pin or spacer.
 - `prefers-reduced-motion` removes smooth scrolling, pinning, scrub animation, and continuous transforms while retaining the complete visual reading. Since 2026-12-03 there is no smooth-scroll library: scenes receive their final state (`--p: 1`) with reduced motion or below 1024×700, and live preference changes update immediately.
 - The former image-comparison component was removed on 2026-12-03. The container/content comparison planned for `programme` (Phase 5) will use a native range input.
-- The credits footer presents attribution and bilingual rights notices before
-  pending PDF/contact labels and the translated back-to-top link. Its modest heading and shorter pauses close the narrative; attribution grows
-  from one to two/three columns without changing source order. The review marker
-  wraps and notices retain readable contrast at 320 CSS pixels. It provides
-  visible keyboard focus and does not offer an example
-  contact destination or imply ownership of unconfirmed photographs.
+- The credits are the playbill (Phase 7): one paper sheet on the night tone.
+  Roles read as label/value pairs (stacked below 640 px, two columns with
+  dotted leaders above); pending items (tutor, thesis PDF, contact) are plain
+  text with a dotted underline and no destination; each unverified fact and
+  the reference names carry a visible "A confirmar". The sheet ends with the
+  notices and "Fin."; the back-to-top link below it is the last tab stop, with
+  a visible outline. No motion or JavaScript dependency.
 
 Historical 2026-11 static remediation (superseded for programme/experience/proposal below) kept programme and materiality static during
 entry in normal motion as well as reduced motion. Their whole-section reveal
@@ -173,8 +175,8 @@ Tone boundaries are hard edges in this phase; scene motion is added per act in
 later phases. The physical-model section is now visible with its two pending
 photograph reservations, by user decision of 2026-12-03.
 
-The credits keep the light token set because their current composition inverts
-it for its own dark register; Phase 7 rebuilds them as the playbill. The hero
+The credits light-token override was removed in Phase 7: the playbill is a
+`paper-sheet` on the night tone. The hero
 was rebuilt as the curtain in Phase 3 and uses the `dark` tone. The persistent sticky field described in the
 2026-12-02 passage below is retired. Its per-beat prose and canonical figures
 remain as a linear reading.

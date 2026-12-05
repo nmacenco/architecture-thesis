@@ -672,69 +672,75 @@ their review marker are unchanged. Reviewed with its neighbors on 2026-12-04
 
 ### 11. `reflection`
 
-- **Purpose and position:** Conclude the editorial narrative between the optional
-  model and `credits`. Implemented in
-  `src/components/landing/reflection-section.tsx` and selected by the typed
-  registry. With the model disabled, it follows `materiality` directly.
-- **Contract:** `landing.reflection`; all `textKeys`; required `reflection-final`;
-  no unresolved decision.
-- **Media:** The approved night-render derivative preserves its `16:9` view box,
-  complete framing, and translated alternative through `LandingImage`. Its
-  descriptive external caption persists during delay/failure and before JavaScript;
-  identical captions are excluded from assistive reading. Credit is unconfirmed
-  and the image has no loading priority.
-- **Composition:** Heading, body, complete quote, then image retain source order.
-  A short top rule continues materiality's light field. The smaller introduction
-  yields typographic priority to the quote; from 768 pixels the quote and image
-  share an inward reading edge. The night view hands the account to a compact
-  text-only credits footer. The closing plan records the brief/storyboard; this
-  quote/image hierarchy is distinct from the ledger/drawings before it.
-- **Behavior and semantics:** Labelled `h2`, semantic blockquote and figure.
-  Whole-section reveal participation is removed. No controls, hover, JavaScript,
-  or motion are required for the complete reading. A missing required source
-  retains a stable decorative frame with visible unavailable status/description;
-  runtime errors reuse the shared media contract without changing selection.
-- **States, dependencies, tests, status:** Enabled but excluded from navigation;
-  the required sourced asset has approved selection status. Missing or malformed
-  media retains a stable unavailable frame. Uses the typed manifest accessor,
-  shared media state and placeholder. Candidate-path, manifest, locale-parity,
-  and build checks cover the static contract, plus rendered quote/source-order,
-  persistent-caption,
-  unavailable-state and reserved-English regression checks. Production review is
-  recorded in the closing plan/report; editorial and publication acceptance remain
-  separate.
+- **Purpose and position:** Epilogue scene E1 (theatrical acts, Phase 7): the
+  conclusion, staged as the answer to the curtain. Between `digital-model` and
+  `credits`, in the epilogue act (tone `night`), outside navigation, anchor
+  `#reflection`. Implemented in `src/components/landing/reflection-section.tsx`.
+- **Contract:** `landing.reflection` (eyebrow, title, body, quote); no new copy.
+  `sceneMedia.epilogue` borrows the approved `hero/hero-primary` general render
+  (D3); owner, status and credit stay with `hero`. The section's own approved
+  `reflection-final` record keeps its identity but is not rendered: the Act IV
+  lights-on scene (`proposal-theatre-night`) already stages the same original.
+- **Media:** the prepared story derivative of `hero-primary` (AVIF/WebP,
+  `StoryImage`, `fit="cover"`, lazy, `sizes="100vw"`); 4:3 below 640 px, 16:9
+  from 640 px, capped at the window height from 768 px. The alternative stays
+  on the image; no visible caption (`caption={null}`), as in the Act IV hall.
+- **Composition brief:** the curtain set a centred title over the 1885 corner;
+  the epilogue sets a centred quote over the 2026 render, so the page closes on
+  the same gesture it opened with (container 1885 → content 2026). A centred
+  eyebrow and upright light title, then the full-bleed render fading out of the
+  night at its top and back into it under the quote; the body follows as a
+  narrow coda. Distinct from the split text/poster of `digital-model` before it
+  and from the paper sheet of `credits` after it.
+- **Behavior and semantics:** labelled `h2`, a figure with the alternative, a
+  `blockquote`. From 768 px the quote overlaps the lower edge of the render
+  over a night gradient (`data-over-render`); below that, and whenever the
+  borrowed render cannot be resolved, it follows the image in the flow. No
+  scene, motion, control or JavaScript dependency (storyboard: flow).
+- **States, tests, status:** a failed image keeps the frame with the shared
+  unavailable placeholder; a missing reference drops the image and keeps the
+  quote in the flow. `reflection-section.test.tsx` covers order, borrowed
+  identity, the in-flow fallback, reserved English and the disabled state.
+  Production evidence is in the plan's Phase 7. Visual acceptance (a daylight
+  render after the night scenes) and editorial acceptance remain open.
 
 ### 12. `credits`
 
-- **Purpose and position:** Close the page after `reflection` with attribution
-  and pending actions. Implemented in
-  `src/components/landing/credits-section.tsx` and selected by the typed
-  registry.
-- **Contract:** `landing.credits`; all `textKeys`; no media slots. Official title,
-  authors, institution/degree, year, tutor, contact, and PDF remain governed by
-  unresolved decisions. The copyright and rights notices interpolate the current
-  credits author, institution, and year values. These currently match the hero
-  catalog values; the editorial-review marker remains visible while identities
-  and official names await confirmation.
-- **Media:** None. Do not create asset slots outside the manifest.
-- **Composition:** Mobile stacks a modest title, wrapping review marker, attribution,
-  rights
-  notices, pending action labels, and back-to-top. Attribution uses two columns
-  at 768 pixels and three at 1024 without reordering. Shorter pauses and a
-  quieter title close reflection's quote/night image rather than restarting a
-  cover. Notices use readable 14-pixel text; supporting text has higher contrast.
-  Long names and notices wrap within the page width.
-- **Behavior and semantics:** Page footer, translated labels, labelled back-to-top
-  link, and readable copyright paragraphs. The notice reserves rights over texts,
-  plans, diagrams, and renders while deliberately excluding a blanket claim over
-  photographs or other images. PDF/contact labels are plain pending text until
-  destinations are approved; no placeholder destination is presented as real.
-- **States, dependencies, tests, status:** Enabled and navigation-included.
-  Empty asset list is expected. The back-to-top link has a translated name and
-  visible keyboard focus. Manifest, locale-parity, static-page, and build checks
-  cover the current contract. Keyboard production review passed in both locale
-  shapes; Spanish emulated-touch activation passed. Physical devices, full
-  screen-reader and editorial acceptance remain open. See the [closing-flow review](../reviews/closing-flow-2026-12-01.md).
+- **Purpose and position:** Epilogue scene E2: the credits as a hand programme
+  (playbill). Last section, in the epilogue act, navigation-included, anchor
+  `#credits`. Implemented in `src/components/landing/credits-section.tsx` with
+  `credits-section-data.ts`.
+- **Contract:** `landing.credits` plus the working-copy keys under
+  `landing.credits.playbill.*` (season with `{year}`, the role labels, the
+  stage line, the confirmation marker and "Fin."), English reserved as
+  pending. Borrowed by key from their owners (enabled owners only): the
+  reference names (`references.items`) and the facts (`site.facts`), with their
+  verification state. Decisions: `official-title`, `author-names`,
+  `institution-degree`, `presentation-year`, `tutor`, `public-contact`,
+  `thesis-pdf`, `story-working-copy`, `theatrical-vocabulary`,
+  `historical-and-area-claims`.
+- **Media:** none.
+- **Composition brief:** the only paper object of the epilogue: one centred
+  sheet (max 48 rem, `paper-sheet` token set, inner rule, deep shadow) on the
+  night tone, echoing the programme a spectator keeps after the show and the
+  sepia paper of Act I. Header (season, title, degree, editorial-review
+  marker), a role list with dotted leaders, five facts in a ruled row, the
+  notices and the pending contact as fine print, then "Fin."; back-to-top sits
+  under the sheet. Distinct from every preceding section.
+- **Behavior and semantics:** a `footer` labelled by its `h2`; roles are one
+  `dl` (`div` groups, `display: contents` from 640 px for the two-column grid;
+  the leaders are decorative); facts are a second `dl` labelled "Datos del
+  proyecto", each pending fact with a visible "A confirmar" `dd`. Tutor, thesis
+  PDF and contact stay plain pending text with a dotted underline; no
+  placeholder destination is linked. The scenography row carries one marker
+  while any reference awaits verification. With English reserved (empty
+  reference and fact lists) the scenography row and the facts are omitted.
+- **States, tests, status:** `credits-section.test.tsx` and
+  `credits-section-data.test.ts` cover role order and values, the markers, the
+  end order (notices → "Fin." → back-to-top), English omission and the
+  disabled state; the manifest test covers the playbill keys and decisions.
+  Production evidence is in the plan's Phase 7. Editorial acceptance of the
+  playbill vocabulary and of every pending identity remains open.
 
 ## Maintenance
 

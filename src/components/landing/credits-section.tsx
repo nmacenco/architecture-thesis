@@ -1,5 +1,7 @@
 import { ArrowUp } from "lucide-react";
 import { getTranslations } from "next-intl/server";
+import { getBorrowedTextKey, getPlaybillScenography } from "@/components/landing/credits-section-data";
+import { getSiteFacts } from "@/components/landing/site-section-data";
 import type { LandingSection } from "@/content/landing-page";
 
 type CreditsSectionProps = {
@@ -7,6 +9,27 @@ type CreditsSectionProps = {
   hasUnresolvedDecisions?: boolean;
 };
 
+type PlaybillRow = {
+  id: string;
+  label: string;
+  value: string;
+  /** A value that is itself a pending placeholder (tutor, thesis PDF). */
+  pending?: boolean;
+  /** A value whose facts still need the authors' confirmation. */
+  confirm?: boolean;
+};
+
+const monoLabel = "font-mono text-[0.64rem] tracking-[0.14em] uppercase";
+const pendingValue = "underline decoration-dotted decoration-1 underline-offset-4";
+
+/**
+ * Epilogue, last scene (E2): the credits as a hand programme. One paper sheet
+ * on the night tone carries the cast and roles as a definition list with
+ * dotted leaders, the site facts (borrowed from `site`, with their
+ * verification markers), the notices and the pending contact, and ends with
+ * "Fin.". Reference names come from `references` and the facts from `site`,
+ * so the copy stays with its owner.
+ */
 export async function CreditsSection({
   section,
   hasUnresolvedDecisions = false,
@@ -14,66 +37,117 @@ export async function CreditsSection({
   if (!section.enabled) return null;
 
   const t = await getTranslations();
-  const authors = t(section.textKeys.authors);
-  const institution = t(section.textKeys.institution);
-  const year = t(section.textKeys.year);
+  const { textKeys } = section;
+  const authors = t(textKeys.authors);
+  const institution = t(textKeys.institution);
+  const year = t(textKeys.year);
+  const confirmLabel = t(textKeys.confirmLabel);
+
+  const referencesKey = getBorrowedTextKey("references", "items");
+  const factsKey = getBorrowedTextKey("site", "facts");
+  const scenography = getPlaybillScenography(referencesKey ? t.raw(referencesKey) : undefined);
+  const facts = getSiteFacts(factsKey ? t.raw(factsKey) : undefined);
+
+  const rows: PlaybillRow[] = [
+    { id: "cast", label: t(textKeys.castLabel), value: authors },
+    { id: "direction", label: t(textKeys.directionLabel), value: t(textKeys.tutor), pending: true },
+    { id: "production", label: t(textKeys.productionLabel), value: institution },
+    ...(scenography.names.length > 0
+      ? [{
+          id: "scenography",
+          label: t(textKeys.scenographyLabel),
+          value: scenography.names.join(" · "),
+          confirm: scenography.pendingVerification,
+        }]
+      : []),
+    { id: "stage", label: t(textKeys.stageLabel), value: t(textKeys.stage) },
+    { id: "script", label: t(textKeys.scriptLabel), value: t(textKeys.downloadLabel), pending: true },
+  ];
+
+  const confirmMarker = (
+    <span className={`${monoLabel} mt-1 block text-[0.56rem] text-[var(--color-primary-base)]`}>{confirmLabel}</span>
+  );
 
   return (
     <footer
-      className="bg-[var(--text-primary)] px-5 pt-10 pb-6 text-[var(--bg-main)] sm:px-8 md:px-[8vw] md:pt-12"
+      className="px-5 pt-10 pb-12 sm:px-8 md:px-[8vw] md:pt-16 md:pb-16"
       id={section.navigation.anchor}
       aria-labelledby="credits-title"
     >
-      <div className="grid gap-5 md:grid-cols-12 md:gap-x-8 lg:gap-x-[6vw]">
-        <div className="min-w-0 md:col-span-8">
-          <p className="m-0 mb-4 text-[0.65rem] tracking-[0.13em] text-white/70 uppercase">
-            {t(section.textKeys.eyebrow)}
+      <p className={`${monoLabel} m-0 text-center text-[var(--text-secondary)]`}>{t(textKeys.eyebrow)}</p>
+
+      <div
+        className="paper-sheet relative mx-auto mt-6 max-w-[48rem] bg-[var(--bg-main)] px-6 pt-12 pb-10 text-[var(--text-primary)] shadow-[0_40px_90px_-30px_rgb(0_0_0/70%)] before:pointer-events-none before:absolute before:inset-3 before:border before:border-[var(--border-color)] before:content-[''] sm:px-12 sm:pt-16 sm:pb-12 md:px-16"
+        data-playbill
+      >
+        <header className="border-b border-[var(--border-color)] pb-8 text-center">
+          <p className={`${monoLabel} m-0 text-[var(--text-secondary)]`}>
+            {t(textKeys.playbillSeason, { year })}
           </p>
           <h2
-            className="m-0 max-w-[32ch] text-[clamp(1.75rem,3vw,2.75rem)] leading-[1.1] font-normal tracking-[-0.035em] [overflow-wrap:anywhere]"
+            className="mx-auto mt-4 mb-0 max-w-[18ch] text-[clamp(2rem,5vw,2.9rem)] leading-[1.02] font-light [overflow-wrap:anywhere]"
             id="credits-title"
           >
-            {t(section.textKeys.title)}
+            {t(textKeys.title)}
           </h2>
-        </div>
-        {hasUnresolvedDecisions ? (
-          <p className="m-0 h-fit w-fit border border-white/50 px-3 py-2 max-w-full text-xs leading-[1.5] tracking-[0.04em] [overflow-wrap:anywhere] text-white/85 uppercase md:col-span-4 md:self-end">
-            {t("landing.status.editorialReviewLabel")}
-          </p>
+          <p className="mt-3 mb-0 text-[1.02rem] text-[var(--text-secondary)] italic">{t(textKeys.degree)}</p>
+          {hasUnresolvedDecisions ? (
+            <p className={`${monoLabel} mx-auto mt-5 mb-0 w-fit max-w-full border border-[var(--color-primary-base)] px-3 py-2 text-[0.58rem] leading-[1.5] text-[var(--text-secondary)] [overflow-wrap:anywhere]`}>
+              {t("landing.status.editorialReviewLabel")}
+            </p>
+          ) : null}
+        </header>
+
+        <dl className="m-0 mt-8 grid gap-y-5 sm:grid-cols-[11rem_minmax(0,1fr)] sm:gap-x-5 sm:gap-y-4">
+          {rows.map((row) => (
+            <div className="min-w-0 sm:contents" key={row.id} data-role={row.id}>
+              <dt className={`${monoLabel} flex min-w-0 items-baseline gap-2 pt-1 text-[var(--text-secondary)]`}>
+                <span className="shrink-0">{row.label}</span>
+                <span className="hidden min-w-4 flex-1 border-b border-dotted border-[var(--text-secondary)]/45 sm:block" aria-hidden="true" />
+              </dt>
+              <dd className="m-0 mt-1 min-w-0 text-[1.08rem] leading-[1.45] [overflow-wrap:anywhere] sm:mt-0">
+                <span className={row.pending ? pendingValue : undefined}>{row.value}</span>
+                {row.confirm ? confirmMarker : null}
+              </dd>
+            </div>
+          ))}
+        </dl>
+
+        {facts.length > 0 ? (
+          <dl
+            aria-label={t("landing.media.projectDetailsLabel")}
+            className="m-0 mt-10 grid grid-cols-2 gap-x-4 gap-y-6 border-t border-[var(--border-color)] pt-8 text-center sm:grid-cols-3 md:grid-cols-5"
+          >
+            {facts.map((fact) => (
+              <div className="flex min-w-0 flex-col" key={fact.label}>
+                <dt className={`${monoLabel} order-2 mt-2 text-[0.56rem] leading-[1.45] tracking-[0.1em] text-[var(--text-secondary)] [overflow-wrap:anywhere]`}>
+                  {fact.label}
+                </dt>
+                <dd className="order-1 m-0 text-[1.3rem] leading-tight [overflow-wrap:anywhere]">{fact.value}</dd>
+                {fact.verification === "pending" ? <dd className="order-3 m-0">{confirmMarker}</dd> : null}
+              </div>
+            ))}
+          </dl>
         ) : null}
+
+        <div className="mt-10 border-t border-[var(--border-color)] pt-6 text-[0.82rem] leading-[1.65] text-[var(--text-secondary)]">
+          <p className="m-0">{t(textKeys.copyrightNotice, { year, authors, institution })}</p>
+          <p className="mt-3 mb-0">{t(textKeys.rightsNotice)}</p>
+          <p className="mt-3 mb-0">
+            <span className={pendingValue}>{t(textKeys.contactLabel)}</span>
+          </p>
+        </div>
+
+        <p className="mt-10 mb-0 text-center text-[1.7rem] font-light italic">{t(textKeys.end)}</p>
       </div>
 
-      <ul className="mt-8 grid list-none gap-x-8 gap-y-5 border-t border-white/25 pt-6 pl-0 md:mt-10 md:grid-cols-2 lg:grid-cols-3">
-        {[
-          { key: section.textKeys.authors, value: authors },
-          { key: section.textKeys.institution, value: institution },
-          { key: section.textKeys.degree, value: t(section.textKeys.degree) },
-          { key: section.textKeys.year, value: year },
-          { key: section.textKeys.tutor, value: t(section.textKeys.tutor) },
-        ].map(({ key, value }) => (
-          <li className="min-w-0 text-sm leading-[1.55] text-white/90 [overflow-wrap:anywhere]" key={key}>
-            {value}
-          </li>
-        ))}
-      </ul>
-
-      <div className="mt-8 max-w-[64rem] border-t border-white/25 pt-5 text-sm leading-[1.7] text-white/80 md:mt-10">
-        <p className="m-0">
-          {t(section.textKeys.copyrightNotice, { year, authors, institution })}
-        </p>
-        <p className="mt-4 mb-0">{t(section.textKeys.rightsNotice)}</p>
-      </div>
-
-      <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-white/25 pt-4 text-sm md:mt-10">
-        <span className="text-white/75">{t(section.textKeys.downloadLabel)}</span>
-        <span className="text-white/75">{t(section.textKeys.contactLabel)}</span>
+      <div className="mt-10 flex justify-center">
         <a
-          className="ml-auto inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+          className={`${monoLabel} inline-flex min-h-11 items-center gap-2 text-[var(--text-secondary)] underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current`}
           href="#top"
-          aria-label={t("accessibility.backToTop")}
         >
           {t("accessibility.backToTop")}
-          <ArrowUp aria-hidden="true" size={18} />
+          <ArrowUp aria-hidden="true" size={16} />
         </a>
       </div>
     </footer>

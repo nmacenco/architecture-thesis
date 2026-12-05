@@ -46,3 +46,9 @@ title,spotlightHint}`, `landing.proposal.drawingsLabel` and the new
 pending text otherwise). The Act IV scenes reuse the existing experience and
 proposal narrative beats as scene copy; English keeps `userGroups`, `route` and
 `spaces` empty, so the route drawing and the room names are omitted there.
+Phase 7 (2026-12-04) adds the playbill working copy under
+`landing.credits.playbill.*` (`season` interpolates `{year}`, the role labels,
+`stage`, `confirmLabel`, `end` "Fin."), English pending. The playbill reads the
+reference names and the `site` facts from their owners' catalog keys instead of
+copying them; with English reserved those lists are empty, so the scenography
+row and the facts are omitted there.

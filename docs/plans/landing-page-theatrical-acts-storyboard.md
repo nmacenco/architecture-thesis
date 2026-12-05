@@ -209,17 +209,23 @@ keys need matching English keys, reserved as pending until Phase 10.
 
 | Key | Type | ES working copy |
 |---|---|---|
-| `season` | N | Programa de mano · temporada 2026 *(depends on `presentation-year`)* |
+| `season` | N | Programa de mano · temporada {year} *(the year is interpolated from `credits.year`, governed by `presentation-year`)* |
 | `castLabel` | N | Elenco *(the authors)* |
 | `directionLabel` | N | Dirección *(the tutor; `tutor` stays open)* |
 | `productionLabel` | N | Producción *(the institution)* |
 | `scenographyLabel` | N | Escenografía *(the references)* |
 | `stageLabel` | N | Escenario *(Ex Bodega Tomba, 1885)* |
 | `scriptLabel` | N | Libreto *(the thesis PDF; `thesis-pdf` stays open)* |
+| `stage` | N? | Ex Bodega Tomba (1885) *(added in Phase 7 as the stage value; the year is a `site` fact pending verification)* |
 | `end` | N | Fin. |
 
 Existing credits keys (authors, institution, degree, year, tutor, notices,
-download, contact) stay unchanged and keep their decisions.
+download, contact) stay unchanged and keep their decisions. Phase 7 also added
+`confirmLabel` (A confirmar). Implemented (2026-12-04): the degree is the
+sheet's subtitle, the reference names (`references.items`) are the
+scenography value and the `site` facts are repeated with their markers, all
+read from their owners; the contact stays as fine print above "Fin.". E1
+borrows `hero-primary` and does not repeat `reflection-final`.
 
 ## Unresolved decisions to add to the manifest (Phase 1)
 
