@@ -125,3 +125,18 @@ placeholder. `pnpm media:optimize --collection story --check` regenerates the
 collection in memory and must match byte for byte. The spatial-flow regression
 now counts only the nine non-candidate slots of programme/proposal and requires
 their story candidates to be in the story provenance.
+
+## Prototype recovery (2026-12-05)
+
+- `story-data.test.ts`: `getStageTone` (innermost band, edges, none) and
+  `getCentredStep` (crossing, boundaries, nearest, empty).
+- `programme-camera-data.test.ts`: camera moves (centre, clamped edges, no
+  zoom below 1) and static `viewBox` crops.
+- `motion-preference.test.ts`: the resolved mode, the notice kinds (reduced,
+  short window, narrow, dismissed, opted in) and the boot script's key.
+- `defense-data.test.ts`: centred step targets; keys in an open dialog are
+  left alone. `defense-stops.test.tsx`: 44 stops in story order.
+- Section tests: materiality (systems scene and stops, viewer links instead of
+  `<details>`), proposal (silos viewer), manifest (beat `focus` ranges).
+- Browser evidence was gathered with a scratch Playwright script outside the
+  repository (no dev dependency added); see the plan.

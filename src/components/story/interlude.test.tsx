@@ -6,9 +6,9 @@ import { Interlude } from "./interlude";
 describe("Interlude", () => {
   it("announces the whole sentence once and keeps the lit words decorative", () => {
     const html = renderToStaticMarkup(
-      createElement(Interlude, { id: "memory", label: "Interlude", text: " We do not only restore a building. ", tones: { from: "memory", to: "silence" } }),
+      createElement(Interlude, { id: "memory", label: "Interlude", text: " We do not only restore a building. " }),
     );
-    expect(html).toMatch(/<aside aria-label="Interlude"[^>]*data-from="memory" data-to="silence" data-stop="interlude-memory" data-stop-at="reveal" data-tone="dark" id="interlude-memory"/);
+    expect(html).toMatch(/<aside aria-label="Interlude"[^>]*data-stop="interlude-memory" data-stop-at="reveal" data-tone="dark" id="interlude-memory"/);
     expect(html).toContain('<span class="sr-only">We do not only restore a building.</span>');
     expect(html).toMatch(/<span aria-hidden="true" class="story-interlude-words" data-scene="reveal">/);
     expect(html.match(/data-scene-step="/g)).toHaveLength(7);
@@ -16,9 +16,7 @@ describe("Interlude", () => {
     expect(html).toContain('<span data-scene-step="0">We </span>');
   });
 
-  it("renders nothing for an empty sentence and omits edges without tones", () => {
+  it("renders nothing for an empty sentence", () => {
     expect(Interlude({ id: "x", label: "Interlude", text: "  " })).toBeNull();
-    const html = renderToStaticMarkup(createElement(Interlude, { id: "x", label: "Interlude", text: "One." }));
-    expect(html).not.toContain("data-from");
   });
 });

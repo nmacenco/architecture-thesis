@@ -363,6 +363,28 @@ Decisiones tomadas en la fase 8 (modo defensa, se pueden cambiar):
 - [ ] **Probar con el control remoto real** que se va a usar en la defensa
       (algunos envían otras teclas).
 
+Ajustes recuperados del prototipo (2026-12-05, se pueden cambiar):
+
+- [ ] **Cambio de luz entre actos**: toda la página cambia de color cuando un
+      acto o entreacto llega al centro de la pantalla, como en el prototipo,
+      sin las franjas de degradé. Revisar cada cambio (telón, entreactos,
+      entrada al arco, cartel del Acto IV, encendido de luces).
+- [ ] **Encuadres de la cámara del programa**: paso 2 Administración + Museo y
+      Salas, paso 3 Taller + Restaurante (están lejos, el acercamiento es
+      menor), paso 4 Silos + Nave Teatro. ¿Son las naves correctas y se leen
+      bien las etiquetas?
+- [ ] **Escantillón junto a la acústica de las salas**: la lámina muestra la
+      envolvente y la cubierta, no la acústica. ¿Queda bien ahí o va junto a
+      «Envolvente / Cubierta»?
+- [ ] **Visor de láminas** («Ampliar la lámina»): ¿se leen bien las láminas
+      en el proyector con «Acercar»?
+- [ ] **Aviso de animaciones**: texto del aviso y del botón «Ver con
+      animaciones» (textos de trabajo). Probar en una computadora con las
+      animaciones de Windows apagadas.
+- [ ] **Modo defensa con 44 paradas**: los cuatro pasos del programa y los
+      cuatro sistemas de materialidad ahora son paradas. ¿Conviene así o una
+      sola parada por sección?
+
 Para hacer juntas, con el sitio abierto (idealmente también en el proyector de
 la defensa):
 

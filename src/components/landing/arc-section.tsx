@@ -8,6 +8,9 @@ import { resolveSceneMedia, type LandingSection } from "@/content/landing-page";
 type ArcSectionProps = { section: LandingSection };
 
 const monoLabel = "m-0 font-mono text-[0.65rem] tracking-[0.13em] uppercase";
+/** The prototype's sheet: the drawing on white, with a margin and a soft shadow (no cream frame around it). */
+const sheetFrame =
+  "bg-white p-4 shadow-[0_30px_60px_-30px_rgb(44_19_11/40%)] [&_[data-media-frame]]:bg-white [&_figure]:bg-white";
 const statusLine =
   "m-0 flex items-center gap-2 font-mono text-[0.6rem] tracking-[0.1em] text-[var(--text-secondary)] uppercase before:block before:size-1.5 before:bg-[var(--color-primary-base)] before:content-['']";
 
@@ -17,7 +20,8 @@ const statusLine =
  * brick wall grows until the theatre entrance fills the window; elsewhere the
  * entrance is framed in a static arch. Then the three readings of the arch
  * (structure, protection, memory), each paired with its diagram; on large
- * windows the diagram stays pinned while the readings step past it.
+ * windows the diagram stays pinned while the readings step past it, and a
+ * reading becomes current as it crosses the middle of the window.
  */
 export async function ArcSection({ section }: ArcSectionProps) {
   if (!section.enabled) return null;
@@ -104,6 +108,7 @@ export async function ArcSection({ section }: ArcSectionProps) {
           <div
             className="arc-readings relative mt-12 scene:mt-0 scene:grid scene:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] scene:gap-x-[6vw]"
             data-scene
+            data-scene-steps="center"
           >
             <ol className="m-0 grid list-none gap-16 p-0 md:gap-24 scene:block">
               {readings.map((reading, index) => (
@@ -130,7 +135,7 @@ export async function ArcSection({ section }: ArcSectionProps) {
                       </p>
                     ) : null}
                   </div>
-                  <div className="min-w-0 md:col-span-7 scene:sr-only">{diagram(reading)}</div>
+                  <div className={`min-w-0 md:col-span-7 scene:sr-only ${sheetFrame} md:max-w-[calc(45vh*16/9)]`}>{diagram(reading)}</div>
                 </li>
               ))}
             </ol>
@@ -141,7 +146,7 @@ export async function ArcSection({ section }: ArcSectionProps) {
                   const picture = getArcDiagramPicture(section.id, reading.asset);
                   return picture ? (
                     <div className="arc-stack-figure absolute inset-0 grid place-items-center" data-figure={index} key={reading.id}>
-                      <div className="w-full max-w-[calc(70vh*16/9)] shadow-[0_30px_60px_-30px_rgb(44_19_11/40%)]">
+                      <div className={`w-full max-w-[calc(70vh*16/9)] ${sheetFrame}`}>
                         <StoryPicture
                           {...picture}
                           alt=""

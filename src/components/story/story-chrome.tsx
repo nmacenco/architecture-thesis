@@ -3,7 +3,18 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { LandingActTone } from "@/content/landing-page";
 import { DefenseMode, type DefenseModeLabels } from "./defense-mode";
-import { canAnimateScenes, getActiveStep, getJourneyProgress, getRevealProgress, getSceneProgress } from "./story-data";
+import { MotionNotice, MotionToggle, type MotionLabels } from "./motion-notice";
+import { applyMotion, motionChangeEvent, motionIsFull, reduceQuery } from "./motion-preference";
+import {
+  canAnimateScenes,
+  getActiveStep,
+  getCentredStep,
+  getJourneyProgress,
+  getRevealProgress,
+  getSceneProgress,
+  getStageTone,
+  type ToneBand,
+} from "./story-data";
 
 export type StoryChromeAct = {
   id: string;
@@ -26,6 +37,7 @@ type StoryChromeProps = {
     progressEnd: string;
   };
   defenseLabels: DefenseModeLabels;
+  motionLabels: MotionLabels;
   children?: ReactNode;
 };
 
@@ -34,12 +46,40 @@ type StoryChromeProps = {
  * single scroll loop of the story: journey progress and the 0–1 progress of
  * every `[data-scene]` (pinned scenes by default; `data-scene="reveal"` for an
  * element read in ordinary flow, such as an interlude sentence). In a stepped
- * scene it marks the current `[data-scene-step]` with `data-current` and every
- * step up to it with `data-reached`. Without JavaScript the links and the native disclosure
+ * scene it marks the current `[data-scene-step]` with `data-current` (in a
+ * `data-scene-steps="center"` scene, the step crossing the middle of the
+ * window) and every
+ * step up to it with `data-reached`. It also lights the stage: the tone of the
+ * innermost `[data-tone]` wrapper crossing the middle of the window is set on
+ * `<html>` (`data-stage-tone`), and the page fades into it. Without JavaScript the links and the native disclosure
  * still work; with reduced motion or a small window every scene shows its final
  * state.
  */
-export function StoryChrome({ acts, skipTarget, labels, defenseLabels, children }: StoryChromeProps) {
+/**
+ * A camera scene (the programme): the current step's view of its drawing.
+ * The step carries the move (`data-camera-x/y/scale`) and the drawing it looks
+ * at (`data-camera-layer`); the pinned layers follow through CSS variables.
+ */
+function moveCamera(scene: HTMLElement, steps: NodeListOf<HTMLElement>, current: number) {
+  if (scene.dataset.cameraStep === String(current)) return;
+  const step = Array.from(steps).find((candidate) => Number(candidate.dataset.sceneStep) === current);
+  if (!step) return;
+  scene.dataset.cameraStep = String(current);
+  scene.style.setProperty("--cam-x", step.dataset.cameraX ?? "0");
+  scene.style.setProperty("--cam-y", step.dataset.cameraY ?? "0");
+  scene.style.setProperty("--cam-scale", step.dataset.cameraScale ?? "1");
+  scene.querySelectorAll<HTMLElement>("[data-layer]").forEach((layer) => {
+    layer.toggleAttribute("data-shown", layer.dataset.layer === step.dataset.cameraLayer);
+  });
+}
+
+function resetCamera(scene: HTMLElement) {
+  delete scene.dataset.cameraStep;
+  for (const name of ["--cam-x", "--cam-y", "--cam-scale"]) scene.style.removeProperty(name);
+  scene.querySelectorAll("[data-layer]").forEach((layer) => layer.removeAttribute("data-shown"));
+}
+
+export function StoryChrome({ acts, skipTarget, labels, defenseLabels, motionLabels, children }: StoryChromeProps) {
   const [activeId, setActiveId] = useState<string | undefined>(acts[0]?.id);
   const rootRef = useRef<HTMLDivElement>(null);
   const indexRef = useRef<HTMLDetailsElement>(null);
@@ -61,17 +101,26 @@ export function StoryChrome({ acts, skipTarget, labels, defenseLabels, children 
   }, []);
 
   useEffect(() => {
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const motion = window.matchMedia(reduceQuery);
     let frame = 0;
 
     const update = () => {
       frame = 0;
       const viewportHeight = window.innerHeight;
-      const animate = canAnimateScenes(window.innerWidth, viewportHeight, motion.matches);
+      const animate = canAnimateScenes(window.innerWidth, viewportHeight, !motionIsFull());
       rootRef.current?.style.setProperty(
         "--journey",
         getJourneyProgress(window.scrollY, document.documentElement.scrollHeight, viewportHeight).toFixed(4),
       );
+      // One stage, one light: the page takes the tone crossing the middle of the window.
+      const bands: ToneBand[] = [];
+      document.querySelectorAll<HTMLElement>("main [data-tone]:not([data-tone-local])").forEach((element) => {
+        const { top, bottom } = element.getBoundingClientRect();
+        bands.push({ tone: element.dataset.tone as LandingActTone, top, bottom });
+      });
+      const tone = getStageTone(bands, viewportHeight / 2);
+      const root = document.documentElement;
+      if (tone && root.dataset.stageTone !== tone) root.dataset.stageTone = tone;
       document.querySelectorAll<HTMLElement>("[data-scene]").forEach((scene) => {
         const top = scene.getBoundingClientRect().top;
         const progress = !animate
@@ -83,12 +132,15 @@ export function StoryChrome({ acts, skipTarget, labels, defenseLabels, children 
         scene.toggleAttribute("data-scene-active", animate);
         const steps = scene.querySelectorAll<HTMLElement>("[data-scene-step]");
         if (steps.length) {
-          const current = getActiveStep(progress, steps.length);
+          const current = animate && scene.dataset.sceneSteps === "center"
+            ? getCentredStep(Array.from(steps, (step) => step.getBoundingClientRect()), viewportHeight / 2)
+            : getActiveStep(progress, steps.length);
           steps.forEach((step) => {
             const index = Number(step.dataset.sceneStep);
             step.toggleAttribute("data-current", index === current);
             step.toggleAttribute("data-reached", index <= current);
           });
+          if (scene.hasAttribute("data-camera")) moveCamera(scene, steps, current);
         }
       });
     };
@@ -96,18 +148,29 @@ export function StoryChrome({ acts, skipTarget, labels, defenseLabels, children 
       if (!frame) frame = requestAnimationFrame(update);
     };
 
+    // The system preference can change while the page is open.
+    const onSystemChange = () => {
+      applyMotion();
+      schedule();
+    };
+
+    applyMotion();
     update();
     window.addEventListener("scroll", schedule, { passive: true });
     window.addEventListener("resize", schedule);
-    motion.addEventListener("change", schedule);
+    window.addEventListener(motionChangeEvent, schedule);
+    motion.addEventListener("change", onSystemChange);
     return () => {
       if (frame) cancelAnimationFrame(frame);
       window.removeEventListener("scroll", schedule);
       window.removeEventListener("resize", schedule);
-      motion.removeEventListener("change", schedule);
+      window.removeEventListener(motionChangeEvent, schedule);
+      motion.removeEventListener("change", onSystemChange);
+      delete document.documentElement.dataset.stageTone;
       document.querySelectorAll<HTMLElement>("[data-scene]").forEach((scene) => {
         scene.style.removeProperty("--p");
         scene.removeAttribute("data-scene-active");
+        if (scene.hasAttribute("data-camera")) resetCamera(scene);
         scene.querySelectorAll("[data-scene-step]").forEach((step) => {
           step.removeAttribute("data-current");
           step.removeAttribute("data-reached");
@@ -156,6 +219,7 @@ export function StoryChrome({ acts, skipTarget, labels, defenseLabels, children 
                 </li>
               ))}
             </ol>
+            <MotionToggle labels={motionLabels} />
             <button className="story-index-close" onClick={closeIndex} type="button">
               {labels.closeIndex}
             </button>
@@ -164,6 +228,7 @@ export function StoryChrome({ acts, skipTarget, labels, defenseLabels, children 
         <DefenseMode labels={defenseLabels} />
         {children}
       </div>
+      <MotionNotice labels={motionLabels} />
     </div>
   );
 }

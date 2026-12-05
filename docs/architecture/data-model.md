@@ -113,3 +113,11 @@ moved record cannot match. The decision `story-candidate-assets` tracks their
 approval and the watermarked HISTORIA 3 photograph. Existing approved slots that
 also gained story derivatives keep their identity, status and `src`.
 
+## Programme camera focus (2026-12-05)
+
+A narrative beat may carry `focus: { x, y, scale }` (`CameraFocus` in
+`src/content/landing-page.ts`): the centre of the camera's view as fractions of
+the beat's first drawing (0–1) and its zoom (1–4, 1 = the whole drawing). The
+four `programme` beats use it for the camera over the plan. It is structure,
+not a fact: the focus boxes are reviewed visually by the authors. The manifest
+test checks the ranges.

@@ -50,10 +50,9 @@
   holding one complete sentence between acts, in the dark tone. Since Phase 4
   the sentence is read once from a visually hidden copy, and its words are
   decorative `data-scene-step` spans in a `reveal` scene; unreached words dim
-  only while the controller runs (`data-scene-active`). `tones` (from
-  `getInterludeTones`) set `data-from`/`data-to`, which fade the interlude's
-  padding in from the act it leaves and out into the act it opens, using the
-  tone background tokens.
+  only while the controller runs (`data-scene-active`). Since the prototype
+  recovery (2026-12-05) it paints no edges: the change of light is the page's
+  stage tone (see StoryChrome below).
 - **Process verdict** (`src/components/landing/process-verdict.tsx`, client,
   Phase 4): conserve / intervene / demolish. A `role="group"` of three native
   buttons with `aria-pressed` and `aria-controls`; one criterion panel
@@ -109,17 +108,16 @@
   synced on mount. Labels stay as `js:sr-only` text over the overlay and repeat
   in a decorative legend. Without scripting both drawings stand side by side
   with their visible labels and no slider.
-- **Act card entry edge** (`act-card.tsx`, Phase 6): `fromTone` (from
-  `getActEntryTone`) fades the card in from the previous act's tone when no
-  interlude bridges the boundary (`.act-card[data-from]`, the same tone
-  background tokens as the interludes). Applies to Acts I and IV.
+- **Act card** (`act-card.tsx`): no entry edge since the prototype recovery
+  (2026-12-05); the stage tone fades the page in time instead.
 - **Experience section** (`experience-section.tsx`, Phase 6): Act IV opens on
   the users. The groups' decorative SVG lines converge where the ordered route
   line begins (from 1024 px); elsewhere a wrapped group list above a vertical
   route. Beats are read with `getBeatCopy` (`narrative-copy.ts`), which the
-  proposal also uses; `NarrativeBeats` stays for `programme` only.
+  proposal also uses. `NarrativeBeats` was retired on 2026-12-05 (the programme
+  uses `ProgrammeCamera`).
 - **Proposal section** (`proposal-section.tsx`, Phase 6): public space, silos
-  (one drawing, its enlargement and three uses), the lights-on scene
+  (one drawing, its `DiagramViewer` and three uses), the lights-on scene
   (`lights-photo`, `lights-before`, `lights-after` in `globals.css`), the facade
   beat, the full-bleed hall, the billing and the pending drawings. From the
   lights on, a local `data-tone="night"` wrapper changes the tokens.
@@ -202,14 +200,17 @@
   Server Component with nine narrative beats and seven canonical approved images.
   Three supported silos uses share one drawing; three room explanations each
   accompany their own image in linear reading and share a comparison in the
-  projection. Native silos enlargement remains optional. Three compact technical
+  projection. The silos drawing opens in `DiagramViewer` (2026-12-05). Three compact technical
   reservations release the shared stage before materiality. `LandingImage` owns
   meaningful media failure behavior. None of these modules opts into global reveals.
 - **Materiality section** (`src/components/landing/materiality-section.tsx`):
-  Server Component with a compact technical ledger, two optimized drawing
-  sheets through `LandingImage`, optional native enlargements, and two caption-led
-  pending reservations. Its complete explanation precedes the drawings in source
-  order; decorative thumbnails do not duplicate accessible descriptions.
+  Server Component. Since 2026-12-05 the four systems are a centred stepped
+  scene beside the pinned structure sheet (sheet on the left, running off the
+  edge; the systems as its numbered legend); the envelope section sits beside
+  the acoustics; both sheets open in `DiagramViewer`; two caption-led pending
+  reservations follow. Without the scene the systems are a ruled register
+  followed by the sheet (at most 50vh high). Its explanation precedes the
+  drawings in source order.
 - **Physical-model section**
   (`src/components/landing/physical-model-section.tsx`): disabled by the
   manifest and therefore absent from the rendered page. If enabled after image
@@ -268,3 +269,44 @@ Reuse these compositions before introducing variants. Every new component update
   and active geometry; the browser controller owns scoped observers, events,
   frames and decode callbacks with explicit cancellation. See the
   [feature contract](../features/spatial-narrative.md).
+
+## Prototype recovery (2026-12-05)
+
+See the [prototype recovery plan](../plans/landing-page-prototype-recovery.md).
+
+- **StoryChrome · stage tone.** The scroll loop collects every
+  `main [data-tone]:not([data-tone-local])` band and sets the innermost one
+  crossing the middle of the window (`getStageTone`) on `<html
+  data-stage-tone>`. The tone tokens are registered with `@property`, so
+  `:root` fades between tones over 1.4 s (0.2 s with reduced motion); tone
+  wrappers then inherit the page tokens and paint nothing. Without JavaScript
+  each wrapper keeps its own tone. `data-tone-local` marks a surface, not a
+  tone (the diagnosis sheet).
+- **Centred stepped scenes.** `data-scene-steps="center"` makes the step that
+  crosses the middle of the window current (`getCentredStep`), as in the
+  prototype: the arch readings, the programme beats and the material systems.
+  The timeline keeps even spacing. Defense stops in a centred scene put the
+  step's middle at the middle of the window.
+- **Arch readings frame.** The pinned diagram and the static pairs sit on a
+  white sheet with a 1 rem margin and a soft shadow (no cream frame); static
+  pairs are at most 45vh high.
+- **ProgrammeCamera** (`programme-camera.tsx`, Server Component;
+  `programme-camera-data.ts`): the four programme beats step past one pinned
+  drawing (76vh, running off the right edge, no card). Each beat carries the
+  camera move from its manifest `focus` (`getCameraMove`); the controller
+  copies the current beat's move into `--cam-x/--cam-y/--cam-scale` and shows
+  its drawing layer (`data-shown`). Static: each beat with its view as an SVG
+  `viewBox` crop (`getCameraViewBox`), at most 45vh high; a drawing is
+  described once, later crops are decorative.
+- **DiagramViewer** (`diagram-viewer.tsx`, client): a link over a sheet's
+  frame to the drawing (the no-JavaScript fallback) that opens a native modal
+  `<dialog>`: the sheet fits the window, "Acercar" doubles it for panning by
+  scroll, Esc or "Cerrar" closes it and focus returns to the link. Defense
+  mode leaves keys in an open dialog alone. Replaces the `<details>`
+  enlargements in materiality and proposal.
+- **MotionNotice / MotionToggle** (`motion-notice.tsx`, client;
+  `motion-preference.ts`): see the [motion opt-in ADR](../decisions/2026-12-05-motion-opt-in.md).
+  A fixed `role="status"` panel, rendered after hydration, explains the
+  reduced version and offers "Ver con animaciones"; a short-window variant
+  suggests a taller window. The act index carries the lasting toggle when the
+  system reduces motion.

@@ -19,8 +19,12 @@
       "editorialReviewLabel": "Datos editoriales pendientes de confirmación"
     },
     "media": {
-      "enlargeDiagramLabel": "Explorar el diagrama ampliado",
-      "enlargedDiagramInstructions": "Diagrama ampliado. Desplázate horizontal y verticalmente para ver los detalles.",
+      "viewer": {
+        "open": "Ampliar la lámina",
+        "close": "Cerrar",
+        "zoomIn": "Acercar",
+        "zoomOut": "Alejar"
+      },
       "pendingLabel": "Material visual pendiente",
       "unavailableLabel": "Material visual no disponible",
       "missingDescription": "Falta la descripción del material visual.",
@@ -512,6 +516,13 @@
       }
     },
     "story": {
+      "motion": {
+        "reducedNotice": "Estás viendo la versión sin animaciones porque tu sistema pide reducir el movimiento.",
+        "shortNotice": "La experiencia completa necesita una ventana más alta. Agrandá la ventana o usá pantalla completa (F11).",
+        "enable": "Ver con animaciones",
+        "disable": "Volver a la versión reducida",
+        "dismiss": "Cerrar aviso"
+      },
       "chrome": {
         "indexLabel": "Programa",
         "indexTitle": "Los actos",

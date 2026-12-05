@@ -84,39 +84,6 @@ export function getPlayActs(acts: readonly StoryAct[]): StoryAct[] {
   return acts.length > 2 ? acts.slice(1, -1) : [];
 }
 
-/**
- * The tones an interlude fades from and into: the tone of the act it sits in,
- * and the next act's tone when it follows that act's last enabled section.
- */
-export function getInterludeTones(
-  acts: readonly Pick<StoryAct, "tone" | "sections">[],
-  actIndex: number,
-  sectionId: LandingSectionId,
-): { from: LandingActTone; to: LandingActTone } | undefined {
-  const act = acts[actIndex];
-  if (!act) return undefined;
-  const isLast = act.sections.at(-1)?.id === sectionId;
-  return { from: act.tone, to: isLast ? (acts[actIndex + 1]?.tone ?? act.tone) : act.tone };
-}
-
-/**
- * The tone an act card fades in from: the previous act's tone, unless an
- * interlude closes that act (the interlude already fades into this act) or
- * both acts share a tone.
- */
-export function getActEntryTone(
-  acts: readonly Pick<StoryAct, "tone" | "sections">[],
-  actIndex: number,
-  interludes: readonly LandingInterlude[],
-): LandingActTone | undefined {
-  const previous = acts[actIndex - 1];
-  const current = acts[actIndex];
-  const last = previous?.sections.at(-1);
-  if (!previous || !current || !last) return undefined;
-  if (getInterludesAfter(last.id, interludes).length > 0) return undefined;
-  return previous.tone === current.tone ? undefined : previous.tone;
-}
-
 export function getInterludesAfter(
   sectionId: LandingSectionId,
   interludes: readonly LandingInterlude[],
@@ -166,6 +133,42 @@ export function getActiveStep(progress: number, count: number): number {
   return Math.round(clamp(progress) * (count - 1));
 }
 
+/**
+ * Index of the active step in a centred stepped scene (the arch readings, as in
+ * the prototype): the step crossing the line (the middle of the window), or
+ * the nearest one when the line falls between or outside them.
+ */
+export function getCentredStep(steps: readonly { top: number; bottom: number }[], line: number): number {
+  const crossing = steps.findIndex(({ top, bottom }) => top <= line && bottom > line);
+  if (crossing >= 0) return crossing;
+  let best = 0;
+  let bestDistance = Number.POSITIVE_INFINITY;
+  steps.forEach(({ top, bottom }, index) => {
+    const distance = line < top ? top - line : line - bottom;
+    if (distance < bestDistance) {
+      best = index;
+      bestDistance = distance;
+    }
+  });
+  return best;
+}
+
 export function canAnimateScenes(width: number, height: number, reducedMotion: boolean): boolean {
   return !reducedMotion && width >= sceneViewportGate.minWidth && height >= sceneViewportGate.minHeight;
+}
+
+/** A tone wrapper's vertical extent in the window. */
+export type ToneBand = { tone: LandingActTone; top: number; bottom: number };
+
+/**
+ * The stage tone: the tone of the innermost wrapper that crosses the line
+ * (the middle of the window). Bands come in document order, so a nested
+ * wrapper (the night part of Act IV) follows and wins over its act.
+ */
+export function getStageTone(bands: readonly ToneBand[], line: number): LandingActTone | undefined {
+  let tone: LandingActTone | undefined;
+  for (const band of bands) {
+    if (band.top <= line && band.bottom > line) tone = band.tone;
+  }
+  return tone;
 }

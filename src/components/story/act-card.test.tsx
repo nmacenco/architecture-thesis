@@ -12,13 +12,6 @@ describe("ActCard", () => {
     expect(html.indexOf("Memory")).toBeLessThan(html.indexOf("It begins."));
   });
 
-  it("marks the tone it fades in from only when one is given", () => {
-    const faded = renderToStaticMarkup(createElement(ActCard, { actId: "performance", fromTone: "afternoon", title: "Show", intro: "Lights." }));
-    expect(faded).toMatch(/<header[^>]*class="act-card [^"]*"[^>]*data-from="afternoon"/);
-    const plain = renderToStaticMarkup(createElement(ActCard, { actId: "silence", title: "Silence", intro: "Listen." }));
-    expect(plain).not.toContain("data-from");
-  });
-
   it("renders nothing without a title or an intro", () => {
     expect(ActCard({ actId: "memory", title: " ", intro: "x" })).toBeNull();
     expect(ActCard({ actId: "memory", title: "x", intro: "" })).toBeNull();

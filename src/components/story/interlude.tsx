@@ -1,11 +1,7 @@
-import type { LandingActTone } from "@/content/landing-page";
-
 type InterludeProps = {
   id: string;
   label: string;
   text: string;
-  /** Tones the interlude fades from and into, so act boundaries are not hard cuts. */
-  tones?: { from: LandingActTone; to: LandingActTone };
 };
 
 /**
@@ -14,7 +10,7 @@ type InterludeProps = {
  * once from a visually hidden copy; the word spans are decorative. Without
  * JavaScript, with reduced motion or on a small window every word is lit.
  */
-export function Interlude({ id, label, text, tones }: InterludeProps) {
+export function Interlude({ id, label, text }: InterludeProps) {
   const sentence = text.trim();
   if (!sentence) return null;
   const words = sentence.split(/\s+/);
@@ -23,8 +19,6 @@ export function Interlude({ id, label, text, tones }: InterludeProps) {
     <aside
       aria-label={label}
       className="story-interlude"
-      data-from={tones?.from}
-      data-to={tones?.to}
       data-stop={`interlude-${id}`}
       data-stop-at="reveal"
       data-tone="dark"

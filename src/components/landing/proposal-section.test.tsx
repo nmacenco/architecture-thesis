@@ -39,7 +39,7 @@ describe("proposal (Act IV) reading", () => {
     expect(html).toContain('data-tone="night"');
   });
 
-  it("keeps three distinct silos steps with one canonical drawing and its enlargement", async () => {
+  it("keeps three distinct silos steps with one canonical drawing and its viewer", async () => {
     locale = "es";
     const html = await render();
     for (const key of ["silosSound", "silosImmersion", "silosMicrotheatres"] as const) {
@@ -47,10 +47,10 @@ describe("proposal (Act IV) reading", () => {
     }
     expect(html.match(/data-asset="proposal-silos"/g)).toHaveLength(1);
     expect(html.indexOf('data-narrative-step="proposal:silosSound"')).toBeLessThan(html.indexOf('data-narrative-step="proposal:silosMicrotheatres"'));
-    expect(html).toContain("<details");
-    expect(html).toContain(es.landing.media.enlargeDiagramLabel);
-    expect(html).toContain('role="region"');
-    expect(html).toContain('tabindex="0"');
+    expect(html).not.toContain("<details");
+    // A link to the drawing that the viewer turns into a dialog.
+    expect(html).toContain(`aria-label="${es.landing.media.viewer.open}: ${es.landing.proposal.assets.silos.alt}"`);
+    expect(html).toMatch(/<dialog aria-label="[^"]+"/);
   });
 
   it("lights the night scene with both lines in source order and marks the candidate render", async () => {

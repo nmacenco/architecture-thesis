@@ -5,7 +5,7 @@ import { LanguageSwitcher } from "@/components/language-switcher";
 import { ActCard } from "@/components/story/act-card";
 import { Interlude } from "@/components/story/interlude";
 import { StoryChrome, type StoryChromeAct } from "@/components/story/story-chrome";
-import { getActEntryTone, getInterludesAfter, getInterludeTones, resolveStoryActs } from "@/components/story/story-data";
+import { getInterludesAfter, resolveStoryActs } from "@/components/story/story-data";
 import {
   getLandingActs,
   getLandingInterludes,
@@ -73,16 +73,22 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           counter: t.raw("landing.story.chrome.defenseCounter") as string,
           fullscreen: t("landing.story.chrome.defenseFullscreen"),
         }}
+        motionLabels={{
+          reducedNotice: t("landing.story.motion.reducedNotice"),
+          shortNotice: t("landing.story.motion.shortNotice"),
+          enable: t("landing.story.motion.enable"),
+          disable: t("landing.story.motion.disable"),
+          dismiss: t("landing.story.motion.dismiss"),
+        }}
       >
         <LanguageSwitcher />
       </StoryChrome>
       <main>
-        {acts.map((act, actIndex) => (
+        {acts.map((act) => (
           <div className="story-act" data-story-act={act.id} data-tone={act.tone} id={act.anchor} key={act.id}>
             {act.card ? (
               <ActCard
                 actId={act.id}
-                fromTone={getActEntryTone(acts, actIndex, interludes)}
                 numeral={act.card.numeralKey ? t(act.card.numeralKey) : undefined}
                 title={t(act.card.titleKey)}
                 intro={t(act.card.introKey)}
@@ -96,7 +102,6 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
                   key={`interlude-${interlude.id}`}
                   label={t("landing.story.interludeLabel")}
                   text={t(interlude.textKey)}
-                  tones={getInterludeTones(acts, actIndex, section.id)}
                 />
               )),
             ])}

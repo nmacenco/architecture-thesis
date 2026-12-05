@@ -1,9 +1,18 @@
 @import "tailwindcss";
 
 /* Scroll-linked scene layout (theatrical narrative). Matches the controller's
-   gate (`canAnimateScenes`): JavaScript on, motion allowed, at least 1024×700.
-   Everything outside this variant is the complete static reading. */
-@custom-variant scene (@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (min-height: 700px));
+   gate (`canAnimateScenes`): JavaScript on, at least 1024×700, and full
+   motion, which `<html data-motion="full">` carries: set before the first
+   paint from the system preference and the visitor's opt-in (motion opt-in
+   ADR, 2026-12-05). Everything outside this variant is the complete static
+   reading. */
+@custom-variant scene {
+  @media (scripting: enabled) and (min-width: 1024px) and (min-height: 700px) {
+    :root[data-motion="full"] & {
+      @slot;
+    }
+  }
+}
 /* Controls that only work with JavaScript (for example the intervention
    criteria selector) are laid out with this variant, decided before hydration;
    without scripting the complete static list shows instead. */
@@ -29,15 +38,13 @@
   --color-error: #B83226;
   --color-info: #3B7A9E;
 
-  /* Act tone backgrounds, shared by the tone sets and the interlude edges. */
+  /* Act tone backgrounds, shared by the tone sets. */
   --tone-dark-bg: #0D0A09;
   --tone-memory-bg: #EEE5D6;
   --tone-silence-bg: #E6E4E0;
   --tone-afternoon-bg: #F5E6D8;
   --tone-dusk-bg: #3A1C14;
   --tone-night-bg: #140C0A;
-  /* The Act III arch wall: brick courses at 35 % over the dark terracotta. */
-  --arch-wall: color-mix(in srgb, var(--color-secondary-base) 35%, var(--color-terracotta-dark));
 }
 
 @theme inline {
@@ -47,37 +54,59 @@
 
 /* Act tones (theatrical narrative, ADR 2026-12-03). Each act wrapper and the
    chrome re-declare the semantic tokens, so sections keep using var(--*). */
-[data-tone="dark"] {
+[data-tone="dark"], :root[data-stage-tone="dark"] {
   --bg-main: var(--tone-dark-bg); --bg-surface: #1A1311; --border-color: #3A2B24;
   --text-primary: #F3E6DA; --text-secondary: #CDB6A6;
   --color-primary-base: #E8957A; --color-primary-hover: #F0A27A;
 }
-[data-tone="memory"] {
+[data-tone="memory"], :root[data-stage-tone="memory"] {
   --bg-main: var(--tone-memory-bg); --bg-surface: #F6F0E6; --border-color: #D6C8B3;
   --text-primary: #33241A; --text-secondary: #6B5440;
   --color-primary-base: #8A4A2F; --color-primary-hover: #6E3A24;
 }
-[data-tone="silence"] {
+[data-tone="silence"], :root[data-stage-tone="silence"] {
   --bg-main: var(--tone-silence-bg); --bg-surface: #F1EFEC; --border-color: #CFCBC5;
   --text-primary: #262422; --text-secondary: #5E5A56;
   --color-primary-base: #8F4632; --color-primary-hover: #6E3526;
 }
-[data-tone="afternoon"] {
+[data-tone="afternoon"], :root[data-stage-tone="afternoon"] {
   --bg-main: var(--tone-afternoon-bg); --bg-surface: #FBF3EC; --border-color: #E2CDBB;
   --text-primary: #2C130B; --text-secondary: #6E4334;
   --color-primary-base: #A94F39; --color-primary-hover: #8A3F2D;
 }
-[data-tone="dusk"] {
+[data-tone="dusk"], :root[data-stage-tone="dusk"] {
   --bg-main: var(--tone-dusk-bg); --bg-surface: #4A261C; --border-color: #6A3A2C;
   --text-primary: #F6E3D4; --text-secondary: #DCC3B2;
   --color-primary-base: #F0A27A; --color-primary-hover: #F6BC9C;
 }
-[data-tone="night"] {
+[data-tone="night"], :root[data-stage-tone="night"] {
   --bg-main: var(--tone-night-bg); --bg-surface: #21140F; --border-color: #3A2620;
   --text-primary: #F3E6DA; --text-secondary: #CDB6A6;
   --color-primary-base: #E8957A; --color-primary-hover: #F0A27A;
 }
 .story-act, .story-interlude { background: var(--bg-main); color: var(--text-primary); }
+/* One stage, one light (prototype recovery, Phase 1). With JavaScript the
+   controller sets the tone of whatever crosses the middle of the window on
+   <html>; tone wrappers then inherit the page's tokens instead of declaring
+   their own, paint nothing, and the whole page fades between tones in time,
+   like stage lights. Without JavaScript each wrapper keeps its own tone, with
+   hard edges. `data-tone-local` marks a surface (a lettered sheet), not a tone. */
+@property --bg-main { syntax: "<color>"; inherits: true; initial-value: #FAF7F5; }
+@property --bg-surface { syntax: "<color>"; inherits: true; initial-value: #FFFFFF; }
+@property --border-color { syntax: "<color>"; inherits: true; initial-value: #E5DCD6; }
+@property --text-primary { syntax: "<color>"; inherits: true; initial-value: #2C130B; }
+@property --text-secondary { syntax: "<color>"; inherits: true; initial-value: #6E4334; }
+@property --color-primary-base { syntax: "<color>"; inherits: true; initial-value: #CF6D55; }
+@property --color-primary-hover { syntax: "<color>"; inherits: true; initial-value: #A94F39; }
+:root[data-stage-tone] {
+  transition: --bg-main 1.4s ease, --bg-surface 1.4s ease, --border-color 1.4s ease, --text-primary 1.4s ease, --text-secondary 1.4s ease, --color-primary-base 1.4s ease, --color-primary-hover 1.4s ease;
+}
+:root[data-stage-tone] [data-tone]:not([data-tone-local]) {
+  --bg-main: inherit; --bg-surface: inherit; --border-color: inherit;
+  --text-primary: inherit; --text-secondary: inherit;
+  --color-primary-base: inherit; --color-primary-hover: inherit;
+}
+:root[data-stage-tone] :is(.story-act, .story-interlude) { background: transparent; }
 /* Paper: the playbill sheet laid on the night tone (epilogue). A local token
    set, not an act tone, so the chrome keeps reading "Epílogo". */
 .paper-sheet {
@@ -114,6 +143,15 @@ h1, h2, h3, blockquote { font-family: var(--font-serif); }
 .story-index ol > li > a[aria-current] { color: var(--color-primary-base); }
 .story-index ul a { display: block; padding: .3rem 0 0 1rem; color: var(--text-secondary); font-family: var(--font-serif); font-size: .95rem; }
 .story-index-close { min-height: 2.75rem; margin-top: 1rem; padding: 0 .9rem; border: 1px solid var(--border-color); color: inherit; background: transparent; cursor: pointer; font-family: var(--font-mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; }
+/* Motion notice and opt-in (prototype recovery, Phase 5): a fixed panel that
+   never shifts the page and never covers the skip link (top left). */
+.motion-notice { position: fixed; z-index: 55; right: 1rem; bottom: 1rem; left: 1rem; display: grid; gap: .9rem; max-width: 26rem; margin-left: auto; padding: 1.1rem 1.25rem; color: var(--text-primary); background: var(--bg-main); border: 1px solid var(--border-color); box-shadow: 0 24px 60px -24px rgb(0 0 0 / 45%); }
+.motion-notice-text { margin: 0; font-size: .98rem; line-height: 1.5; }
+.motion-notice-actions { display: flex; flex-wrap: wrap; gap: .6rem; }
+.motion-notice-button, .story-index-motion { min-height: 2.75rem; padding: 0 .9rem; border: 1px solid var(--border-color); color: inherit; background: transparent; cursor: pointer; font-family: var(--font-mono); font-size: .68rem; letter-spacing: .12em; text-transform: uppercase; }
+.motion-notice-button:first-child { border-color: var(--color-primary-base); color: var(--color-primary-base); }
+.motion-notice-button:focus-visible, .story-index-motion:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.story-index-motion { display: block; width: 100%; margin-top: 1rem; text-align: left; }
 /* Defense mode (Phase 8): shown from 1024 px with scripting (below that the bar
    has no room for the counter and the language selector); while it is on the
    counter takes the journey line's place. */
@@ -143,30 +181,14 @@ html[data-defense] [data-stop-group]:has(> [data-stop-current]) > [data-stop]:no
 .story-interlude { display: grid; min-height: 90vh; place-content: center; gap: 2rem; padding: 18vh 8vw; text-align: center; }
 .story-interlude-label { margin: 0; color: var(--text-secondary); font-family: var(--font-mono); font-size: .68rem; letter-spacing: .14em; text-transform: uppercase; }
 .story-interlude-text { max-width: 60rem; margin: 0 auto; font-size: clamp(1.9rem, 4.2vw, 3.7rem); font-weight: 300; line-height: 1.18; letter-spacing: -.01em; }
-/* The interlude fades in from the act it leaves and out into the act it opens
-   (`data-from` / `data-to`), inside its own padding, so the text always sits
-   on the dark tone. */
-.story-interlude { background: linear-gradient(180deg, var(--edge-from, var(--bg-main)) 0, var(--bg-main) 16vh, var(--bg-main) calc(100% - 16vh), var(--edge-to, var(--bg-main)) 100%); }
-/* An act card that no interlude precedes fades in from the act before it. */
-.act-card { background: linear-gradient(180deg, var(--edge-from, var(--bg-main)) 0, var(--bg-main) 22vh); }
-:is(.story-interlude, .act-card)[data-from="dark"] { --edge-from: var(--tone-dark-bg); }
-:is(.story-interlude, .act-card)[data-from="memory"] { --edge-from: var(--tone-memory-bg); }
-:is(.story-interlude, .act-card)[data-from="silence"] { --edge-from: var(--tone-silence-bg); }
-:is(.story-interlude, .act-card)[data-from="afternoon"] { --edge-from: var(--tone-afternoon-bg); }
-:is(.story-interlude, .act-card)[data-from="dusk"] { --edge-from: var(--tone-dusk-bg); }
-:is(.story-interlude, .act-card)[data-from="night"] { --edge-from: var(--tone-night-bg); }
-.story-interlude[data-to="memory"] { --edge-to: var(--tone-memory-bg); }
-.story-interlude[data-to="silence"] { --edge-to: var(--tone-silence-bg); }
-.story-interlude[data-to="afternoon"] { --edge-to: var(--tone-afternoon-bg); }
-.story-interlude[data-to="dusk"] { --edge-to: var(--tone-dusk-bg); }
-.story-interlude[data-to="night"] { --edge-to: var(--tone-night-bg); }
 
 /* Story scenes. `--p` (0–1) comes from StoryChrome; it defaults to the final
    state (1) and to the opening state (0) only where the scene layout applies,
    so the static reading never depends on the controller. */
 [data-scene] { --p: 1; }
 .curtain-photo img { filter: sepia(.55) contrast(1.05) brightness(.75); }
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (min-height: 700px) {
+@media (scripting: enabled) and (min-width: 1024px) and (min-height: 700px) {
+:root[data-motion="full"] {
   [data-scene] { --p: 0; }
 
   /* Curtain (hero): the drapes open over the first 70 % of the scene. */
@@ -205,13 +227,10 @@ html[data-defense] [data-stop-group]:has(> [data-stop-current]) > [data-stop]:no
   .arch-through { --arch-size: calc(32vh + clamp(0, var(--p) / .75, 1) * max(260vh, 170vw)); -webkit-mask: var(--arch-mask) center 85% / auto var(--arch-size) no-repeat; mask: var(--arch-mask) center 85% / auto var(--arch-size) no-repeat; }
   .arch-through img { transform: scale(calc(1.25 - var(--p) * .25)); }
   .arch-words { opacity: calc(1 - var(--p) * 2.4); }
-  /* Act III has no act card: it opens on the arch scene's brick wall, so the
-     interlude before it fades into the wall instead of the afternoon paper. */
-  .story-interlude[data-to="afternoon"] { --edge-to: var(--arch-wall); }
   .arch-after { opacity: clamp(0, (var(--p) - .7) * 4, 1); }
 
   /* Act III readings: the diagram stays pinned while the readings step past;
-     the current reading is lit and its diagram shown. Before the controller
+     the reading crossing the middle of the window is lit and its diagram shown. Before the controller
      runs, the first diagram shows and no reading is dimmed. */
   .arc-reading { transition: opacity .6s ease; }
   .arc-readings[data-scene-active] .arc-reading:not([data-current]) { opacity: .25; }
@@ -221,12 +240,26 @@ html[data-defense] [data-stop-group]:has(> [data-stop-current]) > [data-stop]:no
   .arc-readings:has(.arc-reading[data-scene-step="1"][data-current]) .arc-stack-figure[data-figure="1"],
   .arc-readings:has(.arc-reading[data-scene-step="2"][data-current]) .arc-stack-figure[data-figure="2"] { opacity: 1; transform: none; }
 
+  /* Act III programme: a camera over the plan. The current beat is lit and the
+     pinned drawing pans and zooms to its naves (moves from the controller);
+     before the controller runs, the first drawing shows whole. */
+  .programme-beat { transition: opacity .6s ease; }
+  .programme-camera[data-scene-active] .programme-beat:not([data-current]) { opacity: .25; }
+  .programme-camera-layer { opacity: 0; transform-origin: 0 0; translate: calc(var(--cam-x, 0) * 100%) calc(var(--cam-y, 0) * 100%); scale: var(--cam-scale, 1); transition: opacity .8s ease, translate 1.1s cubic-bezier(.4, 0, .2, 1), scale 1.1s cubic-bezier(.4, 0, .2, 1); }
+  .programme-camera-layer[data-shown], .programme-camera:not([data-camera-step]) .programme-camera-layer:first-child { opacity: 1; }
+
+  /* Act III materiality: the structure sheet stays pinned while the systems
+     step past; the system crossing the middle of the window is lit. */
+  .material-system { transition: opacity .6s ease; }
+  .materiality-systems[data-scene-active] .material-system:not([data-current]) { opacity: .25; }
+
   /* Act IV lights on: the night entrance brightens from dark to lit while
      "silence" gives way to "the show begins". Outside the scene the render is
      lit and both lines are read in order. */
   .lights-photo img { filter: brightness(calc(.16 + var(--p) * .84)) saturate(calc(.3 + var(--p) * .7)); }
   .lights-before { opacity: calc(1 - clamp(0, (var(--p) - .3) * 3.5, 1)); }
   .lights-after { --on: clamp(0, (var(--p) - .55) * 3, 1); opacity: var(--on); translate: 0 calc((1 - var(--on)) * 1.5rem); }
+}
 }
 /* Programme comparison: the current state is cut at the range value over the
    proposal; only with scripting, where the range input works. */
@@ -254,5 +287,8 @@ html[data-defense] [data-stop-group]:has(> [data-stop-current]) > [data-stop]:no
 @keyframes curtain-cue { 0% { transform: scaleY(0); transform-origin: top; } 50% { transform: scaleY(1); transform-origin: top; } 51% { transform-origin: bottom; } 100% { transform: scaleY(0); transform-origin: bottom; } }
 
 .plan-reveal { position: relative; min-height: 21rem; margin: 3rem 0 0; overflow: hidden; border: 1px solid var(--border-color); background: var(--bg-surface); }.plan-reveal svg { display: block; width: 100%; height: 100%; padding: 2rem; }.plan-reveal path { fill: none; stroke: var(--text-primary); stroke-linecap: square; stroke-width: 3; }.plan-reveal figcaption { position: absolute; right: 1rem; bottom: 1rem; color: var(--text-secondary); font-size: .61rem; letter-spacing: .09em; text-transform: uppercase; }
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+/* Reduced motion, unless the visitor opted in to the full experience. */
+@media (prefers-reduced-motion: reduce) { :root:not([data-motion="full"]), :root:not([data-motion="full"]) *, :root:not([data-motion="full"]) *::before, :root:not([data-motion="full"]) *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
+/* Reduced motion keeps the change of light, only shorter (R7). */
+@media (prefers-reduced-motion: reduce) { :root[data-stage-tone]:not([data-motion="full"]) { transition-duration: .2s !important; } }
 @media (max-width: 760px) { .story-chrome-bar { gap: .75rem; padding: .6rem 1rem; } .story-chrome-act { min-width: 0; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .story-chrome-journey { display: none; } }

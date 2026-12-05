@@ -133,6 +133,9 @@ keys need matching English keys, reserved as pending until Phase 10.
 | `chrome.defenseToggle` | N | Modo defensa |
 | `chrome.defenseExit` | N | Salir del modo defensa (Esc) |
 | `chrome.defenseCounter` | N | Escena {current} de {total} |
+| `motion.reducedNotice` | N | Estás viendo la versión sin animaciones porque tu sistema pide reducir el movimiento. *(2026-12-05)* |
+| `motion.shortNotice` | N | La experiencia completa necesita una ventana más alta. Agrandá la ventana o usá pantalla completa (F11). *(2026-12-05)* |
+| `motion.enable` / `motion.disable` / `motion.dismiss` | N | Ver con animaciones / Volver a la versión reducida / Cerrar aviso *(2026-12-05)* |
 | `acts.curtain.label` | N | Tomba · Programa |
 | `acts.memory.label` / `.title` | N | Acto I · La memoria / La memoria |
 | `acts.memory.intro` | N | Antes de ser ruina fue bodega. Antes de ser teatro fue vino, ferrocarril y barrio. Todo empieza en una esquina de Godoy Cruz. |
@@ -244,7 +247,9 @@ scene targets the scene's final state: the curtain open, the corner fully
 revealed, the arch passed, the lights on. One keypress therefore shows a
 completed image.
 
-Implemented in Phase 8 (2026-12-05) as `data-stop` markers, 36 in all: the
+Implemented in Phase 8 (2026-12-05) as `data-stop` markers, 36 in all (44
+since the prototype recovery on the same day, which added the four programme
+beats and the four material systems as centred steps): the
 timeline (S05) is split into its seven eras, stepped like the readings, so a
 presenter can walk the history with a remote. Stop names, in order:
 
@@ -260,6 +265,8 @@ presenter can walk the history with a remote. Stop names, in order:
 | S13 | `arch` | scene end |
 | S14–S16 | `reading-structure`, `reading-protection`, `reading-memory` | reading steps |
 | S17–S19 | `references`, `programme`, `materiality` | flow |
+| S18a | `programme-ensemble-overview` … `programme-meet-and-perform` (2026-12-05) | centred steps (camera over the plan) |
+| S19a | `material-system-1` … `material-system-4` (2026-12-05) | centred steps (pinned structure sheet) |
 | S20–S22 | `card-performance`, `experience`, `proposal` (heading, public space, silos) | flow |
 | S23 | `lights` | scene end |
 | S24 | `hall` | flow |

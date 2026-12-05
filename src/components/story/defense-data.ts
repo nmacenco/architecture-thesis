@@ -10,7 +10,9 @@
  * - `flow`: the element's top, under the chrome bar;
  * - `end`: a pinned scene's final state (curtain open, corner revealed, arch
  *   passed, lights on), so one key press shows a completed image;
- * - `step`: one step of a stepped pinned scene (an era, an arch reading);
+ * - `step`: one step of a stepped pinned scene (an era); in a centred stepped
+ *   scene (the arch readings) the step's middle at the middle of the window,
+ *   where the controller makes it current;
  * - `reveal`: an interlude sentence fully lit (its top at 40 % of the window).
  * Without a running scene (small window, reduced motion), `end` and `step`
  * fall back to `flow`.
@@ -26,6 +28,8 @@ export type StopMeasure = {
   scene?: { top: number; height: number };
   step?: number;
   steps?: number;
+  /** A centred stepped scene: the step element's height (its top is `top`). */
+  centred?: { height: number };
 };
 
 export function parseStopKind(value: string | undefined): StopKind {
@@ -47,6 +51,8 @@ export function getStopTarget(
 
   if (stop.scene && stop.kind === "end") {
     target = Math.ceil(stop.scene.top + span);
+  } else if (stop.scene && stop.kind === "step" && stop.centred) {
+    target = Math.round(stop.top + stop.centred.height / 2 - viewportHeight / 2);
   } else if (stop.scene && stop.kind === "step") {
     const steps = stop.steps ?? 1;
     const step = Math.min(Math.max(stop.step ?? 0, 0), Math.max(steps - 1, 0));
@@ -111,6 +117,8 @@ export type DefenseKeyEvent = {
   shiftKey?: boolean;
   /** The focused element: keys stay with fields and range inputs. */
   target?: { tagName?: string; isContentEditable?: boolean } | null;
+  /** The key was pressed inside an open dialog (the diagram viewer): it stays there, Escape included. */
+  inDialog?: boolean;
 };
 
 const keyActions: Record<string, DefenseAction> = {
@@ -128,9 +136,11 @@ const editableTags = new Set(["INPUT", "TEXTAREA", "SELECT"]);
 /**
  * The action of a key press in defense mode. Space, the vertical arrows and
  * ordinary scrolling are never taken over; modified keys and keys typed into
- * a field or a range input are left alone (Escape still exits).
+ * a field or a range input are left alone (Escape still exits). Keys pressed
+ * in an open dialog belong to it: there Escape closes the dialog, not the mode.
  */
 export function getDefenseKeyAction(event: DefenseKeyEvent): DefenseAction | null {
+  if (event.inDialog) return null;
   if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return null;
   const action = keyActions[event.key];
   if (!action) return null;

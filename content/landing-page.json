@@ -212,6 +212,7 @@
         "beats": [
           {
             "id": "ensemble-overview",
+            "focus": { "x": 0.5, "y": 0.5, "scale": 1 },
             "textKey": "landing.programme.narrative.ensembleOverview",
             "media": [
               {
@@ -222,6 +223,7 @@
           },
           {
             "id": "learn-and-remember",
+            "focus": { "x": 0.25, "y": 0.56, "scale": 1.9 },
             "textKey": "landing.programme.narrative.learnAndRemember",
             "media": [
               {
@@ -232,6 +234,7 @@
           },
           {
             "id": "make-and-rehearse",
+            "focus": { "x": 0.56, "y": 0.6, "scale": 1.4 },
             "textKey": "landing.programme.narrative.makeAndRehearse",
             "media": [
               {
@@ -242,6 +245,7 @@
           },
           {
             "id": "meet-and-perform",
+            "focus": { "x": 0.62, "y": 0.64, "scale": 1.7 },
             "textKey": "landing.programme.narrative.meetAndPerform",
             "media": [
               {

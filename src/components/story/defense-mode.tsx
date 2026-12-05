@@ -10,6 +10,7 @@ import {
   parseStopKind,
   type StopMeasure,
 } from "./defense-data";
+import { motionChangeEvent, motionIsFull } from "./motion-preference";
 
 export type DefenseModeLabels = {
   toggle: string;
@@ -37,6 +38,7 @@ function measureStop(element: HTMLElement): StopMeasure {
       scene: running && scene ? { top: docTop(scene), height: scene.offsetHeight } : undefined,
       step: Number(element.dataset.stopStep ?? 0),
       steps: scene?.querySelectorAll("[data-scene-step]").length ?? 1,
+      centred: scene?.dataset.sceneSteps === "center" ? { height: element.offsetHeight } : undefined,
     };
   }
   return { kind, top: docTop(element) };
@@ -82,7 +84,6 @@ export function DefenseMode({ labels }: { labels: DefenseModeLabels }) {
   useEffect(() => {
     if (!on) return;
     const root = document.documentElement;
-    const motion = window.matchMedia("(prefers-reduced-motion: reduce)");
     let frame = 0;
     currentRef.current = null;
     root.setAttribute("data-defense", "");
@@ -103,7 +104,7 @@ export function DefenseMode({ labels }: { labels: DefenseModeLabels }) {
     const go = (index: number, stops: HTMLElement[], targets: number[]) => {
       currentRef.current = index;
       stops.forEach((stop, stopIndex) => stop.toggleAttribute("data-stop-current", stopIndex === index));
-      window.scrollTo({ top: targets[index], behavior: motion.matches ? "instant" : "smooth" });
+      window.scrollTo({ top: targets[index], behavior: motionIsFull() ? "smooth" : "instant" });
       const focusTarget = getFocusTarget(stops[index]);
       if (!focusTarget.hasAttribute("tabindex")) {
         focusTarget.setAttribute("tabindex", "-1");
@@ -124,6 +125,7 @@ export function DefenseMode({ labels }: { labels: DefenseModeLabels }) {
             metaKey: event.metaKey,
             shiftKey: event.shiftKey,
             target,
+            inDialog: Boolean(target?.closest("dialog[open]")),
           });
       if (!action) {
         // Any other key (Space, the vertical arrows, Tab) may move the page.
@@ -151,7 +153,7 @@ export function DefenseMode({ labels }: { labels: DefenseModeLabels }) {
     window.addEventListener("wheel", release, { passive: true });
     window.addEventListener("touchmove", release, { passive: true });
     window.addEventListener("pointerdown", release);
-    motion.addEventListener("change", schedule);
+    window.addEventListener(motionChangeEvent, schedule);
 
     return () => {
       if (frame) cancelAnimationFrame(frame);
@@ -161,7 +163,7 @@ export function DefenseMode({ labels }: { labels: DefenseModeLabels }) {
       window.removeEventListener("wheel", release);
       window.removeEventListener("touchmove", release);
       window.removeEventListener("pointerdown", release);
-      motion.removeEventListener("change", schedule);
+      window.removeEventListener(motionChangeEvent, schedule);
       root.removeAttribute("data-defense");
       document.querySelectorAll("[data-stop-current]").forEach((stop) => stop.removeAttribute("data-stop-current"));
       document.querySelectorAll("[data-stop-focus]").forEach((element) => {

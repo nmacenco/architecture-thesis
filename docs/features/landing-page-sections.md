@@ -414,6 +414,12 @@ their review marker are unchanged. Reviewed with its neighbors on 2026-12-04
 
 ### `arc` (Act III, added 2026-12-03, rebuilt 2026-12-04)
 
+> 2026-12-05 (prototype recovery): the reading crossing the middle of the
+> window is current (`data-scene-steps="center"`), so the pinned diagram
+> changes where the eye reads; the diagrams sit on the prototype's white sheet
+> (margin, soft shadow); static pairs are at most 45vh high.
+
+
 > 2026-12-04 (theatrical acts, Phase 5): current contract.
 
 - **Position:** after Interlude 2, first section of Act III (no act card: the
@@ -455,6 +461,15 @@ their review marker are unchanged. Reviewed with its neighbors on 2026-12-04
   approval (`story-candidate-assets`) pending.
 
 ### 6. `programme`
+
+> 2026-12-05 (prototype recovery): current contract for the uses. The four
+> beats are a camera over the plan (`ProgrammeCamera`): centred steps on the
+> left, one pinned drawing (76vh, off the right edge, no card) on the right;
+> beat 1 shows the whole masterplan, beats 2–4 pan and zoom the axonometry to
+> the naves they name (manifest `focus`). Static: each beat with its view as an
+> SVG crop, at most 45vh high. The section no longer paints a surface panel.
+> Beats are defense stops (`programme-<beat>`). `NarrativeBeats` was retired.
+
 
 > 2026-12-04 (theatrical acts, Phase 5): current contract; the entry below is
 > history (the spatial-narrative enhancement it mentions was removed in Phase 1).
@@ -574,6 +589,16 @@ their review marker are unchanged. Reviewed with its neighbors on 2026-12-04
   Narrative approval, image rights/credits and pending drawings remain open.
 
 ### 9. `materiality`
+
+> 2026-12-05 (prototype recovery): current contract. Header; the four systems
+> as centred steps beside the pinned `material-structure` sheet (sheet on the
+> left, off the edge; systems as its numbered legend; defense stops
+> `material-system-1…4`); `material-envelope` beside the acoustics of the three
+> halls; the two pending reservations. Both sheets open in `DiagramViewer` (a
+> link to the drawing without JavaScript); the `<details>` enlargements were
+> removed. Static: the register, then the sheet at most 50vh high. English
+> (empty lists) shows the sheet without the scene.
+
 
 > 2026-12-04 (theatrical acts, Phase 5): `materiality` closes Act III, before
 > Act IV's `experience`. Composition, media, enlargements and the two pending

@@ -98,7 +98,9 @@ Proposed sub-decisions (detailed with their alternatives below):
 
 - **Complete reading without enhancements.** With JavaScript off, with reduced
   motion, on small or short windows and when media fails, every section reads
-  linearly and in full. No text is hidden behind animation.
+  linearly and in full. No text is hidden behind animation. Amended on
+  2026-12-05: a visitor whose system reduces motion may opt in to the scenes
+  on this site ([motion opt-in](2026-12-05-motion-opt-in.md)).
 - **Scroll scenes use native sticky positioning.** There is no scroll hijack
   and no pin spacer.
 - **Wayfinding.** An act indicator, an act index and a skip-curtain link are

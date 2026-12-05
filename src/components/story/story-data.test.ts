@@ -3,17 +3,16 @@ import type { LandingAct, LandingSection } from "@/content/landing-page";
 import {
   canAnimateScenes,
   getActAnchor,
-  getActEntryTone,
   getActiveStep,
+  getCentredStep,
   getActCoverageIssues,
   getInterludesAfter,
-  getInterludeTones,
   getJourneyProgress,
   getPlayActs,
   getRevealProgress,
   getSceneProgress,
+  getStageTone,
   resolveStoryActs,
-  type StoryAct,
 } from "./story-data";
 
 const section = (id: string, enabled = true) =>
@@ -56,35 +55,27 @@ describe("story acts", () => {
     expect(getPlayActs(resolved.slice(0, 2))).toEqual([]);
   });
 
-  it("fades an interlude into the next act only after the act's last section", () => {
-    const acts: Pick<StoryAct, "tone" | "sections">[] = [
-      { tone: "memory", sections: [section("concept"), section("history")] },
-      { tone: "silence", sections: [section("process")] },
-    ];
-    expect(getInterludeTones(acts, 0, "history")).toEqual({ from: "memory", to: "silence" });
-    expect(getInterludeTones(acts, 0, "concept")).toEqual({ from: "memory", to: "memory" });
-    expect(getInterludeTones(acts, 1, "process")).toEqual({ from: "silence", to: "silence" });
-    expect(getInterludeTones(acts, 2, "process")).toBeUndefined();
+  it("makes current the step crossing the middle of the window, or the nearest", () => {
+    const steps = [{ top: -400, bottom: 320 }, { top: 320, bottom: 1040 }, { top: 1040, bottom: 1760 }];
+    expect(getCentredStep(steps, 450)).toBe(1);
+    expect(getCentredStep(steps, 319)).toBe(0);
+    expect(getCentredStep(steps, 320)).toBe(1);
+    expect(getCentredStep(steps, 3000)).toBe(2);
+    expect(getCentredStep([{ top: 500, bottom: 600 }, { top: 900, bottom: 1000 }], 720)).toBe(0);
+    expect(getCentredStep([{ top: 500, bottom: 600 }, { top: 700, bottom: 1000 }], 660)).toBe(1);
+    expect(getCentredStep([], 450)).toBe(0);
   });
 
-  it("fades an act card in from the previous act only where no interlude bridges the boundary", () => {
-    const acts: Pick<StoryAct, "tone" | "sections">[] = [
-      { tone: "dark", sections: [section("hero")] },
-      { tone: "memory", sections: [section("concept"), section("history")] },
-      { tone: "silence", sections: [section("process")] },
-      { tone: "afternoon", sections: [section("arc")] },
-      { tone: "afternoon", sections: [section("programme")] },
-      { tone: "dusk", sections: [] },
+  it("lights the stage with the innermost tone crossing the middle of the window", () => {
+    const bands = [
+      { tone: "dusk" as const, top: -2000, bottom: 3000 },
+      { tone: "night" as const, top: 200, bottom: 1400 },
     ];
-    const interludes = [{ id: "memory", afterSectionId: "history" as const, textKey: "k" }];
-    expect(getActEntryTone(acts, 0, interludes)).toBeUndefined();
-    expect(getActEntryTone(acts, 1, interludes)).toBe("dark");
-    expect(getActEntryTone(acts, 2, interludes)).toBeUndefined();
-    expect(getActEntryTone(acts, 3, interludes)).toBe("silence");
-    expect(getActEntryTone(acts, 4, interludes)).toBeUndefined();
-    expect(getActEntryTone(acts, 5, interludes)).toBe("afternoon");
-    expect(getActEntryTone([{ tone: "dark", sections: [] }, { tone: "memory", sections: [] }], 1, interludes)).toBeUndefined();
-    expect(getActEntryTone(acts, 9, interludes)).toBeUndefined();
+    expect(getStageTone(bands, 450)).toBe("night");
+    expect(getStageTone(bands, 100)).toBe("dusk");
+    expect(getStageTone(bands, 1400)).toBe("dusk");
+    expect(getStageTone(bands, 5000)).toBeUndefined();
+    expect(getStageTone([], 450)).toBeUndefined();
   });
 
   it("finds interludes by the section they follow", () => {

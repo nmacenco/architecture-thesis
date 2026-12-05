@@ -125,7 +125,7 @@ export async function ProcessSection({ section }: ProcessSectionProps) {
             ) : null}
             {/* The approved sheet is lettered in white: it sits on the dark tone's surface. */}
             {diagnosis ? (
-              <div data-tone="dark">
+              <div data-tone="dark" data-tone-local>
                 <StageFigure stage={diagnosis} sizes="(max-width: 767px) 100vw, 56vw" />
               </div>
             ) : null}

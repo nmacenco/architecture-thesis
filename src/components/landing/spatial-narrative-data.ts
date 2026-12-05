@@ -1,4 +1,4 @@
-import type { LandingSection, LandingSectionId } from "@/content/landing-page";
+import type { CameraFocus, LandingSection, LandingSectionId } from "@/content/landing-page";
 import { getLandingMediaState, type LandingMediaState } from "./media-state";
 
 export type NarrativeMedia = {
@@ -17,6 +17,7 @@ export type NarrativeBeat = {
   body: string;
   media: NarrativeMedia[];
   focusAssetId?: string;
+  focus?: CameraFocus;
   available: boolean;
 };
 
@@ -51,6 +52,7 @@ export function getNarrativeBeats(
       anchor: `${section.id}-${beat.id}`,
       title, body, media,
       focusAssetId: beat.focusAssetId,
+      focus: beat.focus,
       available: Boolean(title && body && media.length && media.every(asset => asset.approved && asset.src && asset.description)),
     };
   });

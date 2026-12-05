@@ -1,5 +1,5 @@
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
+import { DiagramViewer } from "./diagram-viewer";
 import { LandingImage } from "./landing-image";
 import { MediaPlaceholder } from "./media-placeholder";
 import { getBeatCopy } from "./narrative-copy";
@@ -80,26 +80,23 @@ export async function ProposalSection({ section, hasUnresolvedDecisions = false 
 
         {/* IV2 · One silo, three ways of inhabiting it, around a single drawing. */}
         <div className="mt-24 md:mt-36">
-          <figure className="m-0 min-w-0 md:mx-auto md:max-w-[56rem]" data-asset="proposal-silos">
+          <figure className="relative m-0 min-w-0 md:mx-auto md:max-w-[56rem]" data-asset="proposal-silos">
             <ProposalFigure asset={silos} sizes="(max-width: 767px) 100vw, 56rem" t={t} />
+            {silos && getLandingMediaState(silos) === "approved" && silos.src ? (
+              <DiagramViewer
+                alt={t(silos.altKey)}
+                height={810}
+                labels={{
+                  open: t("landing.media.viewer.open"),
+                  close: t("landing.media.viewer.close"),
+                  zoomIn: t("landing.media.viewer.zoomIn"),
+                  zoomOut: t("landing.media.viewer.zoomOut"),
+                }}
+                src={silos.src}
+                width={1440}
+              />
+            ) : null}
           </figure>
-          {silos && getLandingMediaState(silos) === "approved" && silos.src ? (
-            <details className="mt-3 min-w-0 md:mx-auto md:max-w-[56rem]" data-diagram-enlargement>
-              <summary className="min-h-11 cursor-pointer py-3 text-sm underline underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current">
-                {t("landing.media.enlargeDiagramLabel")}
-              </summary>
-              <div
-                aria-label={t("landing.media.enlargedDiagramInstructions")}
-                className="mt-2 max-h-[65vh] min-w-0 overflow-auto overscroll-contain border border-[var(--border-color)] bg-[var(--bg-surface)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
-                role="region"
-                tabIndex={0}
-              >
-                <div className="relative aspect-video w-[80rem]">
-                  <Image alt="" aria-hidden="true" className="object-contain" fill sizes="80rem" src={silos.src} />
-                </div>
-              </div>
-            </details>
-          ) : null}
           {silosSteps.length > 0 ? (
             <ol className="m-0 mt-10 grid list-none gap-10 p-0 md:mt-14 md:grid-cols-3 md:gap-x-8">
               {silosSteps.map((step, index) => (
@@ -118,8 +115,6 @@ export async function ProposalSection({ section, hasUnresolvedDecisions = false 
 
       {/* Night: from the lights coming on to the end of the act. */}
       <div className="bg-[var(--bg-main)] text-[var(--text-primary)]" data-tone="night">
-        <div aria-hidden="true" className="h-[18vh] bg-linear-to-b from-[var(--tone-dusk-bg)] to-[var(--tone-night-bg)]" />
-
         {/* IV3 · Lights on: the night render goes from dark to lit; the static reading shows it lit with both lines. */}
         {night ? (
           <div className="relative scene:h-[220vh]" data-scene data-stop="lights" data-stop-at="end">

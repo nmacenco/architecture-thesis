@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server";
-import { NarrativeBeats } from "./narrative-beats";
+import { ProgrammeCamera } from "./programme-camera";
 import { ProgrammeCompare } from "./programme-compare";
 import { getProgrammeFacts, getProgrammePremises } from "./programme-section-data";
 import { StoryImage } from "@/components/story/story-image";
@@ -12,14 +12,14 @@ const monoLabel = "m-0 font-mono text-[0.65rem] tracking-[0.13em] text-[var(--te
 /**
  * Act III · container and content. The rehearsals' first lesson is staged as
  * one drawing: the current ensemble laid over the proposal and cut by the
- * reader. Then the four premises, the uses distributed across the naves and
- * the area figures (pending verification).
+ * reader. Then the four premises, the uses distributed across the naves (a
+ * camera over the plan) and the area figures (pending verification).
  */
 export async function ProgrammeSection({ section, hasUnresolvedDecisions = false }: ProgrammeSectionProps) {
   if (!section.enabled) return null;
   const t = await getTranslations();
   const { textKeys } = section;
-  const narrative = await NarrativeBeats({ section });
+  const narrative = await ProgrammeCamera({ section });
   const premises = getProgrammePremises(t.raw(textKeys.premises));
   const facts = getProgrammeFacts(t.raw(textKeys.facts));
   const before = resolveSceneMedia(section, "compareBefore");
@@ -42,7 +42,7 @@ export async function ProgrammeSection({ section, hasUnresolvedDecisions = false
 
   return (
     <section
-      className="min-w-0 bg-[var(--bg-surface)] px-5 pt-16 pb-16 sm:px-8 md:px-[8vw] md:pt-24 md:pb-24"
+      className="min-w-0 px-5 pt-16 pb-16 sm:px-8 md:px-[8vw] md:pt-24 md:pb-24"
       id={section.navigation.anchor}
       aria-labelledby="programme-title"
       data-stop="programme"

@@ -57,3 +57,12 @@ Phase 7 (2026-12-04) adds the playbill working copy under
 reference names and the `site` facts from their owners' catalog keys instead of
 copying them; with English reserved those lists are empty, so the scenography
 row and the facts are omitted there.
+
+## Prototype recovery keys (2026-12-05)
+
+- `landing.story.motion.{reducedNotice,shortNotice,enable,disable,dismiss}`:
+  the reduced-motion notice and opt-in, Spanish working copy (ledger in the
+  storyboard) and English interface copy, both pending editorial review.
+- `landing.media.viewer.{open,close,zoomIn,zoomOut}` replace
+  `landing.media.enlargeDiagramLabel` and `enlargedDiagramInstructions`,
+  removed with the `<details>` enlargements.

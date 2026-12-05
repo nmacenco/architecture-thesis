@@ -383,6 +383,10 @@ describe("landing-page content manifest", () => {
           expect(owner?.assets.some(asset => asset.id === ref.assetId)).toBe(true);
         }
         if (beat.focusAssetId) expect(beat.media.some(ref => ref.assetId === beat.focusAssetId)).toBe(true);
+        if (beat.focus) {
+          for (const value of [beat.focus.x, beat.focus.y]) expect(value >= 0 && value <= 1).toBe(true);
+          expect(beat.focus.scale >= 1 && beat.focus.scale <= 4).toBe(true);
+        }
       }
     }
     expect(new Set(allIds).size).toBe(allIds.length);

@@ -132,6 +132,23 @@ delivered. Section compositions not yet rebuilt are still described by
   eras (S05 → 7 sub-stops) like the readings and the rooms. Behaviour and
   keys: see the Behavior section and [UX](../design/ux.md).
 
+### Prototype recovery (2026-12-05)
+
+[Plan](../plans/landing-page-prototype-recovery.md). Five qualities of the
+prototype recovered after the user's review:
+
+- **Lighting:** one page-level stage tone that fades in time; the interlude,
+  act-card and dusk → night painted bands are gone.
+- **Arch readings:** the diagram changes when a reading crosses the middle of
+  the window, on the prototype's white sheet.
+- **Programme:** a camera over the plan; each beat's `focus` (manifest) pans
+  and zooms the pinned drawing to the naves it names; static crops elsewhere.
+- **Materiality:** the structure sheet pinned beside the systems, the envelope
+  section beside the acoustics, and a diagram viewer instead of the
+  `<details>` enlargements (also for the proposal's silos drawing).
+- **Reduced motion:** a notice and a remembered opt-in ("Ver con
+  animaciones"); a short-window notice on desktop widths.
+
 ## Purpose
 
 The landing tells the thesis — the reuse of the Ex Bodega Tomba as the Centro
@@ -163,9 +180,12 @@ in `night` from there (a local tone wrapper inside `proposal`, and the
 
 ## Behavior
 
-- **Tones.** The active act sets semantic color tokens on the page, so
-  background and text change gradually at act boundaries. Contrast holds in
-  every tone.
+- **Tones.** One stage, one light (2026-12-05): with JavaScript, the tone of
+  the innermost tone wrapper crossing the middle of the window is set on the
+  page, and background, text, borders and accents fade into it over 1.4 s
+  (0.2 s with reduced motion). There are no painted gradient bands. Without
+  JavaScript each act wrapper keeps its own tone, with hard edges. Contrast
+  holds in every tone.
 - **Chrome.** A persistent act label and a 1885 → 2026 progress line (decorative
   and hidden from assistive technology). There is also an index of acts (a
   native dialog or disclosure, operable by keyboard) and a skip-curtain link
@@ -179,7 +199,8 @@ in `night` from there (a local tone wrapper inside `proposal`, and the
 - **Defense mode.** Off by default and turned on by a visible toggle (from
   1024 px, with JavaScript). While it is on:
   - ←/→ and PageUp/PageDown (presentation remotes) and Home/End move between
-    the scene stops marked in the page (`data-stop`, 36 in Spanish);
+    the scene stops marked in the page (`data-stop`, 44 in Spanish since
+    2026-12-05: the programme beats and the material systems were added);
   - a stop on a running scroll-linked scene shows its final state, a stepped
     scene stops at each step, and every stop is the element's top in the
     static reading;
@@ -187,7 +208,8 @@ in `night` from there (a local tone wrapper inside `proposal`, and the
   - a stop counter is shown and fullscreen is optional (from 1280 px);
   - Esc exits.
   Space, the vertical arrows and ordinary scrolling are never taken over;
-  keys in a field or the programme range stay there.
+  keys in a field, the programme range or an open dialog stay there. In a
+  centred stepped scene a stop puts its step in the middle of the window.
 - **Media.**
   - Photographs and renders come from the prepared `story` collection
     (AVIF/WebP at three widths, with a blur placeholder).
@@ -202,7 +224,9 @@ The following give the complete linear reading, with the final visual state of
 every scene and no scroll-linked motion:
 
 - JavaScript disabled;
-- reduced motion;
+- reduced motion, unless the visitor opted in to the full experience on
+  this site ([motion opt-in ADR](../decisions/2026-12-05-motion-opt-in.md));
+  a notice explains the reduced version and offers the opt-in;
 - viewports narrower than 1024 px or shorter than 700 px;
 - unsupported APIs;
 - failed media.

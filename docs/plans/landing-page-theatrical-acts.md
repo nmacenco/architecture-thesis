@@ -1005,6 +1005,11 @@ its new pending items there.
 
 ## Next step
 
+The [prototype recovery plan](landing-page-prototype-recovery.md)
+(implemented 2026-12-05) recovered five qualities of the prototype: lighting,
+arch readings, programme, materiality and a reduced-motion notice with an
+opt-in. Defense mode now has 44 stops.
+
 A rehearsal with the real presentation remote on the defense projector:
 defense mode at 1920×1080, all 36 stops, fullscreen and Esc. Phase 9 stays
 blocked until the physical-model photographs or the 3D model exist; Phase 10

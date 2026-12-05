@@ -104,7 +104,7 @@
   and the shared unavailable placeholder.
 - Navigation, links, and controls must work with a keyboard and have translated accessible labels.
 - Defense mode (Phase 8) is opt-in, from 1024 px with JavaScript. With it on,
-  → / PageDown and ← / PageUp (most presentation remotes) move between the 36
+  → / PageDown and ← / PageUp (most presentation remotes) move between the 44
   scene stops, Home / End go to the first and last, and Esc exits (in
   fullscreen, the first Esc leaves fullscreen). Space, the vertical arrows,
   the wheel and touch scrolling are never taken over; keys typed into a field
@@ -119,7 +119,7 @@
   share one view: the current room stays lit and the other two dim.
 - On small screens, the composition becomes a single column. Wayfinding is the act index in the story chrome, which works at every width and without JavaScript; the journey line is hidden below 760 px.
 - Scroll scenes may reveal, draw, or persist an element only when that motion explains the thesis narrative. The spatial passage uses native CSS sticky without a synthetic pin or spacer.
-- `prefers-reduced-motion` removes smooth scrolling, pinning, scrub animation, and continuous transforms while retaining the complete visual reading. Since 2026-12-03 there is no smooth-scroll library: scenes receive their final state (`--p: 1`) with reduced motion or below 1024×700, and live preference changes update immediately.
+- `prefers-reduced-motion` removes smooth scrolling, pinning, scrub animation, and continuous transforms while retaining the complete visual reading. Since 2026-12-03 there is no smooth-scroll library: scenes receive their final state (`--p: 1`) with reduced motion or below 1024×700, and live preference changes update immediately. Since 2026-12-05 a visitor whose system reduces motion can opt in to the full experience on this site (see "Prototype recovery" below).
 - The former image-comparison component was removed on 2026-12-03. The container/content comparison planned for `programme` (Phase 5) will use a native range input.
 - The credits are the playbill (Phase 7): one paper sheet on the night tone.
   Roles read as label/value pairs (stacked below 640 px, two columns with
@@ -227,9 +227,8 @@ markup is the complete static reading.
 - **Interludes:** the words light up as the sentence rises from 90 % to 40 % of
   the window; nothing is pinned and scrolling is never held. Screen readers
   hear the sentence once. With reduced motion, without JavaScript and below
-  1024×700 every word is lit. Each interlude fades from the act it leaves and
-  into the act it opens, so the act boundaries at both interludes are no
-  longer hard cuts.
+  1024×700 every word is lit. Since 2026-12-05 the act boundaries are a change of
+  light of the whole page in time, not painted fades.
 - **Act II card:** the same centered pause as Act I, in the silence tone.
 - **Current state:** 1.7 viewports in the scene: the photograph loses most of
   its colour while the survey caption rises (the covered area carries "A
@@ -248,8 +247,8 @@ markup is the complete static reading.
 - **Through the arch:** 2.5 viewports in the scene. The opening grows over the
   first 75 % until the theatre entrance fills the window (its final size is
   derived from the window width, so wide windows are covered too); the title
-  fades out early and the threshold line appears over the last 30 %. Interlude 2
-  fades straight into the brick wall. Static (reduced motion, no JavaScript,
+  fades out early and the threshold line appears over the last 30 %. The page fades
+  from the interlude's dark into Act III as the wall arrives. Static (reduced motion, no JavaScript,
   below 1024×700): the title, the entrance framed in a fixed arch and the line
   below it.
 - **Three readings:** in the scene each reading takes about 0.8 viewports while
@@ -266,21 +265,21 @@ markup is the complete static reading.
   re-rendering the drawings. It is user-driven, so reduced motion keeps it.
   Without JavaScript the slider and its "deslizá" instruction are not shown and
   the two drawings stand side by side (stacked on mobile) with their labels.
-- **Materiality:** unchanged behaviour (static register, native enlargements);
-  only its typography joined Act III.
+- **Materiality:** since 2026-12-05 the systems step past the pinned
+  structure sheet and both sheets open in the diagram viewer (see "Prototype
+  recovery" below).
 
 ## Act IV (2026-12-04, Phase 6)
 
-- **Act card:** "IV · La función" fades in from the afternoon paper (no
-  interlude precedes it); the Act I card now fades in from the curtain's dark
-  tone the same way.
+- **Act card:** "IV · La función"; since 2026-12-05 the page fades from the
+  afternoon into dusk as the card reaches the middle of the window.
 - **Meeting of routes:** from 1024 px five group names at the left, decorative
   lines converging into a horizontal route of seven stops (labels alternate
   above and below the line). Below 1024 px the groups wrap as one line of names
   and the route is a vertical list. Static, no controls; English (empty lists)
   omits the drawing and keeps the prose.
-- **Silos:** one drawing with its native enlargement (`details`, focusable
-  scroll region), then three numbered uses (three columns from 768 px).
+- **Silos:** one drawing that opens in the diagram viewer (2026-12-05), then
+  three numbered uses (three columns from 768 px).
 - **Lights on:** 2.2 viewports in the scene. The night entrance brightens
   (`brightness` .16 → 1, `saturate` .3 → 1); "Silencio en la sala…" fades out
   between 30 % and 60 %, "Comienza la función." rises from 55 %. Static
@@ -295,3 +294,27 @@ markup is the complete static reading.
 - **3D slot:** the "Cargar modelo 3D" button is disabled (not focusable), and
   its status line explains why; nothing is downloaded.
 
+## Prototype recovery (2026-12-05)
+
+- **Light.** The page changes tone in time when a new act or interlude
+  crosses the middle of the window; there are no painted gradient bands. With
+  reduced motion the change is 0.2 s.
+- **Readings, programme, materiality.** The step crossing the middle of the
+  window is current, so the pinned image changes where the eye is reading.
+  The programme camera pans and zooms to the naves each beat names. Defense
+  mode has 44 stops in Spanish: the four programme beats and the four
+  material systems are step stops, and each centred stop puts its step in the
+  middle of the window.
+- **Diagram viewer.** Click or Enter on a sheet opens it in a modal dialog
+  (focus on "Cerrar"); "Acercar" doubles it for panning by scroll; Esc closes
+  it and focus returns to the sheet. Without JavaScript the same link opens
+  the drawing. Keys pressed in the dialog never reach defense mode.
+- **Reduced motion and opt-in.** When the system asks for reduced motion the
+  static reading shows, with a notice: "Estás viendo la versión sin
+  animaciones porque tu sistema pide reducir el movimiento.", the button "Ver
+  con animaciones" and "Cerrar aviso" (dismissed for the session). Opting in
+  is remembered on this site and applied before the first paint; the act
+  index then offers "Volver a la versión reducida". Windows at least 1024 px
+  wide but under 700 px high get a notice suggesting a taller window or full
+  screen (F11); narrow windows get none. The notice is fixed, so it never
+  shifts the page, and it never covers the skip link.

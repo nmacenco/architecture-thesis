@@ -32,11 +32,19 @@ export type LandingAsset = {
 };
 
 export type NarrativeMediaReference = { sectionId: LandingSectionId; assetId: string };
+/**
+ * Where a camera looks on a drawing: the centre (`x`, `y`, fractions of the
+ * drawing's width and height) and the zoom (`scale`, 1 = the whole drawing).
+ */
+export type CameraFocus = { x: number; y: number; scale: number };
+
 export type NarrativeBeatDescriptor = {
   id: string;
   textKey: string;
   media: NarrativeMediaReference[];
   focusAssetId?: string;
+  /** The programme camera's view of the beat's first drawing. */
+  focus?: CameraFocus;
 };
 
 export type LandingSection = {

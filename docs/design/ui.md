@@ -89,9 +89,9 @@ the curtain backdrop; historical photographs elsewhere are shown unfiltered.
 
 ## Interludes and Act II (2026-12-04)
 
-Tone backgrounds are tokens (`--tone-<tone>-bg`) shared by the tone sets and
-the interlude edges, which blend over 16vh of the interlude's own padding so the
-sentence always sits on the dark tone. Unlit interlude words are 14 % opaque.
+Tone backgrounds are tokens (`--tone-<tone>-bg`) shared by the tone sets.
+Since 2026-12-05 there are no painted interlude or act-card edges: the whole
+page fades between tones in time (see "One stage, one light" below). Unlit interlude words are 14 % opaque.
 In the Act II scene the current-state photograph is desaturated up to 85 % with
 a slight contrast lift and a bottom scrim under white text; the static
 photograph keeps its colour (the storyboard fallback). The diagnosis sheet is
@@ -104,8 +104,8 @@ title uses `-0.015em` tracking.
 
 Act III has no act card: the arch scene is its threshold. The wall is the dark
 terracotta with brick courses drawn by two repeating gradients at 35 %
-(`--arch-wall` is the resulting colour, also used for the interlude edge that
-leads into it); the opening is an arch-shaped CSS mask (a 2:3 rectangle with a
+(the former `--arch-wall` token was removed with the interlude edges on
+2026-12-05); the opening is an arch-shaped CSS mask (a 2:3 rectangle with a
 semicircular top) over the theatre entrance render. The static arch is the same
 render in a 3:4 frame with a semicircular top and a 0.75 rem border in the
 brick colour (`--color-secondary-base`). Act III headings (arc, references,
@@ -114,3 +114,22 @@ eyebrows use IBM Plex Mono. The reference lessons are set in light italic as
 the line each rehearsal teaches. The comparison legend marks the current state
 with the brick swatch and the proposal with the accent swatch; the cut is a 2 px
 accent line.
+
+## One stage, one light (2026-12-05)
+
+As in the [story prototype](../prototypes/story/index.html), the page is one
+stage: with JavaScript, the tone of whatever crosses the middle of the window
+lights the whole page, and background, text, borders and accents fade into it
+over 1.4 s (0.2 s with reduced motion). The sequence follows the prototype:
+curtain dark → memory (Act I) → interlude dark → silence (Act II) → interlude
+dark → afternoon (Act III, which opens on the brick wall) → dusk (Act IV card,
+experience, proposal) → night (lights on, hall, billing, backstage, epilogue,
+playbill). Sections no longer paint panels of their own (the programme's
+surface panel was removed). Without JavaScript each act keeps its own tone with
+hard edges.
+
+Act III sheets are differentiated by their content: the arch readings sit on
+a white sheet with a soft shadow; the programme plan lies larger and runs off
+the right edge without a card; the materiality sheet runs off the left edge
+with the systems as its numbered legend. Sheets that open in the viewer carry a
+small mono "Ampliar la lámina" label in the top right corner.

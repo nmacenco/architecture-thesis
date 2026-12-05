@@ -33,22 +33,33 @@ describe("materiality progressive reading", () => {
     for (const { description } of [...es.landing.materiality.systems, ...es.landing.materiality.acoustics]) {
       expect(html.split(description)).toHaveLength(2);
     }
-    expect(html.indexOf(es.landing.materiality.acoustics[2].description))
+    // The systems lead to the structure sheet; the envelope section sits beside the acoustics.
+    expect(html.indexOf(es.landing.materiality.systems[3].description))
       .toBeLessThan(html.indexOf('data-asset="material-structure"'));
+    expect(html.indexOf('data-asset="material-envelope"'))
+      .toBeLessThan(html.indexOf(es.landing.materiality.acoustics[0].description));
   });
 
-  it("keeps sheet captions and optional native enlargements before JavaScript", async () => {
+  it("steps the systems past the pinned structure sheet as defense stops", async () => {
     locale = "es";
     const html = await render();
-    expect(html.match(/<details/g)).toHaveLength(2);
-    expect(html.match(/role="region"/g)).toHaveLength(2);
-    expect(html.match(/tabindex="0"/g)).toHaveLength(2);
-    expect(html.match(/alt=""/g)).toHaveLength(2);
+    expect(html).toMatch(/class="materiality-systems [^"]*" data-scene="true" data-scene-steps="center"/);
+    const stops = [...html.matchAll(/data-stop="(material-system-\d)"/g)].map(([, id]) => id);
+    expect(stops).toEqual(["material-system-1", "material-system-2", "material-system-3", "material-system-4"]);
+  });
+
+  it("opens each sheet in a viewer, a plain link to the drawing before JavaScript", async () => {
+    locale = "es";
+    const html = await render();
+    expect(html).not.toContain("<details");
+    expect(html.match(/<dialog /g)).toHaveLength(2);
     for (const key of ["structure", "envelope"] as const) {
       const description = es.landing.materiality.assets[key].alt;
       expect(html).toContain(`alt="${description}"`);
+      expect(html).toContain(`aria-label="${es.landing.media.viewer.open}: ${description}"`);
       expect(html).toMatch(new RegExp(`</div><figcaption[^>]*aria-hidden="true"[^>]*><span>${description}</span>`));
     }
+    expect(html).toContain('href="/images/materiality/optimized/material-structure.svg"');
   });
 
   it("retains required fallback evidence and omits an absent optional slot", async () => {
@@ -62,7 +73,7 @@ describe("materiality progressive reading", () => {
     expect(html).not.toContain('data-asset="material-acoustics"');
     expect(html).toContain(es.landing.media.unavailableLabel);
     expect(html).toContain(es.landing.media.missingDescription);
-    expect(html.match(/<details/g)).toHaveLength(1);
+    expect(html.match(/<dialog /g)).toHaveLength(1);
   });
 
   it("keeps reserved English collections empty without losing figures or controls", async () => {
@@ -71,7 +82,8 @@ describe("materiality progressive reading", () => {
     expect(html).not.toContain("<dl");
     expect(html).not.toContain(es.landing.materiality.systems[0].description);
     expect(html.match(/<figure/g)).toHaveLength(4);
-    expect(html.match(/<details/g)).toHaveLength(2);
+    expect(html.match(/<dialog /g)).toHaveLength(2);
+    expect(html).not.toContain("data-scene");
     expect(html).toContain(en.landing.media.pendingLabel);
   });
 });

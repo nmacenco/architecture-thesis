@@ -23,6 +23,13 @@ describe("defense stop targets", () => {
     expect(getStopTarget({ kind: "end", top: 1000, scene: { top: 1000, height: 600 } }, viewport, offset, max)).toBe(1000);
   });
 
+  it("centres the step of a running centred scene in the window", () => {
+    const scene = { top: 20000, height: 2400 };
+    expect(getStopTarget({ kind: "step", top: 21000, scene, step: 1, steps: 3, centred: { height: 720 } }, 900, 70, 50000)).toBe(20910);
+    expect(getStopTarget({ kind: "step", top: 100, scene, step: 0, steps: 3, centred: { height: 300 } }, 900, 70, 50000)).toBe(0);
+    expect(getStopTarget({ kind: "step", top: 21000, step: 1, steps: 3, centred: { height: 720 } }, 900, 70, 50000)).toBe(20930);
+  });
+
   it("spreads the steps of a running stepped scene over its span", () => {
     const scene = { top: 5000, height: 5400 };
     const targets = [0, 1, 2, 3, 4, 5, 6].map((step) =>
@@ -120,5 +127,11 @@ describe("defense keys", () => {
     expect(getDefenseKeyAction({ key: "Escape", target: { tagName: "INPUT" } })).toBe("exit");
     expect(getDefenseKeyAction({ key: "ArrowRight", target: { tagName: "BUTTON" } })).toBe("next");
     expect(getDefenseKeyAction({ key: "ArrowRight", target: null })).toBe("next");
+  });
+
+  it("leaves every key to an open dialog, Escape included", () => {
+    expect(getDefenseKeyAction({ key: "Escape", inDialog: true })).toBeNull();
+    expect(getDefenseKeyAction({ key: "ArrowRight", inDialog: true })).toBeNull();
+    expect(getDefenseKeyAction({ key: "ArrowRight", inDialog: false })).toBe("next");
   });
 });
