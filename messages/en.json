@@ -19,6 +19,12 @@
       "editorialReviewLabel": "Editorial details pending confirmation"
     },
     "media": {
+      "viewer": {
+        "open": "Enlarge the sheet",
+        "close": "Close",
+        "zoomIn": "Zoom in",
+        "zoomOut": "Zoom out"
+      },
       "pendingLabel": "Visual material pending",
       "unavailableLabel": "Visual material unavailable",
       "missingDescription": "The visual material description is missing.",
@@ -34,6 +40,11 @@
       "institution": "Facultad de Arquitectura, Universidad Nacional de Cuyo",
       "year": "2026",
       "scrollLabel": "Pending English translation",
+      "curtain": {
+        "presents": "Pending English translation",
+        "playTitle": "Pending English translation",
+        "cue": "Pending English translation"
+      },
       "assets": { "primary": { "alt": "General view of the Tomba Performing Arts Center and its relationship to the former winery." } }
     },
     "concept": {
@@ -67,6 +78,7 @@
     "references": {
       "navLabel": "References",
       "eyebrow": "Pending English translation",
+      "rehearsalsEyebrow": "Pending English translation",
       "title": "Pending English translation",
       "body": "Pending English translation",
       "items": [],
@@ -76,32 +88,126 @@
         "sanMartin": { "alt": "Pending English image description" }
       }
     },
+    "history": {
+      "navLabel": "History",
+      "eyebrow": "Pending English translation",
+      "title": "Pending English translation",
+      "stage": "Pending English translation",
+      "eras": [
+        {"id": "era-1", "mark": "1885", "caption": "Pending English translation"},
+        {"id": "era-2", "mark": "1889", "caption": "Pending English translation", "verification": "pending"},
+        {"id": "era-3", "mark": "Pending English translation", "caption": "Pending English translation"},
+        {"id": "era-4", "mark": "Pending English translation", "caption": "Pending English translation", "verification": "pending"},
+        {"id": "era-5", "mark": "1996", "caption": "Pending English translation", "verification": "pending"},
+        {"id": "era-6", "mark": "2009", "caption": "Pending English translation"},
+        {"id": "era-7", "mark": "Pending English translation", "caption": "Pending English translation"}
+      ],
+      "captionsStatus": "Pending English translation",
+      "confirmLabel": "Pending English translation",
+      "corner": {
+        "eyebrow": "Pending English translation",
+        "line": "Pending English translation",
+        "beforeLabel": "Pending English translation",
+        "afterLabel": "Pending English translation"
+      },
+      "assets": {
+        "timeline": {"alt": "Pending English image description"},
+        "era1": {"alt": "Pending English image description"},
+        "era2": {"alt": "Pending English image description"},
+        "era3": {"alt": "Pending English image description"},
+        "era4": {"alt": "Pending English image description"},
+        "era5": {"alt": "Pending English image description"},
+        "era6": {"alt": "Pending English image description"},
+        "era7": {"alt": "Pending English image description"}
+      }
+    },
     "process": {
       "navLabel": "Process",
       "eyebrow": "Pending English translation",
       "title": "Pending English translation",
       "body": "Pending English translation",
-      "steps": [],
-      "arcPrinciples": [],
+      "steps": ["Pending English translation", "Pending English translation", "Pending English translation"],
+      "currentState": {
+        "eyebrow": "Pending English translation",
+        "title": "Pending English translation",
+        "caption": "Pending English translation"
+      },
+      "confirmLabel": "Pending English translation",
+      "copyStatus": "Pending English translation",
+      "pathologies": [
+        {"id": "physical", "name": "Pending English translation", "description": "Pending English translation"},
+        {"id": "mechanical", "name": "Pending English translation", "description": "Pending English translation"},
+        {"id": "biological", "name": "Pending English translation", "description": "Pending English translation"},
+        {"id": "anthropic", "name": "Pending English translation", "description": "Pending English translation"}
+      ],
+      "criteria": [
+        {"id": "conserve", "name": "Pending English translation", "description": "Pending English translation"},
+        {"id": "intervene", "name": "Pending English translation", "description": "Pending English translation"},
+        {"id": "demolish", "name": "Pending English translation", "description": "Pending English translation"}
+      ],
+      "criteriaGroupLabel": "Pending English translation",
       "assets": {
-        "history": { "alt": "Pending English image description" },
-        "diagnosis": { "alt": "Pending English image description" },
-        "heritageValue": { "alt": "Pending English image description" },
-        "intervention": { "alt": "Pending English image description" },
-        "arc": { "alt": "Pending English image description" }
+        "diagnosis": {"alt": "Pending English image description"},
+        "heritageValue": {"alt": "Pending English image description"},
+        "intervention": {"alt": "Pending English image description"},
+        "currentState": {"alt": "Pending English image description"}
+      }
+    },
+    "arc": {
+      "navLabel": "The arch",
+      "eyebrow": "Pending English translation",
+      "title": "Pending English translation",
+      "caption": "Pending English translation",
+      "stage": "Pending English translation",
+      "readingLabel": "Pending English translation {number}",
+      "principles": [],
+      "assets": {
+        "arc": {"alt": "Pending English image description"},
+        "protection": {"alt": "Pending English image description"},
+        "memory": {"alt": "Pending English image description"}
       }
     },
     "programme": {
       "navLabel": "Programme",
       "eyebrow": "Pending English translation",
+      "compare": {
+        "title": "Pending English translation",
+        "instruction": "Pending English translation",
+        "beforeLabel": "Pending English translation",
+        "afterLabel": "Pending English translation",
+        "rangeLabel": "Pending English translation"
+      },
       "title": "Pending English translation",
       "body": "Pending English translation",
       "premises": [],
       "buildings": [],
       "facts": [],
       "assets": {
-        "masterplan": { "alt": "Pending English image description" },
-        "axonometry": { "alt": "Pending English image description" }
+        "masterplan": {
+          "alt": "Masterplan showing the overall organisation of the cultural centre."
+        },
+        "axonometry": {
+          "alt": "Programme axonometry showing the uses distributed across the buildings."
+        },
+        "axonometryNew": {"alt": "Pending English image description"}
+      },
+      "narrative": {
+        "ensembleOverview": {
+          "title": "Reading the ensemble",
+          "body": "The programme reuses the existing buildings and introduces new spaces for artistic production, learning and civic encounters. Public spaces connect the ensemble."
+        },
+        "learnAndRemember": {
+          "title": "Learning and remembering",
+          "body": "Administration brings together offices, meetings, education and temporary exhibitions. Museum and Rooms includes rehearsal, recording and the heritage museum in the historic cellar."
+        },
+        "makeAndRehearse": {
+          "title": "Making and rehearsing",
+          "body": "The Workshop brings together scenery carpentry and costume sewing. The Restaurant combines food with larger-scale performance rehearsals."
+        },
+        "meetAndPerform": {
+          "title": "Meeting and attending performances",
+          "body": "The Silos incorporate a sound lookout, an immersive experience and microtheatres. The Theatre brings together the Circular, Experimental and Italian rooms. These are different uses within one ensemble."
+        }
       }
     },
     "experience": {
@@ -111,7 +217,25 @@
       "body": "Pending English translation",
       "userGroups": [],
       "route": [],
-      "assets": { "circulation": { "alt": "Pending English image description" } }
+      "assets": {
+        "circulation": {
+          "alt": "Pending English image description"
+        }
+      },
+      "narrative": {
+        "sharedGround": {
+          "title": "Shared ground",
+          "body": "Visitors, artists, students, workers and neighbours find different ways to inhabit the ensemble. Public space brings this diversity of activities together."
+        },
+        "manyWaysToInhabit": {
+          "title": "From names to experiences",
+          "body": "City, public space and heritage access introduce the reading. Silos, Theatre, hall and performance rooms name the spaces explained next. This is a conceptual sequence: differentiated circulation still awaits documentation."
+        },
+        "publicSpaceHandoff": {
+          "title": "The ensemble becomes inhabited space",
+          "body": "The public-space view brings the reading closer to the proposed spaces. From here, drawings and renderings explain their uses and configurations."
+        }
+      }
     },
     "proposal": {
       "navLabel": "Proposal",
@@ -121,16 +245,79 @@
       "route": [],
       "spaces": [],
       "assets": {
-        "publicSpace": { "alt": "Pending English image description" },
-        "silos": { "alt": "Pending English image description" },
-        "theatreExterior": { "alt": "Pending English image description" },
-        "hall": { "alt": "Pending English image description" },
-        "italianHall": { "alt": "Pending English image description" },
-        "circularHall": { "alt": "Pending English image description" },
-        "experimentalHall": { "alt": "Pending English image description" },
-        "plans": { "alt": "Pending English image description" },
-        "sections": { "alt": "Pending English image description" },
-        "elevations": { "alt": "Pending English image description" }
+        "publicSpace": {
+          "alt": "Rendering of the public space and entrance to the heritage ensemble."
+        },
+        "silos": {
+          "alt": "Drawing of the recovered silos and their new uses."
+        },
+        "theatreExterior": {
+          "alt": "Rendering of the Theatre exterior and its relationship with the existing facades."
+        },
+        "hall": {
+          "alt": "Rendering of the central hall crossing the Theatre building."
+        },
+        "italianHall": {
+          "alt": "Rendering of the Italian Room with its stage and orchestra pit."
+        },
+        "circularHall": {
+          "alt": "Rendering of the Circular Room with a central stage and audience surrounding it through 360 degrees."
+        },
+        "experimentalHall": {
+          "alt": "Rendering of the flexible Experimental Room configuration."
+        },
+        "plans": {
+          "alt": "Pending English image description"
+        },
+        "sections": {
+          "alt": "Pending English image description"
+        },
+        "elevations": {
+          "alt": "Pending English image description"
+        },
+        "corner": {"alt": "Pending English image description"},
+        "theatreNight": {"alt": "Pending English image description"}
+      },
+      "lights": {"eyebrow": "Pending English translation", "before": "Pending English translation", "after": "Pending English translation"},
+      "billing": {"eyebrow": "Pending English translation", "title": "Pending English translation", "spotlightHint": "Pending English translation"},
+      "drawingsLabel": "Pending English translation",
+      "narrative": {
+        "publicSpace": {
+          "title": "Public space opens the ensemble",
+          "body": "Public spaces and the cultural promenade extend the use of the ensemble beyond performances. The rendering shows the entrance and its relationship with the heritage buildings."
+        },
+        "silosSound": {
+          "title": "Listening to the silo",
+          "body": "The sound lookout brings sound experimentation into the recovered silos. The drawing identifies this use as one way of inhabiting the existing structure."
+        },
+        "silosImmersion": {
+          "title": "An immersive experience",
+          "body": "The second use focuses on an immersive experience. The drawing shows a surface adapted for projections and the possibility of rotating activities."
+        },
+        "silosMicrotheatres": {
+          "title": "Two microtheatres beside the restaurant",
+          "body": "The scheme proposes two microtheatres linked to the restaurant. They offer another way of bringing performing arts into the recovered silos."
+        },
+        "theatreExterior": {
+          "title": "Distinguishing new and existing fabric",
+          "body": "The intervention preserves the historic winery facades and separates the new volumes from the existing walls. This gap distinguishes the two stages of construction."
+        },
+        "centralHall": {
+          "title": "The hall and the performance rooms",
+          "body": "The central hall crosses the theatre building. The proposal brings together the Italian, Circular and Experimental performance rooms."
+        },
+        "italianRoom": {
+          "title": "Stage and audience facing one another",
+          "body": "The Italian Room is a classical performance space with an orchestra pit and a separation between stage and audience."
+        },
+        "circularRoom": {
+          "title": "A central stage",
+          "body": "The Circular Room places the stage at the centre, with the audience surrounding it through 360 degrees for an immersive experience."
+        },
+        "experimentalRoom": {
+          "title": "A room that can change",
+          "body": "The Experimental Room is a flexible space for small-scale theatre and conferences. These are three configurations to compare, not stages of a route between rooms."
+        }
       }
     },
     "materiality": {
@@ -157,6 +344,19 @@
         "detail": { "alt": "Pending English image description" }
       }
     },
+    "digitalModel": {
+      "navLabel": "3D model",
+      "eyebrow": "Pending English translation",
+      "title": "Pending English translation",
+      "body": "Pending English translation",
+      "budget": "Pending English translation",
+      "loadLabel": "Pending English translation",
+      "status": "Pending English translation",
+      "assets": {
+        "poster": { "alt": "Pending English image description" },
+        "model": { "alt": "Pending English image description" }
+      }
+    },
     "reflection": {
       "navLabel": "Reflection",
       "eyebrow": "Pending English translation",
@@ -177,7 +377,51 @@
       "copyrightNotice": "© {year}. Rights holders: {authors}; {institution}. All rights reserved.",
       "rightsNotice": "The texts, drawings, diagrams and renders published on this website are protected by copyright. Their reproduction, distribution, modification or commercial use is not authorized without prior written permission from the rights holders, except as permitted by law.",
       "downloadLabel": "Thesis PDF pending",
-      "contactLabel": "Contact pending confirmation"
+      "contactLabel": "Contact pending confirmation",
+      "playbill": {
+        "season": "Pending English translation",
+        "castLabel": "Pending English translation",
+        "directionLabel": "Pending English translation",
+        "productionLabel": "Pending English translation",
+        "scenographyLabel": "Pending English translation",
+        "stageLabel": "Pending English translation",
+        "stage": "Pending English translation",
+        "scriptLabel": "Pending English translation",
+        "confirmLabel": "Pending English translation",
+        "end": "Pending English translation"
+      }
+    },
+    "story": {
+      "motion": {
+        "reducedNotice": "You are seeing the version without animations because your system asks to reduce motion.",
+        "shortNotice": "The full experience needs a taller window. Enlarge the window or use full screen (F11).",
+        "enable": "Show animations",
+        "disable": "Back to the reduced version",
+        "dismiss": "Close notice"
+      },
+      "chrome": {
+        "indexLabel": "Programme",
+        "indexTitle": "The acts",
+        "closeIndex": "Close the programme",
+        "skipCurtain": "Skip the curtain",
+        "progressLabel": "Journey from 1885 to 2026",
+        "progressStart": "1885",
+        "progressEnd": "2026",
+        "defenseToggle": "Defense mode",
+        "defenseExit": "Exit defense mode (Esc)",
+        "defenseCounter": "Scene {current} of {total}",
+        "defenseFullscreen": "Full screen"
+      },
+      "acts": {
+        "curtain": {"label": "Curtain"},
+        "memory": {"label": "Act I · Memory", "numeral": "I", "title": "Pending English translation", "intro": "Pending English translation"},
+        "silence": {"label": "Act II · Silence", "numeral": "II", "title": "Pending English translation", "intro": "Pending English translation"},
+        "transformation": {"label": "Act III · Transformation"},
+        "performance": {"label": "Act IV · The performance", "numeral": "IV", "title": "Pending English translation", "intro": "Pending English translation"},
+        "epilogue": {"label": "Epilogue"}
+      },
+      "interludeLabel": "Interlude",
+      "interludes": {"memory": "Pending English translation"}
     }
   }
 }

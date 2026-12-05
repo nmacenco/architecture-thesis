@@ -11,6 +11,8 @@ import {
   type SiteMediaSlot,
 } from "@/components/landing/site-section-data";
 import { SiteMap } from "@/components/site-map";
+import { StoryImage } from "@/components/story/story-image";
+import { getStoryMedia } from "@/components/story/story-media";
 import type { LandingSection } from "@/content/landing-page";
 
 type SiteSectionProps = {
@@ -21,17 +23,17 @@ type SiteSectionProps = {
 const mediaLayout: Record<SiteMediaId, string> = {
   "site-regional-map": "md:col-span-5",
   "site-location-plan": "md:col-span-7",
-  "site-aerial": "md:col-span-12",
+  "site-aerial": "md:col-span-7",
   "site-historical": "md:col-span-6",
-  "site-current": "md:col-span-6",
+  "site-current": "md:col-span-5",
 };
 
 const mediaSizes: Record<SiteMediaId, string> = {
   "site-regional-map": "(max-width: 767px) 100vw, 58vw",
   "site-location-plan": "(max-width: 767px) 100vw, 42vw",
-  "site-aerial": "(max-width: 767px) 100vw, (max-width: 1023px) 100vw, 42vw",
+  "site-aerial": "(max-width: 767px) 100vw, 50vw",
   "site-historical": "(max-width: 767px) 100vw, 58vw",
-  "site-current": "(max-width: 767px) 100vw, 58vw",
+  "site-current": "(max-width: 767px) 100vw, 36vw",
 };
 
 const mediaImage: Record<SiteMediaId, string> = {
@@ -74,6 +76,25 @@ export async function SiteSection({
           ? "aspect-video"
           : "aspect-[3/2]";
     const className = `grid min-w-0 ${ratio} ${mediaLayout[id]}`;
+
+    // The aerial has a prepared story derivative (a fraction of the original sheet).
+    if (mediaState === "approved" && asset && getStoryMedia(section.id, id)) {
+      return (
+        <StoryImage
+          className={`min-w-0 ${mediaLayout[id]}`}
+          frameClassName={ratio}
+          key={id}
+          sectionId={section.id}
+          assetId={id}
+          alt={description}
+          unavailableLabel={t("landing.media.unavailableLabel")}
+          sizes={mediaSizes[id]}
+          caption={null}
+          credit={asset.credit}
+          fit="cover"
+        />
+      );
+    }
 
     if (
       id === "site-regional-map" &&
@@ -131,9 +152,9 @@ export async function SiteSection({
   return (
     <section
       className="overflow-hidden border-t border-[var(--border-color)] bg-[var(--bg-surface)] px-5 pt-20 pb-16 sm:px-8 md:px-[8vw] md:pt-28 md:pb-20 lg:pt-40 lg:pb-24"
-      data-scroll-scene
       id={section.navigation.anchor}
       aria-labelledby="site-title"
+      data-stop="site"
     >
       <div className="grid gap-10 md:grid-cols-12 md:gap-x-8 lg:gap-x-[6vw]">
         <div className="min-w-0 md:col-span-5">
@@ -141,7 +162,7 @@ export async function SiteSection({
             {t(section.textKeys.eyebrow)}
           </p>
           <h2
-            className="m-0 text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.94] font-normal tracking-[-0.065em] [overflow-wrap:anywhere]"
+            className="m-0 text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.98] font-light tracking-[-0.035em] [overflow-wrap:anywhere]"
             id="site-title"
           >
             {t(section.textKeys.title)}
@@ -193,7 +214,7 @@ export async function SiteSection({
                 <dt className="text-[0.62rem] leading-[1.45] tracking-[0.08em] text-[var(--text-secondary)] uppercase [overflow-wrap:anywhere]">
                   {fact.label}
                 </dt>
-                <dd className="mt-2 ml-0 font-[Georgia,'Times_New_Roman',serif] text-[clamp(1.35rem,2.4vw,2rem)] leading-tight [overflow-wrap:anywhere]">
+                <dd className="mt-2 ml-0 font-serif text-[clamp(1.35rem,2.4vw,2rem)] leading-tight [overflow-wrap:anywhere]">
                   {fact.value}
                 </dd>
               </div>
@@ -203,7 +224,7 @@ export async function SiteSection({
       ) : null}
 
       {photographs.length > 0 ? (
-        <div className="mt-14 grid grid-cols-1 gap-4 md:mt-20 md:grid-cols-12 md:gap-5 lg:mt-28">
+        <div className="mt-14 grid grid-cols-1 gap-4 md:mt-20 md:grid-cols-12 md:items-end md:gap-5 lg:mt-28">
           {hasPhotographCandidatePreviews ? (
             <p
               className="m-0 flex items-center gap-2 text-[0.58rem] tracking-[0.1em] text-[var(--text-secondary)] uppercase before:block before:size-1.5 before:bg-[var(--color-primary-base)] before:content-[''] md:col-span-12"

@@ -1,0 +1,1130 @@
+{
+  "version": 1,
+  "encoder": {
+    "sharp": "0.34.5",
+    "vips": "8.17.3",
+    "libwebp": "1.6.0",
+    "aom": "3.13.1",
+    "rsvg": "2.61.2",
+    "baseDensity": 72,
+    "rasterWidths": [
+      800,
+      1600,
+      2400
+    ],
+    "avif": {
+      "quality": 50,
+      "effort": 4,
+      "chromaSubsampling": "4:2:0"
+    },
+    "webp": {
+      "quality": 78,
+      "effort": 5
+    },
+    "placeholder": {
+      "width": 24,
+      "quality": 40
+    },
+    "svg": {
+      "quality": 88,
+      "alphaQuality": 100,
+      "effort": 5,
+      "drawingMaxSide": 2560,
+      "renderMaxSide": 1920,
+      "preservePngBelowBytes": 32768
+    }
+  },
+  "budgets": {
+    "renderAtOrBelow1600Bytes": 358400,
+    "renderAbove1600Bytes": 716800,
+    "drawingBytes": 2097152,
+    "combinedBytes": 12582912
+  },
+  "assets": [
+    {
+      "id": "hero-primary",
+      "section": "hero",
+      "kind": "render",
+      "source": "/images/hero/RENDER GENERAL EXTERIOR.svg",
+      "crop": null,
+      "detailWidth": 1600,
+      "width": 1600,
+      "height": 900,
+      "placeholder": "data:image/webp;base64,UklGRqwAAABXRUJQVlA4IKAAAABQBACdASoYAA0APu1iqU2ppaOiMAgBMB2JZACdMoAlwRgFx39NyPDMxrWYAP7HgmKWiySgUsCnIubq71Pw8+CjkcrXQFvKyBJCAGddjZdMN0+Kr/GdGjsCWD59LeczuFbBWjr6b63OB75CPebVsEbTfCv2c5FHUy2jm3k5mtchuk0qSjqpaad10yj02Yms9z/tMh3lymiB2xZ3kjZ0y4AA",
+      "variants": [
+        {
+          "format": "avif",
+          "width": 800,
+          "height": 450,
+          "output": "/images/hero/optimized/hero-primary-800.avif",
+          "bytes": 59890,
+          "sha256": "a98b6af26ea8d1735d426d4369e8ef961e67dd66cff8a43763d06b45b04589d5"
+        },
+        {
+          "format": "webp",
+          "width": 800,
+          "height": 450,
+          "output": "/images/hero/optimized/hero-primary-800.webp",
+          "bytes": 88002,
+          "sha256": "1209fb2b0f27047a9e3f768c01083a231a004c6ad501a72aed2489598de96c87"
+        },
+        {
+          "format": "avif",
+          "width": 1600,
+          "height": 900,
+          "output": "/images/hero/optimized/hero-primary-1600.avif",
+          "bytes": 175490,
+          "sha256": "a4906e258f500097642334a920327c14ba5e136cbfbd175dd88afe8501323ef7"
+        },
+        {
+          "format": "webp",
+          "width": 1600,
+          "height": 900,
+          "output": "/images/hero/optimized/hero-primary-1600.webp",
+          "bytes": 291348,
+          "sha256": "7687aeb8dc4b134204bd4d98114eae1fb469ce7bff50ff2870254e12d8c4c8af"
+        }
+      ],
+      "sourceBytes": 4329226,
+      "sourceSha256": "ffc4b260bc9c19552d67e73509fa32b9e3dacfab174365c5bae146bbcb2dea9d",
+      "outputBytes": 614730
+    },
+    {
+      "id": "site-historical",
+      "section": "site",
+      "kind": "render",
+      "source": "/images/site/FOTO ANTIGUA 1Vista fachada de esquina Rivadavia y San Martín.svg",
+      "crop": null,
+      "detailWidth": 1600,
+      "width": 1600,
+      "height": 900,
+      "placeholder": "data:image/webp;base64,UklGRnYAAABXRUJQVlA4IGoAAACwAwCdASoYAA0APu1iqk2ppaQiMAgBMB2JaQAAXKzGxSRqwmZ3oAD+6o6eIfkUL9dOUJXj/El6U5tkw0m+/LHkKB5GE4x/359yrlhj4q6TnlbMXDJC9iLUPMoKrFE9yTDJPBUS2RWOgAAA",
+      "variants": [
+        {
+          "format": "avif",
+          "width": 800,
+          "height": 450,
+          "output": "/images/site/optimized/site-historical-800.avif",
+          "bytes": 41459,
+          "sha256": "4349c04dee8d9976cca81afeeb974e7cc17c66d05caae06a39b188bd30f5a974"
+        },
+        {
+          "format": "webp",
+          "width": 800,
+          "height": 450,
+          "output": "/images/site/optimized/site-historical-800.webp",
+          "bytes": 68532,
+          "sha256": "d1c4127990f9e1e55138f3d38ff2c1f2771fe3b4274542c911015be597fc72a2"
+        },
+        {
+          "format": "avif",
+          "width": 1600,
+          "height": 900,
+          "output": "/images/site/optimized/site-historical-1600.avif",
+          "bytes": 98366,
+          "sha256": "40fe513b6e8a142f6561875b1faaf065e58433e446dc762bbb1e11ab02bd871a"
+        },
+        {
+          "format": "webp",
+          "width": 1600,
+          "height": 900,
+          "output": "/images/site/optimized/site-historical-1600.webp",
+          "bytes": 171828,
+          "sha256": "4c54adcebedce891d5adba3b469bbbcdb06685f7fea3a774a6873b4cd47b9c99"
+        }
+      ],
+      "sourceBytes": 6291339,
+      "sourceSha256": "84529d76fa4259aaef534c9b2aa3d018cb86afe66174698f35e14d4b19345378",
+      "outputBytes": 380185
+    },
+    {
+      "id": "site-aerial",
+      "section": "site",
+      "kind": "drawing",
+      "source": "/images/site/AXONOMETRIA- FOTOGRAFIA AEREA DEL ESTADO ACTUAL DE LA BODEGA.svg",
+      "width": 1440,
+      "height": 810,
+      "output": "/images/site/optimized/site-aerial.svg",
+      "outputBytes": 391353,
+      "outputSha256": "9875cf5a218cb1cb3a8685a4fe7a84018b3ab7bd55f90067467827b076cb4b28",
+      "vectorStructureSha256": "faed628dcde0cf66623f4e3ff080335b633622737f8334b295eedd148fc9b124",
+      "embeddedImageCount": 3,
+      "rasters": [
+        {
+          "width": 512,
+          "height": 768,
+          "sourceBytes": 10782,
+          "outputBytes": 10782
+        },
+        {
+          "width": 3508,
+          "height": 2480,
+          "sourceBytes": 2513712,
+          "outputBytes": 201030
+        },
+        {
+          "width": 512,
+          "height": 768,
+          "sourceBytes": 30087,
+          "outputBytes": 30087
+        }
+      ],
+      "sourceBytes": 3474928,
+      "sourceSha256": "8bb1e583cc1a0766c3148794f58b5bc74a1ef2e2e14e739c72702cad9752e6c3"
+    },
+    {
+      "id": "history-era-1",
+      "section": "history",
+      "kind": "render",
+      "source": "/images/process/HISTORIA 1.svg",
+      "crop": {
+        "left": 238,
+        "top": 368,
+        "width": 1452,
+        "height": 542
+      },
+      "detailWidth": 1600,
+      "width": 1600,
+      "height": 597,
+      "placeholder": "data:image/webp;base64,UklGRmoAAABXRUJQVlA4IF4AAADQAwCdASoYAAkAPu1oqk6ppiQiMAgBMB2JaQAAV/t+qhGVS06kQAAA/ud79AkvBr25sj/0tHqdcR3fYQCN2JibFM01quYYwssjnmXnU373T+YGVHHp77zZIua4AAAA",
+      "variants": [
+        {
+          "format": "avif",
+          "width": 800,
+          "height": 299,
+          "output": "/images/history/optimized/history-era-1-800.avif",
+          "bytes": 30623,
+          "sha256": "a701f8856f2cc84f1bf00912ca94b8653035354ba974726b5f513a1683ed0a26"
+        },
+        {
+          "format": "webp",
+          "width": 800,
+          "height": 299,
+          "output": "/images/history/optimized/history-era-1-800.webp",
+          "bytes": 47302,
+          "sha256": "0ff262818eca79e65fc6c7d8489ac6a5ec3633fec7e7f0607f0a3d18787da526"
+        },
+        {
+          "format": "avif",
+          "width": 1600,
+          "height": 597,
+          "output": "/images/history/optimized/history-era-1-1600.avif",
+          "bytes": 68019,
+          "sha256": "86ed4884c94cb5f0f71c321fc047619c143d606b5aa7866eaa5ea8346681e539"
+        },
+        {
+          "format": "webp",
+          "width": 1600,
+          "height": 597,
+          "output": "/images/history/optimized/history-era-1-1600.webp",
+          "bytes": 115794,
+          "sha256": "7fc6e425e8baf5a8769ecd15e4cc8dd93094aa4053b182e5d3cf209ea993a623"
+        }
+      ],
+      "sourceBytes": 6410069,
+      "sourceSha256": "ac1885b43379b06971fa4068a84f60b0d28cafcb659adc8052a8eae8f1e3ec9e",
+      "outputBytes": 261738
+    },
+    {
+      "id": "history-era-2",
+      "section": "history",
+      "kind": "render",
+      "source": "/images/process/HISTORIA 2.svg",
+      "crop": {
+        "left": 240,
+        "top": 368,
+        "width": 1448,
+        "height": 540
+      },
+      "detailWidth": 1438,
+      "width": 1438,
+      "height": 536,
+      "placeholder": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAADQAwCdASoYAAkAPu1kq04ppaQiMAgBMB2JaQAAXrmbTeB/cpkpuMAA/kiHPmjU+nXxZ2mJhQaRkwmZ5QaSnzZWkQr/M4Q/hVw+7mKuTX8Ks4+U0aL6XZZaCcHzzTQoAAA=",
+      "variants": [
+        {
+          "format": "avif",
+          "width": 800,
+          "height": 298,
+          "output": "/images/history/optimized/history-era-2-800.avif",
+          "bytes": 18514,
+          "sha256": "709dd4795f81552152c1d94a581cbedc805eb33b2b54e0a1d66c3eb512ff70a4"
+        },
+        {
+          "format": "webp",
+          "width": 800,
+          "height": 298,
+          "output": "/images/history/optimized/history-era-2-800.webp",
+          "bytes": 31622,
+          "sha256": "a306309e8a998b690e8b56fa76db498baeeadbf58b055a0e4da5bdb5c1ada917"
+        },
+        {
+          "format": "avif",
+          "width": 1438,
+          "height": 536,
+          "output": "/images/history/optimized/history-era-2-1438.avif",
+          "bytes": 34154,
+          "sha256": "746506b49200ab540979c58b6f7e88a8422656e0984cc39806184b83144474b0"
+        },
+        {
+          "format": "webp",
+          "width": 1438,
+          "height": 536,
+          "output": "/images/history/optimized/history-era-2-1438.webp",
+          "bytes": 61972,
+          "sha256": "ad5768dc54cb15f1365e05aab39f6ef33e2ef66d4b73a3e357ef16a0d7866b56"
+        }
+      ],
+      "sourceBytes": 3702334,
+      "sourceSha256": "5029add863fd82e9894f2c15c4f7e2e6bc3831ad59aed12bd51c2c21f6a86336",
+      "outputBytes": 146262
+    },
+    {
+      "id": "history-era-3",
+      "section": "history",
+      "kind": "render",
+      "source": "/images/process/HISTORIA 3.svg",
+      "crop": {
+        "left": 240,
+        "top": 368,
+        "width": 1442,
+        "height": 540
+      },
+      "detailWidth": 1438,
+      "width": 1438,
+      "height": 539,
+      "placeholder": "data:image/webp;base64,UklGRngAAABXRUJQVlA4IGwAAACwAwCdASoYAAkAPu1mqk4ppaOiMAgBMB2JaQAASgSf5yGW14wFgAD+W0J3uzQewxXanRI0EGUEFwSgUE7sI3U3oAGwz18R8YS7fXvvyQUj0vdVCO7By+MWei2xUC4vh7RR1FFw4hjeQYQAAAA=",
+      "variants": [
+        {
+          "format": "avif",
+          "width": 800,
+          "height": 300,
+          "output": "/images/history/optimized/history-era-3-800.avif",
+          "bytes": 22133,
+          "sha256": "a61c7e12eb5cebcc56494b1dcd62c40bffd2a6694b154c41bb7feb1088362f10"
+        },
+        {
+          "format": "webp",
+          "width": 800,
+          "height": 300,
+          "output": "/images/history/optimized/history-era-3-800.webp",
+          "bytes": 35148,
+          "sha256": "7a0a25b5700a15bf44c156e70effc472d72a105921beddc4dd8d302510bda1de"
+        },
+        {
+          "format": "avif",
+          "width": 1438,
+          "height": 539,
+          "output": "/images/history/optimized/history-era-3-1438.avif",
+          "bytes": 37164,
+          "sha256": "36e0ed774f7a7123365a4e91fde871c2d7fcd0ccad32c456fba7cde21f393f61"
+        },
+        {
+          "format": "webp",
+          "width": 1438,
+          "height": 539,
+          "output": "/images/history/optimized/history-era-3-1438.webp",
+          "bytes": 66750,
+          "sha256": "4c1087880c5e10223f4becef253651bc1ad24ad612fc87ed6e839512f1e17174"
+        }
+      ],
+      "sourceBytes": 3386474,
+      "sourceSha256": "ecb72ed11fa2fd6b9e61109bdbc5a235a0001353c6c7e89a3ce828e3f3bdd55e",
+      "outputBytes": 161195
+    },
+    {
+      "id": "history-era-4",
+      "section": "history",
+      "kind": "render",
+      "source": "/images/process/HISTORIA 4.svg",
+      "crop": {
+        "left": 240,
+        "top": 368,
+        "width": 1442,
+        "height": 540
+      },
+      "detailWidth": 1540,
+      "width": 1540,
+      "height": 577,
+      "placeholder": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAACwAwCdASoYAAkAPu1mqk4ppaOiMAgBMB2JaQAAW7k3UEuKIaiGgAD+1zmq2xhOzc0wW1X0xLnNDjPj0u5GKmZJTQanqNihazwJOaq/XAO0s97vfg8uL3yNBZrnJgAAAAA=",
+      "variants": [
+        {
+          "format": "avif",
+          "width": 800,
+          "height": 300,
+          "output": "/images/history/optimized/history-era-4-800.avif",
+          "bytes": 32306,
+          "sha256": "a35ce64c80a9d5a025f6d34166115a218a3d17fdcb1980ba0621cdbc81286c4a"
+        },
+        {
+          "format": "webp",
+          "width": 800,
+          "height": 300,
+          "output": "/images/history/optimized/history-era-4-800.webp",
+          "bytes": 50980,
+          "sha256": "63dd7877f7f0f4cc8d91c8f52bb1b12417c0d5c5fb756cf3deb9d95215ae4e65"
+        },
+        {
+          "format": "avif",
+          "width": 1540,
+          "height": 577,
+          "output": "/images/history/optimized/history-era-4-1540.avif",
+          "bytes": 81773,
+          "sha256": "ef3df30d93e6e1a077f84f0ccd6e41f8b9d268438b6e1a0dc0ea4da17c26b407"
+        },
+        {
+          "format": "webp",
+          "width": 1540,
+          "height": 577,
+          "output": "/images/history/optimized/history-era-4-1540.webp",
+          "bytes": 134762,
+          "sha256": "c150cf62060e9a828c98cb67dc8282c193d0f989ca67b098426b919e3c83c542"
+        }
+      ],
+      "sourceBytes": 2875307,
+      "sourceSha256": "50ebca6cebd1542c0a854e62549ac902c1f08966b3e662a74ddfd5310f29f0c6",
+      "outputBytes": 299821
+    },
+    {
+      "id": "history-era-5",
+      "section": "history",
+      "kind": "render",
+      "source": "/images/process/HISTORIA 5.svg",
+      "crop": {
+        "left": 234,
+        "top": 368,
+        "width": 1416,
+        "height": 536
+      },
+      "detailWidth": 1600,
+      "width": 1600,
+      "height": 606,
+      "placeholder": "data:image/webp;base64,UklGRmQAAABXRUJQVlA4IFgAAACQAwCdASoYAAkAPu1iqk2ppaQiMAgBMB2JZwAAXAbBDt4JlaZAAP6Lx/b3KWXFhsjUS4BkJenWQkfd1OJ0jeHtwjEpLv+BeuprZ8jVx0Airc24p3Zk6UAA",
+      "variants": [
+        {
+          "format": "avif",
+          "width": 800,
+          "height": 303,
+          "output": "/images/history/optimized/history-era-5-800.avif",
+          "bytes": 13332,
+          "sha256": "cada20f081a102227bbf2fc30d485245e43207cd87b41d3c01a50aea29c8d923"
+        },
+        {
+          "format": "webp",
+          "width": 800,
+          "height": 303,
+          "output": "/images/history/optimized/history-era-5-800.webp",
+          "bytes": 23696,
+          "sha256": "db342e30b7668bc1265ba9ad2ba50cc28ff0a22a1da93b0365cdf57f754827b4"
+        },
+        {
+          "format": "avif",
+          "width": 1600,
+          "height": 606,
+          "output": "/images/history/optimized/history-era-5-1600.avif",
+          "bytes": 39965,
+          "sha256": "8e73420251f00cfe550866838fb181a461f0ab3b15fa05d89be12f2c68227613"
+        },
+        {
+          "format": "webp",
+          "width": 1600,
+          "height": 606,
+          "output": "/images/history/optimized/history-era-5-1600.webp",
+          "bytes": 76350,
+          "sha256": "9e01ddf0673edcba0b51b010c67825bf825f3c28944683caa77104595bf43450"
+        }
+      ],
+      "sourceBytes": 6306459,
+      "sourceSha256": "3cf0be3a25e39c821e804cc10573835198e5ad8c9321d8902851d0a206a3b2e9",
+      "outputBytes": 153343
+    },
+    {
+      "id": "history-era-6",
+      "section": "history",
+      "kind": "render",
+      "source": "/images/process/HISTORIA 6.svg",
+      "crop": {
+        "left": 234,
+        "top": 368,
+        "width": 1416,
+        "height": 540
+      },
+      "detailWidth": 933,
+      "width": 933,
+      "height": 356,
+      "placeholder": "data:image/webp;base64,UklGRoIAAABXRUJQVlA4IHYAAADwAwCdASoYAAkAPu1kqk4ppaQiMAgBMB2JQBOgBF28uYxnN3oLAKjgAP2kHNdr4eRURRR3PjeWDtGmK/11NOcXjzn0mTMnRC8FkEMrWYa9C19/1yPyzVFqIEucPyiV9Ifo7+JHWw9nmZ9cmKYut7APJx7wYQAA",
+      "variants": [
+        {
+          "format": "avif",
+          "width": 800,
+          "height": 305,
+          "output": "/images/history/optimized/history-era-6-800.avif",
+          "bytes": 17202,
+          "sha256": "e64a6658248be038205c7832c18f4db1c473db570b238d66bf41e5491a423002"
+        },
+        {
+          "format": "webp",
+          "width": 800,
+          "height": 305,
+          "output": "/images/history/optimized/history-era-6-800.webp",
+          "bytes": 30834,
+          "sha256": "c02fbea77b492d6660ab298effe25076bf873459e8aa8b172c44534d9b0bd83b"
+        },
+        {
+          "format": "avif",
+          "width": 933,
+          "height": 356,
+          "output": "/images/history/optimized/history-era-6-933.avif",
+          "bytes": 20716,
+          "sha256": "c57b2654070632855b39c5cb5c43399b0293eadd479dd9d90ecf6cf102b13a74"
+        },
+        {
+          "format": "webp",
+          "width": 933,
+          "height": 356,
+          "output": "/images/history/optimized/history-era-6-933.webp",
+          "bytes": 38034,
+          "sha256": "a0eadf3e2e52959d013e6e106dfea9ea2201879808a850b9ca9af90351a0f184"
+        }
+      ],
+      "sourceBytes": 4885336,
+      "sourceSha256": "08dd8d8a5fa54ab6c6a05a974f9ad906b133ff9510d4aace72775e6beb7b7c18",
+      "outputBytes": 106786
+    },
+    {
+      "id": "history-era-7",
+      "section": "history",
+      "kind": "render",
+      "source": "/images/process/HISTORIA 7.svg",
+      "crop": {
+        "left": 234,
+        "top": 350,
+        "width": 1418,
+        "height": 556
+      },
+      "detailWidth": 1600,
+      "width": 1600,
+      "height": 627,
+      "placeholder": "data:image/webp;base64,UklGRn4AAABXRUJQVlA4IHIAAADQAwCdASoYAAkAPu1kqU2ppaQiMAgBMB2JQAAL3Cf2asXjxdAkq7AA/tA7aWkXnI8Zf8TtV1Ldh9pJR7VHuOTSXoagCr4B+1On/7kA/X2037G2ZvM4oU/KV8ulFvePIzmKxYFXKbmDZFIPkwoiGJrgAAA=",
+      "variants": [
+        {
+          "format": "avif",
+          "width": 800,
+          "height": 314,
+          "output": "/images/history/optimized/history-era-7-800.avif",
+          "bytes": 30630,
+          "sha256": "806dded31c112e6bdd1782dcb24b32973c32b875b3473a14f3fd4a0eec44544f"
+        },
+        {
+          "format": "webp",
+          "width": 800,
+          "height": 314,
+          "output": "/images/history/optimized/history-era-7-800.webp",
+          "bytes": 45732,
+          "sha256": "bbbe7490757b5e1bb4fa9a8118a215959a4ee29bb8602367b175821b8caa575d"
+        },
+        {
+          "format": "avif",
+          "width": 1600,
+          "height": 627,
+          "output": "/images/history/optimized/history-era-7-1600.avif",
+          "bytes": 72874,
+          "sha256": "45ac24e8b32471b609e63a89d243b7863e50194bdffe326be9dc61c7fb48e497"
+        },
+        {
+          "format": "webp",
+          "width": 1600,
+          "height": 627,
+          "output": "/images/history/optimized/history-era-7-1600.webp",
+          "bytes": 118328,
+          "sha256": "a9690efb5f7ee433e655e11b229a7f46688d9d5a2166d31bb34e7f77282e45da"
+        }
+      ],
+      "sourceBytes": 5288117,
+      "sourceSha256": "bbc1675f168fea087ec614d164f7a0d965ae79122be1113f57b0ae8c942bbe1a",
+      "outputBytes": 267564
+    },
+    {
+      "id": "process-current-state",
+      "section": "process",
+      "kind": "render",
+      "source": "/images/site/VISTA ACTUAL 2.svg",
+      "crop": null,
+      "detailWidth": 2400,
+      "width": 2400,
+      "height": 1350,
+      "placeholder": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAABwBACdASoYAA4APu1kqU2ppaOiMAgBMB2JQBOkCYhgx5mWWawiLqV04XuS6AD+1Kl3ldc/d5S0SRt9ZHTPZKU+llMXKSyuVEgv40oR+ntV4DaGUxHpxYdl1n08Ehchkn4AmBFG6H89N3iV3TKOkAII2dnvgEOnKdpzgOYT49SeWu/AiMqfehqIhY0Qej3zfuFzqQAA",
+      "variants": [
+        {
+          "format": "avif",
+          "width": 800,
+          "height": 450,
+          "output": "/images/process/optimized/process-current-state-800.avif",
+          "bytes": 36601,
+          "sha256": "8d3e87199a92cea3f4aab3065c0ce46a30b5f5d65294822e1a47b890a96c9acf"
+        },
+        {
+          "format": "webp",
+          "width": 800,
+          "height": 450,
+          "output": "/images/process/optimized/process-current-state-800.webp",
+          "bytes": 55770,
+          "sha256": "edf513ab79e199c026401b6048968b061d8906f4254a837bd63044b7f2732d98"
+        },
+        {
+          "format": "avif",
+          "width": 1600,
+          "height": 900,
+          "output": "/images/process/optimized/process-current-state-1600.avif",
+          "bytes": 121162,
+          "sha256": "6a1f91a202a94091a391951ed82146d782744e90d17b3218c8d8f0ddc8b16788"
+        },
+        {
+          "format": "webp",
+          "width": 1600,
+          "height": 900,
+          "output": "/images/process/optimized/process-current-state-1600.webp",
+          "bytes": 203162,
+          "sha256": "ee2b1bfb2283e264dadc459f2e3d6b8a869e0da65d3ca7a326d34598401362a5"
+        },
+        {
+          "format": "avif",
+          "width": 2400,
+          "height": 1350,
+          "output": "/images/process/optimized/process-current-state-2400.avif",
+          "bytes": 206716,
+          "sha256": "020c4b71e8aefb596b2d6854dcba8437081ab6164314ef6dcd8c9d68ff8a3137"
+        },
+        {
+          "format": "webp",
+          "width": 2400,
+          "height": 1350,
+          "output": "/images/process/optimized/process-current-state-2400.webp",
+          "bytes": 376870,
+          "sha256": "2b0bb9a07f0803a5968e3abadd461080ba9f76b1cd6da1e6029fcf1fcee6ea1e"
+        }
+      ],
+      "sourceBytes": 4907427,
+      "sourceSha256": "739051cf16ae42e3aa71f8d0d47c0b95ee65976f1fd05d3700c2291ec661b738",
+      "outputBytes": 1000281
+    },
+    {
+      "id": "process-heritage-value",
+      "section": "process",
+      "kind": "drawing",
+      "source": "/images/process/DIAGRAMA VALORACION.svg",
+      "width": 1440,
+      "height": 810,
+      "output": "/images/process/optimized/process-heritage-value.svg",
+      "outputBytes": 748488,
+      "outputSha256": "f3cc15e1592d0b917dd398cdd3c700838778fc7cd93b75cc46c3472d72d0fc84",
+      "vectorStructureSha256": "a872ac1625a5e04dcfbaf064ac8e49e7e15e61b60632ccb8a084c9cf74b093fe",
+      "embeddedImageCount": 3,
+      "rasters": [
+        {
+          "width": 512,
+          "height": 768,
+          "sourceBytes": 10782,
+          "outputBytes": 10782
+        },
+        {
+          "width": 3508,
+          "height": 2480,
+          "sourceBytes": 2183717,
+          "outputBytes": 151566
+        },
+        {
+          "width": 512,
+          "height": 768,
+          "sourceBytes": 30087,
+          "outputBytes": 30087
+        }
+      ],
+      "sourceBytes": 3458023,
+      "sourceSha256": "ba27a709680f4cce5fbfacd354b822df96199f4a18754061a719d1a8d35bcee5"
+    },
+    {
+      "id": "process-intervention",
+      "section": "process",
+      "kind": "drawing",
+      "source": "/images/process/DIAGRAMA CONSERVACION.svg",
+      "width": 1440,
+      "height": 810,
+      "output": "/images/process/optimized/process-intervention.svg",
+      "outputBytes": 585358,
+      "outputSha256": "8e624a56f2983b90f11c941ec2e7dc70da0add0f2c50c94e812bea96a106ff42",
+      "vectorStructureSha256": "e8ac417175f243ee9a78e2637e31724010d86f87d2c618f5b9fe44220cbff9ec",
+      "embeddedImageCount": 3,
+      "rasters": [
+        {
+          "width": 512,
+          "height": 768,
+          "sourceBytes": 10782,
+          "outputBytes": 10782
+        },
+        {
+          "width": 3508,
+          "height": 2480,
+          "sourceBytes": 2200809,
+          "outputBytes": 149372
+        },
+        {
+          "width": 512,
+          "height": 768,
+          "sourceBytes": 30087,
+          "outputBytes": 30087
+        }
+      ],
+      "sourceBytes": 3320605,
+      "sourceSha256": "2fe15df745d01a4f0d2b7f9546f6d35dbe85a8e9063ccc956211a5cb6bb87116"
+    },
+    {
+      "id": "arc-protection",
+      "section": "arc",
+      "kind": "drawing",
+      "source": "/images/proposal/arc-reinterpretation/GRAFICO COMO PROTECCION REINT.svg",
+      "width": 1440,
+      "height": 810,
+      "output": "/images/arc/optimized/arc-protection.svg",
+      "outputBytes": 812232,
+      "outputSha256": "e2597e8be6f9328916b66b9c31b7787e8475e04afc236d89881d5eb17d592998",
+      "vectorStructureSha256": "c0189caf7506480685db34980edab9a500d9d15228b9f5627c4ffdeb914e7146",
+      "embeddedImageCount": 3,
+      "rasters": [
+        {
+          "width": 2362,
+          "height": 2083,
+          "sourceBytes": 461621,
+          "outputBytes": 208018
+        },
+        {
+          "width": 863,
+          "height": 362,
+          "sourceBytes": 12029,
+          "outputBytes": 12029
+        },
+        {
+          "width": 2362,
+          "height": 2083,
+          "sourceBytes": 1645294,
+          "outputBytes": 295828
+        }
+      ],
+      "sourceBytes": 2949654,
+      "sourceSha256": "36970f512759f67744952059c9e54b9235a21804c825eca9ac3b6d51854a489c"
+    },
+    {
+      "id": "arc-memory",
+      "section": "arc",
+      "kind": "drawing",
+      "source": "/images/proposal/arc-reinterpretation/GRAFICO COMO MEMORIA.svg",
+      "width": 1440,
+      "height": 810,
+      "output": "/images/arc/optimized/arc-memory.svg",
+      "outputBytes": 567255,
+      "outputSha256": "6c3ef058b52041c71c59dd62173f77bd5b7115499e645eb60a3fa5bf42d6938c",
+      "vectorStructureSha256": "f4c6ef76c33486b153bb3bfb5aa61841ebcb9bd491cc2ddec49d8173f3a75ddb",
+      "embeddedImageCount": 2,
+      "rasters": [
+        {
+          "width": 3508,
+          "height": 2480,
+          "sourceBytes": 1966336,
+          "outputBytes": 189518
+        }
+      ],
+      "sourceBytes": 5305437,
+      "sourceSha256": "496bde66f5ca18a3c7aa3d3b86ee44b8f2c8ac7575d48a6be805acb44ad8a522"
+    },
+    {
+      "id": "programme-axonometry-new",
+      "section": "programme",
+      "kind": "drawing",
+      "source": "/images/proposal/AXONOMETRIA CONJUNTO NUEVO.svg",
+      "width": 1440,
+      "height": 810,
+      "output": "/images/programme/optimized/programme-axonometry-new.svg",
+      "outputBytes": 340998,
+      "outputSha256": "fea151f7920f4115ef92caacf05a7afa43d2b902d8f6647b01f08d2f99bf51e3",
+      "vectorStructureSha256": "ad7f59c02a0824681b86196b5c5069944e80148e89f5e5ee3ce5da0955303c31",
+      "embeddedImageCount": 1,
+      "rasters": [
+        {
+          "width": 3508,
+          "height": 2480,
+          "sourceBytes": 4291735,
+          "outputBytes": 199266
+        }
+      ],
+      "sourceBytes": 5797625,
+      "sourceSha256": "d27e88d7213e14914d44eee524fdeaa91969622a38c6e052760e057a7c66b885"
+    },
+    {
+      "id": "proposal-corner",
+      "section": "proposal",
+      "kind": "render",
+      "source": "/images/proposal/RENDER VISTA ESQUINA SAN MARTIN Y RIVADAVIA- ENTRADA.svg",
+      "crop": null,
+      "detailWidth": 1600,
+      "width": 1600,
+      "height": 900,
+      "placeholder": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAQBACdASoYAA0APu1kqk2ppaQiMAgBMB2JZACw7CK3i2I8fuKvMUlYAAD+wGag/U1BkXYe8+8R1djZ0NuqAILHML5rum3XOd3XGZdXf3t6e1uenF4K0OzoAAcKg9yQMtlAlcprwbxQBKdvFsvaPFW8Bu25HGf8znxWxdW99ryaIAAA",
+      "variants": [
+        {
+          "format": "avif",
+          "width": 800,
+          "height": 450,
+          "output": "/images/proposal/optimized/proposal-corner-800.avif",
+          "bytes": 59537,
+          "sha256": "b6d14fafc8dd081f4b7f61175202f7b93eb18a7e849271efce7a3a9d6995cf3e"
+        },
+        {
+          "format": "webp",
+          "width": 800,
+          "height": 450,
+          "output": "/images/proposal/optimized/proposal-corner-800.webp",
+          "bytes": 90562,
+          "sha256": "ae243b181e4482b21c0bf5cb91ba5bf59a1dd7d2599c9814b716c5995c8af58b"
+        },
+        {
+          "format": "avif",
+          "width": 1600,
+          "height": 900,
+          "output": "/images/proposal/optimized/proposal-corner-1600.avif",
+          "bytes": 172185,
+          "sha256": "9fdaca54c4b573b743fa1b74b1836f542519fa9098aa5e79a6cb2a228790207d"
+        },
+        {
+          "format": "webp",
+          "width": 1600,
+          "height": 900,
+          "output": "/images/proposal/optimized/proposal-corner-1600.webp",
+          "bytes": 298026,
+          "sha256": "3e4c73934eb0dc4bdec19602f095a70fd54c294d0d8b9834e2d216936792e377"
+        }
+      ],
+      "sourceBytes": 4186773,
+      "sourceSha256": "492609fe4db03de76f8241ab90a8c1b40d47a11c625bda0e3e7a17322fcfc335",
+      "outputBytes": 620310
+    },
+    {
+      "id": "proposal-theatre-exterior",
+      "section": "proposal",
+      "kind": "render",
+      "source": "/images/proposal/RENDER ENTRADA NAVE TEATRO.svg",
+      "crop": null,
+      "detailWidth": 1393,
+      "width": 1393,
+      "height": 784,
+      "placeholder": "data:image/webp;base64,UklGRrgAAABXRUJQVlA4IKwAAABwBACdASoYAA4APu1iqU2ppaOiMAgBMB2JQBOmUDX1QDSHltyj2FWO6ZE9gAD+128jCv54tVprO90qAVz9EG5Nh5N3jHSQ8meMeROGnVQysWoEYQsxRE1zzBqeUJcNG6fxcE90tb0TkymfkPdB2XP8+etFfk2XOGG6pT1MJ3SVFgo0OsO9uG7E51BJ90MPRDPYeWzr53ouTc6D3Y9nrLppnfBlzo5iEIu+d+AA",
+      "variants": [
+        {
+          "format": "avif",
+          "width": 800,
+          "height": 450,
+          "output": "/images/proposal/optimized/proposal-theatre-exterior-800.avif",
+          "bytes": 63219,
+          "sha256": "02b7b661284f7082fd1b7c290bcb4c22fea41ed93a8ce75044fa06ab6b0eabe9"
+        },
+        {
+          "format": "webp",
+          "width": 800,
+          "height": 450,
+          "output": "/images/proposal/optimized/proposal-theatre-exterior-800.webp",
+          "bytes": 94562,
+          "sha256": "963b36ab492b6717290c9318b0c009d8bf166f985eab09167536bc2c0ed8f13e"
+        },
+        {
+          "format": "avif",
+          "width": 1393,
+          "height": 784,
+          "output": "/images/proposal/optimized/proposal-theatre-exterior-1393.avif",
+          "bytes": 139271,
+          "sha256": "806cccde1fac50d6c9de533cd141ac46c42a9d61f91bb4ced038780c7653861e"
+        },
+        {
+          "format": "webp",
+          "width": 1393,
+          "height": 784,
+          "output": "/images/proposal/optimized/proposal-theatre-exterior-1393.webp",
+          "bytes": 230486,
+          "sha256": "cd9c7369814000f8eaf634559583ea25d45365a879b17a8d67f066f7f02658a2"
+        }
+      ],
+      "sourceBytes": 3728976,
+      "sourceSha256": "7190d65d3c49a52a0c537c90b9ba2d6120f0eb5c2644117a640ac23b0ad891a4",
+      "outputBytes": 527538
+    },
+    {
+      "id": "proposal-theatre-night",
+      "section": "proposal",
+      "kind": "render",
+      "source": "/images/proposal/RENDER ENTRADA NAVE TEATRO NOCHE.svg",
+      "crop": null,
+      "detailWidth": 1392,
+      "width": 1392,
+      "height": 783,
+      "placeholder": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAADwAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JbACdMoGv/gVog5Ml+drcAP7rrB8UFqgxiblrStk3NibzlTbz1qvL9/6gYtRaawhAXeP4mPh4JrOJpf3y4fkg6c7Abl2a8ZjcnVLwF0TNygH3b+6jHaHCnnlxxXyzn2+3I7fihMuh0dntzSrX8UlJYCCQAAAA",
+      "variants": [
+        {
+          "format": "avif",
+          "width": 800,
+          "height": 450,
+          "output": "/images/proposal/optimized/proposal-theatre-night-800.avif",
+          "bytes": 47164,
+          "sha256": "5f00090a41f5acd537ce59afd0b3c7b4bf75e2cf883503235fa30cf49d09a366"
+        },
+        {
+          "format": "webp",
+          "width": 800,
+          "height": 450,
+          "output": "/images/proposal/optimized/proposal-theatre-night-800.webp",
+          "bytes": 75492,
+          "sha256": "d7720fb5b84a9db62f0fa84eb076e021544b62dd563b881329853a38a30566f7"
+        },
+        {
+          "format": "avif",
+          "width": 1392,
+          "height": 783,
+          "output": "/images/proposal/optimized/proposal-theatre-night-1392.avif",
+          "bytes": 104546,
+          "sha256": "ea5abde3941481420875c2f8df219d29445f0546651a52dbfa80b22754a0e416"
+        },
+        {
+          "format": "webp",
+          "width": 1392,
+          "height": 783,
+          "output": "/images/proposal/optimized/proposal-theatre-night-1392.webp",
+          "bytes": 186422,
+          "sha256": "8eba8330034a0d558af3db4c8313760b39ec4037031073e2214d3bcf4f823c93"
+        }
+      ],
+      "sourceBytes": 3356230,
+      "sourceSha256": "b62ad2105e191871a32b6e50f85af7287111f9d82bd6d0c160dedcb42878f427",
+      "outputBytes": 413624
+    },
+    {
+      "id": "proposal-hall",
+      "section": "proposal",
+      "kind": "render",
+      "source": "/images/proposal/RENDER HALL PRINCIPAL PLANTA BAJA.svg",
+      "crop": null,
+      "detailWidth": 2400,
+      "width": 2400,
+      "height": 1350,
+      "placeholder": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAADwAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JYwCdACHad54uy5aHMGwAAP7yotH3FmMLl5VQygirzlSDTNIyqvaRQab5xSdvb7pLKGSYJKYjamMD4zOyd1gjdTZhE1GF+//FkGDrX5TX9wq3C45x1qAA",
+      "variants": [
+        {
+          "format": "avif",
+          "width": 800,
+          "height": 450,
+          "output": "/images/proposal/optimized/proposal-hall-800.avif",
+          "bytes": 23356,
+          "sha256": "19e4467ca680203331caf0a6c0b6e9af750d52d6db742fe28e9e3f61265f8673"
+        },
+        {
+          "format": "webp",
+          "width": 800,
+          "height": 450,
+          "output": "/images/proposal/optimized/proposal-hall-800.webp",
+          "bytes": 42156,
+          "sha256": "b7244874af5b1bfc5329963ebca50c47817b5e241e60ec63314fb058fa710944"
+        },
+        {
+          "format": "avif",
+          "width": 1600,
+          "height": 900,
+          "output": "/images/proposal/optimized/proposal-hall-1600.avif",
+          "bytes": 63671,
+          "sha256": "0767edef075b5eefe78d71ce25089674c6b3c7bf9c772614a19e67cc4f983144"
+        },
+        {
+          "format": "webp",
+          "width": 1600,
+          "height": 900,
+          "output": "/images/proposal/optimized/proposal-hall-1600.webp",
+          "bytes": 124456,
+          "sha256": "f184b1aad4f3097ce9401b0953895220c238963953d4d462c73626c223b8b49c"
+        },
+        {
+          "format": "avif",
+          "width": 2400,
+          "height": 1350,
+          "output": "/images/proposal/optimized/proposal-hall-2400.avif",
+          "bytes": 97954,
+          "sha256": "245c8d4ac957ba02444d2b9c527e1a74fb9b659600649bf75a65f0db51ed4ec1"
+        },
+        {
+          "format": "webp",
+          "width": 2400,
+          "height": 1350,
+          "output": "/images/proposal/optimized/proposal-hall-2400.webp",
+          "bytes": 203518,
+          "sha256": "d3f856cbe100caa7a17580c0a40fb8b88d4232ff883912a33f0921d006ebfbb3"
+        }
+      ],
+      "sourceBytes": 10533130,
+      "sourceSha256": "d23380e38b5abb5898ebe064385c37278b34d31041108bd7ce54ac847d8161c1",
+      "outputBytes": 555111
+    },
+    {
+      "id": "proposal-italian-hall",
+      "section": "proposal",
+      "kind": "render",
+      "source": "/images/proposal/halls/italian-hall/RENDER SALA IT INT.svg",
+      "crop": null,
+      "detailWidth": 1600,
+      "width": 1600,
+      "height": 900,
+      "placeholder": "data:image/webp;base64,UklGRnwAAABXRUJQVlA4IHAAAACwAwCdASoYAA0APu1iqU2ppaOiMAgBMB2JYwCdACHet6wNeREpCAD+9CEPazgVbzXLt5e+wRFUlgCgRNiLx7rOLo/m42c5VqlckryU/CvOhECcuJfV/gBWVtEnSfS04tww9LDaUOBJNKVnCk0NgAAA",
+      "variants": [
+        {
+          "format": "avif",
+          "width": 800,
+          "height": 450,
+          "output": "/images/proposal/optimized/proposal-italian-hall-800.avif",
+          "bytes": 11676,
+          "sha256": "a605785ac2cf197820c6d233f1a3bedbde1f802e5fa420660c6c58259dc3bc3b"
+        },
+        {
+          "format": "webp",
+          "width": 800,
+          "height": 450,
+          "output": "/images/proposal/optimized/proposal-italian-hall-800.webp",
+          "bytes": 23662,
+          "sha256": "662d5e05d0fba9578f969bb05dc1c2ea20a8ba8f6bd576fce8a055d729614185"
+        },
+        {
+          "format": "avif",
+          "width": 1600,
+          "height": 900,
+          "output": "/images/proposal/optimized/proposal-italian-hall-1600.avif",
+          "bytes": 24561,
+          "sha256": "a2b395b48618d6fff12fee7f2cfaf5281f77a629d105816d3fe493b5ae82d7d8"
+        },
+        {
+          "format": "webp",
+          "width": 1600,
+          "height": 900,
+          "output": "/images/proposal/optimized/proposal-italian-hall-1600.webp",
+          "bytes": 56066,
+          "sha256": "206b2b4d4959ffeedd7461c2cb2f31f788cc2d7a499b47416368f8b2ef2919e1"
+        }
+      ],
+      "sourceBytes": 1989161,
+      "sourceSha256": "11109c672c060f748abf504a26b66696a27b91f30a9fbb2a25251452f9928542",
+      "outputBytes": 115965
+    },
+    {
+      "id": "proposal-circular-hall",
+      "section": "proposal",
+      "kind": "render",
+      "source": "/images/proposal/halls/circular-hall/RENDER SALA CIRC.svg",
+      "crop": null,
+      "detailWidth": 1600,
+      "width": 1600,
+      "height": 900,
+      "placeholder": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAAAQBACdASoYAA0APu1iqU2ppaOiMAgBMB2JQBadBFInaY+kP8w65vadoAD+8Rr+aGpFeYSpzj6VD20DxOy/xmBBhd38YxRyG8bafLQ3YOPy1rpJR8UotXK9lQMBsPdKgqJgUiM56JmAAA==",
+      "variants": [
+        {
+          "format": "avif",
+          "width": 800,
+          "height": 450,
+          "output": "/images/proposal/optimized/proposal-circular-hall-800.avif",
+          "bytes": 16852,
+          "sha256": "3e9d2f8ed0ca0fb0597b745f8627c73ae73d56c4f2f326d433ea35e07977a2c8"
+        },
+        {
+          "format": "webp",
+          "width": 800,
+          "height": 450,
+          "output": "/images/proposal/optimized/proposal-circular-hall-800.webp",
+          "bytes": 33368,
+          "sha256": "9b2320f0991660721a68e38651f599129655d80e74f2184c42cc34147fe2698e"
+        },
+        {
+          "format": "avif",
+          "width": 1600,
+          "height": 900,
+          "output": "/images/proposal/optimized/proposal-circular-hall-1600.avif",
+          "bytes": 39821,
+          "sha256": "fcf3bcdc08264114cb3f17cffbafb3e1870b93a5b9214c8519c5025406427f5e"
+        },
+        {
+          "format": "webp",
+          "width": 1600,
+          "height": 900,
+          "output": "/images/proposal/optimized/proposal-circular-hall-1600.webp",
+          "bytes": 91092,
+          "sha256": "afa2fc366eb19f9323672a6272e52c766af315c9e55b1279fb5ba287286e97d9"
+        }
+      ],
+      "sourceBytes": 3897074,
+      "sourceSha256": "35850044425cf69a92312765faa9981f673b99ea991d36165f69cf8180a30a65",
+      "outputBytes": 181133
+    },
+    {
+      "id": "proposal-experimental-hall",
+      "section": "proposal",
+      "kind": "render",
+      "source": "/images/proposal/halls/experimental-hall/RENDER INT SALA EXP.svg",
+      "crop": null,
+      "detailWidth": 2400,
+      "width": 2400,
+      "height": 1350,
+      "placeholder": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAABQBACdASoYAA4APu1iqk2ppaQiMAgBMB2JZQDCgCHNBE+wijUqnECMXlIAAP70IwonKmt3bpo+CkNRyu+La01bhgHtEQR8ODqrOuRRvxYcWliir6v5PHBh2O7UTxYAAAA=",
+      "variants": [
+        {
+          "format": "avif",
+          "width": 800,
+          "height": 450,
+          "output": "/images/proposal/optimized/proposal-experimental-hall-800.avif",
+          "bytes": 14306,
+          "sha256": "ff840dee35da02d9174a6c1c0a79f5d3f32cb9e927b55644c35d1ee807bd84e6"
+        },
+        {
+          "format": "webp",
+          "width": 800,
+          "height": 450,
+          "output": "/images/proposal/optimized/proposal-experimental-hall-800.webp",
+          "bytes": 25164,
+          "sha256": "9e94dd5566f397137763a33fe2d0e69a6e2bb2128e5f2278ad8e845f3e9f0db4"
+        },
+        {
+          "format": "avif",
+          "width": 1600,
+          "height": 900,
+          "output": "/images/proposal/optimized/proposal-experimental-hall-1600.avif",
+          "bytes": 38274,
+          "sha256": "efcfc8c07774aff0061f140142f4ec96c14c11ddd86d62d4152a764789c17347"
+        },
+        {
+          "format": "webp",
+          "width": 1600,
+          "height": 900,
+          "output": "/images/proposal/optimized/proposal-experimental-hall-1600.webp",
+          "bytes": 70762,
+          "sha256": "ffe732fbab4bdaa6ae6c2296f951fbe045eb6b66a36618f567e17616b439e9bf"
+        },
+        {
+          "format": "avif",
+          "width": 2400,
+          "height": 1350,
+          "output": "/images/proposal/optimized/proposal-experimental-hall-2400.avif",
+          "bytes": 66511,
+          "sha256": "2510d8369ead6330347c26a1c7423167a82ec0d6aac4a89d6d7f94daf16b7502"
+        },
+        {
+          "format": "webp",
+          "width": 2400,
+          "height": 1350,
+          "output": "/images/proposal/optimized/proposal-experimental-hall-2400.webp",
+          "bytes": 130066,
+          "sha256": "deeeed7aec92a85d4db9986b149582dba2b59209bafd5ebddf94b8adf6690be8"
+        }
+      ],
+      "sourceBytes": 10492012,
+      "sourceSha256": "3e671db35f142e379b5ef3cf239e5cd56500dbb8daaf5b72cfaa3dddde73e5d5",
+      "outputBytes": 345083
+    }
+  ]
+}

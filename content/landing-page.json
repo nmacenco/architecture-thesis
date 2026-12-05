@@ -21,7 +21,13 @@
         "authors": "landing.hero.authors",
         "institution": "landing.hero.institution",
         "year": "landing.hero.year",
-        "scrollLabel": "landing.hero.scrollLabel"
+        "scrollLabel": "landing.hero.scrollLabel",
+        "curtainPresents": "landing.hero.curtain.presents",
+        "curtainPlayTitle": "landing.hero.curtain.playTitle",
+        "curtainCue": "landing.hero.curtain.cue"
+      },
+      "sceneMedia": {
+        "backdrop": { "sectionId": "site", "assetId": "site-historical" }
       },
       "assets": [
         { "id": "hero-primary", "src": "/images/hero/RENDER GENERAL EXTERIOR.svg", "type": "render", "altKey": "landing.hero.assets.primary.alt", "credit": null, "status": "approved", "required": true }
@@ -37,13 +43,12 @@
         "eyebrow": "landing.concept.eyebrow",
         "title": "landing.concept.title",
         "body": "landing.concept.body",
-        "quote": "landing.concept.quote",
         "keywords": "landing.concept.keywords"
       },
       "assets": [
-        { "id": "concept-collage", "src": "/images/concept/COLLAGE CONCEP.svg", "type": "collage", "altKey": "landing.concept.assets.collage.alt", "credit": null, "status": "candidate", "required": true },
-        { "id": "concept-diagram", "src": "/images/concept/DIAGRAMA DE USO TESIS.svg", "type": "diagram", "altKey": "landing.concept.assets.diagram.alt", "credit": null, "status": "candidate", "required": true },
-        { "id": "concept-existing", "src": "/images/concept/FOTOGRAFIA BODEGA EXISTENTE.svg", "type": "photograph", "altKey": "landing.concept.assets.existing.alt", "credit": null, "status": "candidate", "required": false }
+        { "id": "concept-collage", "src": "/images/concept/COLLAGE CONCEP.svg", "type": "collage", "altKey": "landing.concept.assets.collage.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "concept-diagram", "src": "/images/concept/DIAGRAMA DE USO TESIS.svg", "type": "diagram", "altKey": "landing.concept.assets.diagram.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "concept-existing", "src": "/images/concept/FOTOGRAFIA BODEGA EXISTENTE.svg", "type": "photograph", "altKey": "landing.concept.assets.existing.alt", "credit": null, "status": "approved", "required": false }
       ]
     },
     {
@@ -60,29 +65,44 @@
         "facts": "landing.site.facts"
       },
       "assets": [
-        { "id": "site-regional-map", "src": "/images/site/MAPA REG MENDOZA GC.svg", "type": "map", "altKey": "landing.site.assets.regionalMap.alt", "credit": null, "status": "candidate", "required": true },
-        { "id": "site-location-plan", "src": "/images/site/PLANO DETALLADO UBICACION.svg", "type": "plan", "altKey": "landing.site.assets.locationPlan.alt", "credit": null, "status": "candidate", "required": true },
-        { "id": "site-aerial", "src": "/images/site/AXONOMETRIA- FOTOGRAFIA AEREA DEL ESTADO ACTUAL DE LA BODEGA.svg", "type": "render", "altKey": "landing.site.assets.aerial.alt", "credit": null, "status": "candidate", "required": false },
-        { "id": "site-historical", "src": "/images/site/FOTO ANTIGUA 1Vista fachada de esquina Rivadavia y San Martín.svg", "type": "photograph", "altKey": "landing.site.assets.historical.alt", "credit": null, "status": "candidate", "required": true },
-        { "id": "site-current", "src": "/images/site/VISTA ACTUAL 1.svg", "type": "photograph", "altKey": "landing.site.assets.current.alt", "credit": null, "status": "candidate", "required": true }
+        { "id": "site-regional-map", "src": "/images/site/MAPA REG MENDOZA GC.svg", "type": "map", "altKey": "landing.site.assets.regionalMap.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "site-location-plan", "src": "/images/site/PLANO DETALLADO UBICACION.svg", "type": "plan", "altKey": "landing.site.assets.locationPlan.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "site-aerial", "src": "/images/site/AXONOMETRIA- FOTOGRAFIA AEREA DEL ESTADO ACTUAL DE LA BODEGA.svg", "type": "render", "altKey": "landing.site.assets.aerial.alt", "credit": null, "status": "approved", "required": false },
+        { "id": "site-historical", "src": "/images/site/FOTO ANTIGUA 1Vista fachada de esquina Rivadavia y San Martín.svg", "type": "photograph", "altKey": "landing.site.assets.historical.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "site-current", "src": "/images/site/VISTA ACTUAL 1.svg", "type": "photograph", "altKey": "landing.site.assets.current.alt", "credit": null, "status": "approved", "required": true }
       ]
     },
     {
-      "id": "references",
-      "name": "References",
-      "translationKey": "landing.references",
+      "id": "history",
+      "name": "History",
+      "translationKey": "landing.history",
       "enabled": true,
-      "navigation": { "included": false, "anchor": "references", "labelKey": "landing.references.navLabel" },
+      "navigation": { "included": false, "anchor": "history", "labelKey": "landing.history.navLabel" },
       "textKeys": {
-        "eyebrow": "landing.references.eyebrow",
-        "title": "landing.references.title",
-        "body": "landing.references.body",
-        "items": "landing.references.items"
+        "eyebrow": "landing.history.eyebrow",
+        "title": "landing.history.title",
+        "stage": "landing.history.stage",
+        "eras": "landing.history.eras",
+        "captionsStatus": "landing.history.captionsStatus",
+        "confirmLabel": "landing.history.confirmLabel",
+        "cornerEyebrow": "landing.history.corner.eyebrow",
+        "cornerLine": "landing.history.corner.line",
+        "cornerBefore": "landing.history.corner.beforeLabel",
+        "cornerAfter": "landing.history.corner.afterLabel"
+      },
+      "sceneMedia": {
+        "cornerBefore": { "sectionId": "site", "assetId": "site-historical" },
+        "cornerAfter": { "sectionId": "proposal", "assetId": "proposal-corner" }
       },
       "assets": [
-        { "id": "reference-marconetti", "src": "/images/references/Molino Marconetti.jpg", "type": "photograph", "altKey": "landing.references.assets.marconetti.alt", "credit": null, "status": "candidate", "required": true },
-        { "id": "reference-agueda", "src": "/images/references/CENTRO DE ARTES AGUEDA.jpg", "type": "photograph", "altKey": "landing.references.assets.agueda.alt", "credit": null, "status": "candidate", "required": true },
-        { "id": "reference-san-martin", "src": "/images/references/TEATRO SAN MARTIN_.jpg", "type": "photograph", "altKey": "landing.references.assets.sanMartin.alt", "credit": null, "status": "candidate", "required": true }
+        { "id": "process-history", "src": "/images/process/HISTORIA 7.svg", "type": "diagram", "altKey": "landing.history.assets.timeline.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "history-era-1", "src": "/images/process/HISTORIA 1.svg", "type": "photograph", "altKey": "landing.history.assets.era1.alt", "credit": null, "status": "candidate", "required": false },
+        { "id": "history-era-2", "src": "/images/process/HISTORIA 2.svg", "type": "photograph", "altKey": "landing.history.assets.era2.alt", "credit": null, "status": "candidate", "required": false },
+        { "id": "history-era-3", "src": "/images/process/HISTORIA 3.svg", "type": "photograph", "altKey": "landing.history.assets.era3.alt", "credit": null, "status": "candidate", "required": false },
+        { "id": "history-era-4", "src": "/images/process/HISTORIA 4.svg", "type": "photograph", "altKey": "landing.history.assets.era4.alt", "credit": null, "status": "candidate", "required": false },
+        { "id": "history-era-5", "src": "/images/process/HISTORIA 5.svg", "type": "photograph", "altKey": "landing.history.assets.era5.alt", "credit": null, "status": "candidate", "required": false },
+        { "id": "history-era-6", "src": "/images/process/HISTORIA 6.svg", "type": "photograph", "altKey": "landing.history.assets.era6.alt", "credit": null, "status": "candidate", "required": false },
+        { "id": "history-era-7", "src": "/images/process/HISTORIA 7.svg", "type": "photograph", "altKey": "landing.history.assets.era7.alt", "credit": null, "status": "candidate", "required": false }
       ]
     },
     {
@@ -96,14 +116,67 @@
         "title": "landing.process.title",
         "body": "landing.process.body",
         "steps": "landing.process.steps",
-        "arcPrinciples": "landing.process.arcPrinciples"
+        "currentStateEyebrow": "landing.process.currentState.eyebrow",
+        "currentStateTitle": "landing.process.currentState.title",
+        "currentStateCaption": "landing.process.currentState.caption",
+        "confirmLabel": "landing.process.confirmLabel",
+        "copyStatus": "landing.process.copyStatus",
+        "pathologies": "landing.process.pathologies",
+        "criteria": "landing.process.criteria",
+        "criteriaGroupLabel": "landing.process.criteriaGroupLabel"
+      },
+      "sceneMedia": {
+        "decideConserve": { "sectionId": "process", "assetId": "process-intervention" },
+        "decideIntervene": { "sectionId": "process", "assetId": "process-heritage-value" },
+        "decideDemolish": { "sectionId": "site", "assetId": "site-aerial" }
       },
       "assets": [
-        { "id": "process-history", "src": "/images/process/HISTORIA 7.svg", "type": "diagram", "altKey": "landing.process.assets.history.alt", "credit": null, "status": "candidate", "required": true },
-        { "id": "process-diagnosis", "src": "/images/process/COCLUSION PATOLOGIAS GENERALES DEBIDO AL RELEVAMIENTO DEL ESTADO ACTUAL DEL EDIFICIO.svg", "type": "diagram", "altKey": "landing.process.assets.diagnosis.alt", "credit": null, "status": "candidate", "required": true },
-        { "id": "process-heritage-value", "src": "/images/process/DIAGRAMA VALORACION.svg", "type": "diagram", "altKey": "landing.process.assets.heritageValue.alt", "credit": null, "status": "candidate", "required": true },
-        { "id": "process-intervention", "src": "/images/process/DIAGRAMA CONSERVACION.svg", "type": "diagram", "altKey": "landing.process.assets.intervention.alt", "credit": null, "status": "candidate", "required": true },
-        { "id": "process-arc", "src": "/images/proposal/arc-reinterpretation/GRAFICO REINT ARCO COMO ESTRUCTURA.svg", "type": "diagram", "altKey": "landing.process.assets.arc.alt", "credit": null, "status": "candidate", "required": true }
+        { "id": "process-diagnosis", "src": "/images/process/COCLUSION PATOLOGIAS GENERALES DEBIDO AL RELEVAMIENTO DEL ESTADO ACTUAL DEL EDIFICIO.svg", "type": "diagram", "altKey": "landing.process.assets.diagnosis.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "process-heritage-value", "src": "/images/process/DIAGRAMA VALORACION.svg", "type": "diagram", "altKey": "landing.process.assets.heritageValue.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "process-intervention", "src": "/images/process/DIAGRAMA CONSERVACION.svg", "type": "diagram", "altKey": "landing.process.assets.intervention.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "process-current-state", "src": "/images/site/VISTA ACTUAL 2.svg", "type": "photograph", "altKey": "landing.process.assets.currentState.alt", "credit": null, "status": "candidate", "required": false }
+      ]
+    },
+    {
+      "id": "arc",
+      "name": "Arc reinterpretation",
+      "translationKey": "landing.arc",
+      "enabled": true,
+      "navigation": { "included": false, "anchor": "arc", "labelKey": "landing.arc.navLabel" },
+      "textKeys": {
+        "eyebrow": "landing.arc.eyebrow",
+        "title": "landing.arc.title",
+        "caption": "landing.arc.caption",
+        "stage": "landing.arc.stage",
+        "principles": "landing.arc.principles",
+        "readingLabel": "landing.arc.readingLabel"
+      },
+      "sceneMedia": {
+        "throughArch": { "sectionId": "proposal", "assetId": "proposal-theatre-exterior" }
+      },
+      "assets": [
+        { "id": "process-arc", "src": "/images/proposal/arc-reinterpretation/GRAFICO REINT ARCO COMO ESTRUCTURA.svg", "type": "diagram", "altKey": "landing.arc.assets.arc.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "arc-protection", "src": "/images/proposal/arc-reinterpretation/GRAFICO COMO PROTECCION REINT.svg", "type": "diagram", "altKey": "landing.arc.assets.protection.alt", "credit": null, "status": "candidate", "required": false },
+        { "id": "arc-memory", "src": "/images/proposal/arc-reinterpretation/GRAFICO COMO MEMORIA.svg", "type": "diagram", "altKey": "landing.arc.assets.memory.alt", "credit": null, "status": "candidate", "required": false }
+      ]
+    },
+    {
+      "id": "references",
+      "name": "References",
+      "translationKey": "landing.references",
+      "enabled": true,
+      "navigation": { "included": false, "anchor": "references", "labelKey": "landing.references.navLabel" },
+      "textKeys": {
+        "eyebrow": "landing.references.eyebrow",
+        "title": "landing.references.title",
+        "body": "landing.references.body",
+        "items": "landing.references.items",
+        "rehearsalsEyebrow": "landing.references.rehearsalsEyebrow"
+      },
+      "assets": [
+        { "id": "reference-marconetti", "src": "/images/references/Molino Marconetti.jpg", "type": "photograph", "altKey": "landing.references.assets.marconetti.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "reference-agueda", "src": "/images/references/CENTRO DE ARTES AGUEDA.jpg", "type": "photograph", "altKey": "landing.references.assets.agueda.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "reference-san-martin", "src": "/images/references/TEATRO SAN MARTIN_.jpg", "type": "photograph", "altKey": "landing.references.assets.sanMartin.alt", "credit": null, "status": "approved", "required": true }
       ]
     },
     {
@@ -118,55 +191,71 @@
         "body": "landing.programme.body",
         "premises": "landing.programme.premises",
         "buildings": "landing.programme.buildings",
-        "facts": "landing.programme.facts"
+        "facts": "landing.programme.facts",
+        "narrative": "landing.programme.narrative",
+        "compareTitle": "landing.programme.compare.title",
+        "compareInstruction": "landing.programme.compare.instruction",
+        "compareBeforeLabel": "landing.programme.compare.beforeLabel",
+        "compareAfterLabel": "landing.programme.compare.afterLabel",
+        "compareRangeLabel": "landing.programme.compare.rangeLabel"
+      },
+      "sceneMedia": {
+        "compareBefore": { "sectionId": "site", "assetId": "site-aerial" },
+        "compareAfter": { "sectionId": "programme", "assetId": "programme-axonometry-new" }
       },
       "assets": [
-        { "id": "programme-masterplan", "src": "/images/programme/MASTER PLAN - PLANIMETRIA GENERAL.svg", "type": "plan", "altKey": "landing.programme.assets.masterplan.alt", "credit": null, "status": "approved", "required": true },
-        { "id": "programme-axonometry", "src": "/images/programme/AXONOMETRIA PROGRAMICA.svg", "type": "diagram", "altKey": "landing.programme.assets.axonometry.alt", "credit": null, "status": "approved", "required": true }
-      ]
-    },
-    {
-      "id": "experience",
-      "name": "Users and journeys",
-      "translationKey": "landing.experience",
-      "enabled": true,
-      "navigation": { "included": true, "anchor": "experience", "labelKey": "landing.experience.navLabel" },
-      "textKeys": {
-        "eyebrow": "landing.experience.eyebrow",
-        "title": "landing.experience.title",
-        "body": "landing.experience.body",
-        "userGroups": "landing.experience.userGroups",
-        "route": "landing.experience.route"
-      },
-      "assets": [
-        { "id": "journey-circulation", "src": null, "type": "diagram", "altKey": "landing.experience.assets.circulation.alt", "credit": null, "status": "pending", "required": true }
-      ]
-    },
-    {
-      "id": "proposal",
-      "name": "Architectural proposal",
-      "translationKey": "landing.proposal",
-      "enabled": true,
-      "navigation": { "included": true, "anchor": "proposal", "labelKey": "landing.proposal.navLabel" },
-      "textKeys": {
-        "eyebrow": "landing.proposal.eyebrow",
-        "title": "landing.proposal.title",
-        "body": "landing.proposal.body",
-        "route": "landing.proposal.route",
-        "spaces": "landing.proposal.spaces"
-      },
-      "assets": [
-        { "id": "proposal-public-space", "src": "/images/proposal/render estacion patrimonial.svg", "type": "render", "altKey": "landing.proposal.assets.publicSpace.alt", "credit": null, "status": "candidate", "required": true },
-        { "id": "proposal-silos", "src": "/images/proposal/DIAGRAMA PLANTA SILOS DETALLRE.svg", "type": "diagram", "altKey": "landing.proposal.assets.silos.alt", "credit": null, "status": "candidate", "required": true },
-        { "id": "proposal-theatre-exterior", "src": "/images/proposal/RENDER ENTRADA NAVE TEATRO.svg", "type": "render", "altKey": "landing.proposal.assets.theatreExterior.alt", "credit": null, "status": "candidate", "required": true },
-        { "id": "proposal-hall", "src": "/images/proposal/RENDER HALL PRINCIPAL PLANTA BAJA.svg", "type": "render", "altKey": "landing.proposal.assets.hall.alt", "credit": null, "status": "candidate", "required": true },
-        { "id": "proposal-italian-hall", "src": "/images/proposal/halls/italian-hall/RENDER SALA IT INT.svg", "type": "render", "altKey": "landing.proposal.assets.italianHall.alt", "credit": null, "status": "candidate", "required": true },
-        { "id": "proposal-circular-hall", "src": "/images/proposal/halls/circular-hall/RENDER SALA CIRC.svg", "type": "render", "altKey": "landing.proposal.assets.circularHall.alt", "credit": null, "status": "candidate", "required": true },
-        { "id": "proposal-experimental-hall", "src": "/images/proposal/halls/experimental-hall/RENDER INT SALA EXP.svg", "type": "render", "altKey": "landing.proposal.assets.experimentalHall.alt", "credit": null, "status": "candidate", "required": true },
-        { "id": "proposal-plans", "src": null, "type": "plan", "altKey": "landing.proposal.assets.plans.alt", "credit": null, "status": "pending", "required": true },
-        { "id": "proposal-sections", "src": null, "type": "section", "altKey": "landing.proposal.assets.sections.alt", "credit": null, "status": "pending", "required": true },
-        { "id": "proposal-elevations", "src": null, "type": "elevation", "altKey": "landing.proposal.assets.elevations.alt", "credit": null, "status": "pending", "required": false }
-      ]
+        { "id": "programme-masterplan", "src": "/images/programme/optimized/programme-masterplan.svg", "type": "plan", "altKey": "landing.programme.assets.masterplan.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "programme-axonometry", "src": "/images/programme/optimized/programme-axonometry.svg", "type": "diagram", "altKey": "landing.programme.assets.axonometry.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "programme-axonometry-new", "src": "/images/proposal/AXONOMETRIA CONJUNTO NUEVO.svg", "type": "diagram", "altKey": "landing.programme.assets.axonometryNew.alt", "credit": null, "status": "candidate", "required": false }
+      ],
+      "narrative": {
+        "beats": [
+          {
+            "id": "ensemble-overview",
+            "focus": { "x": 0.5, "y": 0.5, "scale": 1 },
+            "textKey": "landing.programme.narrative.ensembleOverview",
+            "media": [
+              {
+                "sectionId": "programme",
+                "assetId": "programme-masterplan"
+              }
+            ]
+          },
+          {
+            "id": "learn-and-remember",
+            "focus": { "x": 0.25, "y": 0.56, "scale": 1.9 },
+            "textKey": "landing.programme.narrative.learnAndRemember",
+            "media": [
+              {
+                "sectionId": "programme",
+                "assetId": "programme-axonometry"
+              }
+            ]
+          },
+          {
+            "id": "make-and-rehearse",
+            "focus": { "x": 0.56, "y": 0.6, "scale": 1.4 },
+            "textKey": "landing.programme.narrative.makeAndRehearse",
+            "media": [
+              {
+                "sectionId": "programme",
+                "assetId": "programme-axonometry"
+              }
+            ]
+          },
+          {
+            "id": "meet-and-perform",
+            "focus": { "x": 0.62, "y": 0.64, "scale": 1.7 },
+            "textKey": "landing.programme.narrative.meetAndPerform",
+            "media": [
+              {
+                "sectionId": "programme",
+                "assetId": "programme-axonometry"
+              }
+            ]
+          }
+        ]
+      }
     },
     {
       "id": "materiality",
@@ -182,17 +271,226 @@
         "acoustics": "landing.materiality.acoustics"
       },
       "assets": [
-        { "id": "material-structure", "src": "/images/materiality/AXONOMETRIA ESTRUCTURAL.svg", "type": "diagram", "altKey": "landing.materiality.assets.structure.alt", "credit": null, "status": "candidate", "required": true },
-        { "id": "material-envelope", "src": "/images/materiality/DETALLE ESCANTILLON.svg", "type": "diagram", "altKey": "landing.materiality.assets.envelope.alt", "credit": null, "status": "candidate", "required": true },
+        { "id": "material-structure", "src": "/images/materiality/optimized/material-structure.svg", "type": "diagram", "altKey": "landing.materiality.assets.structure.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "material-envelope", "src": "/images/materiality/optimized/material-envelope.svg", "type": "diagram", "altKey": "landing.materiality.assets.envelope.alt", "credit": null, "status": "approved", "required": true },
         { "id": "material-sustainability", "src": null, "type": "diagram", "altKey": "landing.materiality.assets.sustainability.alt", "credit": null, "status": "pending", "required": true },
         { "id": "material-acoustics", "src": null, "type": "diagram", "altKey": "landing.materiality.assets.acoustics.alt", "credit": null, "status": "pending", "required": false }
       ]
     },
     {
+      "id": "experience",
+      "name": "Users and journeys",
+      "translationKey": "landing.experience",
+      "enabled": true,
+      "navigation": { "included": true, "anchor": "experience", "labelKey": "landing.experience.navLabel" },
+      "textKeys": {
+        "eyebrow": "landing.experience.eyebrow",
+        "title": "landing.experience.title",
+        "body": "landing.experience.body",
+        "userGroups": "landing.experience.userGroups",
+        "route": "landing.experience.route",
+        "narrative": "landing.experience.narrative"
+      },
+      "assets": [
+        { "id": "journey-circulation", "src": null, "type": "diagram", "altKey": "landing.experience.assets.circulation.alt", "credit": null, "status": "pending", "required": true }
+      ],
+      "narrative": {
+        "beats": [
+          {
+            "id": "shared-ground",
+            "textKey": "landing.experience.narrative.sharedGround",
+            "media": [
+              {
+                "sectionId": "programme",
+                "assetId": "programme-axonometry"
+              }
+            ]
+          },
+          {
+            "id": "many-ways-to-inhabit",
+            "textKey": "landing.experience.narrative.manyWaysToInhabit",
+            "media": [
+              {
+                "sectionId": "programme",
+                "assetId": "programme-axonometry"
+              }
+            ]
+          },
+          {
+            "id": "public-space-handoff",
+            "textKey": "landing.experience.narrative.publicSpaceHandoff",
+            "media": [
+              {
+                "sectionId": "proposal",
+                "assetId": "proposal-public-space"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "proposal",
+      "name": "Architectural proposal",
+      "translationKey": "landing.proposal",
+      "enabled": true,
+      "navigation": { "included": true, "anchor": "proposal", "labelKey": "landing.proposal.navLabel" },
+      "textKeys": {
+        "eyebrow": "landing.proposal.eyebrow",
+        "title": "landing.proposal.title",
+        "body": "landing.proposal.body",
+        "route": "landing.proposal.route",
+        "spaces": "landing.proposal.spaces",
+        "narrative": "landing.proposal.narrative",
+        "lightsEyebrow": "landing.proposal.lights.eyebrow",
+        "lightsBefore": "landing.proposal.lights.before",
+        "lightsAfter": "landing.proposal.lights.after",
+        "billingEyebrow": "landing.proposal.billing.eyebrow",
+        "billingTitle": "landing.proposal.billing.title",
+        "spotlightHint": "landing.proposal.billing.spotlightHint",
+        "drawingsLabel": "landing.proposal.drawingsLabel"
+      },
+      "assets": [
+        { "id": "proposal-public-space", "src": "/images/proposal/optimized/proposal-public-space.svg", "type": "render", "altKey": "landing.proposal.assets.publicSpace.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "proposal-silos", "src": "/images/proposal/optimized/proposal-silos.svg", "type": "diagram", "altKey": "landing.proposal.assets.silos.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "proposal-theatre-exterior", "src": "/images/proposal/optimized/proposal-theatre-exterior.svg", "type": "render", "altKey": "landing.proposal.assets.theatreExterior.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "proposal-hall", "src": "/images/proposal/optimized/proposal-hall.svg", "type": "render", "altKey": "landing.proposal.assets.hall.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "proposal-italian-hall", "src": "/images/proposal/optimized/proposal-italian-hall.svg", "type": "render", "altKey": "landing.proposal.assets.italianHall.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "proposal-circular-hall", "src": "/images/proposal/optimized/proposal-circular-hall.svg", "type": "render", "altKey": "landing.proposal.assets.circularHall.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "proposal-experimental-hall", "src": "/images/proposal/optimized/proposal-experimental-hall.svg", "type": "render", "altKey": "landing.proposal.assets.experimentalHall.alt", "credit": null, "status": "approved", "required": true },
+        { "id": "proposal-plans", "src": null, "type": "plan", "altKey": "landing.proposal.assets.plans.alt", "credit": null, "status": "pending", "required": true },
+        { "id": "proposal-sections", "src": null, "type": "section", "altKey": "landing.proposal.assets.sections.alt", "credit": null, "status": "pending", "required": true },
+        { "id": "proposal-elevations", "src": null, "type": "elevation", "altKey": "landing.proposal.assets.elevations.alt", "credit": null, "status": "pending", "required": false },
+        { "id": "proposal-corner", "src": "/images/proposal/RENDER VISTA ESQUINA SAN MARTIN Y RIVADAVIA- ENTRADA.svg", "type": "render", "altKey": "landing.proposal.assets.corner.alt", "credit": null, "status": "candidate", "required": false },
+        { "id": "proposal-theatre-night", "src": "/images/proposal/RENDER ENTRADA NAVE TEATRO NOCHE.svg", "type": "render", "altKey": "landing.proposal.assets.theatreNight.alt", "credit": null, "status": "candidate", "required": false }
+      ],
+      "narrative": {
+        "beats": [
+          {
+            "id": "public-space",
+            "textKey": "landing.proposal.narrative.publicSpace",
+            "media": [
+              {
+                "sectionId": "proposal",
+                "assetId": "proposal-public-space"
+              }
+            ]
+          },
+          {
+            "id": "silos-sound",
+            "textKey": "landing.proposal.narrative.silosSound",
+            "media": [
+              {
+                "sectionId": "proposal",
+                "assetId": "proposal-silos"
+              }
+            ]
+          },
+          {
+            "id": "silos-immersion",
+            "textKey": "landing.proposal.narrative.silosImmersion",
+            "media": [
+              {
+                "sectionId": "proposal",
+                "assetId": "proposal-silos"
+              }
+            ]
+          },
+          {
+            "id": "silos-microtheatres",
+            "textKey": "landing.proposal.narrative.silosMicrotheatres",
+            "media": [
+              {
+                "sectionId": "proposal",
+                "assetId": "proposal-silos"
+              }
+            ]
+          },
+          {
+            "id": "theatre-exterior",
+            "textKey": "landing.proposal.narrative.theatreExterior",
+            "media": [
+              {
+                "sectionId": "proposal",
+                "assetId": "proposal-theatre-exterior"
+              }
+            ]
+          },
+          {
+            "id": "central-hall",
+            "textKey": "landing.proposal.narrative.centralHall",
+            "media": [
+              {
+                "sectionId": "proposal",
+                "assetId": "proposal-hall"
+              }
+            ]
+          },
+          {
+            "id": "italian-room",
+            "textKey": "landing.proposal.narrative.italianRoom",
+            "media": [
+              {
+                "sectionId": "proposal",
+                "assetId": "proposal-italian-hall"
+              },
+              {
+                "sectionId": "proposal",
+                "assetId": "proposal-circular-hall"
+              },
+              {
+                "sectionId": "proposal",
+                "assetId": "proposal-experimental-hall"
+              }
+            ],
+            "focusAssetId": "proposal-italian-hall"
+          },
+          {
+            "id": "circular-room",
+            "textKey": "landing.proposal.narrative.circularRoom",
+            "media": [
+              {
+                "sectionId": "proposal",
+                "assetId": "proposal-italian-hall"
+              },
+              {
+                "sectionId": "proposal",
+                "assetId": "proposal-circular-hall"
+              },
+              {
+                "sectionId": "proposal",
+                "assetId": "proposal-experimental-hall"
+              }
+            ],
+            "focusAssetId": "proposal-circular-hall"
+          },
+          {
+            "id": "experimental-room",
+            "textKey": "landing.proposal.narrative.experimentalRoom",
+            "media": [
+              {
+                "sectionId": "proposal",
+                "assetId": "proposal-italian-hall"
+              },
+              {
+                "sectionId": "proposal",
+                "assetId": "proposal-circular-hall"
+              },
+              {
+                "sectionId": "proposal",
+                "assetId": "proposal-experimental-hall"
+              }
+            ],
+            "focusAssetId": "proposal-experimental-hall"
+          }
+        ]
+      }
+    },
+    {
       "id": "physical-model",
       "name": "Physical model",
       "translationKey": "landing.physicalModel",
-      "enabled": false,
+      "enabled": true,
       "navigation": { "included": false, "anchor": "physical-model", "labelKey": "landing.physicalModel.navLabel" },
       "textKeys": {
         "eyebrow": "landing.physicalModel.eyebrow",
@@ -202,6 +500,25 @@
       "assets": [
         { "id": "model-general", "src": null, "type": "photograph", "altKey": "landing.physicalModel.assets.general.alt", "credit": null, "status": "pending", "required": true },
         { "id": "model-detail", "src": null, "type": "photograph", "altKey": "landing.physicalModel.assets.detail.alt", "credit": null, "status": "pending", "required": false }
+      ]
+    },
+    {
+      "id": "digital-model",
+      "name": "Digital 3D model",
+      "translationKey": "landing.digitalModel",
+      "enabled": true,
+      "navigation": { "included": false, "anchor": "digital-model", "labelKey": "landing.digitalModel.navLabel" },
+      "textKeys": {
+        "eyebrow": "landing.digitalModel.eyebrow",
+        "title": "landing.digitalModel.title",
+        "body": "landing.digitalModel.body",
+        "budget": "landing.digitalModel.budget",
+        "loadLabel": "landing.digitalModel.loadLabel",
+        "status": "landing.digitalModel.status"
+      },
+      "assets": [
+        { "id": "model-3d-poster", "src": null, "type": "render", "altKey": "landing.digitalModel.assets.poster.alt", "credit": null, "status": "pending", "required": true },
+        { "id": "model-3d", "src": null, "type": "model", "altKey": "landing.digitalModel.assets.model.alt", "credit": null, "status": "pending", "required": false }
       ]
     },
     {
@@ -216,8 +533,11 @@
         "body": "landing.reflection.body",
         "quote": "landing.reflection.quote"
       },
+      "sceneMedia": {
+        "epilogue": { "sectionId": "hero", "assetId": "hero-primary" }
+      },
       "assets": [
-        { "id": "reflection-final", "src": "/images/proposal/RENDER ENTRADA NAVE TEATRO NOCHE.svg", "type": "render", "altKey": "landing.reflection.assets.final.alt", "credit": null, "status": "candidate", "required": true }
+        { "id": "reflection-final", "src": "/images/reflection/optimized/reflection-final.svg", "type": "render", "altKey": "landing.reflection.assets.final.alt", "credit": null, "status": "approved", "required": true }
       ]
     },
     {
@@ -237,7 +557,17 @@
         "copyrightNotice": "landing.credits.copyrightNotice",
         "rightsNotice": "landing.credits.rightsNotice",
         "downloadLabel": "landing.credits.downloadLabel",
-        "contactLabel": "landing.credits.contactLabel"
+        "contactLabel": "landing.credits.contactLabel",
+        "playbillSeason": "landing.credits.playbill.season",
+        "castLabel": "landing.credits.playbill.castLabel",
+        "directionLabel": "landing.credits.playbill.directionLabel",
+        "productionLabel": "landing.credits.playbill.productionLabel",
+        "scenographyLabel": "landing.credits.playbill.scenographyLabel",
+        "stageLabel": "landing.credits.playbill.stageLabel",
+        "stage": "landing.credits.playbill.stage",
+        "scriptLabel": "landing.credits.playbill.scriptLabel",
+        "confirmLabel": "landing.credits.playbill.confirmLabel",
+        "end": "landing.credits.playbill.end"
       },
       "assets": []
     }
@@ -251,8 +581,25 @@
     { "id": "public-contact", "sections": ["credits"], "status": "unresolved", "question": "Approve the public contact channels and destinations." },
     { "id": "thesis-pdf", "sections": ["credits"], "status": "unresolved", "question": "Confirm whether a downloadable final thesis PDF will be published." },
     { "id": "physical-model", "sections": ["physical-model"], "status": "unresolved", "question": "Confirm whether publication-ready physical-model photography exists." },
-    { "id": "historical-and-area-claims", "sections": ["site", "programme"], "status": "unresolved", "question": "Verify dates, heritage status, site and programme areas, and audience capacities against the final thesis." },
+    { "id": "digital-model", "sections": ["digital-model"], "status": "unresolved", "question": "Confirm whether a publishable 3D model (glTF, at most 8 MiB) and its poster image will exist, and choose the runtime once it does." },
+    { "id": "historical-and-area-claims", "sections": ["site", "process", "programme", "credits"], "status": "unresolved", "question": "Verify dates, heritage status, site and programme areas, and audience capacities against the final thesis." },
     { "id": "experience-narrative", "sections": ["experience", "proposal"], "status": "unresolved", "question": "Approve the Habitar Tomba title, user groups, and city-to-halls route." },
-    { "id": "reference-credits", "sections": ["references"], "status": "unresolved", "question": "Confirm precedent metadata, image rights, sources, and required credits." }
+    { "id": "reference-credits", "sections": ["references"], "status": "unresolved", "question": "Confirm precedent metadata, image rights, sources, and required credits." },
+    { "id": "history-captions", "sections": ["history"], "status": "unresolved", "question": "Confirm the 1889, demolition and 1996 events and the wording of every timeline caption; the HISTORIA 2 sheet labels its year 1899 (death of Antonio Tomba) while the later sheets show 1889." },
+    { "id": "story-candidate-assets", "sections": ["history", "process", "arc", "programme", "proposal"], "status": "unresolved", "question": "Approve the story candidate crops, renders and diagrams as publishable media, and confirm the source and credit of the watermarked HISTORIA 3 photograph." },
+    { "id": "story-working-copy", "sections": ["hero", "history", "process", "arc", "references", "programme", "proposal", "physical-model", "digital-model", "credits"], "status": "unresolved", "question": "Approve the act, interlude, curtain, history, process (current-state lines, the pathology transcription and the intervention criteria), arc (title, threshold line and reading labels), references (the rehearsals framing), programme (the container/content comparison lines), proposal (the lights-on lines, the billing and spotlight lines and the technical-drawings label), physical-model, digital-model and playbill (season line, role labels, stage line and the end) working copy." },
+    { "id": "theatrical-vocabulary", "sections": ["hero", "credits"], "status": "unresolved", "question": "Confirm that the play vocabulary (presents, cast, direction, end) suits the thesis audience." }
+  ],
+  "acts": [
+    { "id": "curtain", "tone": "dark", "labelKey": "landing.story.acts.curtain.label", "sectionIds": ["hero"] },
+    { "id": "memory", "tone": "memory", "labelKey": "landing.story.acts.memory.label", "numeralKey": "landing.story.acts.memory.numeral", "titleKey": "landing.story.acts.memory.title", "introKey": "landing.story.acts.memory.intro", "sectionIds": ["concept", "site", "history"] },
+    { "id": "silence", "tone": "silence", "labelKey": "landing.story.acts.silence.label", "numeralKey": "landing.story.acts.silence.numeral", "titleKey": "landing.story.acts.silence.title", "introKey": "landing.story.acts.silence.intro", "sectionIds": ["process"] },
+    { "id": "transformation", "tone": "afternoon", "labelKey": "landing.story.acts.transformation.label", "sectionIds": ["arc", "references", "programme", "materiality"] },
+    { "id": "performance", "tone": "dusk", "labelKey": "landing.story.acts.performance.label", "numeralKey": "landing.story.acts.performance.numeral", "titleKey": "landing.story.acts.performance.title", "introKey": "landing.story.acts.performance.intro", "sectionIds": ["experience", "proposal", "physical-model", "digital-model"] },
+    { "id": "epilogue", "tone": "night", "labelKey": "landing.story.acts.epilogue.label", "sectionIds": ["reflection", "credits"] }
+  ],
+  "interludes": [
+    { "id": "memory", "afterSectionId": "history", "textKey": "landing.story.interludes.memory" },
+    { "id": "silence", "afterSectionId": "process", "textKey": "landing.concept.quote" }
   ]
 }

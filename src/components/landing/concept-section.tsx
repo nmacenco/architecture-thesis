@@ -49,9 +49,9 @@ export async function ConceptSection({ section }: ConceptSectionProps) {
   return (
     <section
       className="relative isolate overflow-hidden px-5 pt-16 pb-16 sm:px-8 md:px-[8vw] md:pt-24 md:pb-24 lg:pt-28 lg:pb-28"
-      data-scroll-scene
       id={section.navigation.anchor}
       aria-labelledby="concept-title"
+      data-stop="concept"
     >
       <div
         className="absolute top-0 left-0 h-px w-full bg-[var(--border-color)]"
@@ -67,7 +67,7 @@ export async function ConceptSection({ section }: ConceptSectionProps) {
           {t(section.textKeys.eyebrow)}
         </p>
         <h2
-          className="m-0 max-w-[10ch] text-[clamp(3rem,7.4vw,7.4rem)] leading-[0.86] font-normal tracking-[-0.075em] [overflow-wrap:anywhere] md:col-span-7"
+          className="m-0 max-w-[10ch] text-[clamp(3rem,7.4vw,7.4rem)] leading-[0.9] font-light tracking-[-0.035em] [overflow-wrap:anywhere] md:col-span-7"
           id="concept-title"
         >
           {t(section.textKeys.title)}
@@ -77,9 +77,12 @@ export async function ConceptSection({ section }: ConceptSectionProps) {
           {t(section.textKeys.body)}
         </p>
 
-        <blockquote className="m-0 border-l-2 border-[var(--color-primary-base)] py-1 pl-5 font-[Georgia,'Times_New_Roman',serif] text-[clamp(1.7rem,3.6vw,3.7rem)] leading-[1.04] font-normal tracking-[-0.045em] md:col-span-7 md:col-start-2 md:mt-4 md:pl-7">
-          {t(section.textKeys.quote)}
-        </blockquote>
+        {/* The quote is staged as Interlude 2 when the manifest omits it here. */}
+        {section.textKeys.quote ? (
+          <blockquote className="m-0 border-l-2 border-[var(--color-primary-base)] py-1 pl-5 text-[clamp(1.7rem,3.6vw,3.7rem)] leading-[1.04] font-normal tracking-[-0.045em] md:col-span-7 md:col-start-2 md:mt-4 md:pl-7">
+            {t(section.textKeys.quote)}
+          </blockquote>
+        ) : null}
 
         {keywords.length > 0 ? (
           <ul className="m-0 flex list-none flex-wrap gap-x-4 gap-y-2 border-t border-[var(--border-color)] px-0 pt-4 pb-0 md:col-span-4 md:col-start-9 md:self-end">

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { LandingAsset } from "../../content/landing-page";
-import { getLandingMediaState } from "./media-state";
+import { canPreviewLandingCandidate, getLandingMediaState } from "./media-state";
 
 function asset(overrides: Partial<LandingAsset> = {}): LandingAsset {
   return {
@@ -40,5 +40,12 @@ describe("landing media state", () => {
         asset({ status: "approved", src: "https://example.com/media.webp" }),
       ),
     ).toBe("unavailable");
+  });
+
+  it("permits only project-relative candidate previews", () => {
+    expect(canPreviewLandingCandidate(asset({ status: "candidate", src: "/image.svg" }))).toBe(true);
+    expect(canPreviewLandingCandidate(asset({ status: "candidate", src: "//example.com/image.svg" }))).toBe(false);
+    expect(canPreviewLandingCandidate(asset({ status: "candidate", src: null }))).toBe(false);
+    expect(canPreviewLandingCandidate(asset({ status: "approved", src: "/image.svg" }))).toBe(false);
   });
 });

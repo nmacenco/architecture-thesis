@@ -1,127 +1,175 @@
-import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { MediaPlaceholder } from "@/components/landing/media-placeholder";
-import { getLandingMediaState } from "@/components/landing/media-state";
 import {
-  getProcessArcPrinciples,
+  getProcessCriteria,
+  getProcessPathologies,
   getProcessStages,
+  processCriterionMediaSlots,
 } from "@/components/landing/process-section-data";
-import type { LandingSection } from "@/content/landing-page";
+import { ProcessVerdict } from "@/components/landing/process-verdict";
+import { StageFigure } from "@/components/landing/stage-figure";
+import { StoryImage } from "@/components/story/story-image";
+import { getStoryMedia } from "@/components/story/story-media";
+import { resolveSceneMedia, type LandingSection } from "@/content/landing-page";
 
-type ProcessSectionProps = {
-  section: LandingSection;
-};
+type ProcessSectionProps = { section: LandingSection };
 
+const confirmMarker =
+  "ml-2 inline-block border border-current px-1.5 py-0.5 align-middle font-mono text-[0.56rem] tracking-[0.1em] uppercase";
+const statusLine =
+  "m-0 flex items-center gap-2 font-mono text-[0.6rem] tracking-[0.1em] text-[var(--text-secondary)] uppercase before:block before:size-1.5 before:bg-[var(--color-primary-base)] before:content-['']";
+
+/**
+ * Act II · Silence. The building is listened to before it is changed: the
+ * current state falls silent in a full-bleed photograph, the survey names four
+ * families of damage, and the reader chooses between the three intervention
+ * criteria, each paired with its diagram.
+ */
 export async function ProcessSection({ section }: ProcessSectionProps) {
   if (!section.enabled) return null;
 
   const t = await getTranslations();
-  const stages = getProcessStages(section, t.raw(section.textKeys.steps));
-  const principles = getProcessArcPrinciples(
-    t.raw(section.textKeys.arcPrinciples),
-  );
+  const { textKeys } = section;
+  // The three research steps label the diagnosis, the valuation and the criteria.
+  const [diagnosis, valuation, criteriaStage] = getProcessStages(section, t.raw(textKeys.steps));
+  const diagnosisLabel = diagnosis?.label;
+  const valuationLabel = valuation?.label;
+  const criteriaLabel = criteriaStage?.label;
+  const pathologies = getProcessPathologies(t.raw(textKeys.pathologies));
+  const criteria = getProcessCriteria(t.raw(textKeys.criteria));
+  const currentState = section.assets.find(({ id }) => id === "process-current-state");
+  const hasCurrentState = currentState ? getStoryMedia(section.id, currentState.id) !== null : false;
+  const unavailableLabel = t("landing.media.unavailableLabel");
+
+  const verdictOptions = criteria.map((criterion) => {
+    const media = resolveSceneMedia(section, processCriterionMediaSlots[criterion.id]);
+    return {
+      ...criterion,
+      figure: media ? (
+        <StoryImage
+          sectionId={media.section.id}
+          assetId={media.asset.id}
+          alt={t(media.asset.altKey)}
+          unavailableLabel={unavailableLabel}
+          sizes="(max-width: 767px) 100vw, (max-width: 1023px) 33vw, 56vw"
+        />
+      ) : null,
+    };
+  });
 
   return (
     <section
-      className="overflow-hidden border-t border-[var(--border-color)] px-5 py-20 sm:px-8 md:px-[8vw] md:py-28 lg:py-40"
-      data-scroll-scene
+      className="relative overflow-x-clip border-t border-[var(--border-color)]"
       id={section.navigation.anchor}
       aria-labelledby="process-title"
     >
-      <div className="grid gap-8 md:grid-cols-12 md:gap-x-8 lg:gap-x-[6vw]">
-        <div className="min-w-0 md:col-span-5">
-          <p className="m-0 mb-4 text-[0.65rem] tracking-[0.13em] text-[var(--text-secondary)] uppercase">
-            {t(section.textKeys.eyebrow)}
+      {currentState && hasCurrentState ? (
+        <div className="relative scene:h-[170vh]" data-scene data-stop="ruin" data-stop-at="end">
+          <div className="relative scene:sticky scene:top-0 scene:h-[100svh] scene:overflow-hidden">
+            <StoryImage
+              sectionId={section.id}
+              assetId={currentState.id}
+              alt={t(currentState.altKey)}
+              unavailableLabel={unavailableLabel}
+              sizes="100vw"
+              caption={null}
+              fit="cover"
+              candidateStatus={
+                currentState.status === "candidate"
+                  ? { id: "process-current-state-status", label: t("landing.media.pendingLabel") }
+                  : undefined
+              }
+              className="process-ruin scene:h-full"
+              frameClassName="aspect-[4/3] sm:aspect-video scene:aspect-auto scene:h-full"
+            />
+            <div className="absolute inset-x-0 bottom-0 z-0 hidden h-[55%] bg-linear-to-t from-black/70 to-transparent scene:block" aria-hidden="true" />
+            <div className="process-ruin-caption px-5 pt-6 sm:px-8 md:px-[8vw] scene:absolute scene:bottom-[12vh] scene:left-0 scene:z-[2] scene:max-w-[44rem] scene:p-0 scene:pl-[6vw] scene:text-white scene:[text-shadow:0_1px_24px_rgb(0_0_0/55%)]">
+              <p className="m-0 font-mono text-[0.65rem] tracking-[0.13em] uppercase">{t(textKeys.currentStateEyebrow)}</p>
+              <p className="mt-3 mb-0 text-[clamp(2.2rem,5vw,4.4rem)] leading-[1] font-light tracking-[-0.02em] [overflow-wrap:anywhere]">
+                {t(textKeys.currentStateTitle)}
+              </p>
+              <p className="mt-4 mb-0 text-[1.05rem] leading-[1.55] italic">
+                {t(textKeys.currentStateCaption)}
+                <span className={confirmMarker}>{t(textKeys.confirmLabel)}</span>
+              </p>
+            </div>
+          </div>
+        </div>
+      ) : null}
+
+      <div className="px-5 pt-20 pb-24 sm:px-8 md:px-[8vw] md:pt-28 md:pb-32 lg:pt-36 lg:pb-40" data-stop="process">
+        <div className="grid gap-8 md:grid-cols-12 md:gap-x-8">
+          <p className="m-0 font-mono text-[0.65rem] tracking-[0.13em] text-[var(--text-secondary)] uppercase md:col-span-12">
+            {t(textKeys.eyebrow)}
           </p>
           <h2
-            className="m-0 text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.94] font-normal tracking-[-0.065em] [overflow-wrap:anywhere]"
+            className="m-0 max-w-[13ch] text-[clamp(2.6rem,6.5vw,6rem)] leading-[0.98] font-light tracking-[-0.015em] [overflow-wrap:anywhere] md:col-span-9"
             id="process-title"
           >
-            {t(section.textKeys.title)}
+            {t(textKeys.title)}
           </h2>
+          <p className="m-0 max-w-[40rem] border-t border-[var(--border-color)] pt-6 text-base leading-[1.7] text-[var(--text-secondary)] sm:text-[1.08rem] md:col-span-7 md:col-start-6">
+            {t(textKeys.body)}
+          </p>
         </div>
 
-        <p className="m-0 min-w-0 text-base leading-[1.7] text-[var(--text-secondary)] md:col-span-7 md:pt-8 sm:text-[1.08rem] lg:pt-14">
-          {t(section.textKeys.body)}
+        <p className={`${statusLine} mt-16 md:mt-24`} id="process-copy-status">
+          {t(textKeys.copyStatus)}
         </p>
-      </div>
 
-      <ol className="mt-14 grid list-none grid-cols-1 gap-10 p-0 md:mt-20 md:grid-cols-2 md:gap-x-8 md:gap-y-16 lg:mt-28 lg:gap-x-[6vw]">
-        {stages.map(({ id, asset, label }, index) => {
-          const mediaState = getLandingMediaState(asset);
-          const description = asset
-            ? t(asset.altKey)
-            : t("landing.media.missingDescription");
-
-          return (
-            <li
-              className={`min-w-0 ${index % 2 === 1 ? "md:translate-y-16" : ""}`}
-              key={id}
+        <div className="mt-8 grid gap-10 md:grid-cols-12 md:gap-x-8 lg:gap-x-[5vw]">
+          <div className="min-w-0 md:col-span-7">
+            {diagnosisLabel ? (
+              <h3 className="m-0 mb-6 text-[clamp(1.7rem,3.4vw,2.6rem)] leading-[1.05] font-light tracking-[-0.02em] [overflow-wrap:anywhere]">
+                {diagnosisLabel}
+              </h3>
+            ) : null}
+            {/* The approved sheet is lettered in white: it sits on the dark tone's surface. */}
+            {diagnosis ? (
+              <div data-tone="dark" data-tone-local>
+                <StageFigure stage={diagnosis} sizes="(max-width: 767px) 100vw, 56vw" />
+              </div>
+            ) : null}
+          </div>
+          {pathologies.length > 0 ? (
+            <ol
+              aria-describedby="process-copy-status"
+              className="m-0 grid min-w-0 list-none content-end gap-0 p-0 sm:grid-cols-2 md:col-span-5 md:grid-cols-1"
             >
-              <div className="min-w-0">
-                <div className="mb-4 flex items-end justify-between gap-4 border-b border-[var(--border-color)] pb-3">
-                  <span className="text-[0.65rem] tracking-[0.12em] text-[var(--color-primary-base)] uppercase">
+              {pathologies.map((pathology, index) => (
+                <li className="grid min-w-0 grid-cols-[2.5rem_1fr] gap-x-3 border-t border-[var(--border-color)] py-5" key={pathology.id}>
+                  <span className="pt-1 font-mono text-[0.65rem] tracking-[0.1em] text-[var(--color-primary-base)]" aria-hidden="true">
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  {label ? (
-                    <h3 className="m-0 text-right text-[clamp(1.35rem,3vw,2rem)] leading-[1.05] font-normal tracking-[-0.035em] [overflow-wrap:anywhere]">
-                      {label}
-                    </h3>
-                  ) : null}
-                </div>
+                  <p className="m-0 min-w-0">
+                    <strong className="block text-[1.45rem] leading-[1.1] font-normal">{pathology.name}</strong>
+                    <span className="mt-1.5 block text-[0.98rem] leading-[1.55] text-[var(--text-secondary)] [overflow-wrap:anywhere]">
+                      {pathology.description}
+                    </span>
+                  </p>
+                </li>
+              ))}
+            </ol>
+          ) : null}
+        </div>
 
-                <figure className="relative m-0 grid aspect-[4/3] overflow-hidden bg-[var(--bg-surface)] lg:aspect-video">
-                  {mediaState === "approved" && asset?.src ? (
-                    <Image
-                      className="object-contain"
-                      src={asset.src}
-                      alt={description}
-                      fill
-                      sizes="(max-width: 767px) 100vw, 50vw"
-                    />
-                  ) : (
-                    <MediaPlaceholder
-                      className="h-full w-full"
-                      description={description}
-                      label={t(
-                        mediaState === "unavailable"
-                          ? "landing.media.unavailableLabel"
-                          : "landing.media.pendingLabel",
-                      )}
-                    />
-                  )}
-                  {mediaState === "approved" && asset?.credit ? (
-                    <figcaption className="absolute right-3 bottom-3 z-[1] bg-[var(--bg-surface)]/90 px-2 py-1 text-[0.61rem] tracking-[0.09em] uppercase">
-                      {asset.credit}
-                    </figcaption>
-                  ) : null}
-                </figure>
-              </div>
-            </li>
-          );
-        })}
-      </ol>
-
-      {principles.length > 0 ? (
-        <ol className="mt-24 grid list-none grid-cols-1 gap-px bg-[var(--border-color)] p-px md:mt-36 md:grid-cols-3">
-          {principles.map((principle, index) => (
-            <li
-              className="min-w-0 bg-[var(--bg-main)] p-6 sm:p-8 lg:p-10"
-              key={`${principle.name}-${principle.description}`}
-            >
-              <span className="text-[0.61rem] tracking-[0.1em] text-[var(--color-primary-base)] uppercase">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h3 className="mt-8 mb-0 text-[clamp(1.65rem,3vw,2.35rem)] leading-none font-normal tracking-[-0.04em] [overflow-wrap:anywhere]">
-                {principle.name}
+        {verdictOptions.length > 0 ? (
+          <div className="mt-24 border-t border-[var(--text-primary)] pt-6 md:mt-36" data-stop="criteria">
+            {valuationLabel ? (
+              <p className="m-0 font-mono text-[0.65rem] tracking-[0.13em] text-[var(--text-secondary)] uppercase">{valuationLabel}</p>
+            ) : null}
+            {criteriaLabel ? (
+              <h3 className="mt-3 mb-0 text-[clamp(1.7rem,3.4vw,2.6rem)] leading-[1.05] font-light tracking-[-0.02em] [overflow-wrap:anywhere]">
+                {criteriaLabel}
               </h3>
-              <p className="mt-4 mb-0 text-sm leading-[1.65] text-[var(--text-secondary)] [overflow-wrap:anywhere]">
-                {principle.description}
-              </p>
-            </li>
-          ))}
-        </ol>
-      ) : null}
+            ) : null}
+            <ProcessVerdict
+              describedBy="process-copy-status"
+              groupLabel={t(textKeys.criteriaGroupLabel)}
+              options={verdictOptions}
+            />
+          </div>
+        ) : null}
+      </div>
     </section>
   );
 }

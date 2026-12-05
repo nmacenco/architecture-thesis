@@ -4,13 +4,16 @@ export const landingSectionIds = [
   "hero",
   "concept",
   "site",
-  "references",
+  "history",
   "process",
+  "arc",
+  "references",
   "programme",
+  "materiality",
   "experience",
   "proposal",
-  "materiality",
   "physical-model",
+  "digital-model",
   "reflection",
   "credits",
 ] as const;
@@ -28,6 +31,22 @@ export type LandingAsset = {
   required: boolean;
 };
 
+export type NarrativeMediaReference = { sectionId: LandingSectionId; assetId: string };
+/**
+ * Where a camera looks on a drawing: the centre (`x`, `y`, fractions of the
+ * drawing's width and height) and the zoom (`scale`, 1 = the whole drawing).
+ */
+export type CameraFocus = { x: number; y: number; scale: number };
+
+export type NarrativeBeatDescriptor = {
+  id: string;
+  textKey: string;
+  media: NarrativeMediaReference[];
+  focusAssetId?: string;
+  /** The programme camera's view of the beat's first drawing. */
+  focus?: CameraFocus;
+};
+
 export type LandingSection = {
   id: LandingSectionId;
   name: string;
@@ -40,6 +59,9 @@ export type LandingSection = {
   };
   textKeys: Record<string, string>;
   assets: LandingAsset[];
+  narrative?: { beats: NarrativeBeatDescriptor[] };
+  /** Media a scene borrows by reference; owner, status and credit stay with the owner. */
+  sceneMedia?: Record<string, NarrativeMediaReference>;
 };
 
 export type LandingUnresolvedDecision = {
@@ -49,7 +71,35 @@ export type LandingUnresolvedDecision = {
   question: string;
 };
 
+export const landingActTones = ["dark", "memory", "silence", "afternoon", "dusk", "night"] as const;
+export type LandingActTone = (typeof landingActTones)[number];
+
+export type LandingAct = {
+  id: string;
+  tone: LandingActTone;
+  labelKey: string;
+  /** Act card keys; the card renders only when title and intro are declared. */
+  numeralKey?: string;
+  titleKey?: string;
+  introKey?: string;
+  sectionIds: LandingSectionId[];
+};
+
+export type LandingInterlude = {
+  id: string;
+  afterSectionId: LandingSectionId;
+  textKey: string;
+};
+
 export const landingPageManifest = manifest;
+
+export function getLandingActs(): LandingAct[] {
+  return manifest.acts as unknown as LandingAct[];
+}
+
+export function getLandingInterludes(): LandingInterlude[] {
+  return manifest.interludes as unknown as LandingInterlude[];
+}
 
 export function getLandingSection(id: LandingSectionId): LandingSection {
   const section = manifest.sections.find((candidate) => candidate.id === id);
@@ -59,6 +109,24 @@ export function getLandingSection(id: LandingSectionId): LandingSection {
   }
 
   return section as unknown as LandingSection;
+}
+
+/**
+ * Resolves a scene media reference to its owning section and asset. Returns
+ * undefined when the reference is absent, its owner is disabled or the owner
+ * no longer lists the asset, so a scene never shows media the manifest dropped.
+ */
+export function resolveSceneMedia(
+  section: Pick<LandingSection, "sceneMedia">,
+  slot: string,
+): { section: LandingSection; asset: LandingAsset } | undefined {
+  const reference = section.sceneMedia?.[slot];
+  if (!reference) return undefined;
+  const owner = manifest.sections.find((candidate) => candidate.id === reference.sectionId) as unknown as
+    | LandingSection
+    | undefined;
+  const asset = owner?.enabled ? owner.assets.find((candidate) => candidate.id === reference.assetId) : undefined;
+  return owner && asset ? { section: owner, asset } : undefined;
 }
 
 export function getNextEnabledSection(id: LandingSectionId): LandingSection | undefined {

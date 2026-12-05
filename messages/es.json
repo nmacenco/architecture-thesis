@@ -19,6 +19,12 @@
       "editorialReviewLabel": "Datos editoriales pendientes de confirmación"
     },
     "media": {
+      "viewer": {
+        "open": "Ampliar la lámina",
+        "close": "Cerrar",
+        "zoomIn": "Acercar",
+        "zoomOut": "Alejar"
+      },
       "pendingLabel": "Material visual pendiente",
       "unavailableLabel": "Material visual no disponible",
       "missingDescription": "Falta la descripción del material visual.",
@@ -34,6 +40,11 @@
       "institution": "Facultad de Arquitectura, Universidad Nacional de Cuyo",
       "year": "2026",
       "scrollLabel": "Descubrí el proyecto",
+      "curtain": {
+        "presents": "Facultad de Arquitectura · UNCuyo · presenta",
+        "playTitle": "una obra en cuatro actos",
+        "cue": "Deslizá para abrir el telón"
+      },
       "assets": {
         "primary": { "alt": "Vista general del Centro de Artes Escénicas Tomba y su relación con la antigua bodega." }
       }
@@ -46,9 +57,9 @@
       "quote": "No restauramos únicamente un edificio; recuperamos un lugar para la cultura y la comunidad.",
       "keywords": ["Patrimonio", "Refuncionalización", "Memoria urbana", "Artes escénicas", "Contenedor y contenido"],
       "assets": {
-        "collage": { "alt": "Collage conceptual pendiente sobre memoria, patrimonio e intervención contemporánea." },
-        "diagram": { "alt": "Diagrama pendiente de la relación entre el patrimonio existente y la arquitectura contemporánea." },
-        "existing": { "alt": "Fotografía pendiente de la Ex Bodega Tomba antes de la intervención propuesta." }
+        "collage": { "alt": "Collage conceptual sobre memoria, patrimonio e intervención contemporánea." },
+        "diagram": { "alt": "Diagrama de la relación entre el patrimonio existente y la arquitectura contemporánea." },
+        "existing": { "alt": "Fotografía de la Ex Bodega Tomba antes de la intervención propuesta." }
       }
     },
     "site": {
@@ -70,17 +81,18 @@
         { "value": "2009", "label": "Declaración patrimonial", "verification": "pending" }
       ],
       "assets": {
-        "regionalMap": { "alt": "Mapa pendiente de Mendoza con Godoy Cruz, la Ex Bodega Tomba y el Camino del Vino." },
-        "locationPlan": { "alt": "Plano pendiente de ubicación de la Ex Bodega Tomba entre las calles Rivadavia y San Martín." },
-        "aerial": { "alt": "Vista aérea pendiente del conjunto industrial y su contexto urbano." },
-        "historical": { "alt": "Fotografía histórica pendiente de la Bodega Globo o Ex Bodega Tomba." },
-        "current": { "alt": "Fotografía pendiente del estado actual del conjunto de la Ex Bodega Tomba." }
+        "regionalMap": { "alt": "Mapa de Mendoza con Godoy Cruz, la Ex Bodega Tomba y el Camino del Vino." },
+        "locationPlan": { "alt": "Plano de ubicación de la Ex Bodega Tomba entre las calles Rivadavia y San Martín." },
+        "aerial": { "alt": "Vista aérea del conjunto industrial y su contexto urbano." },
+        "historical": { "alt": "Fotografía histórica de la Bodega Globo o Ex Bodega Tomba." },
+        "current": { "alt": "Fotografía del estado actual del conjunto de la Ex Bodega Tomba." }
       }
     },
     "references": {
       "navLabel": "Referencias",
       "eyebrow": "Referencias",
       "title": "Aprender del patrimonio para proyectar el futuro",
+      "rehearsalsEyebrow": "Ensayos",
       "body": "El proyecto toma como referencia intervenciones que demuestran que es posible incorporar nuevos usos en edificios históricos sin perder su identidad. Los criterios de intervención priorizan la autenticidad del conjunto, la diferenciación entre lo nuevo y lo existente y la reversibilidad de las nuevas incorporaciones.",
       "items": [
         { "name": "Ex-Molino Marconetti", "place": "Santa Fe, Argentina", "lesson": "Diferenciar el contenedor patrimonial del nuevo contenido arquitectónico.", "verification": "pending" },
@@ -88,9 +100,42 @@
         { "name": "Teatro Municipal General San Martín", "place": "Buenos Aires, Argentina", "lesson": "Conectar distintas tipologías teatrales mediante un hall común.", "verification": "pending" }
       ],
       "assets": {
-        "marconetti": { "alt": "Imagen de referencia pendiente de la intervención en el Ex-Molino Marconetti." },
-        "agueda": { "alt": "Imagen de referencia pendiente del Centro de Artes Águeda y su plaza pública." },
-        "sanMartin": { "alt": "Imagen de referencia pendiente del Teatro Municipal General San Martín y sus salas." }
+        "marconetti": { "alt": "Imagen de referencia de la intervención en el Ex-Molino Marconetti." },
+        "agueda": { "alt": "Imagen de referencia del Centro de Artes Águeda y su plaza pública." },
+        "sanMartin": { "alt": "Imagen de referencia del Teatro Municipal General San Martín y sus salas." }
+      }
+    },
+    "history": {
+      "navLabel": "Historia",
+      "eyebrow": "Línea de tiempo",
+      "title": "Ciento cuarenta años en una esquina",
+      "stage": "Investigación histórica",
+      "eras": [
+        {"id": "era-1", "mark": "1885", "caption": "Se funda la bodega. Muros de ladrillo y arcos de medio punto definen su carácter."},
+        {"id": "era-2", "mark": "1889", "caption": "El conjunto crece junto a quienes lo trabajan.", "verification": "pending"},
+        {"id": "era-3", "mark": "Principios s. XX", "caption": "El ferrocarril llega a sus puertas."},
+        {"id": "era-4", "mark": "Demolición", "caption": "Parte del conjunto original desaparece.", "verification": "pending"},
+        {"id": "era-5", "mark": "1996", "caption": "Un nuevo uso comercial ocupa parte del predio.", "verification": "pending"},
+        {"id": "era-6", "mark": "2009", "caption": "Declaración patrimonial."},
+        {"id": "era-7", "mark": "Actualidad", "caption": "Los muros siguen en pie. Las naves, en silencio."}
+      ],
+      "captionsStatus": "Leyendas provisorias · fechas a confirmar",
+      "confirmLabel": "A confirmar",
+      "corner": {
+        "eyebrow": "San Martín y Rivadavia",
+        "line": "La misma esquina, ciento cuarenta años después.",
+        "beforeLabel": "Contenedor · 1885",
+        "afterLabel": "Contenido · 2026"
+      },
+      "assets": {
+        "timeline": {"alt": "Línea de tiempo de la evolución histórica de la Ex Bodega Tomba."},
+        "era1": {"alt": "Fotografía histórica de la fachada de la bodega sobre la esquina de Rivadavia y San Martín, con muros de ladrillo y arcos de medio punto."},
+        "era2": {"alt": "Fotografía histórica del patio interno del complejo, con carros y un grupo de personas junto a los muros."},
+        "era3": {"alt": "Fotografía histórica de una locomotora en el interior de la bodega, junto a los muros y los toneles."},
+        "era4": {"alt": "Fotografía histórica panorámica desde uno de los patios de la bodega, con toneles, galpones y un vagón de ferrocarril."},
+        "era5": {"alt": "Fotografía del supermercado que ocupa parte del predio, con muros de ladrillo y arcos."},
+        "era6": {"alt": "Fotografía de la fachada de ladrillo con el cartel TOMBA y los silos al fondo."},
+        "era7": {"alt": "Fotografía actual del patio interior, con naves de arcos de ladrillo y equipamiento en desuso."}
       }
     },
     "process": {
@@ -98,46 +143,145 @@
       "eyebrow": "Proceso de diseño",
       "title": "Del análisis a la propuesta",
       "body": "El proyecto surge de relevamientos, estudios patrimoniales, análisis urbanos y entrevistas. Estas instancias permitieron definir qué elementos conservar, cuáles transformar y cómo incorporar nuevos espacios sin alterar la identidad del conjunto. La reinterpretación del arco existente se convierte en el principal recurso compositivo de la nueva intervención.",
-      "steps": ["Investigación histórica", "Relevamiento y diagnóstico", "Valoración patrimonial", "Criterios de intervención", "Transformación del arco"],
-      "arcPrinciples": [
-        { "name": "Estructura", "description": "La nueva estructura metálica traduce la geometría curva de los arcos históricos." },
-        { "name": "Protección", "description": "Los parasoles semicilíndricos reinterpretan el arco para regular el asoleamiento." },
-        { "name": "Memoria", "description": "Una línea metálica recupera el perfil de los arcos desaparecidos." }
+      "steps": ["Relevamiento y diagnóstico", "Valoración patrimonial", "Criterios de intervención"],
+      "currentState": {
+        "eyebrow": "Relevamiento · estado actual",
+        "title": "Lo que el tiempo dejó",
+        "caption": "6.545 m² cubiertos esperando un nuevo uso."
+      },
+      "confirmLabel": "A confirmar",
+      "copyStatus": "Textos de trabajo · a confirmar con los autores",
+      "pathologies": [
+        {"id": "physical", "name": "Físicas", "description": "Humedad ascendente. Erosión de materiales."},
+        {"id": "mechanical", "name": "Mecánicas", "description": "Fisuras, deformaciones, hundimientos."},
+        {"id": "biological", "name": "Biológicas", "description": "Anidamiento de organismos vivos. Presencia de excremento."},
+        {"id": "anthropic", "name": "Antrópicas", "description": "Pérdidas de material. Suciedad."}
+      ],
+      "criteria": [
+        {"id": "conserve", "name": "Conservar", "description": "Las naves de mayor valor conservan su lectura histórica."},
+        {"id": "intervene", "name": "Intervenir", "description": "Las naves de valor medio se adaptan para alojar el nuevo programa."},
+        {"id": "demolish", "name": "Demoler", "description": "Lo que no tiene valor patrimonial deja lugar al espacio público."}
+      ],
+      "criteriaGroupLabel": "Elegir un criterio de intervención",
+      "assets": {
+        "diagnosis": {"alt": "Diagrama del relevamiento y estado de conservación del conjunto."},
+        "heritageValue": {"alt": "Semaforización del valor patrimonial de las naves existentes."},
+        "intervention": {"alt": "Diagrama que cruza valor y conservación para definir qué conservar, intervenir o demoler."},
+        "currentState": {"alt": "Vista elevada del estado actual del conjunto: cubiertas de chapa deterioradas, muros de ladrillo y la chimenea."}
+      }
+    },
+    "arc": {
+      "navLabel": "El arco",
+      "eyebrow": "Reinterpretación del arco",
+      "title": "Atravesar el arco",
+      "caption": "El arco deja de ser muro y se vuelve umbral.",
+      "stage": "Transformación del arco",
+      "readingLabel": "Lectura {number}",
+      "principles": [
+        {"id": "structure", "name": "Estructura", "description": "La nueva estructura metálica traduce la geometría curva de los arcos históricos."},
+        {"id": "protection", "name": "Protección", "description": "Los parasoles semicilíndricos reinterpretan el arco para regular el asoleamiento."},
+        {"id": "memory", "name": "Memoria", "description": "Una línea metálica recupera el perfil de los arcos desaparecidos."}
       ],
       "assets": {
-        "history": { "alt": "Línea de tiempo pendiente de la evolución histórica de la Ex Bodega Tomba." },
-        "diagnosis": { "alt": "Diagrama pendiente del relevamiento y estado de conservación del conjunto." },
-        "heritageValue": { "alt": "Semaforización pendiente del valor patrimonial de las naves existentes." },
-        "intervention": { "alt": "Diagrama pendiente que cruza valor y conservación para definir qué conservar, intervenir o demoler." },
-        "arc": { "alt": "Diagrama pendiente de la transformación del arco histórico en estructura, protección y memoria." }
+        "arc": {"alt": "Diagrama de la transformación del arco histórico en estructura, protección y memoria."},
+        "protection": {"alt": "Diagrama del arco reinterpretado como protección."},
+        "memory": {"alt": "Diagrama del arco reinterpretado como memoria."}
       }
     },
     "programme": {
       "navLabel": "Programa",
       "eyebrow": "Programa arquitectónico",
       "title": "Un nuevo centro cultural para Mendoza",
+      "compare": {
+        "title": "Lo que existía y lo que se suma, en un mismo dibujo.",
+        "instruction": "Contenedor y contenido · deslizá",
+        "beforeLabel": "Estado actual",
+        "afterLabel": "Propuesta 2026",
+        "rangeLabel": "Comparar el estado actual y la propuesta"
+      },
       "body": "El programa reutiliza las distintas naves existentes e incorpora nuevos espacios para la producción artística, la formación y el encuentro ciudadano. El conjunto integra salas teatrales, museo, espacios de ensayo, talleres, restaurante, áreas administrativas y espacios públicos que articulan todo el proyecto.",
       "premises": [
-        { "name": "Ambientales", "description": "Espacios públicos multiuso y nuevas circulaciones vinculadas con la trama urbana." },
-        { "name": "Funcionales", "description": "Salas innovadoras y adaptación de espacios existentes." },
-        { "name": "Materiales", "description": "Muros patrimoniales conservados y metal como material principal de lo nuevo." },
-        { "name": "Expresivas", "description": "El arco como elemento integrador entre lo nuevo y lo existente." }
+        {
+          "name": "Ambientales",
+          "description": "Espacios públicos multiuso y nuevas circulaciones vinculadas con la trama urbana."
+        },
+        {
+          "name": "Funcionales",
+          "description": "Salas innovadoras y adaptación de espacios existentes."
+        },
+        {
+          "name": "Materiales",
+          "description": "Muros patrimoniales conservados y metal como material principal de lo nuevo."
+        },
+        {
+          "name": "Expresivas",
+          "description": "El arco como elemento integrador entre lo nuevo y lo existente."
+        }
       ],
       "buildings": [
-        { "name": "Administración", "uses": "Oficinas, reunión, educación y exposiciones temporarias." },
-        { "name": "Museo y salas", "uses": "Ensayo, grabación y museo patrimonial en la cava histórica." },
-        { "name": "Restaurante", "uses": "Gastronomía y ensayo escénico de mayor escala." },
-        { "name": "Silos", "uses": "Mirador sonoro, experiencia inmersiva y microteatros." },
-        { "name": "Taller", "uses": "Carpintería escenográfica y costura de vestuario." },
-        { "name": "Teatro", "uses": "Sala Circular, Sala Experimental y Sala Italiana." }
+        {
+          "name": "Administración",
+          "uses": "Oficinas, reunión, educación y exposiciones temporarias."
+        },
+        {
+          "name": "Museo y salas",
+          "uses": "Ensayo, grabación y museo patrimonial en la cava histórica."
+        },
+        {
+          "name": "Restaurante",
+          "uses": "Gastronomía y ensayo escénico de mayor escala."
+        },
+        {
+          "name": "Silos",
+          "uses": "Mirador sonoro, experiencia inmersiva y microteatros."
+        },
+        {
+          "name": "Taller",
+          "uses": "Carpintería escenográfica y costura de vestuario."
+        },
+        {
+          "name": "Teatro",
+          "uses": "Sala Circular, Sala Experimental y Sala Italiana."
+        }
       ],
       "facts": [
-        { "value": "6.935 m²", "label": "Programa interior", "verification": "pending" },
-        { "value": "10.853 m²", "label": "Programa exterior", "verification": "pending" }
+        {
+          "value": "6.935 m²",
+          "label": "Programa interior",
+          "verification": "pending"
+        },
+        {
+          "value": "10.853 m²",
+          "label": "Programa exterior",
+          "verification": "pending"
+        }
       ],
       "assets": {
-        "masterplan": { "alt": "Masterplan con la organización general del centro cultural." },
-        "axonometry": { "alt": "Axonometría programática con los usos distribuidos por nave." }
+        "masterplan": {
+          "alt": "Masterplan con la organización general del centro cultural."
+        },
+        "axonometry": {
+          "alt": "Axonometría programática con los usos distribuidos por nave."
+        },
+        "axonometryNew": {"alt": "Axonometría del conjunto con la nueva intervención."}
+      },
+      "narrative": {
+        "ensembleOverview": {
+          "title": "Leer el conjunto",
+          "body": "El programa reutiliza las naves existentes e incorpora nuevos espacios para la producción artística, la formación y el encuentro ciudadano. Los espacios públicos articulan el conjunto."
+        },
+        "learnAndRemember": {
+          "title": "Aprender y recordar",
+          "body": "Administración reúne oficinas, reunión, educación y exposiciones temporarias. Museo y Salas incorpora ensayo, grabación y el museo patrimonial en la cava histórica."
+        },
+        "makeAndRehearse": {
+          "title": "Producir y ensayar",
+          "body": "El Taller reúne carpintería escenográfica y costura de vestuario. El Restaurante combina gastronomía con ensayo escénico de mayor escala."
+        },
+        "meetAndPerform": {
+          "title": "Encontrarse y asistir",
+          "body": "Los Silos incorporan mirador sonoro, experiencia inmersiva y microteatros. La Nave Teatro reúne la Sala Circular, la Sala Experimental y la Sala Italiana. Son usos distintos dentro de un mismo conjunto."
+        }
       }
     },
     "experience": {
@@ -145,10 +289,40 @@
       "eyebrow": "Usuarios y recorridos",
       "title": "Habitar Tomba",
       "body": "El proyecto se comprende a través de quienes lo recorren. Visitantes, artistas, estudiantes, trabajadores y vecinos ingresan desde la ciudad y encuentran distintas formas de atravesar el espacio público, los silos, la Nave Teatro, el hall y las salas. Sus recorridos se diferencian cuando la actividad lo requiere y vuelven a encontrarse en los espacios colectivos.",
-      "userGroups": ["Visitantes", "Artistas", "Estudiantes", "Trabajadores", "Vecinos"],
-      "route": ["Ciudad", "Espacio público", "Acceso patrimonial", "Silos", "Nave Teatro", "Hall", "Salas"],
+      "userGroups": [
+        "Visitantes",
+        "Artistas",
+        "Estudiantes",
+        "Trabajadores",
+        "Vecinos"
+      ],
+      "route": [
+        "Ciudad",
+        "Espacio público",
+        "Acceso patrimonial",
+        "Silos",
+        "Nave Teatro",
+        "Hall",
+        "Salas"
+      ],
       "assets": {
-        "circulation": { "alt": "Diagrama pendiente con los recorridos diferenciados del público, artistas, estudiantes y personal de servicio." }
+        "circulation": {
+          "alt": "Diagrama pendiente con los recorridos diferenciados del público, artistas, estudiantes y personal de servicio."
+        }
+      },
+      "narrative": {
+        "sharedGround": {
+          "title": "Un lugar compartido",
+          "body": "Visitantes, artistas, estudiantes, trabajadores y vecinos encuentran distintas maneras de habitar el conjunto. El espacio público reúne esa diversidad de actividades."
+        },
+        "manyWaysToInhabit": {
+          "title": "De los nombres a las experiencias",
+          "body": "Ciudad, espacio público y acceso patrimonial permiten introducir la lectura. Silos, Nave Teatro, hall y salas nombran los espacios que el relato explica después. Esta secuencia es conceptual: los recorridos diferenciados siguen pendientes de documentación."
+        },
+        "publicSpaceHandoff": {
+          "title": "El conjunto se vuelve espacio vivido",
+          "body": "La vista del espacio público acerca la lectura a los espacios de la propuesta. A partir de aquí, las láminas y los renders explican sus usos y configuraciones."
+        }
       }
     },
     "proposal": {
@@ -156,24 +330,107 @@
       "eyebrow": "Propuesta arquitectónica",
       "title": "Una arquitectura que dialoga con el patrimonio",
       "body": "La intervención conserva las fachadas históricas de la bodega y separa deliberadamente los nuevos volúmenes de los muros existentes, generando un vacío que distingue ambas etapas constructivas. El corazón del proyecto es la Nave Teatro, con una Sala Italiana, una Sala Circular y una Sala Experimental. Los espacios públicos, el paseo cultural y la recuperación de los silos amplían el uso del conjunto más allá de los espectáculos.",
-      "route": ["Espacio público", "Silos recuperados", "Nave Teatro", "Hall principal", "Sala Italiana", "Sala Circular", "Sala Experimental"],
+      "route": [
+        "Espacio público",
+        "Silos recuperados",
+        "Nave Teatro",
+        "Hall principal",
+        "Sala Italiana",
+        "Sala Circular",
+        "Sala Experimental"
+      ],
       "spaces": [
-        { "name": "Sala Italiana", "description": "Sala clásica con fosa de orquesta y separación entre escenario y público." },
-        { "name": "Sala Circular", "description": "Escenario central y público a 360 grados para una experiencia inmersiva." },
-        { "name": "Sala Experimental", "description": "Espacio flexible para teatro de pequeño formato y conferencias." },
-        { "name": "Silos", "description": "Mirador sonoro, experiencia inmersiva y dos microteatros vinculados al restaurante." }
+        {
+          "name": "Sala Italiana",
+          "description": "Sala clásica con fosa de orquesta y separación entre escenario y público."
+        },
+        {
+          "name": "Sala Circular",
+          "description": "Escenario central y público a 360 grados para una experiencia inmersiva."
+        },
+        {
+          "name": "Sala Experimental",
+          "description": "Espacio flexible para teatro de pequeño formato y conferencias."
+        },
+        {
+          "name": "Silos",
+          "description": "Mirador sonoro, experiencia inmersiva y dos microteatros vinculados al restaurante."
+        }
       ],
       "assets": {
-        "publicSpace": { "alt": "Render pendiente del espacio público y el acceso al conjunto patrimonial." },
-        "silos": { "alt": "Render o diagrama pendiente de los silos recuperados y sus nuevos usos." },
-        "theatreExterior": { "alt": "Render pendiente del exterior de la Nave Teatro y su relación con las fachadas existentes." },
-        "hall": { "alt": "Render pendiente del hall central que atraviesa la Nave Teatro." },
-        "italianHall": { "alt": "Render pendiente de la Sala Italiana con su escenario y fosa de orquesta." },
-        "circularHall": { "alt": "Render pendiente de la Sala Circular con escenario central y público a 360 grados." },
-        "experimentalHall": { "alt": "Render pendiente de la configuración flexible de la Sala Experimental." },
-        "plans": { "alt": "Plantas pendientes de la planta baja y el subsuelo de la Nave Teatro." },
-        "sections": { "alt": "Cortes pendientes del hall central y de las salas Circular y Experimental." },
-        "elevations": { "alt": "Elevaciones pendientes de las fachadas oeste, sur y este de la Nave Teatro." }
+        "publicSpace": {
+          "alt": "Render del espacio público y el acceso al conjunto patrimonial."
+        },
+        "silos": {
+          "alt": "Diagrama de los silos recuperados y sus nuevos usos."
+        },
+        "theatreExterior": {
+          "alt": "Render del exterior de la Nave Teatro y su relación con las fachadas existentes."
+        },
+        "hall": {
+          "alt": "Render del hall central que atraviesa la Nave Teatro."
+        },
+        "italianHall": {
+          "alt": "Render de la Sala Italiana con su escenario y fosa de orquesta."
+        },
+        "circularHall": {
+          "alt": "Render de la Sala Circular con escenario central y público a 360 grados."
+        },
+        "experimentalHall": {
+          "alt": "Render de la configuración flexible de la Sala Experimental."
+        },
+        "plans": {
+          "alt": "Plantas pendientes de la planta baja y el subsuelo de la Nave Teatro."
+        },
+        "sections": {
+          "alt": "Cortes pendientes del hall central y de las salas Circular y Experimental."
+        },
+        "elevations": {
+          "alt": "Elevaciones pendientes de las fachadas oeste, sur y este de la Nave Teatro."
+        },
+        "corner": {"alt": "Render de la esquina de San Martín y Rivadavia con el nuevo acceso al Centro de Artes Escénicas."},
+        "theatreNight": {"alt": "Render nocturno del acceso iluminado a la Nave Teatro."}
+      },
+      "lights": {"eyebrow": "Nave Teatro", "before": "Silencio en la sala…", "after": "Comienza la función."},
+      "billing": {"eyebrow": "Cartelera", "title": "Tres salas, tres formas de mirar", "spotlightHint": "Mové el cursor: sos el foco"},
+      "drawingsLabel": "Documentación técnica",
+      "narrative": {
+        "publicSpace": {
+          "title": "El espacio público abre el conjunto",
+          "body": "Los espacios públicos y el paseo cultural amplían el uso del conjunto más allá de los espectáculos. El render presenta el acceso y su relación con el patrimonio."
+        },
+        "silosSound": {
+          "title": "Escuchar el silo",
+          "body": "El mirador sonoro incorpora la experimentación sonora a los silos recuperados. La lámina identifica este uso como una de las formas de habitar la preexistencia."
+        },
+        "silosImmersion": {
+          "title": "Una experiencia inmersiva",
+          "body": "El segundo uso se centra en la experiencia inmersiva. La lámina muestra una superficie adaptada para proyecciones y la posibilidad de actividades rotativas."
+        },
+        "silosMicrotheatres": {
+          "title": "Dos microteatros, junto al restaurante",
+          "body": "El esquema propone dos microteatros vinculados al restaurante. Son otra forma de incorporar las artes escénicas a los silos recuperados."
+        },
+        "theatreExterior": {
+          "title": "Distinguir lo nuevo de lo existente",
+          "body": "La intervención conserva las fachadas históricas de la bodega y separa los nuevos volúmenes de los muros existentes. Ese vacío permite distinguir ambas etapas constructivas."
+        },
+        "centralHall": {
+          "title": "El hall y las salas",
+          "body": "El hall central atraviesa la Nave Teatro. La propuesta reúne aquí la Sala Italiana, la Sala Circular y la Sala Experimental."
+        },
+        "italianRoom": {
+          "title": "Escenario y público frente a frente",
+          "body": "La Sala Italiana es una sala clásica con fosa de orquesta y separación entre escenario y público."
+        },
+        "circularRoom": {
+          "title": "Un escenario central",
+          "body": "La Sala Circular dispone el escenario en el centro y al público a 360 grados para una experiencia inmersiva."
+        },
+        "experimentalRoom": {
+          "title": "Una sala que puede cambiar",
+          "body": "La Sala Experimental es un espacio flexible para teatro de pequeño formato y conferencias. Son tres configuraciones para comparar, no etapas de un recorrido entre salas."
+        }
       }
     },
     "materiality": {
@@ -193,8 +450,8 @@
         { "name": "Sala Italiana", "description": "Paneles de cielorraso y cortinas móviles para ajustar la reverberación." }
       ],
       "assets": {
-        "structure": { "alt": "Diagrama pendiente de la estructura metálica y su reinterpretación del arco existente." },
-        "envelope": { "alt": "Detalle pendiente del ladrillo recuperado, carpinterías, parasoles y cubierta." },
+        "structure": { "alt": "Diagrama de la estructura metálica y su reinterpretación del arco existente." },
+        "envelope": { "alt": "Detalle del ladrillo recuperado, carpinterías, parasoles y cubierta." },
         "sustainability": { "alt": "Diagrama pendiente de las estrategias solares, térmicas y de climatización VRV." },
         "acoustics": { "alt": "Comparación pendiente de las soluciones acústicas de las tres salas teatrales." }
       }
@@ -203,10 +460,23 @@
       "navLabel": "Maqueta",
       "eyebrow": "Maqueta física",
       "title": "Comprender el proyecto a través de la representación",
-      "body": "La maqueta permitiría verificar las relaciones espaciales entre las naves, comprender la escala del conjunto y comunicar el diálogo entre la arquitectura histórica y las nuevas incorporaciones. Esta sección permanecerá deshabilitada hasta confirmar fotografías publicables.",
+      "body": "La maqueta permitiría verificar las relaciones espaciales entre las naves, comprender la escala del conjunto y comunicar el diálogo entre la arquitectura histórica y las nuevas incorporaciones. Las fotografías de la maqueta se incorporarán cuando estén disponibles.",
       "assets": {
         "general": { "alt": "Fotografía general pendiente de la maqueta física del conjunto." },
         "detail": { "alt": "Fotografía de detalle pendiente de la relación entre las naves existentes y la intervención." }
+      }
+    },
+    "digitalModel": {
+      "navLabel": "Modelo 3D",
+      "eyebrow": "Modelo 3D",
+      "title": "Recorrer la nave",
+      "body": "El modelo se carga solo si lo pedís.",
+      "budget": "Peso máximo previsto: 8 MiB, con una imagen fija mientras tanto.",
+      "loadLabel": "Cargar modelo 3D",
+      "status": "El modelo 3D todavía no está disponible.",
+      "assets": {
+        "poster": { "alt": "Imagen fija pendiente del modelo 3D de la Nave Teatro." },
+        "model": { "alt": "Modelo 3D pendiente de la Nave Teatro." }
       }
     },
     "reflection": {
@@ -216,7 +486,7 @@
       "body": "La Ex Bodega Tomba representa mucho más que un edificio industrial: es parte de la identidad de Mendoza. El proyecto propone devolverle un rol activo mediante un programa que promueve cultura, memoria colectiva y encuentro comunitario. Conservar no significa detener el tiempo, sino permitir que la historia continúe evolucionando.",
       "quote": "Cuando el patrimonio vuelve a ser habitado, la memoria deja de pertenecer al pasado y comienza a formar parte del futuro.",
       "assets": {
-        "final": { "alt": "Render final pendiente del conjunto recuperado y habitado como centro cultural." }
+        "final": { "alt": "Render final del conjunto recuperado y habitado como centro cultural." }
       }
     },
     "credits": {
@@ -231,7 +501,51 @@
       "copyrightNotice": "© {year}. Titulares: {authors}; {institution}. Todos los derechos reservados.",
       "rightsNotice": "Los textos, planos, diagramas y renders publicados en este sitio están protegidos por derechos de autor. No se autoriza su reproducción, distribución, modificación ni uso comercial sin autorización previa y por escrito de sus titulares, salvo los usos permitidos por la ley.",
       "downloadLabel": "Memoria PDF pendiente",
-      "contactLabel": "Contacto por confirmar"
+      "contactLabel": "Contacto por confirmar",
+      "playbill": {
+        "season": "Programa de mano · temporada {year}",
+        "castLabel": "Elenco",
+        "directionLabel": "Dirección",
+        "productionLabel": "Producción",
+        "scenographyLabel": "Escenografía",
+        "stageLabel": "Escenario",
+        "stage": "Ex Bodega Tomba (1885)",
+        "scriptLabel": "Libreto",
+        "confirmLabel": "A confirmar",
+        "end": "Fin."
+      }
+    },
+    "story": {
+      "motion": {
+        "reducedNotice": "Estás viendo la versión sin animaciones porque tu sistema pide reducir el movimiento.",
+        "shortNotice": "La experiencia completa necesita una ventana más alta. Agrandá la ventana o usá pantalla completa (F11).",
+        "enable": "Ver con animaciones",
+        "disable": "Volver a la versión reducida",
+        "dismiss": "Cerrar aviso"
+      },
+      "chrome": {
+        "indexLabel": "Programa",
+        "indexTitle": "Los actos",
+        "closeIndex": "Cerrar el programa",
+        "skipCurtain": "Saltar el telón",
+        "progressLabel": "Recorrido de 1885 a 2026",
+        "progressStart": "1885",
+        "progressEnd": "2026",
+        "defenseToggle": "Modo defensa",
+        "defenseExit": "Salir del modo defensa (Esc)",
+        "defenseCounter": "Escena {current} de {total}",
+        "defenseFullscreen": "Pantalla completa"
+      },
+      "acts": {
+        "curtain": {"label": "Telón"},
+        "memory": {"label": "Acto I · La memoria", "numeral": "I", "title": "La memoria", "intro": "Antes de ser ruina fue bodega. Antes de ser teatro fue vino, ferrocarril y barrio. Todo empieza en una esquina de Godoy Cruz."},
+        "silence": {"label": "Acto II · El silencio", "numeral": "II", "title": "El silencio", "intro": "Un edificio abandonado no muere de golpe. Lo erosionan la humedad, el tiempo, los usos que no le corresponden. Escucharlo es el primer paso del proyecto."},
+        "transformation": {"label": "Acto III · La transformación"},
+        "performance": {"label": "Acto IV · La función", "numeral": "IV", "title": "La función", "intro": "Cae la tarde en Godoy Cruz. Las naves que guardaban vino ahora guardan público. Se encienden las luces."},
+        "epilogue": {"label": "Epílogo"}
+      },
+      "interludeLabel": "Entreacto",
+      "interludes": {"memory": "El patrimonio no debe permanecer inmóvil, sino adaptarse a cada época sin perder su identidad."}
     }
   }
 }

@@ -1,0 +1,315 @@
+{
+  "version": 1,
+  "encoder": {
+    "sharp": "0.34.5",
+    "webp": "1.6.0",
+    "quality": 88,
+    "alphaQuality": 100,
+    "effort": 5,
+    "drawingMaxSide": 2560,
+    "renderMaxSide": 1920,
+    "preservePngBelowBytes": 32768
+  },
+  "assets": [
+    {
+      "id": "programme-masterplan",
+      "section": "programme",
+      "kind": "drawing",
+      "source": "/images/programme/MASTER PLAN - PLANIMETRIA GENERAL.svg",
+      "output": "/images/programme/optimized/programme-masterplan.svg",
+      "sourceBytes": 41838886,
+      "outputBytes": 859688,
+      "budgetBytes": 2097152,
+      "sourceSha256": "73beb0663ba09e7d1a0b5aa2cca26e3e317eb591e27c4540cee45a2056147ca2",
+      "outputSha256": "eb45869bf4842880346456f808526e06de35afcf2aa41e346345af2e00b061e2",
+      "vectorStructureSha256": "9ccd75a5f6a2f652eb3b1455729676a0cc314d9a2d391f57cb9d7d467c53dafc",
+      "embeddedImageCount": 7,
+      "rasters": [
+        {
+          "width": 717,
+          "height": 1076,
+          "sourceBytes": 19661,
+          "outputBytes": 19661
+        },
+        {
+          "width": 6506,
+          "height": 6840,
+          "sourceBytes": 31027972,
+          "outputBytes": 338870
+        },
+        {
+          "width": 192,
+          "height": 66,
+          "sourceBytes": 8886,
+          "outputBytes": 8886
+        },
+        {
+          "width": 717,
+          "height": 1076,
+          "sourceBytes": 55859,
+          "outputBytes": 10562
+        }
+      ]
+    },
+    {
+      "id": "programme-axonometry",
+      "section": "programme",
+      "kind": "drawing",
+      "source": "/images/programme/AXONOMETRIA PROGRAMICA.svg",
+      "output": "/images/programme/optimized/programme-axonometry.svg",
+      "sourceBytes": 3557298,
+      "outputBytes": 473723,
+      "budgetBytes": 2097152,
+      "sourceSha256": "8f1e58f4682e13010971f70838c96a7f2b4a57a56b858d42609dc6266287c4b4",
+      "outputSha256": "9cc800b5ad6e027281d4f39d2c67a4299b93deb334263da22945d1a9be6cea37",
+      "vectorStructureSha256": "da25adf62307ba63d235e08ce0ca4f49db4b00441873a836cac796b5dbec45cb",
+      "embeddedImageCount": 3,
+      "rasters": [
+        {
+          "width": 512,
+          "height": 768,
+          "sourceBytes": 10782,
+          "outputBytes": 10782
+        },
+        {
+          "width": 3508,
+          "height": 2480,
+          "sourceBytes": 2513712,
+          "outputBytes": 201030
+        },
+        {
+          "width": 512,
+          "height": 768,
+          "sourceBytes": 30087,
+          "outputBytes": 30087
+        }
+      ]
+    },
+    {
+      "id": "proposal-public-space",
+      "section": "proposal",
+      "kind": "render",
+      "source": "/images/proposal/render estacion patrimonial.svg",
+      "output": "/images/proposal/optimized/proposal-public-space.svg",
+      "sourceBytes": 4191661,
+      "outputBytes": 763938,
+      "budgetBytes": 1048576,
+      "sourceSha256": "149507f480e266ec512572f8332d79df7cec13de4aba86ba922f05e3de65d5ca",
+      "outputSha256": "5bc3faa1660986e8d2f764c6ba8d6c786424ea50df41d615e575d2965cb35b1c",
+      "vectorStructureSha256": "078ad1fdb3918090ebbcd6e472dd84598a35733163bb25c616abc6af6d72b677",
+      "embeddedImageCount": 1,
+      "rasters": [
+        {
+          "width": 1672,
+          "height": 941,
+          "sourceBytes": 3126453,
+          "outputBytes": 555658
+        }
+      ]
+    },
+    {
+      "id": "proposal-silos",
+      "section": "proposal",
+      "kind": "drawing",
+      "source": "/images/proposal/DIAGRAMA PLANTA SILOS DETALLRE.svg",
+      "output": "/images/proposal/optimized/proposal-silos.svg",
+      "sourceBytes": 54178808,
+      "outputBytes": 1907550,
+      "budgetBytes": 2097152,
+      "sourceSha256": "4baf1f95ea24a25e4b6e99bd01868250c640ab4e6e6540e0be62457ea9d684e4",
+      "outputSha256": "f29e888e6f27d5e5a1bda538f58494db1529db7b7bf27cdfebd53fe86e50c6d0",
+      "vectorStructureSha256": "bcbb0ef34768ba7156f0e2e437c5dec736b98275c0bea50bb42d86119256987b",
+      "embeddedImageCount": 7,
+      "rasters": [
+        {
+          "width": 8081,
+          "height": 6452,
+          "sourceBytes": 627407,
+          "outputBytes": 100270
+        },
+        {
+          "width": 7662,
+          "height": 6362,
+          "sourceBytes": 1118167,
+          "outputBytes": 237314
+        },
+        {
+          "width": 717,
+          "height": 1076,
+          "sourceBytes": 19896,
+          "outputBytes": 19896
+        },
+        {
+          "width": 7792,
+          "height": 8192,
+          "sourceBytes": 34048469,
+          "outputBytes": 299338
+        },
+        {
+          "width": 8081,
+          "height": 6452,
+          "sourceBytes": 1304399,
+          "outputBytes": 96168
+        },
+        {
+          "width": 7662,
+          "height": 6362,
+          "sourceBytes": 3037922,
+          "outputBytes": 245438
+        },
+        {
+          "width": 717,
+          "height": 1076,
+          "sourceBytes": 56029,
+          "outputBytes": 10418
+        }
+      ]
+    },
+    {
+      "id": "proposal-theatre-exterior",
+      "section": "proposal",
+      "kind": "render",
+      "source": "/images/proposal/RENDER ENTRADA NAVE TEATRO.svg",
+      "output": "/images/proposal/optimized/proposal-theatre-exterior.svg",
+      "sourceBytes": 3728976,
+      "outputBytes": 600533,
+      "budgetBytes": 1048576,
+      "sourceSha256": "7190d65d3c49a52a0c537c90b9ba2d6120f0eb5c2644117a640ac23b0ad891a4",
+      "outputSha256": "c2c6e9f93ee2631d9b6b3ff8ed840ffefa55aac4b775551c42e8d64ddf303b1e",
+      "vectorStructureSha256": "f996c45f441f7e1a0ffae4a5cfff4376d1e74c61bd5efc7160c1a8832713601a",
+      "embeddedImageCount": 2,
+      "rasters": [
+        {
+          "width": 1393,
+          "height": 1129,
+          "sourceBytes": 3905,
+          "outputBytes": 3905
+        },
+        {
+          "width": 1393,
+          "height": 1129,
+          "sourceBytes": 2791461,
+          "outputBytes": 445128
+        }
+      ]
+    },
+    {
+      "id": "proposal-hall",
+      "section": "proposal",
+      "kind": "render",
+      "source": "/images/proposal/RENDER HALL PRINCIPAL PLANTA BAJA.svg",
+      "output": "/images/proposal/optimized/proposal-hall.svg",
+      "sourceBytes": 10533130,
+      "outputBytes": 387739,
+      "budgetBytes": 1048576,
+      "sourceSha256": "d23380e38b5abb5898ebe064385c37278b34d31041108bd7ce54ac847d8161c1",
+      "outputSha256": "b97fe676c9155316ffd67493745eff36d37c73e08d2ccc5bdbd96ca72ce6f6fd",
+      "vectorStructureSha256": "e169d421986cf800ef5e8a104d95822ecb35ede87b35cafcd0aa00ed6978a7e2",
+      "embeddedImageCount": 2,
+      "rasters": [
+        {
+          "width": 3836,
+          "height": 2160,
+          "sourceBytes": 13264,
+          "outputBytes": 13264
+        },
+        {
+          "width": 3836,
+          "height": 2160,
+          "sourceBytes": 7885606,
+          "outputBytes": 276562
+        }
+      ]
+    },
+    {
+      "id": "proposal-italian-hall",
+      "section": "proposal",
+      "kind": "render",
+      "source": "/images/proposal/halls/italian-hall/RENDER SALA IT INT.svg",
+      "output": "/images/proposal/optimized/proposal-italian-hall.svg",
+      "sourceBytes": 1989161,
+      "outputBytes": 160518,
+      "budgetBytes": 1048576,
+      "sourceSha256": "11109c672c060f748abf504a26b66696a27b91f30a9fbb2a25251452f9928542",
+      "outputSha256": "ae150f465901eddc897d8af2eab91dd780e0270ca7723f067c182a9d424661ca",
+      "vectorStructureSha256": "4153f15bcc240e730881ef3eb759af25678f5044f874a2c285418395847e787e",
+      "embeddedImageCount": 1,
+      "rasters": [
+        {
+          "width": 1600,
+          "height": 1200,
+          "sourceBytes": 1491415,
+          "outputBytes": 119932
+        }
+      ]
+    },
+    {
+      "id": "proposal-circular-hall",
+      "section": "proposal",
+      "kind": "render",
+      "source": "/images/proposal/halls/circular-hall/RENDER SALA CIRC.svg",
+      "output": "/images/proposal/optimized/proposal-circular-hall.svg",
+      "sourceBytes": 3897074,
+      "outputBytes": 471017,
+      "budgetBytes": 1048576,
+      "sourceSha256": "35850044425cf69a92312765faa9981f673b99ea991d36165f69cf8180a30a65",
+      "outputSha256": "ba3048a4b81e4f6f5aa3c19f2f5b1815a95b88e574aeb8e508aa1f05a79ef968",
+      "vectorStructureSha256": "f28299acb9656c7a2760885f68d6c8304409114aa4d9be0bf9705d5a10ff3373",
+      "embeddedImageCount": 7,
+      "rasters": [
+        {
+          "width": 700,
+          "height": 876,
+          "sourceBytes": 41667,
+          "outputBytes": 10282
+        },
+        {
+          "width": 1672,
+          "height": 941,
+          "sourceBytes": 1661133,
+          "outputBytes": 167480
+        },
+        {
+          "width": 700,
+          "height": 876,
+          "sourceBytes": 376068,
+          "outputBytes": 48818
+        }
+      ]
+    },
+    {
+      "id": "proposal-experimental-hall",
+      "section": "proposal",
+      "kind": "render",
+      "source": "/images/proposal/halls/experimental-hall/RENDER INT SALA EXP.svg",
+      "output": "/images/proposal/optimized/proposal-experimental-hall.svg",
+      "sourceBytes": 10492012,
+      "outputBytes": 445479,
+      "budgetBytes": 1048576,
+      "sourceSha256": "3e671db35f142e379b5ef3cf239e5cd56500dbb8daaf5b72cfaa3dddde73e5d5",
+      "outputSha256": "fd62df63035176ba755086f62c64090d55d880d5c3bc35b4db1f4133f5a62b62",
+      "vectorStructureSha256": "62bac693b12bba4e38aeddf67fb24d5ef41ca266e65b1f54ce1391050ed3b949",
+      "embeddedImageCount": 7,
+      "rasters": [
+        {
+          "width": 736,
+          "height": 1104,
+          "sourceBytes": 52367,
+          "outputBytes": 13156
+        },
+        {
+          "width": 3840,
+          "height": 2160,
+          "sourceBytes": 6639419,
+          "outputBytes": 163950
+        },
+        {
+          "width": 736,
+          "height": 1104,
+          "sourceBytes": 356443,
+          "outputBytes": 42508
+        }
+      ]
+    }
+  ]
+}

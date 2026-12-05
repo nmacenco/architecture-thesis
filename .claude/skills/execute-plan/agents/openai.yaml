@@ -1,0 +1,6 @@
+interface:
+  display_name: "Execute Plan"
+  short_description: "Execute authorized tesis-ro plan phases"
+  default_prompt: "Use $execute-plan to implement the selected plan within the authorized phases and record actual verification and pending acceptance."
+policy:
+  allow_implicit_invocation: false

@@ -14,12 +14,22 @@ type ReferencesSectionProps = {
   hasUnresolvedDecisions?: boolean;
 };
 
-const imageRatios: Record<ReferenceMediaId, string> = {
-  "reference-marconetti": "aspect-[1582/690]",
-  "reference-agueda": "aspect-[3/2]",
-  "reference-san-martin": "aspect-[4/3]",
+/**
+ * Each still keeps its photograph's own ratio; from 768 px the strip shares
+ * one height, so every entry's width follows its ratio (flex-grow = ratio).
+ */
+const stillLayout: Record<ReferenceMediaId, { ratio: string; grow: string }> = {
+  "reference-marconetti": { ratio: "aspect-[1582/690]", grow: "md:flex-[2.29_1_0%]" },
+  "reference-agueda": { ratio: "aspect-[3/2]", grow: "md:flex-[1.5_1_0%]" },
+  "reference-san-martin": { ratio: "aspect-[1351/1000]", grow: "md:flex-[1.35_1_0%]" },
 };
 
+/**
+ * Act III · the rehearsals. Three precedents read as rehearsal stills in one
+ * strip, each with the lesson the project takes from it, set as the line the
+ * project learns. The first lesson (container and content) is staged next in
+ * `programme`.
+ */
 export async function ReferencesSection({
   section,
   hasUnresolvedDecisions = false,
@@ -31,37 +41,39 @@ export async function ReferencesSection({
 
   return (
     <section
-      className="overflow-hidden px-5 pb-20 sm:px-8 md:px-[8vw] md:pb-28 lg:pb-36"
-      data-scroll-scene
+      className="overflow-x-clip px-5 pt-16 pb-20 sm:px-8 md:px-[4vw] md:pt-20 md:pb-28"
       id={section.navigation.anchor}
       aria-labelledby="references-title"
+      data-stop="references"
     >
-      <div className="grid gap-6 border-t border-[var(--border-color)] pt-6 md:grid-cols-12 md:gap-x-8 md:pt-8 lg:gap-x-[6vw]">
-        <div className="min-w-0 md:col-span-7">
-          <p className="m-0 mb-4 text-[0.65rem] tracking-[0.13em] text-[var(--text-secondary)] uppercase">
+      <div className="grid gap-6 md:grid-cols-12 md:gap-x-8 md:px-[4vw]">
+        <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 md:col-span-12">
+          <p className="m-0 font-mono text-[0.65rem] tracking-[0.13em] text-[var(--color-primary-base)] uppercase">
+            {t(section.textKeys.rehearsalsEyebrow)}
+          </p>
+          <p className="m-0 border-l border-[var(--border-color)] pl-4 font-mono text-[0.65rem] tracking-[0.13em] text-[var(--text-secondary)] uppercase">
             {t(section.textKeys.eyebrow)}
           </p>
-          <h2
-            className="m-0 max-w-[13ch] text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.98] font-normal tracking-[-0.055em] [overflow-wrap:anywhere]"
-            id="references-title"
-          >
-            {t(section.textKeys.title)}
-          </h2>
         </div>
-
-        <div className="min-w-0 md:col-span-5 md:pt-8">
-          <p className="m-0 max-w-[44rem] text-base leading-[1.7] text-[var(--text-secondary)] sm:text-[1.08rem]">
+        <h2
+          className="m-0 max-w-[16ch] text-[clamp(2.3rem,4.8vw,4.4rem)] leading-[1.02] font-light tracking-[-0.015em] [overflow-wrap:anywhere] md:col-span-6"
+          id="references-title"
+        >
+          {t(section.textKeys.title)}
+        </h2>
+        <div className="min-w-0 md:col-span-5 md:col-start-8 md:self-end">
+          <p className="m-0 max-w-[40rem] text-base leading-[1.7] text-[var(--text-secondary)]">
             {t(section.textKeys.body)}
           </p>
           {hasUnresolvedDecisions ? (
-            <p className="mt-6 mb-0 w-fit border border-[var(--color-primary-base)] px-3 py-2 text-[0.61rem] tracking-[0.08em] text-[var(--text-secondary)] uppercase">
+            <p className="mt-6 mb-0 w-fit border border-[var(--color-primary-base)] px-3 py-2 font-mono text-[0.6rem] tracking-[0.08em] text-[var(--text-secondary)] uppercase">
               {t("landing.status.editorialReviewLabel")}
             </p>
           ) : null}
         </div>
       </div>
 
-      <ol className="mt-12 list-none border-t border-[var(--border-color)] p-0 md:mt-20">
+      <ol className="mt-14 grid list-none gap-12 p-0 md:mt-20 md:flex md:items-start md:gap-[2vw]">
         {cards.map(({ id, asset, item }, index) => {
           const mediaState = getLandingMediaState(asset);
           const isCandidatePreview = canPreviewReferenceCandidate(asset);
@@ -70,16 +82,13 @@ export async function ReferencesSection({
             : t("landing.media.missingDescription");
 
           return (
-            <li className="min-w-0 border-b border-[var(--border-color)] py-7 md:py-10" key={id}>
+            <li className={`min-w-0 ${stillLayout[id].grow}`} key={id}>
               <article
-                className="grid min-w-0 gap-5 md:grid-cols-12 md:items-start md:gap-x-8 lg:gap-x-[6vw]"
+                className="min-w-0"
                 aria-label={item ? undefined : description}
                 aria-labelledby={item ? `${id}-title` : undefined}
               >
-                <span className="text-[0.65rem] tracking-[0.12em] text-[var(--color-primary-base)] md:col-span-1" aria-hidden="true">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <figure className={`relative m-0 grid min-w-0 overflow-hidden bg-[var(--bg-surface)] md:col-span-5 ${imageRatios[id]}`}>
+                <figure className={`relative m-0 grid min-w-0 overflow-hidden bg-[var(--bg-surface)] ${stillLayout[id].ratio}`}>
                   {(mediaState === "approved" || isCandidatePreview) && asset?.src ? (
                     <Image
                       className="object-cover"
@@ -87,7 +96,7 @@ export async function ReferencesSection({
                       alt={description}
                       aria-describedby={isCandidatePreview ? `${id}-status` : undefined}
                       fill
-                      sizes="(max-width: 767px) 100vw, 42vw"
+                      sizes="(max-width: 767px) 100vw, 44vw"
                     />
                   ) : (
                     <MediaPlaceholder
@@ -115,22 +124,27 @@ export async function ReferencesSection({
                   ) : null}
                 </figure>
 
-                {item ? (
-                  <div className="min-w-0 md:col-span-6 md:pt-2">
-                    <p className="m-0 text-[0.65rem] tracking-[0.08em] text-[var(--text-secondary)] uppercase [overflow-wrap:anywhere]">
-                      {item.place}
-                    </p>
-                    <h3
-                      className="mt-2 mb-0 text-[clamp(1.65rem,3vw,2.25rem)] leading-[1.05] font-normal tracking-[-0.035em] [overflow-wrap:anywhere]"
-                      id={`${id}-title`}
-                    >
-                      {item.name}
-                    </h3>
-                    <p className="mt-5 mb-0 max-w-[34rem] text-base leading-[1.6] text-[var(--text-secondary)] [overflow-wrap:anywhere]">
-                      {item.lesson}
-                    </p>
-                  </div>
-                ) : null}
+                <div className="mt-5 grid min-w-0 grid-cols-[2.25rem_minmax(0,1fr)] gap-x-3 border-t border-[var(--border-color)] pt-4">
+                  <span className="pt-0.5 font-mono text-[0.65rem] tracking-[0.12em] text-[var(--color-primary-base)]" aria-hidden="true">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+                  {item ? (
+                    <div className="min-w-0">
+                      <p className="m-0 font-mono text-[0.62rem] tracking-[0.1em] text-[var(--text-secondary)] uppercase [overflow-wrap:anywhere]">
+                        {item.place}
+                      </p>
+                      <h3
+                        className="mt-2 mb-0 text-[clamp(1.35rem,2vw,1.75rem)] leading-[1.1] font-normal tracking-[-0.01em] [overflow-wrap:anywhere]"
+                        id={`${id}-title`}
+                      >
+                        {item.name}
+                      </h3>
+                      <p className="mt-4 mb-0 max-w-[30rem] text-[1.12rem] leading-[1.45] font-light italic [overflow-wrap:anywhere]">
+                        {item.lesson}
+                      </p>
+                    </div>
+                  ) : null}
+                </div>
               </article>
             </li>
           );

@@ -1,0 +1,117 @@
+{
+  "version": 1,
+  "encoder": {
+    "sharp": "0.34.5",
+    "webp": "1.6.0",
+    "quality": 88,
+    "alphaQuality": 100,
+    "effort": 5,
+    "drawingMaxSide": 2560,
+    "renderMaxSide": 1920,
+    "preservePngBelowBytes": 32768
+  },
+  "assets": [
+    {
+      "id": "material-structure",
+      "section": "materiality",
+      "kind": "drawing",
+      "source": "/images/materiality/AXONOMETRIA ESTRUCTURAL.svg",
+      "output": "/images/materiality/optimized/material-structure.svg",
+      "sourceBytes": 12644733,
+      "outputBytes": 841439,
+      "budgetBytes": 2097152,
+      "sourceSha256": "57dc147909fac0c23fd6906a0eb59e736a3fb23790ed4afe09ded5c349179d9e",
+      "outputSha256": "e08828507f7d1e69b583fd3a4acfb7eb740e6b2fe5faa68a86a4d0866b67c70d",
+      "vectorStructureSha256": "26a1983cb44011ba65d979dc92a370728792d4c82cbb12ce7df435f6ea05ae3f",
+      "embeddedImageCount": 3,
+      "rasters": [
+        {
+          "width": 8586,
+          "height": 5708,
+          "sourceBytes": 840025,
+          "outputBytes": 102524
+        },
+        {
+          "width": 8586,
+          "height": 5708,
+          "sourceBytes": 8353503,
+          "outputBytes": 238532
+        },
+        {
+          "width": 39,
+          "height": 170,
+          "sourceBytes": 1488,
+          "outputBytes": 1488
+        }
+      ]
+    },
+    {
+      "id": "material-envelope",
+      "section": "materiality",
+      "kind": "drawing",
+      "source": "/images/materiality/DETALLE ESCANTILLON.svg",
+      "output": "/images/materiality/optimized/material-envelope.svg",
+      "sourceBytes": 2384068,
+      "outputBytes": 843281,
+      "budgetBytes": 2097152,
+      "sourceSha256": "82d77551160cb544046f587c6c29b5b56706a59ba0ad723fe06b7dcb50c1af04",
+      "outputSha256": "37f2bcae35e91c671e66f799fa3e11f250bd678e37c15919173217d9f29eda54",
+      "vectorStructureSha256": "7bced596f0e9166df8ffd7f2fac5cf4581b09798850e34e6211ee6eae6bb4bd4",
+      "embeddedImageCount": 4,
+      "rasters": [
+        {
+          "width": 1538,
+          "height": 1023,
+          "sourceBytes": 11534,
+          "outputBytes": 11534
+        },
+        {
+          "width": 2397,
+          "height": 378,
+          "sourceBytes": 27940,
+          "outputBytes": 27940
+        },
+        {
+          "width": 1538,
+          "height": 1023,
+          "sourceBytes": 1271993,
+          "outputBytes": 116402
+        },
+        {
+          "width": 2397,
+          "height": 378,
+          "sourceBytes": 2732,
+          "outputBytes": 2732
+        }
+      ]
+    },
+    {
+      "id": "reflection-final",
+      "section": "reflection",
+      "kind": "render",
+      "source": "/images/proposal/RENDER ENTRADA NAVE TEATRO NOCHE.svg",
+      "output": "/images/reflection/optimized/reflection-final.svg",
+      "sourceBytes": 3356230,
+      "outputBytes": 496279,
+      "budgetBytes": 1048576,
+      "sourceSha256": "b62ad2105e191871a32b6e50f85af7287111f9d82bd6d0c160dedcb42878f427",
+      "outputSha256": "e18352729d51ce3baf506c52fe6fc0802a6f59c9385c4e551aa693e3ebc3b1da",
+      "vectorStructureSha256": "34c6e02d08fa46d926377b377472a91afc1dddeb2ea243764825018ba1b64cb7",
+      "embeddedImageCount": 2,
+      "rasters": [
+        {
+          "width": 1392,
+          "height": 1130,
+          "sourceBytes": 3944,
+          "outputBytes": 3944
+        },
+        {
+          "width": 1392,
+          "height": 1130,
+          "sourceBytes": 2511856,
+          "outputBytes": 366894
+        }
+      ]
+    }
+  ]
+}
