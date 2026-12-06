@@ -56,7 +56,8 @@
 - **Process verdict** (`src/components/landing/process-verdict.tsx`, client,
   Phase 4; options changed 2026-12-06): valuation / conservation / existing
   volumetry. A panel's `description` may be a node (the criteria legend, the
-  "A confirmar" marker); panel headings are `h3`. A `role="group"` of three native
+  "A confirmar" marker); panel headings are `h3`; option titles run from 1.5
+  to 2.6rem. Interludes place their sentence at the top of their band. A `role="group"` of three native
   buttons with `aria-pressed` and `aria-controls`; one criterion panel
   (description and server-rendered diagram) shows at a time. Without scripting
   the buttons stay hidden and every criterion is listed with its `h4` and
