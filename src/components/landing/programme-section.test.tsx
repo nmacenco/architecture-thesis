@@ -70,4 +70,17 @@ describe("Act III · programme as container and content", () => {
     expect(html).toContain('type="range"');
     expect(html).not.toContain("<ul");
   });
+
+  it("zooms the three use beats into the intervened axonometry, each marked A definir", async () => {
+    locale = "es";
+    const html = await render();
+    const { focusPendingLabel } = es.landing.programme;
+    expect(html.split(`>${focusPendingLabel}</span>`).length - 1).toBe(3);
+    for (const beat of ["learn-and-remember", "make-and-rehearse", "meet-and-perform"]) {
+      expect(html).toMatch(new RegExp(`data-camera-layer="programme-axonometry-new"[^>]*data-stop="programme-${beat}"`));
+    }
+    expect(html).toMatch(/data-camera-layer="programme-masterplan"[^>]*data-stop="programme-ensemble-overview"/);
+    expect(html).toMatch(/data-layer="programme-axonometry-new"(?! data-placeholder)/);
+    expect(html).not.toContain(es.landing.media.toCompleteLabel);
+  });
 });

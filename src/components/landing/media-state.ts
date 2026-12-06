@@ -20,6 +20,16 @@ export function getLandingMediaState(
   return "pending";
 }
 
+/**
+ * The catalog key of a reservation's label: the asset's own `placeholderKey`
+ * while it is pending ("Imagen a completar"), otherwise the generic pending or
+ * unavailable label.
+ */
+export function getPlaceholderLabelKey(asset: LandingAsset | undefined, state: LandingMediaState): string {
+  if (state === "unavailable") return "landing.media.unavailableLabel";
+  return asset?.placeholderKey ?? "landing.media.pendingLabel";
+}
+
 export function canPreviewLandingCandidate(
   asset: LandingAsset | undefined,
 ): boolean {

@@ -16,7 +16,7 @@ import {
   landingActTones,
   resolveSceneMedia,
 } from "./landing-page";
-import { getStoryMedia } from "../components/story/story-media";
+import { getOriginalSource, getStoryMedia } from "../components/story/story-media";
 
 const expectedSectionIds = [
   "hero",
@@ -57,6 +57,7 @@ const expectedAssetIds = [
   "process-diagnosis",
   "process-heritage-value",
   "process-intervention",
+  "process-diagnosis-photo",
   "process-current-state",
   "process-arc",
   "arc-protection",
@@ -213,18 +214,22 @@ describe("landing-page content manifest", () => {
       ["hero", "backdrop"],
       ["history", "cornerBefore"],
       ["history", "cornerAfter"],
-      ["process", "decideConserve"],
-      ["process", "decideIntervene"],
-      ["process", "decideDemolish"],
+      ["process", "valuation"],
+      ["process", "conservation"],
+      ["process", "existingVolume"],
       ["arc", "throughArch"],
       ["programme", "compareBefore"],
       ["programme", "compareAfter"],
+      ["proposal", "detailSheet"],
       ["reflection", "epilogue"],
     ]);
     for (const [sectionId, slot] of references) {
       const resolved = resolveSceneMedia(getLandingSection(sectionId), slot);
       expect(resolved, `${sectionId}.${slot}`).toBeDefined();
-      expect(getStoryMedia(resolved!.section.id, resolved!.asset.id), `${sectionId}.${slot}`).not.toBeNull();
+      // A story derivative, or a sheet already prepared by the closing/spatial pipelines.
+      const { section: owner, asset } = resolved!;
+      const prepared = getStoryMedia(owner.id, asset.id) !== null || getOriginalSource(asset.src) !== asset.src;
+      expect(prepared, `${sectionId}.${slot}`).toBe(true);
     }
     expect(resolveSceneMedia(getLandingSection("hero"), "missing")).toBeUndefined();
     expect(resolveSceneMedia({ sceneMedia: { x: { sectionId: "site", assetId: "ghost" } } }, "x")).toBeUndefined();
@@ -317,6 +322,13 @@ describe("landing-page content manifest", () => {
       for (const asset of section.assets) {
         expect(allowedAssetStatuses.has(asset.status)).toBe(true);
         expect(asset.altKey.startsWith(`${section.translationKey}.assets.`)).toBe(true);
+
+        // A custom reservation label belongs to a pending asset and exists in both locales.
+        if ("placeholderKey" in asset && asset.placeholderKey !== undefined) {
+          expect(asset.status, asset.id).toBe("pending");
+          expect(typeof getValue(spanish, asset.placeholderKey), asset.placeholderKey).toBe("string");
+          expect(typeof getValue(english, asset.placeholderKey), asset.placeholderKey).toBe("string");
+        }
 
         if (asset.status === "pending" || asset.status === "unavailable") {
           expect(asset.src).toBeNull();

@@ -66,4 +66,12 @@ describe("curtain (hero)", () => {
   it("renders nothing while disabled", async () => {
     expect(await HeroSection({ section: { ...getLandingSection("hero"), enabled: false } })).toBeNull();
   });
+
+  it("reveals the title and the play line only as the curtain opens", async () => {
+    locale = "es";
+    const html = await render();
+    expect(html).toMatch(/<h1 class="curtain-late [^"]*" id="hero-title"/);
+    expect(html).toMatch(new RegExp(`<p class="curtain-late [^"]*">${es.landing.hero.curtain.playTitle}</p>`));
+    expect(html).toMatch(new RegExp(`<p class="curtain-early [^"]*">${es.landing.hero.curtain.presents}</p>`));
+  });
 });

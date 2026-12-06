@@ -7,7 +7,7 @@ import { getProposalDrawings, getProposalRooms } from "./proposal-section-data";
 import { canPreviewLandingCandidate, getLandingMediaState } from "./media-state";
 import { RoomSpotlight } from "./room-spotlight";
 import { StoryImage } from "@/components/story/story-image";
-import type { LandingAsset, LandingSection } from "@/content/landing-page";
+import { resolveSceneMedia, type LandingAsset, type LandingSection } from "@/content/landing-page";
 
 type ProposalSectionProps = { section: LandingSection; hasUnresolvedDecisions?: boolean };
 
@@ -15,6 +15,8 @@ const monoLabel = "m-0 font-mono text-[0.65rem] tracking-[0.13em] uppercase";
 const sceneTitle = "m-0 text-[clamp(1.8rem,3.4vw,2.8rem)] leading-[1.08] font-light [overflow-wrap:anywhere]";
 const sceneBody = "mt-4 mb-0 max-w-[34rem] text-base leading-[1.7] text-[var(--text-secondary)]";
 const silosBeats = ["silosSound", "silosImmersion", "silosMicrotheatres"] as const;
+/** The escantillón is a 16:9 materiality sheet (1440 × 810). */
+const detailSheetSize = { width: 1440, height: 810 } as const;
 
 /**
  * Act IV · Performance stages the proposal as the evening of a show: the
@@ -41,7 +43,15 @@ export async function ProposalSection({ section, hasUnresolvedDecisions = false 
     const beat = getBeatCopy(narrative, key);
     return beat ? [{ key, ...beat }] : [];
   });
-  const rooms = getProposalRooms(section, t.raw(textKeys.spaces), narrative);
+  const rooms = getProposalRooms(section, t.raw(textKeys.spaces), narrative, t.raw(textKeys.roomAcoustics));
+  const detailSheet = resolveSceneMedia(section, "detailSheet");
+  const drawings = getProposalDrawings(section).filter(({ asset }) => isShown(asset));
+  const viewerLabels = {
+    open: t("landing.media.viewer.open"),
+    close: t("landing.media.viewer.close"),
+    zoomIn: t("landing.media.viewer.zoomIn"),
+    zoomOut: t("landing.media.viewer.zoomOut"),
+  };
 
   return (
     <section className="relative overflow-x-clip" id={section.navigation.anchor} aria-labelledby="proposal-title">
@@ -215,25 +225,50 @@ export async function ProposalSection({ section, hasUnresolvedDecisions = false 
                 ) : null}
                 {room.title ? <p className="mt-5 mb-0 text-[1.2rem] leading-[1.3] italic [overflow-wrap:anywhere]">{room.title}</p> : null}
                 {room.body ? <p className="mt-2 mb-0 text-[0.98rem] leading-[1.65] text-[var(--text-secondary)]">{room.body}</p> : null}
+                {room.acoustics ? (
+                  <p className="mt-4 mb-0 border-l-2 border-[var(--color-primary-base)] pl-3 text-[0.92rem] leading-[1.6] text-[var(--text-secondary)] [overflow-wrap:anywhere]">
+                    <span className="mb-1 block font-mono text-[0.6rem] tracking-[0.12em] text-[var(--color-primary-base)] uppercase">
+                      {t(textKeys.acousticsLabel)}
+                    </span>
+                    {room.acoustics}
+                  </p>
+                ) : null}
               </li>
             ))}
           </ol>
         </div>
 
-        {/* IV6 · The technical drawings are still reserved. */}
+        {/* IV6 · The technical drawings: the escantillón detail (owned by materiality) as a secondary sheet, then any drawing set already available. */}
         <div className="px-5 pb-20 sm:px-8 md:px-[8vw] md:pb-28" data-narrative-end>
           <p className={`${monoLabel} border-t border-[var(--border-color)] pt-6 text-[var(--text-secondary)]`}>{t(textKeys.drawingsLabel)}</p>
-          <div className="mt-6 grid gap-6 md:grid-cols-3 md:gap-x-8">
-            {getProposalDrawings(section).map(({ id, asset }) => (
-              <figure
-                className={isShown(asset) ? "m-0 min-w-0" : "m-0 grid min-w-0 grid-cols-[5rem_minmax(0,1fr)] items-start gap-4"}
-                data-asset={id}
-                key={id}
-              >
-                <ProposalFigure asset={asset} sizes="(max-width: 767px) 100vw, 28vw" t={t} />
-              </figure>
-            ))}
-          </div>
+          {detailSheet && isShown(detailSheet.asset) && detailSheet.asset.src ? (
+            <figure className="relative m-0 mt-6 min-w-0 md:w-7/12" data-asset={detailSheet.asset.id}>
+              <LandingImage
+                src={detailSheet.asset.src}
+                alt={t(detailSheet.asset.altKey)}
+                sizes="(max-width: 767px) 100vw, 50vw"
+                credit={detailSheet.asset.credit}
+                unavailableLabel={unavailableLabel}
+              />
+              <DiagramViewer
+                alt={t(detailSheet.asset.altKey)}
+                height={detailSheetSize.height}
+                labels={viewerLabels}
+                src={detailSheet.asset.src}
+                width={detailSheetSize.width}
+              />
+            </figure>
+          ) : null}
+          {/* Plans, sections and elevations appear once they exist; their pending reservations are not shown (architect review). */}
+          {drawings.length > 0 ? (
+            <div className="mt-6 grid gap-6 md:grid-cols-3 md:gap-x-8">
+              {drawings.map(({ id, asset }) => (
+                <figure className="m-0 min-w-0" data-asset={id} key={id}>
+                  <ProposalFigure asset={asset} sizes="(max-width: 767px) 100vw, 28vw" t={t} />
+                </figure>
+              ))}
+            </div>
+          ) : null}
         </div>
       </div>
     </section>

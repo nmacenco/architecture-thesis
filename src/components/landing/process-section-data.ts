@@ -8,7 +8,7 @@ import type { LandingAsset, LandingSection } from "@/content/landing-page";
 export const historyMediaSlots = [{ id: "process-history", required: true }] as const;
 
 export const processMediaSlots = [
-  { id: "process-diagnosis", required: true },
+  { id: "process-diagnosis-photo", required: true },
   { id: "process-heritage-value", required: true },
   { id: "process-intervention", required: true },
 ] as const;
@@ -69,12 +69,19 @@ export const processPathologyIds = ["physical", "mechanical", "biological", "ant
 export const processCriterionIds = ["conserve", "intervene", "demolish"] as const;
 export type ProcessCriterionId = (typeof processCriterionIds)[number];
 
-/** The diagram each intervention criterion is paired with (manifest `sceneMedia` slots). */
-export const processCriterionMediaSlots = {
-  conserve: "decideConserve",
-  intervene: "decideIntervene",
-  demolish: "decideDemolish",
-} as const satisfies Record<ProcessCriterionId, string>;
+/**
+ * The reading order after the architect review (2026-12-06): what exists is
+ * valued first, then what is conserved, intervened or demolished is decided,
+ * then the existing volumetry is shown. They are the three options of the
+ * process selector; each borrows its diagram through a manifest `sceneMedia` slot.
+ */
+export const processSequence = [
+  { id: "valuation", slot: "valuation" },
+  { id: "conservation", slot: "conservation" },
+  { id: "volumetry", slot: "existingVolume" },
+] as const;
+
+export type ProcessSequenceId = (typeof processSequence)[number]["id"];
 
 const isText = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
 

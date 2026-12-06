@@ -1,7 +1,7 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { MediaPlaceholder } from "@/components/landing/media-placeholder";
-import { getLandingMediaState } from "@/components/landing/media-state";
+import { getLandingMediaState, getPlaceholderLabelKey } from "@/components/landing/media-state";
 import { canPreviewProcessCandidate, type ProcessStage } from "@/components/landing/process-section-data";
 
 type StageFigureProps = {
@@ -36,7 +36,7 @@ export async function StageFigure({ stage, sizes, className = "" }: StageFigureP
         <MediaPlaceholder
           className="h-full w-full"
           description={description}
-          label={t(mediaState === "unavailable" ? "landing.media.unavailableLabel" : "landing.media.pendingLabel")}
+          label={t(getPlaceholderLabelKey(asset, mediaState))}
         />
       )}
       {isCandidatePreview ? (

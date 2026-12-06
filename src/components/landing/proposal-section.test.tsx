@@ -32,7 +32,7 @@ describe("proposal (Act IV) reading", () => {
       es.landing.proposal.narrative.theatreExterior.title,
       'data-story-media="proposal-hall"',
       es.landing.proposal.billing.title,
-      'data-asset="proposal-plans"',
+      'data-asset="material-envelope"',
     ].map((marker) => html.indexOf(marker));
     expect(order.every((index) => index >= 0)).toBe(true);
     expect(order).toEqual([...order].sort((a, b) => a - b));
@@ -90,14 +90,13 @@ describe("proposal (Act IV) reading", () => {
     expect(html).toContain(es.landing.proposal.narrative.theatreExterior.body);
   });
 
-  it("keeps the technical drawings as single, captioned reservations", async () => {
+  it("shows no reservation for the technical drawings that do not exist yet", async () => {
     locale = "es";
     const html = await render();
     expect(html).toContain(es.landing.proposal.drawingsLabel);
     for (const name of ["plans", "sections", "elevations"] as const) {
-      const alternative = es.landing.proposal.assets[name].alt;
-      expect(html.split(alternative)).toHaveLength(2);
-      expect(html).not.toContain(`aria-label="${alternative}"`);
+      expect(html).not.toContain(es.landing.proposal.assets[name].alt);
+      expect(html).not.toContain(`data-asset="proposal-${name}"`);
     }
   });
 
@@ -111,5 +110,21 @@ describe("proposal (Act IV) reading", () => {
     expect(html.match(/data-room="/g)).toHaveLength(3);
     expect(html).toContain(en.landing.proposal.narrative.italianRoom.body);
     expect(html).not.toContain(es.landing.proposal.narrative.italianRoom.body);
+  });
+
+  it("gives each room its acoustic line and stages the escantillón as a secondary sheet", async () => {
+    locale = "es";
+    const html = await render();
+    const { acoustics, acousticsLabel } = es.landing.proposal.billing;
+    for (const room of ["italian", "circular", "experimental"] as const) {
+      const card = html.slice(html.indexOf(`data-room="${room}"`));
+      const end = card.indexOf("</li>");
+      expect(card.indexOf(acoustics[room])).toBeGreaterThan(0);
+      expect(card.indexOf(acoustics[room])).toBeLessThan(end);
+    }
+    expect(html.split(acousticsLabel).length - 1).toBe(3);
+    const sheet = html.indexOf('data-asset="material-envelope"');
+    expect(sheet).toBeGreaterThan(html.indexOf(es.landing.proposal.drawingsLabel));
+    expect(html).toContain(`aria-label="${es.landing.media.viewer.open}: ${es.landing.materiality.assets.envelope.alt}"`);
   });
 });

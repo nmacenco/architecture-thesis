@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { LandingAsset } from "../../content/landing-page";
-import { canPreviewLandingCandidate, getLandingMediaState } from "./media-state";
+import { canPreviewLandingCandidate, getLandingMediaState, getPlaceholderLabelKey } from "./media-state";
 
 function asset(overrides: Partial<LandingAsset> = {}): LandingAsset {
   return {
@@ -47,5 +47,13 @@ describe("landing media state", () => {
     expect(canPreviewLandingCandidate(asset({ status: "candidate", src: "//example.com/image.svg" }))).toBe(false);
     expect(canPreviewLandingCandidate(asset({ status: "candidate", src: null }))).toBe(false);
     expect(canPreviewLandingCandidate(asset({ status: "approved", src: "/image.svg" }))).toBe(false);
+  });
+
+  it("labels a pending reservation with its own key, never an unavailable one", () => {
+    const custom = asset({ placeholderKey: "landing.media.toCompleteLabel" });
+    expect(getPlaceholderLabelKey(custom, "pending")).toBe("landing.media.toCompleteLabel");
+    expect(getPlaceholderLabelKey(asset(), "pending")).toBe("landing.media.pendingLabel");
+    expect(getPlaceholderLabelKey(custom, "unavailable")).toBe("landing.media.unavailableLabel");
+    expect(getPlaceholderLabelKey(undefined, "pending")).toBe("landing.media.pendingLabel");
   });
 });

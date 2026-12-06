@@ -26,6 +26,7 @@
         "zoomOut": "Alejar"
       },
       "pendingLabel": "Material visual pendiente",
+      "toCompleteLabel": "Imagen a completar",
       "unavailableLabel": "Material visual no disponible",
       "missingDescription": "Falta la descripción del material visual.",
       "projectDetailsLabel": "Datos del proyecto"
@@ -143,7 +144,10 @@
       "eyebrow": "Proceso de diseño",
       "title": "Del análisis a la propuesta",
       "body": "El proyecto surge de relevamientos, estudios patrimoniales, análisis urbanos y entrevistas. Estas instancias permitieron definir qué elementos conservar, cuáles transformar y cómo incorporar nuevos espacios sin alterar la identidad del conjunto. La reinterpretación del arco existente se convierte en el principal recurso compositivo de la nueva intervención.",
-      "steps": ["Relevamiento y diagnóstico", "Valoración patrimonial", "Criterios de intervención"],
+      "steps": ["Relevamiento y diagnóstico", "Valoración patrimonial", "Conservación patrimonial"],
+      "sequenceLead": "Primero se valora lo que existe; después se define qué se conserva, qué se interviene y qué se demuele, según su estado actual y su valoración.",
+      "volumetryTitle": "Volumetría existente",
+      "criteriaGroupLabel": "Elegir una lectura del conjunto",
       "currentState": {
         "eyebrow": "Relevamiento · estado actual",
         "title": "Lo que el tiempo dejó",
@@ -162,9 +166,9 @@
         {"id": "intervene", "name": "Intervenir", "description": "Las naves de valor medio se adaptan para alojar el nuevo programa."},
         {"id": "demolish", "name": "Demoler", "description": "Lo que no tiene valor patrimonial deja lugar al espacio público."}
       ],
-      "criteriaGroupLabel": "Elegir un criterio de intervención",
       "assets": {
         "diagnosis": {"alt": "Diagrama del relevamiento y estado de conservación del conjunto."},
+        "diagnosisPhoto": {"alt": "Fotografía del deterioro y la erosión de la bodega (pendiente)."},
         "heritageValue": {"alt": "Semaforización del valor patrimonial de las naves existentes."},
         "intervention": {"alt": "Diagrama que cruza valor y conservación para definir qué conservar, intervenir o demoler."},
         "currentState": {"alt": "Vista elevada del estado actual del conjunto: cubiertas de chapa deterioradas, muros de ladrillo y la chimenea."}
@@ -192,6 +196,7 @@
       "navLabel": "Programa",
       "eyebrow": "Programa arquitectónico",
       "title": "Un nuevo centro cultural para Mendoza",
+      "focusPendingLabel": "A definir",
       "compare": {
         "title": "Lo que existía y lo que se suma, en un mismo dibujo.",
         "instruction": "Contenedor y contenido · deslizá",
@@ -392,7 +397,7 @@
         "theatreNight": {"alt": "Render nocturno del acceso iluminado a la Nave Teatro."}
       },
       "lights": {"eyebrow": "Nave Teatro", "before": "Silencio en la sala…", "after": "Comienza la función."},
-      "billing": {"eyebrow": "Cartelera", "title": "Tres salas, tres formas de mirar", "spotlightHint": "Mové el cursor: sos el foco"},
+      "billing": {"eyebrow": "Cartelera", "title": "Tres salas, tres formas de mirar", "spotlightHint": "Mové el cursor: sos el foco", "acousticsLabel": "Acústica", "acoustics": {"italian": "Paneles de cielorraso y cortinas móviles para ajustar la reverberación.", "circular": "Difusores laterales, madera microperforada, escenario flotante y alfombra para el público.", "experimental": "Paneles metálicos perforados, elementos cilíndricos acústicos y parquet negro."}},
       "drawingsLabel": "Documentación técnica",
       "narrative": {
         "publicSpace": {
@@ -444,14 +449,9 @@
         { "name": "Cubierta", "description": "Paneles sándwich, cielorraso suspendido y tejas solares." },
         { "name": "Energía", "description": "Generación fotovoltaica, paneles Aureus, sistema VRV e inercia térmica." }
       ],
-      "acoustics": [
-        { "name": "Sala Experimental", "description": "Paneles metálicos perforados, elementos cilíndricos acústicos y parquet negro." },
-        { "name": "Sala Circular", "description": "Difusores laterales, madera microperforada, escenario flotante y alfombra para el público." },
-        { "name": "Sala Italiana", "description": "Paneles de cielorraso y cortinas móviles para ajustar la reverberación." }
-      ],
       "assets": {
         "structure": { "alt": "Diagrama de la estructura metálica y su reinterpretación del arco existente." },
-        "envelope": { "alt": "Detalle del ladrillo recuperado, carpinterías, parasoles y cubierta." },
+        "envelope": { "alt": "Detalle escantillón de la nave teatro: cubierta, estructura, fachada original y entrepiso." },
         "sustainability": { "alt": "Diagrama pendiente de las estrategias solares, térmicas y de climatización VRV." },
         "acoustics": { "alt": "Comparación pendiente de las soluciones acústicas de las tres salas teatrales." }
       }

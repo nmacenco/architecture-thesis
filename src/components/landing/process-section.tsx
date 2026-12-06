@@ -1,9 +1,11 @@
+import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import {
   getProcessCriteria,
   getProcessPathologies,
   getProcessStages,
-  processCriterionMediaSlots,
+  processSequence,
+  type ProcessSequenceId,
 } from "@/components/landing/process-section-data";
 import { ProcessVerdict } from "@/components/landing/process-verdict";
 import { StageFigure } from "@/components/landing/stage-figure";
@@ -21,8 +23,10 @@ const statusLine =
 /**
  * Act II · Silence. The building is listened to before it is changed: the
  * current state falls silent in a full-bleed photograph, the survey names four
- * families of damage, and the reader chooses between the three intervention
- * criteria, each paired with its diagram.
+ * families of damage, and the reader chooses between three readings in the
+ * order the architect review asked for: the heritage valuation, the
+ * conservation diagram with the conserve / intervene / demolish criteria as
+ * its legend, and the existing volumetry (its image still to be confirmed).
  */
 export async function ProcessSection({ section }: ProcessSectionProps) {
   if (!section.enabled) return null;
@@ -30,20 +34,44 @@ export async function ProcessSection({ section }: ProcessSectionProps) {
   const t = await getTranslations();
   const { textKeys } = section;
   // The three research steps label the diagnosis, the valuation and the criteria.
-  const [diagnosis, valuation, criteriaStage] = getProcessStages(section, t.raw(textKeys.steps));
+  const [diagnosis, valuation, conservationStage] = getProcessStages(section, t.raw(textKeys.steps));
   const diagnosisLabel = diagnosis?.label;
-  const valuationLabel = valuation?.label;
-  const criteriaLabel = criteriaStage?.label;
+  const titles: Record<ProcessSequenceId, string | undefined> = {
+    valuation: valuation?.label,
+    conservation: conservationStage?.label,
+    volumetry: t(textKeys.volumetryTitle),
+  };
   const pathologies = getProcessPathologies(t.raw(textKeys.pathologies));
   const criteria = getProcessCriteria(t.raw(textKeys.criteria));
   const currentState = section.assets.find(({ id }) => id === "process-current-state");
   const hasCurrentState = currentState ? getStoryMedia(section.id, currentState.id) !== null : false;
   const unavailableLabel = t("landing.media.unavailableLabel");
 
-  const verdictOptions = criteria.map((criterion) => {
-    const media = resolveSceneMedia(section, processCriterionMediaSlots[criterion.id]);
-    return {
-      ...criterion,
+  const criteriaLegend =
+    criteria.length > 0 ? (
+      <dl className="m-0 grid gap-0">
+        {criteria.map((criterion) => (
+          <div className="min-w-0 border-t border-[var(--border-color)] py-3" key={criterion.id}>
+            <dt className="text-[1.25rem] leading-[1.1] font-light text-[var(--text-primary)]">{criterion.name}</dt>
+            <dd className="mt-1 ml-0 text-[0.98rem] leading-[1.55]">{criterion.description}</dd>
+          </div>
+        ))}
+      </dl>
+    ) : null;
+  const descriptions: Record<ProcessSequenceId, ReactNode> = {
+    valuation: null,
+    conservation: criteriaLegend,
+    volumetry: <span className={`${confirmMarker} ml-0`}>{t(textKeys.confirmLabel)}</span>,
+  };
+  // One selector, three readings in the architect's order: value, conserve, the existing volume.
+  const verdictOptions = processSequence.flatMap(({ id, slot }) => {
+    const name = titles[id];
+    if (!name) return [];
+    const media = resolveSceneMedia(section, slot);
+    return [{
+      id,
+      name,
+      description: descriptions[id],
       figure: media ? (
         <StoryImage
           sectionId={media.section.id}
@@ -53,7 +81,7 @@ export async function ProcessSection({ section }: ProcessSectionProps) {
           sizes="(max-width: 767px) 100vw, (max-width: 1023px) 33vw, 56vw"
         />
       ) : null,
-    };
+    }];
   });
 
   return (
@@ -96,7 +124,7 @@ export async function ProcessSection({ section }: ProcessSectionProps) {
         </div>
       ) : null}
 
-      <div className="px-5 pt-20 pb-24 sm:px-8 md:px-[8vw] md:pt-28 md:pb-32 lg:pt-36 lg:pb-40" data-stop="process">
+      <div className="px-5 pt-20 pb-12 sm:px-8 md:px-[8vw] md:pt-28 md:pb-16 lg:pt-36 lg:pb-20" data-stop="process">
         <div className="grid gap-8 md:grid-cols-12 md:gap-x-8">
           <p className="m-0 font-mono text-[0.65rem] tracking-[0.13em] text-[var(--text-secondary)] uppercase md:col-span-12">
             {t(textKeys.eyebrow)}
@@ -123,12 +151,8 @@ export async function ProcessSection({ section }: ProcessSectionProps) {
                 {diagnosisLabel}
               </h3>
             ) : null}
-            {/* The approved sheet is lettered in white: it sits on the dark tone's surface. */}
-            {diagnosis ? (
-              <div data-tone="dark" data-tone-local>
-                <StageFigure stage={diagnosis} sizes="(max-width: 767px) 100vw, 56vw" />
-              </div>
-            ) : null}
+            {/* A photograph of the eroded building is still to come: the stage shows its reservation. */}
+            {diagnosis ? <StageFigure stage={diagnosis} sizes="(max-width: 767px) 100vw, 56vw" /> : null}
           </div>
           {pathologies.length > 0 ? (
             <ol
@@ -154,19 +178,10 @@ export async function ProcessSection({ section }: ProcessSectionProps) {
 
         {verdictOptions.length > 0 ? (
           <div className="mt-24 border-t border-[var(--text-primary)] pt-6 md:mt-36" data-stop="criteria">
-            {valuationLabel ? (
-              <p className="m-0 font-mono text-[0.65rem] tracking-[0.13em] text-[var(--text-secondary)] uppercase">{valuationLabel}</p>
-            ) : null}
-            {criteriaLabel ? (
-              <h3 className="mt-3 mb-0 text-[clamp(1.7rem,3.4vw,2.6rem)] leading-[1.05] font-light tracking-[-0.02em] [overflow-wrap:anywhere]">
-                {criteriaLabel}
-              </h3>
-            ) : null}
-            <ProcessVerdict
-              describedBy="process-copy-status"
-              groupLabel={t(textKeys.criteriaGroupLabel)}
-              options={verdictOptions}
-            />
+            <p className="m-0 max-w-[46rem] text-[1.05rem] leading-[1.6] text-[var(--text-secondary)] italic">
+              {t(textKeys.sequenceLead)}
+            </p>
+            <ProcessVerdict describedBy="process-copy-status" groupLabel={t(textKeys.criteriaGroupLabel)} options={verdictOptions} />
           </div>
         ) : null}
       </div>

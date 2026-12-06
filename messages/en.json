@@ -26,6 +26,7 @@
         "zoomOut": "Zoom out"
       },
       "pendingLabel": "Visual material pending",
+      "toCompleteLabel": "Image to come",
       "unavailableLabel": "Visual material unavailable",
       "missingDescription": "The visual material description is missing.",
       "projectDetailsLabel": "Project details"
@@ -127,6 +128,9 @@
       "title": "Pending English translation",
       "body": "Pending English translation",
       "steps": ["Pending English translation", "Pending English translation", "Pending English translation"],
+      "sequenceLead": "Pending English translation",
+      "volumetryTitle": "Pending English translation",
+      "criteriaGroupLabel": "Pending English translation",
       "currentState": {
         "eyebrow": "Pending English translation",
         "title": "Pending English translation",
@@ -145,9 +149,9 @@
         {"id": "intervene", "name": "Pending English translation", "description": "Pending English translation"},
         {"id": "demolish", "name": "Pending English translation", "description": "Pending English translation"}
       ],
-      "criteriaGroupLabel": "Pending English translation",
       "assets": {
         "diagnosis": {"alt": "Pending English image description"},
+        "diagnosisPhoto": {"alt": "Pending English image description"},
         "heritageValue": {"alt": "Pending English image description"},
         "intervention": {"alt": "Pending English image description"},
         "currentState": {"alt": "Pending English image description"}
@@ -170,6 +174,7 @@
     "programme": {
       "navLabel": "Programme",
       "eyebrow": "Pending English translation",
+      "focusPendingLabel": "Pending English translation",
       "compare": {
         "title": "Pending English translation",
         "instruction": "Pending English translation",
@@ -279,7 +284,7 @@
         "theatreNight": {"alt": "Pending English image description"}
       },
       "lights": {"eyebrow": "Pending English translation", "before": "Pending English translation", "after": "Pending English translation"},
-      "billing": {"eyebrow": "Pending English translation", "title": "Pending English translation", "spotlightHint": "Pending English translation"},
+      "billing": {"eyebrow": "Pending English translation", "title": "Pending English translation", "spotlightHint": "Pending English translation", "acousticsLabel": "Pending English translation", "acoustics": {"italian": "Pending English translation", "circular": "Pending English translation", "experimental": "Pending English translation"}},
       "drawingsLabel": "Pending English translation",
       "narrative": {
         "publicSpace": {
@@ -326,7 +331,6 @@
       "title": "Pending English translation",
       "body": "Pending English translation",
       "systems": [],
-      "acoustics": [],
       "assets": {
         "structure": { "alt": "Pending English image description" },
         "envelope": { "alt": "Pending English image description" },
