@@ -29,6 +29,8 @@ export type LandingAsset = {
   credit: string | null;
   status: LandingAssetStatus;
   required: boolean;
+  /** Catalog key of the label a pending reservation shows instead of the generic pending label. */
+  placeholderKey?: string;
 };
 
 export type NarrativeMediaReference = { sectionId: LandingSectionId; assetId: string };
@@ -45,6 +47,8 @@ export type NarrativeBeatDescriptor = {
   focusAssetId?: string;
   /** The programme camera's view of the beat's first drawing. */
   focus?: CameraFocus;
+  /** The framing is provisional: the beat shows an "A definir" marker. */
+  focusPending?: boolean;
 };
 
 export type LandingSection = {

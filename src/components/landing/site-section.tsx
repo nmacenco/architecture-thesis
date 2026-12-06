@@ -20,26 +20,21 @@ type SiteSectionProps = {
   hasUnresolvedDecisions?: boolean;
 };
 
-const mediaLayout: Record<SiteMediaId, string> = {
-  "site-regional-map": "md:col-span-5",
-  "site-location-plan": "md:col-span-7",
-  "site-aerial": "md:col-span-7",
-  "site-historical": "md:col-span-6",
-  "site-current": "md:col-span-5",
-};
-
-const mediaSizes: Record<SiteMediaId, string> = {
-  "site-regional-map": "(max-width: 767px) 100vw, 58vw",
-  "site-location-plan": "(max-width: 767px) 100vw, 42vw",
-  "site-aerial": "(max-width: 767px) 100vw, 50vw",
-  "site-historical": "(max-width: 767px) 100vw, 58vw",
-  "site-current": "(max-width: 767px) 100vw, 36vw",
-};
+/**
+ * Every site sheet is a 16:9 drawing (1440 × 810). After the architect review
+ * (2026-12-06) each row pairs two equal 16:9 frames, so the sheets keep their
+ * own proportion, share one height and align on both edges: the two maps read
+ * as a zoom from the region to the block, the two photographs as the ensemble
+ * and its current state.
+ */
+const mediaLayout = "md:col-span-6";
+const mediaRatio = "aspect-video";
+const mediaSizes = "(max-width: 767px) 100vw, 42vw";
 
 const mediaImage: Record<SiteMediaId, string> = {
   "site-regional-map": "object-contain",
   "site-location-plan": "object-contain",
-  "site-aerial": "object-cover",
+  "site-aerial": "object-contain",
   "site-historical": "object-cover",
   "site-current": "object-cover",
 };
@@ -69,26 +64,21 @@ export async function SiteSection({
     const description = asset
       ? t(asset.altKey)
       : t("landing.media.missingDescription");
-    const ratio =
-      id === "site-regional-map" || id === "site-location-plan"
-        ? "aspect-[4/3]"
-        : id === "site-aerial"
-          ? "aspect-video"
-          : "aspect-[3/2]";
-    const className = `grid min-w-0 ${ratio} ${mediaLayout[id]}`;
+    const ratio = mediaRatio;
+    const className = `grid min-w-0 ${ratio} ${mediaLayout}`;
 
     // The aerial has a prepared story derivative (a fraction of the original sheet).
     if (mediaState === "approved" && asset && getStoryMedia(section.id, id)) {
       return (
         <StoryImage
-          className={`min-w-0 ${mediaLayout[id]}`}
+          className={`min-w-0 ${mediaLayout}`}
           frameClassName={ratio}
           key={id}
           sectionId={section.id}
           assetId={id}
           alt={description}
           unavailableLabel={t("landing.media.unavailableLabel")}
-          sizes={mediaSizes[id]}
+          sizes={mediaSizes}
           caption={null}
           credit={asset.credit}
           fit="cover"
@@ -127,7 +117,7 @@ export async function SiteSection({
             src={asset.src}
             alt={description}
             fill
-            sizes={mediaSizes[id]}
+            sizes={mediaSizes}
           />
         ) : (
           <MediaPlaceholder
@@ -189,7 +179,7 @@ export async function SiteSection({
         ) : null}
       </div>
 
-      <div className="mt-14 grid grid-cols-1 gap-4 md:mt-20 md:grid-cols-12 md:items-end md:gap-5 lg:mt-28">
+      <div className="mt-14 grid grid-cols-1 gap-4 md:mt-20 md:grid-cols-12 md:items-start md:gap-5 lg:mt-28">
         {hasContextCandidatePreviews ? (
           <p
             className="m-0 flex items-center gap-2 text-[0.58rem] tracking-[0.1em] text-[var(--text-secondary)] uppercase before:block before:size-1.5 before:bg-[var(--color-primary-base)] before:content-[''] md:col-span-12"
@@ -224,7 +214,7 @@ export async function SiteSection({
       ) : null}
 
       {photographs.length > 0 ? (
-        <div className="mt-14 grid grid-cols-1 gap-4 md:mt-20 md:grid-cols-12 md:items-end md:gap-5 lg:mt-28">
+        <div className="mt-14 grid grid-cols-1 gap-4 md:mt-20 md:grid-cols-12 md:items-start md:gap-5 lg:mt-28">
           {hasPhotographCandidatePreviews ? (
             <p
               className="m-0 flex items-center gap-2 text-[0.58rem] tracking-[0.1em] text-[var(--text-secondary)] uppercase before:block before:size-1.5 before:bg-[var(--color-primary-base)] before:content-[''] md:col-span-12"

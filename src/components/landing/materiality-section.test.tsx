@@ -30,14 +30,15 @@ describe("materiality progressive reading", () => {
       expect(html).toMatch(new RegExp(`<figcaption[^>]*><span[^>]*>${es.landing.media.pendingLabel}</span>${description}`));
       expect(html).not.toContain(`aria-label="${description}"`);
     }
-    for (const { description } of [...es.landing.materiality.systems, ...es.landing.materiality.acoustics]) {
+    for (const { description } of es.landing.materiality.systems) {
       expect(html.split(description)).toHaveLength(2);
     }
-    // The systems lead to the structure sheet; the envelope section sits beside the acoustics.
+    // The systems lead to the structure sheet; the escantillón and the halls'
+    // acoustics are staged with the rooms in Act IV.
     expect(html.indexOf(es.landing.materiality.systems[3].description))
       .toBeLessThan(html.indexOf('data-asset="material-structure"'));
-    expect(html.indexOf('data-asset="material-envelope"'))
-      .toBeLessThan(html.indexOf(es.landing.materiality.acoustics[0].description));
+    expect(html).not.toContain('data-asset="material-envelope"');
+    expect(html).not.toContain(es.landing.proposal.billing.acoustics.italian);
   });
 
   it("steps the systems past the pinned structure sheet as defense stops", async () => {
@@ -52,8 +53,8 @@ describe("materiality progressive reading", () => {
     locale = "es";
     const html = await render();
     expect(html).not.toContain("<details");
-    expect(html.match(/<dialog /g)).toHaveLength(2);
-    for (const key of ["structure", "envelope"] as const) {
+    expect(html.match(/<dialog /g)).toHaveLength(1);
+    for (const key of ["structure"] as const) {
       const description = es.landing.materiality.assets[key].alt;
       expect(html).toContain(`alt="${description}"`);
       expect(html).toContain(`aria-label="${es.landing.media.viewer.open}: ${description}"`);
@@ -73,7 +74,7 @@ describe("materiality progressive reading", () => {
     expect(html).not.toContain('data-asset="material-acoustics"');
     expect(html).toContain(es.landing.media.unavailableLabel);
     expect(html).toContain(es.landing.media.missingDescription);
-    expect(html.match(/<dialog /g)).toHaveLength(1);
+    expect(html).not.toContain("<dialog ");
   });
 
   it("keeps reserved English collections empty without losing figures or controls", async () => {
@@ -81,8 +82,8 @@ describe("materiality progressive reading", () => {
     const html = await render();
     expect(html).not.toContain("<dl");
     expect(html).not.toContain(es.landing.materiality.systems[0].description);
-    expect(html.match(/<figure/g)).toHaveLength(4);
-    expect(html.match(/<dialog /g)).toHaveLength(2);
+    expect(html.match(/<figure/g)).toHaveLength(3);
+    expect(html.match(/<dialog /g)).toHaveLength(1);
     expect(html).not.toContain("data-scene");
     expect(html).toContain(en.landing.media.pendingLabel);
   });

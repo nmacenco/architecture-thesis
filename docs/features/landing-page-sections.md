@@ -348,6 +348,9 @@ their review marker are unchanged. Reviewed with its neighbors on 2026-12-04
 >   rises. Static (mobile, short windows, reduced motion, no JavaScript): the
 >   photograph in colour with the caption below. Pathologies are one column,
 >   two from 640 px, one beside the sheet from 768 px.
+> - **Changed 2026-12-06** (architect review): the chooser below now offers
+>   valuation → conservation → existing volumetry; see
+>   [theatrical narrative](theatrical-narrative.md#architect-review-2026-12-06).
 > - **Interaction:** `ProcessVerdict`: native buttons with `aria-pressed` in a
 >   labelled group, keyboard and touch; one panel visible. Without JavaScript
 >   the buttons are hidden and the three criteria and diagrams are listed.
@@ -590,7 +593,11 @@ their review marker are unchanged. Reviewed with its neighbors on 2026-12-04
 
 ### 9. `materiality`
 
-> 2026-12-05 (prototype recovery): current contract. Header; the four systems
+> 2026-12-06 (architect review): the envelope sheet and the halls' acoustics
+> moved to `proposal`; materiality keeps the header, systems, structure sheet
+> and reservations.
+>
+> 2026-12-05 (prototype recovery): previous contract. Header; the four systems
 > as centred steps beside the pinned `material-structure` sheet (sheet on the
 > left, off the edge; systems as its numbered legend; defense stops
 > `material-system-1…4`); `material-envelope` beside the acoustics of the three

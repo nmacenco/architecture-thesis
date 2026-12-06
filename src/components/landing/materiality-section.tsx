@@ -22,16 +22,16 @@ const sheetSize = { width: 1440, height: 810 } as const;
  * Act III closes on how the building is made. On large windows the exploded
  * structure sheet stays pinned on the left while the four systems (structure,
  * envelope, roof, energy) step past beside it as its numbered legend; elsewhere the systems are a ruled register followed
- * by the sheet. The envelope section sits beside the acoustics of the three
- * halls (which Act IV stages next). A sheet opens enlarged in a viewer; the
- * sustainability and acoustics diagrams stay visible as pending reservations.
+ * by the sheet. The escantillón (envelope) sheet and the halls' acoustic lines
+ * are staged with the rooms in Act IV (`proposal`), which borrows the sheet by
+ * reference. A sheet opens enlarged in a viewer; the sustainability and
+ * acoustics diagrams stay visible as pending reservations.
  */
 export async function MaterialitySection({ section }: MaterialitySectionProps) {
   if (!section.enabled) return null;
 
   const t = await getTranslations();
   const systems = getMaterialEntries(t.raw(section.textKeys.systems));
-  const acoustics = getMaterialEntries(t.raw(section.textKeys.acoustics));
   const slots = new Map(getMaterialMediaSlots(section).map(({ id, asset }) => [id, asset]));
   const viewerLabels = {
     open: t("landing.media.viewer.open"),
@@ -149,24 +149,6 @@ export async function MaterialitySection({ section }: MaterialitySectionProps) {
       ) : (
         <div className="mt-10 w-full max-w-[calc(50vh*16/9)] md:mt-12">{structure}</div>
       )}
-
-      <div className="mt-16 grid gap-10 md:mt-24 md:grid-cols-12 md:items-center md:gap-x-10">
-        <div className="min-w-0 md:col-span-7">{figure("material-envelope", "(min-width: 768px) 50vw, 100vw")}</div>
-        {acoustics.length > 0 ? (
-          <dl className="m-0 grid gap-6 border-l-2 border-[var(--color-primary-base)] pl-5 md:col-span-5 md:gap-8 md:pl-6">
-            {acoustics.map((item) => (
-              <div className="min-w-0" key={`${item.name}-${item.description}`}>
-                <dt className="text-xl leading-tight tracking-[-0.01em] [overflow-wrap:anywhere]">
-                  {item.name}
-                </dt>
-                <dd className="mt-2 ml-0 text-sm leading-[1.65] text-[var(--text-secondary)] [overflow-wrap:anywhere]">
-                  {item.description}
-                </dd>
-              </div>
-            ))}
-          </dl>
-        ) : null}
-      </div>
 
       {reservations.length > 0 ? (
         <div className="mt-14 grid gap-x-8 gap-y-6 md:mt-20 md:grid-cols-2">{reservations}</div>

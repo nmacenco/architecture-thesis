@@ -19,7 +19,9 @@ const sections = landingPageManifest.sections as unknown as LandingSection[];
 
 /**
  * The curtain. On a large window with motion allowed, the drapes open over
- * the 1885 corner photograph as the reader scrolls through 1.5 viewports;
+ * the 1885 corner photograph as the reader scrolls through 1.5 viewports, and
+ * the title and the play line appear only as they open (the h1 stays in the
+ * document and the accessibility tree throughout);
  * everywhere else the curtain is shown open, with the complete hero reading
  * (title, subtitle, body, metadata, act list and next-section link).
  */
@@ -71,12 +73,12 @@ export async function HeroSection({
               {t(section.textKeys.curtainPresents)}
             </p>
             <h1
-              className="m-0 max-w-[14ch] text-[clamp(2.6rem,11vw,4.4rem)] leading-[0.92] font-light tracking-[-0.03em] [overflow-wrap:anywhere] md:text-[clamp(4.2rem,7.2vw,7rem)]"
+              className="curtain-late m-0 max-w-[14ch] text-[clamp(2.6rem,11vw,4.4rem)] leading-[0.92] font-light tracking-[-0.03em] [overflow-wrap:anywhere] md:text-[clamp(4.2rem,7.2vw,7rem)]"
               id="hero-title"
             >
               {t(section.textKeys.title)}
             </h1>
-            <p className="m-0 text-[clamp(1.4rem,4.5vw,2rem)] leading-[1.1] font-light text-[var(--color-primary-hover)] italic md:text-[clamp(1.9rem,3vw,2.9rem)]">
+            <p className="curtain-late m-0 text-[clamp(1.4rem,4.5vw,2rem)] leading-[1.1] font-light text-[var(--color-primary-hover)] italic md:text-[clamp(1.9rem,3vw,2.9rem)]">
               {t(section.textKeys.curtainPlayTitle)}
             </p>
             {playActs.length > 0 ? (

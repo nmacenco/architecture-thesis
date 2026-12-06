@@ -54,7 +54,9 @@
   recovery (2026-12-05) it paints no edges: the change of light is the page's
   stage tone (see StoryChrome below).
 - **Process verdict** (`src/components/landing/process-verdict.tsx`, client,
-  Phase 4): conserve / intervene / demolish. A `role="group"` of three native
+  Phase 4; options changed 2026-12-06): valuation / conservation / existing
+  volumetry. A panel's `description` may be a node (the criteria legend, the
+  "A confirmar" marker); panel headings are `h3`. A `role="group"` of three native
   buttons with `aria-pressed` and `aria-controls`; one criterion panel
   (description and server-rendered diagram) shows at a time. Without scripting
   the buttons stay hidden and every criterion is listed with its `h4` and
@@ -206,8 +208,9 @@
 - **Materiality section** (`src/components/landing/materiality-section.tsx`):
   Server Component. Since 2026-12-05 the four systems are a centred stepped
   scene beside the pinned structure sheet (sheet on the left, running off the
-  edge; the systems as its numbered legend); the envelope section sits beside
-  the acoustics; both sheets open in `DiagramViewer`; two caption-led pending
+  edge; the systems as its numbered legend); since 2026-12-06 the envelope
+  (escantillón) sheet and the acoustics are staged with the rooms in
+  `proposal`; the structure sheet opens in `DiagramViewer`; two caption-led pending
   reservations follow. Without the scene the systems are a ruled register
   followed by the sheet (at most 50vh high). Its explanation precedes the
   drawings in source order.

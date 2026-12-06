@@ -86,6 +86,13 @@
   native hash target keeps its offset across layout activation/deactivation;
   a departed hash is never used to pull the reader back. Native hash scrolling
   otherwise retains the existing page behavior.
+- Since 2026-12-06 materiality ends on the systems, the structure sheet and its
+  reservations; the escantillón is a secondary sheet with the proposal's
+  technical drawings (pending drawing sets are not shown) and each hall card
+  carries its acoustic line. Act II's selector offers valuation → conservation
+  → existing volumetry; the curtain reveals the title only as it opens; the
+  programme's three use beats zoom into the intervened axonometry with an
+  "A definir" marker. Earlier contract follows.
 - The materiality section follows proposal with a compact stacked introduction
   and ruled systems ledger, then acoustics, a full-width structural drawing,
   and an inward envelope sheet. Both approved drawings retain descriptive

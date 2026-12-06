@@ -1,5 +1,5 @@
 import type { CameraFocus, LandingSection, LandingSectionId } from "@/content/landing-page";
-import { getLandingMediaState, type LandingMediaState } from "./media-state";
+import { canPreviewLandingCandidate, getLandingMediaState, getPlaceholderLabelKey, type LandingMediaState } from "./media-state";
 
 export type NarrativeMedia = {
   id: string;
@@ -8,7 +8,11 @@ export type NarrativeMedia = {
   description: string;
   credit: string | null;
   approved: boolean;
+  /** Approved, or a project-relative candidate the camera may preview. */
+  shown: boolean;
   state: LandingMediaState;
+  /** The reservation's label key while the media is not shown. */
+  placeholderKey: string;
 };
 export type NarrativeBeat = {
   id: string;
@@ -18,6 +22,7 @@ export type NarrativeBeat = {
   media: NarrativeMedia[];
   focusAssetId?: string;
   focus?: CameraFocus;
+  focusPending: boolean;
   available: boolean;
 };
 
@@ -44,6 +49,8 @@ export function getNarrativeBeats(
         credit: asset?.credit ?? null,
         state,
         approved: state === "approved",
+        shown: state === "approved" || canPreviewLandingCandidate(asset),
+        placeholderKey: getPlaceholderLabelKey(asset, state),
       };
     });
     const title = readable(record.title), body = readable(record.body);
@@ -53,6 +60,7 @@ export function getNarrativeBeats(
       title, body, media,
       focusAssetId: beat.focusAssetId,
       focus: beat.focus,
+      focusPending: beat.focusPending === true,
       available: Boolean(title && body && media.length && media.every(asset => asset.approved && asset.src && asset.description)),
     };
   });

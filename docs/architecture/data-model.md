@@ -49,6 +49,19 @@ text keys `currentState{Eyebrow,Title,Caption}`, `confirmLabel`, `copyStatus`,
 slots that pair the criteria with their diagrams: `decideConserve` →
 `process/process-intervention`, `decideIntervene` →
 `process/process-heritage-value`, `decideDemolish` → `site/site-aerial`.
+Since the architect review (2026-12-06) those slots are `valuation` →
+`process/process-heritage-value`, `conservation` → `process/process-intervention`
+and `existingVolume` → `site/site-aerial` (the three selector readings);
+`sequenceLead` and `volumetryTitle` were added. The same change adds the
+optional asset field `placeholderKey` (a catalog key for a pending asset's
+reservation label, e.g. `landing.media.toCompleteLabel`, validated in both
+locales), the optional beat field `focusPending` (an "A definir" framing,
+label `landing.programme.focusPendingLabel`; the programme's three use beats
+now reference `programme-axonometry-new`), the pending asset `process-diagnosis-photo`,
+`proposal.sceneMedia.detailSheet` → `materiality/material-envelope`, and moves
+the halls' acoustics from `landing.materiality.acoustics` to
+`landing.proposal.billing.acoustics` (keyed by room ID). A scene media
+reference may point at a story derivative or at a closing/spatial prepared sheet.
 `pathologies` and `criteria` are lists of `{id, name, description}` with fixed
 IDs (`physical`, `mechanical`, `biological`, `anthropic`; `conserve`,
 `intervene`, `demolish`); unknown, repeated or incomplete entries are dropped,

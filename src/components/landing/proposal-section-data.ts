@@ -26,6 +26,8 @@ export type ProposalRoom = {
   name?: string;
   title?: string;
   body?: string;
+  /** The room's acoustic solution (moved from materiality after the architect review). */
+  acoustics?: string;
 };
 
 export type ProposalSpace = {
@@ -58,19 +60,28 @@ export function getProposalSpaces(value: unknown): ProposalSpace[] {
 /**
  * Resolves the three rooms in billing order. A room keeps its slot when its
  * render, name or beat is missing (English reserves `spaces` as empty), so a
- * name is never paired with another room's render.
+ * name is never paired with another room's render. Acoustic lines are keyed by
+ * room ID, never by position.
  */
-export function getProposalRooms(section: LandingSection, spaces: unknown, narrative: unknown): ProposalRoom[] {
+export function getProposalRooms(
+  section: LandingSection,
+  spaces: unknown,
+  narrative: unknown,
+  acoustics: unknown = undefined,
+): ProposalRoom[] {
   const entries = Array.isArray(spaces) ? spaces : [];
+  const acousticLines = typeof acoustics === "object" && acoustics !== null ? (acoustics as Record<string, unknown>) : {};
   return proposalRooms.map(({ id, assetId, beatKey, spaceIndex }) => {
     const space = getProposalSpaces([entries[spaceIndex]])[0];
     const beat = getBeatCopy(narrative, beatKey);
+    const acoustic = acousticLines[id];
     return {
       id,
       asset: section.assets.find((asset) => asset.id === assetId),
       name: space?.name,
       title: beat?.title,
       body: beat?.body,
+      acoustics: typeof acoustic === "string" && acoustic.trim().length > 0 ? acoustic : undefined,
     };
   });
 }

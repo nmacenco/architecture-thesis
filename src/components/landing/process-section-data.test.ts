@@ -7,8 +7,7 @@ import {
   getProcessPathologies,
   getProcessStages,
   historyMediaSlots,
-  processCriterionIds,
-  processCriterionMediaSlots,
+  processSequence,
 } from "./process-section-data";
 
 function asset(id: string): LandingAsset {
@@ -60,7 +59,7 @@ describe("process section data", () => {
   it("associates stage labels with stable manifest diagram identities", () => {
     const stages = getProcessStages(
       section([
-        asset("process-diagnosis"),
+        asset("process-diagnosis-photo"),
         asset("process-heritage-value"),
         asset("process-intervention"),
       ]),
@@ -68,7 +67,7 @@ describe("process section data", () => {
     );
 
     expect(stages.map(({ id }) => id)).toEqual([
-      "process-diagnosis",
+      "process-diagnosis-photo",
       "process-heritage-value",
       "process-intervention",
     ]);
@@ -121,11 +120,11 @@ describe("process section data", () => {
     expect(getProcessCriteria("Conserve")).toEqual([]);
   });
 
-  it("pairs every criterion with a scene media slot", () => {
-    expect(processCriterionIds.map((id) => processCriterionMediaSlots[id])).toEqual([
-      "decideConserve",
-      "decideIntervene",
-      "decideDemolish",
+  it("reads valuation, conservation and the existing volumetry in that order", () => {
+    expect(processSequence.map(({ id, slot }) => [id, slot])).toEqual([
+      ["valuation", "valuation"],
+      ["conservation", "conservation"],
+      ["volumetry", "existingVolume"],
     ]);
   });
 });

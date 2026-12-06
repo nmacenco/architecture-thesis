@@ -394,6 +394,37 @@ la defensa):
 - [ ] Calidad de las imágenes en pantalla grande.
 - [ ] Modo defensa (avanzar escena por escena con el control remoto).
 
+## 10 bis. Revisión de la arquitecta (6 de diciembre de 2026)
+
+Correcciones ya aplicadas en el sitio
+([plan](landing-page-architect-review-fixes.md), en inglés). Falta aportar o
+confirmar:
+
+- [ ] **Foto de la bodega erosionada** para «Relevamiento y diagnóstico». Hoy
+      el lugar muestra «Imagen a completar». (`process-diagnosis-photo`)
+- [ ] **Encuadres del programa.** «Aprender y recordar», «Producir y
+      ensayar» y «Encontrarse y asistir» usan la axonometría del conjunto
+      intervenido («AXONOMETRIA CONJUNTO NUEVO», todavía candidata) con un
+      acercamiento a cada sector y la etiqueta «A definir». Confirmar o
+      corregir cada encuadre. (`programme-axonometry-new`)
+- [ ] **Imagen de «Volumetría existente».** Hoy usa la vista aérea del
+      conjunto, con la marca «A confirmar». (`site-aerial`)
+- [ ] **Textos de trabajo nuevos:** el título «Conservación patrimonial» (antes
+      «Criterios de intervención»), «Volumetría existente», la frase que abre la
+      secuencia («Primero se valora lo que existe; después se define qué se
+      conserva, qué se interviene y qué se demuele, según su estado actual y su
+      valoración.»), la etiqueta «Acústica» en las salas y la etiqueta del
+      selector («Elegir una lectura del conjunto», solo para lectores de
+      pantalla).
+- [ ] **Descripción del escantillón.** Se corrigió a «Detalle escantillón de
+      la nave teatro: cubierta, estructura, fachada original y entrepiso.»
+      (antes decía «Detalle del ladrillo recuperado, carpinterías, parasoles y
+      cubierta.»).
+- [ ] **Mapas de «Contexto y sitio».** Ahora están alineados en marcos
+      iguales, pero cada lámina trae su propio margen interno (el mapa regional
+      ocupa la izquierda de su lámina y el plano de ubicación, la derecha). Si
+      se quiere un encuadre más ajustado, hacen falta recortes de las láminas.
+
 ## 11. Versión en inglés
 
 - [ ] ¿Se publica una versión en inglés? Si es así, ¿quién revisa la
@@ -409,4 +440,6 @@ Anotar aquí la fecha, el punto y lo decidido, para trasladarlo al sitio.
 |---|---|---|
 | 2026-12-04 | 6 · «Nave Teatro · 20:30 h» | Se quita la hora inventada; la escena dice «Nave Teatro» (decidido al implementar, a confirmar con los autores). |
 | 2026-12-04 | 9 · Modelo 3D | El espacio reservado del modelo 3D se muestra en el sitio, con el botón desactivado (decidido al implementar). |
+| 2026-12-06 | 10 bis · Revisión de la arquitecta | Título al abrir el telón; «Imagen a completar» en diagnóstico y zoom; Valoración → Conservación → Volumetría existente; acústica en las salas; escantillón como lámina secundaria; mapas y fotos alineados. |
+| 2026-12-06 | 10 bis · Ajustes del equipo | Se mantiene el selector con las tres lecturas; los tres usos del programa se acercan a la axonometría intervenida con «A definir»; se quitan las reservas de plantas, cortes y elevaciones. |
 | | | |

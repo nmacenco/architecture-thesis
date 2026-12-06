@@ -144,7 +144,7 @@ prototype recovered after the user's review:
 - **Programme:** a camera over the plan; each beat's `focus` (manifest) pans
   and zooms the pinned drawing to the naves it names; static crops elsewhere.
 - **Materiality:** the structure sheet pinned beside the systems, the envelope
-  section beside the acoustics, and a diagram viewer instead of the
+  section beside the acoustics (both moved to Act IV on 2026-12-06), and a diagram viewer instead of the
   `<details>` enlargements (also for the proposal's silos drawing).
 - **Reduced motion:** a notice and a remembered opt-in ("Ver con
   animaciones"); a short-window notice on desktop widths.
@@ -234,6 +234,40 @@ every scene and no scroll-linked motion:
 On mobile the horizontal timeline becomes vertical. Hover-only effects have lit
 defaults. Live changes to preferences or viewport size clean up and restore the
 correct mode.
+
+### Architect review (2026-12-06)
+
+[Plan](../plans/landing-page-architect-review-fixes.md). Six corrections from
+an architect's review:
+
+- **Curtain:** the title and the play line carry `curtain-late`: on the closed
+  curtain only "presenta" and the cue show; the title appears as the drapes
+  open. Static readings show it from the start; the `h1` never leaves the DOM.
+- **Act II selector:** `ProcessVerdict` keeps its three toggle buttons, now
+  with the reviewer's readings in order: *Valoración patrimonial*
+  (`process-heritage-value`, selected first), *Conservación patrimonial*
+  (`process-intervention`, the conserve / intervene / demolish criteria as its
+  legend) and *Volumetría existente* (`site-aerial`, marked "A confirmar"). A
+  lead sentence precedes it; the defense stop stays `criteria`.
+- **"Imagen a completar":** the diagnosis stage reserves
+  `process-diagnosis-photo` (a photograph of the eroded building). A pending
+  asset may name its label through `placeholderKey`; a reservation's pinned
+  camera layer fades in without panning or zooming.
+- **Programme camera:** *Aprender y recordar*, *Producir y ensayar* and
+  *Encontrarse y asistir* zoom into the intervened axonometry
+  (`programme-axonometry-new`, the comparison's "after" drawing, still a
+  candidate the camera previews), each on the naves it names, with an
+  "A definir" marker (`focusPending`). The experience bridge keeps
+  `programme-axonometry`.
+- **Halls:** each room card in the billing carries its acoustic line
+  (`landing.proposal.billing.acoustics.<room>`), moved from materiality.
+- **Escantillón:** `material-envelope` stays owned by `materiality` but is
+  shown in Act IV as a secondary sheet at the head of the technical drawings
+  (`proposal.sceneMedia.detailSheet`), with its viewer. The pending plans,
+  sections and elevations are no longer shown as reservations. Materiality
+  ends on the systems, the structure sheet and its two reservations.
+- **Site:** the two maps and the two photographs sit in equal 16:9 frames per
+  row, aligned on both edges (all four sheets are 1440 × 810).
 
 ## Content and asset ownership
 

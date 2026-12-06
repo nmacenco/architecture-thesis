@@ -38,7 +38,15 @@ describe("narrative beat data", () => {
     const experience = getNarrativeBeats(getLandingSection("experience"), sections, read);
     expect(programme).toHaveLength(4);
     expect(experience).toHaveLength(3);
-    expect(getNarrativeMediaKey(programme.at(-1)!)).toBe(getNarrativeMediaKey(experience[0]));
+    // Since the architect review the three use beats zoom into the intervened
+    // axonometry (a candidate the camera previews) with a provisional framing;
+    // the experience bridge keeps the programme axonometry under its owner.
+    for (const beat of programme.slice(1)) {
+      expect(beat.media[0]).toMatchObject({ id: "programme-axonometry-new", shown: true, approved: false });
+      expect(beat.focusPending).toBe(true);
+    }
+    expect(programme[0].focusPending).toBe(false);
+    expect(experience[0].media[0].id).toBe("programme-axonometry");
     expect(experience[0].media[0].owner).toBe("programme");
     const disabled = sections.map(section => section.id === "programme" ? { ...section, enabled: false } : section);
     expect(getNarrativeBeats(getLandingSection("experience"), disabled, read)[0].available).toBe(false);
