@@ -269,6 +269,18 @@ an architect's review:
 - **Site:** the two maps and the two photographs sit in equal 16:9 frames per
   row, aligned on both edges (all four sheets are 1440 × 810).
 
+### Author review (2026-12-12)
+
+- **Site:** no photographs; the conditions follow the body in its column and
+  the facts close the section before the same-corner scene. `site-aerial` is
+  only staged by reference (`process`, `programme`); `site-current` is gone.
+- **Materiality:** the sustainability and acoustics reservations were removed;
+  the act closes on the structure sheet.
+- **Proposal:** the thesis is stated once in the header; the text-only facade
+  beat after the lights-on scene was removed, so the lit entrance leads into
+  the hall; beats read as architecture, not as captions of a sheet; the
+  closing label is "Detalle constructivo" until a drawing set exists.
+
 ## Content and asset ownership
 
 Sections keep ownership of their catalog keys and asset records. Cross-act use

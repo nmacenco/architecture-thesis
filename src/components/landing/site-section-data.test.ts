@@ -64,25 +64,17 @@ describe("site section data", () => {
       "site-regional-map",
       "site-location-plan",
       "site-historical",
-      "site-current",
     ]);
     expect(slots.find(({ id }) => id === "site-location-plan")?.asset).toBeUndefined();
   });
 
-  it("stages the 1885 corner photograph in the curtain and corner scenes, not in the site photographs", () => {
-    const slots = getSiteMediaSlots(section([asset("site-historical", true), asset("site-current", true)]));
-    expect(slots.filter(({ group }) => group === "photographs").map(({ id }) => id)).toEqual(["site-current"]);
-    expect(slots.find(({ id }) => id === "site-historical")?.group).toBe("scene");
-  });
-
-  it("preserves the optional aerial when its manifest slot exists", () => {
+  it("renders only the maps; the corner photograph and the aerial are staged elsewhere by reference", () => {
     const slots = getSiteMediaSlots(
       section([
         asset("site-regional-map", true),
         asset("site-location-plan", true),
         asset("site-aerial", false),
         asset("site-historical", true),
-        asset("site-current", true),
       ]),
     );
 
@@ -91,8 +83,13 @@ describe("site section data", () => {
       "site-location-plan",
       "site-aerial",
       "site-historical",
-      "site-current",
     ]);
+    expect(slots.filter(({ group }) => group === "context").map(({ id }) => id)).toEqual([
+      "site-regional-map",
+      "site-location-plan",
+    ]);
+    expect(slots.find(({ id }) => id === "site-aerial")?.group).toBe("scene");
+    expect(slots.find(({ id }) => id === "site-historical")?.group).toBe("scene");
   });
 
   it("previews only project-relative candidate sources", () => {

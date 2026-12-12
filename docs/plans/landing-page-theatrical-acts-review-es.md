@@ -8,6 +8,37 @@
 > pero este documento está en español a pedido del equipo, porque lo revisa una
 > de las arquitectas autoras. Se actualiza en cada fase del plan.
 
+## Índice
+
+- [Cómo usar este documento](#cómo-usar-este-documento)
+- [1. Datos oficiales de la tesis](#1-datos-oficiales-de-la-tesis): título,
+  autoras, institución, año, tutoría, contacto y memoria en PDF.
+- [2. Datos y cifras a verificar contra la tesis final](#2-datos-y-cifras-a-verificar-contra-la-tesis-final):
+  superficies, capacidad y fechas.
+- [3. Línea de tiempo histórica](#3-línea-de-tiempo-histórica): fechas y
+  textos de cada época, escena «La misma esquina».
+- [4. Imágenes candidatas](#4-imágenes-candidatas-necesitan-aprobación-para-publicarse):
+  aprobación de imágenes, créditos y descripciones.
+- [5. Referentes](#5-referentes): datos, derechos de las fotos y encuadre
+  como «ensayos».
+- [6. Textos de trabajo](#6-textos-de-trabajo-redactados-para-el-sitio-sin-aprobar):
+  textos redactados para el sitio, acto por acto.
+- [7. Vocabulario teatral](#7-vocabulario-teatral): presentar el sitio como
+  una obra.
+- [8. Recorrido y usuarios](#8-recorrido-y-usuarios): «Habitar Tomba» y el
+  diagrama de circulación.
+- [9. Material que falta](#9-material-que-falta): imágenes, dibujos y modelos
+  que el sitio todavía no tiene, y dónde van.
+- [10. Revisión visual del sitio](#10-revisión-visual-del-sitio): decisiones
+  de composición por fase y revisión conjunta.
+- [10 bis. Revisión de la arquitecta](#10-bis-revisión-de-la-arquitecta-6-de-diciembre-de-2026):
+  pendientes de la revisión del 6/12.
+- [10 ter. Ajustes del 12 de diciembre](#10-ter-ajustes-del-12-de-diciembre-de-2026):
+  sitio sin fotografías, materialidad sin recuadros pendientes y propuesta
+  reestructurada.
+- [11. Versión en inglés](#11-versión-en-inglés)
+- [Registro de decisiones](#registro-de-decisiones)
+
 ## Cómo usar este documento
 
 Mientras se completa el plan, el sitio usa **textos de trabajo** y **imágenes
@@ -204,8 +235,10 @@ Visibles desde la fase 6 (Acto IV):
       autores la confirman.
 - [ ] **Cartelera**: «Cartelera» · «Tres salas, tres formas de mirar» · en
       computadora con mouse: «Mové el cursor: sos el foco».
-- [ ] **Planos pendientes**: etiqueta «Documentación técnica» sobre las
-      reservas de plantas, cortes y elevaciones.
+- [ ] **Detalle constructivo** (desde el 12/12): etiqueta sobre el detalle
+      escantillón mientras sea la única lámina. Cuando lleguen las plantas,
+      cortes o elevaciones, la etiqueta vuelve a ser «Documentación técnica»
+      (ver el punto 9).
 - [ ] **Modelo 3D** (espacio reservado): «Modelo 3D» · «Recorrer la nave» ·
       «El modelo se carga solo si lo pedís.» · «Peso máximo previsto: 8 MiB,
       con una imagen fija mientras tanto.» · botón «Cargar modelo 3D»
@@ -251,16 +284,53 @@ Sección «Habitar Tomba» (Acto IV). (`experience-narrative`)
 
 ## 9. Material que falta
 
-- [ ] **Fotografías de la maqueta física** listas para publicar.
-      (`physical-model`)
-- [ ] **Modelo 3D**, si se quiere incluir (formato glTF/GLB o el original del
-      programa de modelado). Desde la fase 6 el sitio muestra un espacio
-      reservado con el botón desactivado; el modelo debería pesar 8 MiB como
-      máximo y tener una imagen fija. (`digital-model`)
-- [ ] **Dibujos técnicos pendientes**: plantas, cortes y elevaciones de la
-      propuesta.
-- [ ] **Sustentabilidad y acústica** (sección Materialidad): faltan las
-      imágenes.
+Esta lista reúne todo el material (imágenes, dibujos, modelos) que el sitio
+todavía no tiene. Cada punto indica qué hace falta, dónde va en la página y qué
+se ve hoy en ese lugar. «Obligatorio» significa que la sección queda incompleta
+sin ese material; «opcional», que la sección funciona sin él.
+
+**Acto II · El silencio**
+
+- [ ] **Foto de la bodega erosionada** (obligatoria). Va en «Relevamiento y
+      diagnóstico». Hoy ese lugar muestra «Imagen a completar». Ver también
+      el punto 10 bis. (`process-diagnosis-photo`)
+
+**Acto III · La transformación**, sección «Materialidad y sustentabilidad ·
+La tecnología al servicio del patrimonio»:
+
+- [x] **Diagramas de sustentabilidad y de acústica**: ya no se piden. Los dos
+      recuadros «Material visual pendiente» se quitaron el 12/12 (ver el
+      punto 10 ter). La sección termina en la lámina de estructura.
+
+**Acto IV · La función**, en el orden en que aparecen en la página:
+
+- [ ] **Diagrama de circulación** (obligatorio). Va en «Habitar Tomba», junto
+      al recorrido de la ciudad hacia las salas. Hoy muestra un recuadro con
+      «Material visual pendiente». Ver también el punto 8. ¿Existe esta
+      imagen?
+- [ ] **Dibujos técnicos de la Nave Teatro**. Van bajo la etiqueta
+      «Documentación técnica», después de la cartelera y junto al detalle
+      escantillón. **Hoy no se ve ningún espacio reservado**: se quitaron el
+      6/12 (ver el registro de decisiones), así que los dibujos aparecerán
+      ahí cuando se entreguen:
+      - Plantas (obligatorias): planta baja y subsuelo.
+      - Cortes (obligatorios): hall central y salas Circular y Experimental.
+      - Elevaciones (opcionales): fachadas oeste, sur y este.
+- [ ] **Fotografías de la maqueta física**. Van en «Maqueta física ·
+      Comprender el proyecto a través de la representación», después de la
+      «Documentación técnica». Hoy se ven dos recuadros con «Material visual
+      pendiente». (`physical-model`)
+      - Fotografía general del conjunto (obligatoria).
+      - Fotografía de detalle de la relación entre las naves existentes y la
+        intervención (opcional).
+- [ ] **Modelo 3D de la Nave Teatro**, si se quiere incluir. Va en «Modelo 3D
+      · Recorrer la nave», la última sección del acto, después de la maqueta.
+      Hoy se ve un espacio reservado con el botón «Cargar modelo 3D»
+      desactivado. (`digital-model`)
+      - Imagen fija del modelo (obligatoria si hay modelo): se muestra
+        mientras el modelo no se carga.
+      - El modelo (opcional): formato glTF/GLB o el original del programa de
+        modelado, de 8 MiB como máximo.
 
 ## 10. Revisión visual del sitio
 
@@ -269,6 +339,8 @@ Decisiones de composición tomadas en la fase 3 (se pueden cambiar):
 - [ ] **La foto de 1885 aparece dos veces**: detrás del telón y en «La misma
       esquina». Para no repetirla una tercera vez, la sección «Sitio» ahora
       muestra solo el estado actual (vista aérea y fotografía actual).
+      **Actualización 12/12:** «Sitio» ya no muestra fotografías (ver el
+      punto 10 ter).
 - [ ] **El render general exterior** (portada anterior) ya no se ve en la
       portada; desde la fase 7 está en el epílogo, detrás de la reflexión
       final.
@@ -317,8 +389,9 @@ Decisiones de composición tomadas en la fase 6 (se pueden cambiar):
 - [ ] **El render diurno del acceso a la Nave Teatro** ya abre el Acto III (a
       través del arco), así que el Acto IV no lo repite: muestra el mismo
       acceso de noche, que se ilumina al desplazarse («Silencio en la sala…» →
-      «Comienza la función.»). El texto «Distinguir lo nuevo de lo existente»
-      queda debajo de esa escena.
+      «Comienza la función.»). ~~El texto «Distinguir lo nuevo de lo
+      existente» queda debajo de esa escena.~~ Se quitó el 12/12: la escena
+      pasa directo al hall (ver el punto 10 ter).
 - [ ] **El color pasa de atardecer a noche** justo antes de la escena
       nocturna, y la noche sigue hasta el final (maqueta, modelo 3D y
       epílogo).
@@ -425,6 +498,48 @@ confirmar:
       ocupa la izquierda de su lámina y el plano de ubicación, la derecha). Si
       se quiere un encuadre más ajustado, hacen falta recortes de las láminas.
 
+## 10 ter. Ajustes del 12 de diciembre de 2026
+
+Cambios ya aplicados en el sitio
+([plan](landing-page-site-materiality-proposal-review.md), en inglés). Falta
+confirmar:
+
+- [ ] **«Contexto y sitio» sin fotografías.** Se quitaron la axonometría aérea
+      y la fotografía actual («VISTA ACTUAL 1»). Las condiciones del sitio
+      quedan justo debajo del texto, y la sección cierra con las cifras. La
+      vista aérea se sigue viendo en «Volumetría existente» y en la
+      comparación del programa. ¿Se lee bien el cierre con las cifras antes
+      de «La misma esquina»?
+- [ ] **«Materialidad y sustentabilidad»** termina en la lámina de estructura
+      (sin los recuadros de sustentabilidad y acústica). El texto sigue
+      nombrando paneles solares y sistema VRV: ¿se mantiene así?
+- [ ] **«Propuesta arquitectónica»: textos nuevos** (de trabajo; reordenan o
+      recortan frases existentes, sin datos nuevos):
+      - Introducción: «La intervención conserva las fachadas históricas de la
+        bodega y separa deliberadamente los nuevos volúmenes de los muros
+        existentes, generando un vacío que distingue ambas etapas
+        constructivas.» (Se quitaron las frases que repetían las salas y el
+        espacio público, que ya aparecen más abajo.)
+      - Espacio público: «Los espacios públicos y el paseo cultural amplían
+        el uso del conjunto más allá de los espectáculos.»
+      - Mirador sonoro: «El mirador sonoro incorpora la experimentación
+        sonora a los silos recuperados: una de las formas de habitar la
+        preexistencia.»
+      - Experiencia inmersiva: «Una superficie adaptada para proyecciones
+        permite actividades rotativas.»
+      - Microteatros: «Dos microteatros vinculados al restaurante incorporan
+        las artes escénicas a los silos recuperados.»
+      - Sala Experimental: se quitó la frase «Son tres configuraciones para
+        comparar, no etapas de un recorrido entre salas.»
+      - Etiqueta «Detalle constructivo» sobre el escantillón.
+- [ ] **«Propuesta arquitectónica»: estructura.** Se quitó el texto «Distinguir
+      lo nuevo de lo existente» que quedaba solo, sin imagen, después de la
+      escena nocturna (su idea está en la introducción). El recorrido de la
+      ciudad a las salas se muestra una sola vez, en «Habitar Tomba», justo
+      antes. En tablet, el texto del espacio público va debajo del render.
+      ¿Funciona la secuencia espacio público → silos → luces → hall →
+      cartelera → detalle constructivo?
+
 ## 11. Versión en inglés
 
 - [ ] ¿Se publica una versión en inglés? Si es así, ¿quién revisa la
@@ -442,4 +557,5 @@ Anotar aquí la fecha, el punto y lo decidido, para trasladarlo al sitio.
 | 2026-12-04 | 9 · Modelo 3D | El espacio reservado del modelo 3D se muestra en el sitio, con el botón desactivado (decidido al implementar). |
 | 2026-12-06 | 10 bis · Revisión de la arquitecta | Título al abrir el telón; «Imagen a completar» en diagnóstico y zoom; Valoración → Conservación → Volumetría existente; acústica en las salas; escantillón como lámina secundaria; mapas y fotos alineados. |
 | 2026-12-06 | 10 bis · Ajustes del equipo | Se mantiene el selector con las tres lecturas; los tres usos del programa se acercan a la axonometría intervenida con «A definir»; se quitan las reservas de plantas, cortes y elevaciones. |
+| 2026-12-12 | 9 y 10 ter · Ajustes del equipo | «Sitio» sin axonometría aérea ni foto actual, con las condiciones debajo del texto; no se piden los diagramas de sustentabilidad y acústica; «Propuesta» con la introducción sin repeticiones, sin el texto suelto de la fachada y con «Detalle constructivo». |
 | | | |

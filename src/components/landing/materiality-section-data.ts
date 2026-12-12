@@ -2,11 +2,14 @@ import type { LandingSection } from "@/content/landing-page";
 
 export type MaterialEntry = { name: string; description: string };
 
+/**
+ * The structure sheet is rendered here; the envelope (escantillón) sheet is
+ * owned here but staged in `proposal`. The sustainability and acoustics
+ * diagrams were withdrawn in the author review of 2026-12-12.
+ */
 export const materialMediaIds = [
   "material-structure",
   "material-envelope",
-  "material-sustainability",
-  "material-acoustics",
 ] as const;
 
 export type MaterialMediaId = (typeof materialMediaIds)[number];

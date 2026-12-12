@@ -11,8 +11,6 @@ import {
   type SiteMediaSlot,
 } from "@/components/landing/site-section-data";
 import { SiteMap } from "@/components/site-map";
-import { StoryImage } from "@/components/story/story-image";
-import { getStoryMedia } from "@/components/story/story-media";
 import type { LandingSection } from "@/content/landing-page";
 
 type SiteSectionProps = {
@@ -21,11 +19,11 @@ type SiteSectionProps = {
 };
 
 /**
- * Every site sheet is a 16:9 drawing (1440 × 810). After the architect review
- * (2026-12-06) each row pairs two equal 16:9 frames, so the sheets keep their
- * own proportion, share one height and align on both edges: the two maps read
- * as a zoom from the region to the block, the two photographs as the ensemble
- * and its current state.
+ * Every site sheet is a 16:9 drawing (1440 × 810). The two maps share one row
+ * of equal 16:9 frames (architect review, 2026-12-06), so they align on both
+ * edges and read as a zoom from the region to the block. Since the author
+ * review of 2026-12-12 the section shows no photographs: it reads heading,
+ * body with its conditions, maps, and closes on the facts ledger.
  */
 const mediaLayout = "md:col-span-6";
 const mediaRatio = "aspect-video";
@@ -36,7 +34,6 @@ const mediaImage: Record<SiteMediaId, string> = {
   "site-location-plan": "object-contain",
   "site-aerial": "object-contain",
   "site-historical": "object-cover",
-  "site-current": "object-cover",
 };
 
 export async function SiteSection({
@@ -50,41 +47,17 @@ export async function SiteSection({
   const facts = getSiteFacts(t.raw(section.textKeys.facts));
   const mediaSlots = getSiteMediaSlots(section);
   const contextMedia = mediaSlots.filter(({ group }) => group === "context");
-  const photographs = mediaSlots.filter(({ group }) => group === "photographs");
   const hasContextCandidatePreviews = contextMedia.some(({ asset }) =>
     canPreviewSiteCandidate(asset),
   );
-  const hasPhotographCandidatePreviews = photographs.some(({ asset }) =>
-    canPreviewSiteCandidate(asset),
-  );
 
-  const renderMedia = ({ id, asset, group }: SiteMediaSlot) => {
+  const renderMedia = ({ id, asset }: SiteMediaSlot) => {
     const mediaState = getLandingMediaState(asset);
     const isCandidatePreview = canPreviewSiteCandidate(asset);
     const description = asset
       ? t(asset.altKey)
       : t("landing.media.missingDescription");
-    const ratio = mediaRatio;
-    const className = `grid min-w-0 ${ratio} ${mediaLayout}`;
-
-    // The aerial has a prepared story derivative (a fraction of the original sheet).
-    if (mediaState === "approved" && asset && getStoryMedia(section.id, id)) {
-      return (
-        <StoryImage
-          className={`min-w-0 ${mediaLayout}`}
-          frameClassName={ratio}
-          key={id}
-          sectionId={section.id}
-          assetId={id}
-          alt={description}
-          unavailableLabel={t("landing.media.unavailableLabel")}
-          sizes={mediaSizes}
-          caption={null}
-          credit={asset.credit}
-          fit="cover"
-        />
-      );
-    }
+    const className = `grid min-w-0 ${mediaRatio} ${mediaLayout}`;
 
     if (
       id === "site-regional-map" &&
@@ -105,11 +78,7 @@ export async function SiteSection({
       <figure
         className={`relative m-0 overflow-hidden ${className}`}
         key={id}
-        aria-describedby={isCandidatePreview
-          ? group === "photographs"
-            ? "site-photograph-status"
-            : "site-media-status"
-          : undefined}
+        aria-describedby={isCandidatePreview ? "site-media-status" : undefined}
       >
         {(mediaState === "approved" || isCandidatePreview) && asset?.src ? (
           <Image
@@ -159,24 +128,25 @@ export async function SiteSection({
           </h2>
         </div>
 
+        {/* The conditions follow the body in the same column, so the tall title never opens a gap between them. */}
         <div className="min-w-0 md:col-span-7 md:pt-8 lg:pt-14">
           <p className="m-0 max-w-[44rem] text-base leading-[1.7] text-[var(--text-secondary)] sm:text-[1.08rem]">
             {t(section.textKeys.body)}
           </p>
-        </div>
 
-        {conditions.length > 0 ? (
-          <ul className="m-0 grid list-none gap-3 p-0 md:col-span-7 md:col-start-6 md:mt-6 md:grid-cols-2">
-            {conditions.map((condition) => (
-              <li
-                className="min-w-0 border-t border-[var(--border-color)] pt-3 text-sm leading-[1.55] text-[var(--text-secondary)] [overflow-wrap:anywhere]"
-                key={condition}
-              >
-                {condition}
-              </li>
-            ))}
-          </ul>
-        ) : null}
+          {conditions.length > 0 ? (
+            <ul className="m-0 mt-8 grid list-none gap-x-5 gap-y-3 p-0 md:mt-10 md:grid-cols-2">
+              {conditions.map((condition) => (
+                <li
+                  className="min-w-0 border-t border-[var(--border-color)] pt-3 text-sm leading-[1.55] text-[var(--text-secondary)] [overflow-wrap:anywhere]"
+                  key={condition}
+                >
+                  {condition}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+        </div>
       </div>
 
       <div className="mt-14 grid grid-cols-1 gap-4 md:mt-20 md:grid-cols-12 md:items-start md:gap-5 lg:mt-28">
@@ -210,20 +180,6 @@ export async function SiteSection({
               </div>
             ))}
           </dl>
-        </div>
-      ) : null}
-
-      {photographs.length > 0 ? (
-        <div className="mt-14 grid grid-cols-1 gap-4 md:mt-20 md:grid-cols-12 md:items-start md:gap-5 lg:mt-28">
-          {hasPhotographCandidatePreviews ? (
-            <p
-              className="m-0 flex items-center gap-2 text-[0.58rem] tracking-[0.1em] text-[var(--text-secondary)] uppercase before:block before:size-1.5 before:bg-[var(--color-primary-base)] before:content-[''] md:col-span-12"
-              id="site-photograph-status"
-            >
-              {t("landing.media.pendingLabel")}
-            </p>
-          ) : null}
-          {photographs.map(renderMedia)}
         </div>
       ) : null}
     </section>
