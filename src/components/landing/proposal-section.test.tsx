@@ -21,15 +21,15 @@ const render = async (section = getLandingSection("proposal")) =>
   renderToStaticMarkup(await ProposalSection({ section, hasUnresolvedDecisions: true }));
 
 describe("proposal (Act IV) reading", () => {
-  it("keeps the scenes in story order: public space, silos, lights, facade, hall, billing, drawings", async () => {
+  it("keeps the scenes in story order: thesis, public space, silos, lights, hall, billing, detail", async () => {
     locale = "es";
     const html = await render();
     const order = [
       'id="proposal-title"',
+      es.landing.proposal.body,
       'data-asset="proposal-public-space"',
       'data-asset="proposal-silos"',
       'data-story-media="proposal-theatre-night"',
-      es.landing.proposal.narrative.theatreExterior.title,
       'data-story-media="proposal-hall"',
       es.landing.proposal.billing.title,
       'data-asset="material-envelope"',
@@ -87,13 +87,27 @@ describe("proposal (Act IV) reading", () => {
     locale = "es";
     const html = await render();
     expect(html).not.toContain("proposal-theatre-exterior");
-    expect(html).toContain(es.landing.proposal.narrative.theatreExterior.body);
+  });
+
+  it("states the thesis once and leaves the route to the experience section", async () => {
+    locale = "es";
+    const html = await render();
+    // The header thesis is not repeated by a scene (author review, 2026-12-12).
+    expect(html.split("separa deliberadamente los nuevos volúmenes").length - 1).toBe(1);
+    expect(html.split("más allá de los espectáculos").length - 1).toBe(1);
+    expect(html).not.toContain("La lámina");
+    expect(html).not.toContain("El render presenta");
+    expect(html).not.toContain("Son tres configuraciones");
+    // The seven-step route is drawn by `experience`, just before; it is not repeated here.
+    expect(html).not.toContain("Sala Italiana</li>");
   });
 
   it("shows no reservation for the technical drawings that do not exist yet", async () => {
     locale = "es";
     const html = await render();
-    expect(html).toContain(es.landing.proposal.drawingsLabel);
+    // Only the escantillón is shown, so the closing reads as a construction detail.
+    expect(html).toContain(es.landing.proposal.detailLabel);
+    expect(html).not.toContain(es.landing.proposal.drawingsLabel);
     for (const name of ["plans", "sections", "elevations"] as const) {
       expect(html).not.toContain(es.landing.proposal.assets[name].alt);
       expect(html).not.toContain(`data-asset="proposal-${name}"`);
@@ -124,7 +138,21 @@ describe("proposal (Act IV) reading", () => {
     }
     expect(html.split(acousticsLabel).length - 1).toBe(3);
     const sheet = html.indexOf('data-asset="material-envelope"');
-    expect(sheet).toBeGreaterThan(html.indexOf(es.landing.proposal.drawingsLabel));
+    expect(sheet).toBeGreaterThan(html.indexOf(es.landing.proposal.detailLabel));
     expect(html).toContain(`aria-label="${es.landing.media.viewer.open}: ${es.landing.materiality.assets.envelope.alt}"`);
+  });
+
+  it("returns to the technical documentation label once a drawing exists", async () => {
+    locale = "es";
+    const section = getLandingSection("proposal");
+    const html = await render({
+      ...section,
+      assets: section.assets.map((asset) =>
+        asset.id === "proposal-plans" ? { ...asset, src: "/images/proposal/plans.svg", status: "approved" as const } : asset,
+      ),
+    });
+    expect(html).toContain(es.landing.proposal.drawingsLabel);
+    expect(html).not.toContain(es.landing.proposal.detailLabel);
+    expect(html).toContain('data-asset="proposal-plans"');
   });
 });

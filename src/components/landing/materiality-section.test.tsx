@@ -21,15 +21,9 @@ const render = async (section: LandingSection = getLandingSection("materiality")
   renderToStaticMarkup(await MaterialitySection({ section }));
 
 describe("materiality progressive reading", () => {
-  it("keeps distinct pending descriptions visible outside decorative frames", async () => {
+  it("reads the systems toward the structure sheet and shows no pending reservations", async () => {
     locale = "es";
     const html = await render();
-    for (const key of ["sustainability", "acoustics"] as const) {
-      const description = es.landing.materiality.assets[key].alt;
-      expect(html.split(description)).toHaveLength(2);
-      expect(html).toMatch(new RegExp(`<figcaption[^>]*><span[^>]*>${es.landing.media.pendingLabel}</span>${description}`));
-      expect(html).not.toContain(`aria-label="${description}"`);
-    }
     for (const { description } of es.landing.materiality.systems) {
       expect(html.split(description)).toHaveLength(2);
     }
@@ -39,6 +33,11 @@ describe("materiality progressive reading", () => {
       .toBeLessThan(html.indexOf('data-asset="material-structure"'));
     expect(html).not.toContain('data-asset="material-envelope"');
     expect(html).not.toContain(es.landing.proposal.billing.acoustics.italian);
+    // The sustainability and acoustics reservations were withdrawn (2026-12-12).
+    expect(html).not.toContain(es.landing.media.pendingLabel);
+    expect(html).not.toContain("material-sustainability");
+    expect(html).not.toContain("material-acoustics");
+    expect(html.match(/<figure/g)).toHaveLength(1);
   });
 
   it("steps the systems past the pinned structure sheet as defense stops", async () => {
@@ -63,15 +62,14 @@ describe("materiality progressive reading", () => {
     expect(html).toContain('href="/images/materiality/optimized/material-structure.svg"');
   });
 
-  it("retains required fallback evidence and omits an absent optional slot", async () => {
+  it("retains the unavailable structure sheet as fallback evidence", async () => {
     locale = "es";
     const section = getLandingSection("materiality");
     const html = await render({
       ...section,
-      assets: section.assets.filter(({ id }) => id !== "material-structure" && id !== "material-acoustics"),
+      assets: section.assets.filter(({ id }) => id !== "material-structure"),
     });
     expect(html).toContain('data-asset="material-structure"');
-    expect(html).not.toContain('data-asset="material-acoustics"');
     expect(html).toContain(es.landing.media.unavailableLabel);
     expect(html).toContain(es.landing.media.missingDescription);
     expect(html).not.toContain("<dialog ");
@@ -82,9 +80,9 @@ describe("materiality progressive reading", () => {
     const html = await render();
     expect(html).not.toContain("<dl");
     expect(html).not.toContain(es.landing.materiality.systems[0].description);
-    expect(html.match(/<figure/g)).toHaveLength(3);
+    expect(html.match(/<figure/g)).toHaveLength(1);
     expect(html.match(/<dialog /g)).toHaveLength(1);
     expect(html).not.toContain("data-scene");
-    expect(html).toContain(en.landing.media.pendingLabel);
+    expect(html).not.toContain(en.landing.media.pendingLabel);
   });
 });

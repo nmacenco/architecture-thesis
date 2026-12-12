@@ -121,8 +121,10 @@
   uses `ProgrammeCamera`).
 - **Proposal section** (`proposal-section.tsx`, Phase 6): public space, silos
   (one drawing, its `DiagramViewer` and three uses), the lights-on scene
-  (`lights-photo`, `lights-before`, `lights-after` in `globals.css`), the facade
-  beat, the full-bleed hall, the billing and the pending drawings. From the
+  (`lights-photo`, `lights-before`, `lights-after` in `globals.css`), the
+  full-bleed hall, the billing and the construction detail (2026-12-12: the
+  facade beat was removed; the closing label switches to the technical
+  documentation once a drawing set exists). From the
   lights on, a local `data-tone="night"` wrapper changes the tokens.
 - **Room spotlight** (`room-spotlight.tsx`, client, Phase 6): wraps one room
   render; on `pointermove` from a fine, non-touch pointer it writes `--sx`/`--sy`
@@ -172,7 +174,10 @@
   optional existing photograph as a smaller memory fragment. Desktop positions
   those supporting figures over the collage's right edge without changing DOM
   order; this is a module-specific composition, not a reusable section shell.
-- **Site section** (`src/components/landing/site-section.tsx`): manifest-driven
+- **Site section** (`src/components/landing/site-section.tsx`): since
+  2026-12-12 it renders only the `context` maps (no photographs) and keeps the
+  conditions in the body's column; the description that follows is earlier.
+  Manifest-driven
   Server Component for urban context, conditions, pending facts, map/plan slots,
   and optional/required photography. It uses semantic lists and definition data
   in a mobile-first grid while preserving unverified claims visibly as pending.
@@ -211,8 +216,8 @@
   scene beside the pinned structure sheet (sheet on the left, running off the
   edge; the systems as its numbered legend); since 2026-12-06 the envelope
   (escantillón) sheet and the acoustics are staged with the rooms in
-  `proposal`; the structure sheet opens in `DiagramViewer`; two caption-led pending
-  reservations follow. Without the scene the systems are a ruled register
+  `proposal`; the structure sheet opens in `DiagramViewer`; the two pending
+  reservations that followed were removed on 2026-12-12. Without the scene the systems are a ruled register
   followed by the sheet (at most 50vh high). Its explanation precedes the
   drawings in source order.
 - **Physical-model section**

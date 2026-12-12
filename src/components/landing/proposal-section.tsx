@@ -19,11 +19,15 @@ const silosBeats = ["silosSound", "silosImmersion", "silosMicrotheatres"] as con
 const detailSheetSize = { width: 1440, height: 810 } as const;
 
 /**
- * Act IV · Performance stages the proposal as the evening of a show: the
- * public space and the silos at dusk (IV2), the theatre lights coming on as
- * the tone turns to night (IV3), the hall that gathers the rooms (IV4), the
- * billing of the three rooms with a follow spot for fine pointers (IV5) and
- * the technical drawings still reserved (IV6).
+ * Act IV · Performance stages the proposal as the evening of a show. The
+ * header states the thesis once (the route itself is drawn by `experience`,
+ * just before); then the public space and the silos at dusk (IV2), the theatre
+ * lights coming on as the tone turns to night (IV3), the hall that gathers the
+ * rooms (IV4), the billing of the three rooms with a follow spot for fine
+ * pointers (IV5) and the construction detail (IV6), which becomes the
+ * technical drawings once plans, sections or elevations exist. Restructured in
+ * the author review of 2026-12-12: no text-only facade block, no repeated
+ * introduction.
  */
 export async function ProposalSection({ section, hasUnresolvedDecisions = false }: ProposalSectionProps) {
   if (!section.enabled) return null;
@@ -37,7 +41,6 @@ export async function ProposalSection({ section, hasUnresolvedDecisions = false 
   const night = find("proposal-theatre-night");
   const hall = find("proposal-hall");
   const publicSpaceBeat = getBeatCopy(narrative, "publicSpace");
-  const facadeBeat = getBeatCopy(narrative, "theatreExterior");
   const hallBeat = getBeatCopy(narrative, "centralHall");
   const silosSteps = silosBeats.flatMap((key) => {
     const beat = getBeatCopy(narrative, key);
@@ -76,12 +79,12 @@ export async function ProposalSection({ section, hasUnresolvedDecisions = false 
         </div>
 
         {/* IV2 · The public space opens the ensemble: a wide render with its reading beside it. */}
-        <div className="mt-20 grid gap-6 md:mt-28 md:grid-cols-12 md:items-end md:gap-x-8">
-          <figure className="m-0 min-w-0 md:col-span-9" data-asset="proposal-public-space">
+        <div className="mt-20 grid gap-6 md:mt-28 lg:grid-cols-12 lg:items-end lg:gap-x-8">
+          <figure className="m-0 min-w-0 lg:col-span-8" data-asset="proposal-public-space">
             <ProposalFigure asset={publicSpace} sizes="(max-width: 767px) 100vw, 64vw" t={t} />
           </figure>
           {publicSpaceBeat ? (
-            <div className="min-w-0 md:col-span-3 md:pb-10">
+            <div className="min-w-0 md:max-w-[38rem] lg:col-span-4 lg:pb-10">
               <h3 className={sceneTitle}>{publicSpaceBeat.title}</h3>
               <p className={sceneBody}>{publicSpaceBeat.body}</p>
             </div>
@@ -157,19 +160,9 @@ export async function ProposalSection({ section, hasUnresolvedDecisions = false 
           </div>
         ) : null}
 
-        <div className="px-5 pt-16 pb-24 sm:px-8 md:px-[8vw] md:pt-24 md:pb-32">
-          {/* The facade reading follows the lit entrance it describes. */}
-          {facadeBeat ? (
-            <div className="grid gap-4 md:grid-cols-12 md:gap-x-8">
-              <h3 className={`${sceneTitle} md:col-span-5`}>{facadeBeat.title}</h3>
-              <p className="m-0 max-w-[36rem] text-base leading-[1.7] text-[var(--text-secondary)] md:col-span-6 md:col-start-7">{facadeBeat.body}</p>
-            </div>
-          ) : null}
-        </div>
-
         {/* IV4 · The hall: one wide interior, its reading set off to the right. */}
         {hall ? (
-          <div className="pb-24 md:pb-32" data-stop="hall">
+          <div className="mt-16 pb-24 md:mt-24 md:pb-32" data-stop="hall">
             <StoryImage
               sectionId={section.id}
               assetId={hall.id}
@@ -238,9 +231,11 @@ export async function ProposalSection({ section, hasUnresolvedDecisions = false 
           </ol>
         </div>
 
-        {/* IV6 · The technical drawings: the escantillón detail (owned by materiality) as a secondary sheet, then any drawing set already available. */}
+        {/* IV6 · The construction detail: the escantillón (owned by materiality) as a secondary sheet; once a drawing set exists the label becomes the technical documentation. */}
         <div className="px-5 pb-20 sm:px-8 md:px-[8vw] md:pb-28" data-narrative-end>
-          <p className={`${monoLabel} border-t border-[var(--border-color)] pt-6 text-[var(--text-secondary)]`}>{t(textKeys.drawingsLabel)}</p>
+          <p className={`${monoLabel} border-t border-[var(--border-color)] pt-6 text-[var(--text-secondary)]`}>
+            {t(drawings.length > 0 ? textKeys.drawingsLabel : textKeys.detailLabel)}
+          </p>
           {detailSheet && isShown(detailSheet.asset) && detailSheet.asset.src ? (
             <figure className="relative m-0 mt-6 min-w-0 md:w-7/12" data-asset={detailSheet.asset.id}>
               <LandingImage

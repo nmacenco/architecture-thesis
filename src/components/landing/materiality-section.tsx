@@ -24,8 +24,9 @@ const sheetSize = { width: 1440, height: 810 } as const;
  * envelope, roof, energy) step past beside it as its numbered legend; elsewhere the systems are a ruled register followed
  * by the sheet. The escantillón (envelope) sheet and the halls' acoustic lines
  * are staged with the rooms in Act IV (`proposal`), which borrows the sheet by
- * reference. A sheet opens enlarged in a viewer; the sustainability and
- * acoustics diagrams stay visible as pending reservations.
+ * reference. The sheet opens enlarged in a viewer. The sustainability and
+ * acoustics reservations were withdrawn (author review, 2026-12-12): the
+ * section closes on the structure sheet.
  */
 export async function MaterialitySection({ section }: MaterialitySectionProps) {
   if (!section.enabled) return null;
@@ -40,19 +41,16 @@ export async function MaterialitySection({ section }: MaterialitySectionProps) {
     zoomOut: t("landing.media.viewer.zoomOut"),
   };
 
-  const figure = (id: MaterialMediaId, sizes: string, className = "") => {
+  const figure = (id: MaterialMediaId, sizes: string) => {
     const asset = slots.get(id);
-    if (!asset && id === "material-acoustics") return null;
     const state = getLandingMediaState(asset);
     const candidate = canPreviewLandingCandidate(asset);
     const hasImage = Boolean((state === "approved" || candidate) && asset?.src);
-    const isSheet = id === "material-structure" || id === "material-envelope";
-    const compact = !isSheet && !hasImage;
     const description = asset ? t(asset.altKey) : t("landing.media.missingDescription");
     const status = t(state === "unavailable" ? "landing.media.unavailableLabel" : "landing.media.pendingLabel");
     return (
       <figure
-        className={`relative m-0 min-w-0 ${compact ? "grid grid-cols-[5rem_minmax(0,1fr)] items-start gap-4 border-t border-[var(--border-color)] pt-4 sm:grid-cols-[7.5rem_minmax(0,1fr)]" : ""} ${className}`}
+        className="relative m-0 min-w-0"
         data-asset={id}
         key={id}
       >
@@ -67,16 +65,14 @@ export async function MaterialitySection({ section }: MaterialitySectionProps) {
               unavailableLabel={t("landing.media.unavailableLabel")}
               candidateStatus={candidate ? { id: `${id}-status`, label: t("landing.media.pendingLabel") } : undefined}
             />
-            {isSheet ? (
-              <DiagramViewer alt={description} height={sheetSize.height} labels={viewerLabels} src={asset.src} width={sheetSize.width} />
-            ) : null}
+            <DiagramViewer alt={description} height={sheetSize.height} labels={viewerLabels} src={asset.src} width={sheetSize.width} />
           </>
         ) : (
           <>
             <div className="relative grid aspect-video min-w-0 overflow-hidden [&>div]:min-h-0" aria-hidden="true" data-media-frame>
               <MediaPlaceholder className="h-full w-full" label="" />
             </div>
-            <figcaption className={`${compact ? "" : "mt-2"} text-sm leading-[1.6] text-[var(--text-secondary)] [overflow-wrap:anywhere]`}>
+            <figcaption className="mt-2 text-sm leading-[1.6] text-[var(--text-secondary)] [overflow-wrap:anywhere]">
               <span className="mb-1 block text-[0.65rem] tracking-[0.06em] uppercase">{status}</span>
               {description}
             </figcaption>
@@ -87,7 +83,6 @@ export async function MaterialitySection({ section }: MaterialitySectionProps) {
   };
 
   const structure = figure("material-structure", "(min-width: 1024px) 56vw, 100vw");
-  const reservations = [figure("material-sustainability", "50vw"), figure("material-acoustics", "50vw")].filter(Boolean);
 
   return (
     <section
@@ -149,10 +144,6 @@ export async function MaterialitySection({ section }: MaterialitySectionProps) {
       ) : (
         <div className="mt-10 w-full max-w-[calc(50vh*16/9)] md:mt-12">{structure}</div>
       )}
-
-      {reservations.length > 0 ? (
-        <div className="mt-14 grid gap-x-8 gap-y-6 md:mt-20 md:grid-cols-2">{reservations}</div>
-      ) : null}
     </section>
   );
 }

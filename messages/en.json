@@ -72,8 +72,7 @@
         "regionalMap": { "alt": "Pending English image description" },
         "locationPlan": { "alt": "Pending English image description" },
         "aerial": { "alt": "Pending English image description" },
-        "historical": { "alt": "Pending English image description" },
-        "current": { "alt": "Pending English image description" }
+        "historical": { "alt": "Pending English image description" }
       }
     },
     "references": {
@@ -247,7 +246,6 @@
       "eyebrow": "Pending English translation",
       "title": "Pending English translation",
       "body": "Pending English translation",
-      "route": [],
       "spaces": [],
       "assets": {
         "publicSpace": {
@@ -286,26 +284,23 @@
       "lights": {"eyebrow": "Pending English translation", "before": "Pending English translation", "after": "Pending English translation"},
       "billing": {"eyebrow": "Pending English translation", "title": "Pending English translation", "spotlightHint": "Pending English translation", "acousticsLabel": "Pending English translation", "acoustics": {"italian": "Pending English translation", "circular": "Pending English translation", "experimental": "Pending English translation"}},
       "drawingsLabel": "Pending English translation",
+      "detailLabel": "Pending English translation",
       "narrative": {
         "publicSpace": {
           "title": "Public space opens the ensemble",
-          "body": "Public spaces and the cultural promenade extend the use of the ensemble beyond performances. The rendering shows the entrance and its relationship with the heritage buildings."
+          "body": "Public spaces and the cultural promenade extend the use of the ensemble beyond performances."
         },
         "silosSound": {
           "title": "Listening to the silo",
-          "body": "The sound lookout brings sound experimentation into the recovered silos. The drawing identifies this use as one way of inhabiting the existing structure."
+          "body": "The sound lookout brings sound experimentation into the recovered silos: one way of inhabiting the existing structure."
         },
         "silosImmersion": {
           "title": "An immersive experience",
-          "body": "The second use focuses on an immersive experience. The drawing shows a surface adapted for projections and the possibility of rotating activities."
+          "body": "A surface adapted for projections allows rotating activities."
         },
         "silosMicrotheatres": {
           "title": "Two microtheatres beside the restaurant",
-          "body": "The scheme proposes two microtheatres linked to the restaurant. They offer another way of bringing performing arts into the recovered silos."
-        },
-        "theatreExterior": {
-          "title": "Distinguishing new and existing fabric",
-          "body": "The intervention preserves the historic winery facades and separates the new volumes from the existing walls. This gap distinguishes the two stages of construction."
+          "body": "Two microtheatres linked to the restaurant bring the performing arts into the recovered silos."
         },
         "centralHall": {
           "title": "The hall and the performance rooms",
@@ -321,7 +316,7 @@
         },
         "experimentalRoom": {
           "title": "A room that can change",
-          "body": "The Experimental Room is a flexible space for small-scale theatre and conferences. These are three configurations to compare, not stages of a route between rooms."
+          "body": "The Experimental Room is a flexible space for small-scale theatre and conferences."
         }
       }
     },
@@ -333,9 +328,7 @@
       "systems": [],
       "assets": {
         "structure": { "alt": "Pending English image description" },
-        "envelope": { "alt": "Pending English image description" },
-        "sustainability": { "alt": "Pending English image description" },
-        "acoustics": { "alt": "Pending English image description" }
+        "envelope": { "alt": "Pending English image description" }
       }
     },
     "physicalModel": {

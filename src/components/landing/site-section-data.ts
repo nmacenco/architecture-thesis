@@ -9,14 +9,15 @@ export type SiteFact = {
 /**
  * `scene` slots stay owned by `site` but are staged elsewhere by reference: the
  * 1885 corner photograph is the curtain backdrop and the first half of the
- * same-corner scene in `history`, so the site module does not repeat it.
+ * same-corner scene in `history`; the aerial is the existing volumetry in
+ * `process` and the "before" of the programme comparison. Since the author
+ * review of 2026-12-12 the site module renders only its `context` maps.
  */
 export const siteMediaSlots = [
   { id: "site-regional-map", required: true, group: "context" },
   { id: "site-location-plan", required: true, group: "context" },
-  { id: "site-aerial", required: false, group: "photographs" },
+  { id: "site-aerial", required: false, group: "scene" },
   { id: "site-historical", required: true, group: "scene" },
-  { id: "site-current", required: true, group: "photographs" },
 ] as const;
 
 export type SiteMediaId = (typeof siteMediaSlots)[number]["id"];

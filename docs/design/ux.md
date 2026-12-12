@@ -35,7 +35,9 @@
   hero's immersive cover and the site's measured grids rather than resetting
   into another autonomous panel. Cropped image content is contained by its
   figure and never enlarges the page's scroll width at the 320-pixel gate.
-- The site section preserves narrative, conditions, context drawings, pending
+- Since 2026-12-12 the site section reads heading → body → conditions (in the
+  body's column) → map pair → facts, with no photographs; the facts close it.
+  Earlier contract: the site section preserves narrative, conditions, context drawings, pending
   facts, and photographs in semantic source order. Mobile is linear; larger
   grids do not reorder content. The context drawings remain fully contained,
   the aerial establishes orientation, and historical/current photographs form
@@ -86,6 +88,10 @@
   native hash target keeps its offset across layout activation/deactivation;
   a departed hash is never used to pull the reader back. Native hash scrolling
   otherwise retains the existing page behavior.
+- Since 2026-12-12 materiality ends on the systems and the structure sheet (no
+  reservations), and the proposal header states its thesis once; the public
+  space stacks its reading below 1024 px. The lights-on scene leads straight
+  into the hall.
 - Since 2026-12-06 materiality ends on the systems, the structure sheet and its
   reservations; the escantillón is a secondary sheet with the proposal's
   technical drawings (pending drawing sets are not shown) and each hall card

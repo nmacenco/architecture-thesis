@@ -68,8 +68,7 @@
         { "id": "site-regional-map", "src": "/images/site/MAPA REG MENDOZA GC.svg", "type": "map", "altKey": "landing.site.assets.regionalMap.alt", "credit": null, "status": "approved", "required": true },
         { "id": "site-location-plan", "src": "/images/site/PLANO DETALLADO UBICACION.svg", "type": "plan", "altKey": "landing.site.assets.locationPlan.alt", "credit": null, "status": "approved", "required": true },
         { "id": "site-aerial", "src": "/images/site/AXONOMETRIA- FOTOGRAFIA AEREA DEL ESTADO ACTUAL DE LA BODEGA.svg", "type": "render", "altKey": "landing.site.assets.aerial.alt", "credit": null, "status": "approved", "required": false },
-        { "id": "site-historical", "src": "/images/site/FOTO ANTIGUA 1Vista fachada de esquina Rivadavia y San Martín.svg", "type": "photograph", "altKey": "landing.site.assets.historical.alt", "credit": null, "status": "approved", "required": true },
-        { "id": "site-current", "src": "/images/site/VISTA ACTUAL 1.svg", "type": "photograph", "altKey": "landing.site.assets.current.alt", "credit": null, "status": "approved", "required": true }
+        { "id": "site-historical", "src": "/images/site/FOTO ANTIGUA 1Vista fachada de esquina Rivadavia y San Martín.svg", "type": "photograph", "altKey": "landing.site.assets.historical.alt", "credit": null, "status": "approved", "required": true }
       ]
     },
     {
@@ -278,9 +277,7 @@
       },
       "assets": [
         { "id": "material-structure", "src": "/images/materiality/optimized/material-structure.svg", "type": "diagram", "altKey": "landing.materiality.assets.structure.alt", "credit": null, "status": "approved", "required": true },
-        { "id": "material-envelope", "src": "/images/materiality/optimized/material-envelope.svg", "type": "diagram", "altKey": "landing.materiality.assets.envelope.alt", "credit": null, "status": "approved", "required": true },
-        { "id": "material-sustainability", "src": null, "type": "diagram", "altKey": "landing.materiality.assets.sustainability.alt", "credit": null, "status": "pending", "required": true },
-        { "id": "material-acoustics", "src": null, "type": "diagram", "altKey": "landing.materiality.assets.acoustics.alt", "credit": null, "status": "pending", "required": false }
+        { "id": "material-envelope", "src": "/images/materiality/optimized/material-envelope.svg", "type": "diagram", "altKey": "landing.materiality.assets.envelope.alt", "credit": null, "status": "approved", "required": true }
       ]
     },
     {
@@ -345,7 +342,6 @@
         "eyebrow": "landing.proposal.eyebrow",
         "title": "landing.proposal.title",
         "body": "landing.proposal.body",
-        "route": "landing.proposal.route",
         "spaces": "landing.proposal.spaces",
         "narrative": "landing.proposal.narrative",
         "lightsEyebrow": "landing.proposal.lights.eyebrow",
@@ -355,6 +351,7 @@
         "billingTitle": "landing.proposal.billing.title",
         "spotlightHint": "landing.proposal.billing.spotlightHint",
         "drawingsLabel": "landing.proposal.drawingsLabel",
+        "detailLabel": "landing.proposal.detailLabel",
         "roomAcoustics": "landing.proposal.billing.acoustics",
         "acousticsLabel": "landing.proposal.billing.acousticsLabel"
       },
@@ -414,16 +411,6 @@
               {
                 "sectionId": "proposal",
                 "assetId": "proposal-silos"
-              }
-            ]
-          },
-          {
-            "id": "theatre-exterior",
-            "textKey": "landing.proposal.narrative.theatreExterior",
-            "media": [
-              {
-                "sectionId": "proposal",
-                "assetId": "proposal-theatre-exterior"
               }
             ]
           },

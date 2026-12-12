@@ -154,6 +154,16 @@ Phase 11).
 
 ### 3. `site`
 
+> 2026-12-12 (author review): the photographs row is gone. `site-aerial` moved
+> to the `scene` group (still owned and listed here; `process` and `programme`
+> stage it by reference) and `site-current` was removed from the manifest and
+> catalogs (its file stays in `public/`). The conditions now sit in the body's
+> column, directly under the body, instead of on a grid row after the tall
+> title. Source order: heading → body → conditions → regional map / location
+> plan (equal 16:9 pair) → facts with the review marker, which close the
+> section. Rendered test: `site-section.test.tsx`. The media, composition and
+> status notes below are superseded where they mention photographs.
+
 - **Purpose and position:** Explain urban and heritage context between `concept`
   and `references`. Implemented in `src/components/landing/site-section.tsx`,
   selected by the typed registry, and composed with the localized abstract
@@ -223,7 +233,8 @@ their review marker are unchanged. Reviewed with its neighbors on 2026-12-04
   seven era photographs, then the 1885 photograph and the 2026 corner render.
   Gesture: time moves sideways while the reader scrolls down, and a large year
   holds the current era; then one image is wiped into the other at the same
-  framing. Entry from `site`'s measured current-state pair; exit into the dark
+  framing. Entry from `site`'s facts ledger (since 2026-12-12; earlier, its
+  current-state pair); exit into the dark
   Interlude 1 sentence.
 - **Scene (≥ 1024×700, motion, JavaScript):** a 600 vh timeline whose sticky
   stage (`@container`) translates the era track by `--p × (100cqw − 100%)`, a
@@ -554,6 +565,18 @@ their review marker are unchanged. Reviewed with its neighbors on 2026-12-04
 
 ### 8. `proposal`
 
+> 2026-12-12 (author review): heading with a one-sentence thesis (facades kept,
+> new volumes separated by a void) → public space (stacked below 1024 px, 8/4
+> columns above) → silos → lights-on scene → hall → billing → construction
+> detail. The text-only facade block and its `theatreExterior` beat (catalog
+> and manifest) were removed; its idea is the header thesis. Beats no longer
+> describe the drawing ("La lámina…", "El render…"), and the Sala Experimental
+> body lost its internal note. The unused `route` key was removed: the route
+> is drawn by `experience` just before. The closing label reads
+> `detailLabel` ("Detalle constructivo") while only the escantillón is shown
+> and `drawingsLabel` once a plan, section or elevation exists. Defense stops
+> are unchanged. New Spanish wording is working copy pending author approval.
+
 > 2026-12-04 (theatrical acts, Phase 6): rebuilt as Act IV's evening. Heading
 > → public space (render beside its beat) → one silos drawing, its enlargement
 > and the three uses → the night tone: the 220 vh lights-on scene over the
@@ -592,6 +615,12 @@ their review marker are unchanged. Reviewed with its neighbors on 2026-12-04
   Narrative approval, image rights/credits and pending drawings remain open.
 
 ### 9. `materiality`
+
+> 2026-12-12 (author review): `material-sustainability` and
+> `material-acoustics` were removed from the manifest, the catalogs and
+> `materialMediaIds`; the authors will not supply them. The section ends on
+> the systems and the structure sheet. Statements below about the two
+> reservations are historical.
 
 > 2026-12-06 (architect review): the envelope sheet and the halls' acoustics
 > moved to `proposal`; materiality keeps the header, systems, structure sheet
